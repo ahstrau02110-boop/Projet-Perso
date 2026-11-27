@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { toon } from '../core/ToonMaterials.js';
+import { moveBody } from '../world/VoxelPhysics.js';
 
 // Héros provisoire (phase 1) : silhouette chibi simple. Le vrai rig arrive en phase 3.
 export class PlaceholderHero {
@@ -8,6 +9,10 @@ export class PlaceholderHero {
     this.position = this.root.position;
     this.velocity = new THREE.Vector3();
     this.onGround = true;
+    this.halfWidth = 0.3;
+    this.height = 1.35;
+    this.stepHeight = 1;
+    this.visualY = 0; // décalage visuel lissé après une marche
     this.facing = 0;
 
     const skin = toon('#fff1e2');
@@ -32,7 +37,7 @@ export class PlaceholderHero {
     scene.add(this.root);
   }
 
-  update(dt, input, cam) {
+  update(dt, input, cam, world) {
     const axis = input.moveAxis();
     const fwd = cam.forward();
     const right = new THREE.Vector3(-fwd.z, 0, fwd.x);
@@ -52,13 +57,14 @@ export class PlaceholderHero {
     this.velocity.z += (wish.z * speed - this.velocity.z) * k;
 
     if (this.onGround && input.justPressed('Space')) { this.velocity.y = 7.5; this.onGround = false; }
-    this.velocity.y -= 22 * dt;
-    this.position.addScaledVector(this.velocity, dt);
-    if (this.position.y <= 0) { this.position.y = 0; this.velocity.y = 0; this.onGround = true; }
+    this.velocity.y = Math.max(this.velocity.y - 22 * dt, -30);
+    moveBody(world, this, dt);
+    // Lissage visuel de la montée de marche (la physique, elle, est instantanée)
+    this.visualY = (this.visualY - this.stepped) * Math.exp(-dt * 18);
 
     this.root.rotation.y = this.facing;
     // Petit rebond de marche, en attendant le vrai rig
     const v = Math.hypot(this.velocity.x, this.velocity.z);
-    this.body.position.y = this.onGround ? Math.abs(Math.sin(performance.now() / 1000 * v * 2.2)) * 0.06 * Math.min(1, v) : 0;
+    this.body.position.y = this.visualY + (this.onGround ? Math.abs(Math.sin(performance.now() / 1000 * v * 2.2)) * 0.06 * Math.min(1, v) : 0);
   }
 }

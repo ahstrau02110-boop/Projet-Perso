@@ -5,7 +5,7 @@ import { ThirdPersonCamera } from './ThirdPersonCamera.js';
 import { OutlinePass } from './OutlinePass.js';
 import { Sky } from './Sky.js';
 import { Lighting } from './Lighting.js';
-import { buildTestArena } from '../world/TestArena.js';
+import { World } from '../world/World.js';
 import { PlaceholderHero } from '../entities/PlaceholderHero.js';
 import { Hud } from '../ui/Hud.js';
 
@@ -17,6 +17,7 @@ export class Game {
     this.renderer.setSize(innerWidth, innerHeight);
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    this.renderer.info.autoReset = false; // stats cumulées sur les 2 passes
     container.appendChild(this.renderer.domElement);
 
     this.scene = new THREE.Scene();
@@ -27,18 +28,33 @@ export class Game {
 
     this.input = new Input(this.renderer.domElement);
     this.cam = new ThirdPersonCamera(this.camera, this.input);
-    this.hud = new Hud(this);
 
-    buildTestArena(this.scene);
+    // Graine : ?seed=123 dans l'URL, sinon aléatoire
+    const qs = new URLSearchParams(location.search).get('seed');
+    const seed = qs ? parseInt(qs, 10) || 1 : Math.floor(Math.random() * 1e9);
+    const view = parseInt(localStorage.getItem('mollune.view') || '6', 10);
+    this.world = new World(this.scene, seed, view);
+    this.setViewDistance(view);
+
     this.player = new PlaceholderHero(this.scene);
+    this.player.position.copy(this.world.findSpawn());
     this.cam.snap(this.player.position);
+    this.cam.raycast = (from, dir, max) => Math.max(0.6, this.world.cameraRaycast(from, dir, max) - 0.3);
 
+    this.hud = new Hud(this);
     this.paused = true;
     addEventListener('resize', () => this.resize());
     this.resize();
     this.loop = new Loop((dt, t) => this.update(dt, t));
   }
   start() { this.loop.start(); }
+  setViewDistance(d) {
+    this.world.setViewDistance(d);
+    localStorage.setItem('mollune.view', String(d));
+    // Brouillard calé sur la distance de vue : les chunks apparaissent dans la brume
+    const far = d * 16;
+    this.sky.setFogRange(far * 0.45, far * 0.95);
+  }
   resize() {
     this.renderer.setSize(innerWidth, innerHeight);
     this.camera.aspect = innerWidth / innerHeight;
@@ -47,10 +63,15 @@ export class Game {
     this.outline.setSize(s.x, s.y);
   }
   update(dt) {
-    if (!this.paused) this.player.update(dt, this.input, this.cam);
-    this.cam.update(dt, this.player.position);
-    this.lighting.follow(this.player.position);
+    this.world.update(this.player.position);
+    // On attend que le chunk sous le joueur soit chargé avant de simuler
+    const p = this.player.position;
+    if (!this.paused && this.world.isLoaded(p.x, p.z)) this.player.update(dt, this.input, this.cam, this.world);
+    if (this.input.justPressed('F3')) this.hud.toggleDebug();
+    this.cam.update(dt, p);
+    this.lighting.follow(p);
     this.sky.update(this.camera);
+    this.renderer.info.reset();
     this.outline.render(this.scene, this.camera);
     this.hud.update();
     this.input.endFrame();

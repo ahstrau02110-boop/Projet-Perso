@@ -9,7 +9,9 @@
   <body>
     <div id="app"></div>
     <div id="hud">
+      <div id="biome" class="pill">…</div>
       <div id="fps" class="pill">-- FPS</div>
+      <pre id="debug" class="hidden"></pre>
     </div>
     <div id="start" class="overlay">
       <div class="card">
@@ -19,8 +21,12 @@
           <li><b>ZQSD</b> / flèches : se déplacer</li>
           <li><b>Souris</b> : caméra · <b>Molette</b> : zoom</li>
           <li><b>Maj</b> : courir · <b>Espace</b> : sauter</li>
-          <li><b>Échap</b> : pause</li>
+          <li><b>Échap</b> : pause · <b>F3</b> : debug</li>
         </ul>
+        <div id="settings">
+          <label>Distance de vue : <span id="viewVal">6</span> chunks</label>
+          <input id="view" type="range" min="3" max="12" step="1" />
+        </div>
       </div>
     </div>
     <script type="module" src="./src/main.js"></script>

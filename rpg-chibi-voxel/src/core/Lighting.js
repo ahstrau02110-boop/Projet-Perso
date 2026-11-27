@@ -11,8 +11,9 @@ export class Lighting {
     this.sun.shadow.mapSize.set(1024, 1024);
     const s = 24;
     Object.assign(this.sun.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 1, far: 120 });
-    this.sun.shadow.bias = -0.0015;
-    this.sun.shadow.normalBias = 0.09;
+    this.sun.shadow.bias = -0.0005;
+    this.sun.shadow.intensity = 0.6; // ombre portée ≈ palier sombre du toon
+    this.sun.shadow.normalBias = 0.03;
     scene.add(this.sun, this.sun.target);
   }
   // Le soleil et son ombre suivent le joueur (texel aligné pour éviter le scintillement)

@@ -1,0 +1,203 @@
+import * as THREE from 'three';
+import { createGenerator, CX, CY, CZ, SEA } from './generator.js';
+import { B, isSolid, blocksCamera } from './blocks.js';
+import { toonGradient, patchToon } from '../core/ToonMaterials.js';
+
+const key = (cx, cz) => `${cx},${cz}`;
+
+/*
+  Gestion du monde infini : chargement des chunks en spirale autour du joueur
+  (génération + maillage dans un pool de Web Workers), déchargement au-delà de la
+  distance de vue, accès aux blocs pour les collisions et le raycast.
+*/
+export class World {
+  constructor(scene, seed, viewDistance = 6) {
+    this.scene = scene;
+    this.seed = seed;
+    this.gen = createGenerator(seed); // copie locale pour biome / spawn
+    this.viewDistance = viewDistance;
+    this.chunks = new Map(); // key -> { cx, cz, blocks, solid, water }
+    this.pending = new Set();
+    this.ready = []; // résultats en attente d'upload GPU
+    this.center = null;
+
+    this.solidMat = patchToon(new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: toonGradient() }));
+    this.waterMat = patchToon(new THREE.MeshToonMaterial({
+      vertexColors: true, gradientMap: toonGradient(), transparent: true, opacity: 0.6, depthWrite: false,
+    }));
+
+    const n = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 4) - 1));
+    this.workers = [];
+    for (let i = 0; i < n; i++) {
+      const w = new Worker(new URL('../workers/chunkWorker.js', import.meta.url), { type: 'module' });
+      w.busy = 0;
+      w.onmessage = (e) => { w.busy--; this._onChunk(e.data); };
+      w.onerror = (e) => console.error('Erreur worker chunk', e.message);
+      this.workers.push(w);
+    }
+  }
+
+  setViewDistance(d) {
+    this.viewDistance = d;
+    this.center = null; // force la réévaluation
+  }
+
+  update(pos) {
+    const pcx = Math.floor(pos.x / CX), pcz = Math.floor(pos.z / CZ);
+    const r = this.viewDistance;
+    if (!this.center || this.center[0] !== pcx || this.center[1] !== pcz) {
+      this.center = [pcx, pcz];
+      // Liste des chunks voulus, triés du plus proche au plus lointain
+      const wanted = [];
+      for (let dz = -r; dz <= r; dz++)
+        for (let dx = -r; dx <= r; dx++) {
+          const d2 = dx * dx + dz * dz;
+          if (d2 <= r * r + r) wanted.push([pcx + dx, pcz + dz, d2]);
+        }
+      wanted.sort((a, b) => a[2] - b[2]);
+      this.queue = wanted.filter(([cx, cz]) => !this.chunks.has(key(cx, cz)) && !this.pending.has(key(cx, cz)));
+      // Déchargement avec une marge (hystérésis) pour éviter le va-et-vient
+      const lim = (r + 1.5) * (r + 1.5);
+      for (const [k, c] of this.chunks) {
+        const dx = c.cx - pcx, dz = c.cz - pcz;
+        if (dx * dx + dz * dz > lim) this._unload(k, c);
+      }
+    }
+    // Envoi aux workers (2 tâches max par worker)
+    while (this.queue?.length) {
+      const w = this.workers.reduce((a, b) => (a.busy <= b.busy ? a : b));
+      if (w.busy >= 2) break;
+      const [cx, cz] = this.queue.shift();
+      const k = key(cx, cz);
+      if (this.chunks.has(k) || this.pending.has(k)) continue;
+      this.pending.add(k);
+      w.busy++;
+      w.postMessage({ seed: this.seed, cx, cz });
+    }
+    // Upload GPU limité par frame pour lisser les pics
+    for (let i = 0; i < 3 && this.ready.length; i++) this._build(this.ready.shift());
+  }
+
+  _onChunk(data) {
+    const k = key(data.cx, data.cz);
+    if (!this.pending.has(k)) return; // annulé entre-temps
+    this.pending.delete(k);
+    if (this.center) {
+      const dx = data.cx - this.center[0], dz = data.cz - this.center[1];
+      const r = this.viewDistance + 1.5;
+      if (dx * dx + dz * dz > r * r) return;
+    }
+    this.ready.push(data);
+  }
+
+  _build({ cx, cz, blocks, mesh }) {
+    const c = { cx, cz, blocks, solid: null, water: null };
+    c.solid = this._makeMesh(mesh.solid, this.solidMat, true);
+    c.water = this._makeMesh(mesh.water, this.waterMat, false);
+    this.chunks.set(key(cx, cz), c);
+  }
+
+  _makeMesh(part, mat, shadows) {
+    if (!part.index.length) return null;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(part.position, 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(part.normal, 3, true));
+    g.setAttribute('color', new THREE.BufferAttribute(part.color, 3));
+    g.setIndex(new THREE.BufferAttribute(part.index, 1));
+    g.computeBoundingSphere();
+    g.computeBoundingBox();
+    const m = new THREE.Mesh(g, mat);
+    m.matrixAutoUpdate = false;
+    m.castShadow = m.receiveShadow = shadows;
+    if (!shadows) m.renderOrder = 1;
+    this.scene.add(m);
+    return m;
+  }
+
+  _unload(k, c) {
+    for (const m of [c.solid, c.water]) {
+      if (!m) continue;
+      this.scene.remove(m);
+      m.geometry.dispose();
+    }
+    this.chunks.delete(k);
+  }
+
+  isLoaded(x, z) {
+    return this.chunks.has(key(Math.floor(x / CX), Math.floor(z / CZ)));
+  }
+
+  // Bloc aux coordonnées monde ; undefined si le chunk n'est pas chargé
+  getBlock(x, y, z) {
+    if (y < 0) return B.STONE;
+    if (y >= CY) return B.AIR;
+    const cx = Math.floor(x / CX), cz = Math.floor(z / CZ);
+    const c = this.chunks.get(key(cx, cz));
+    if (!c) return undefined;
+    const lx = x - cx * CX, lz = z - cz * CZ;
+    return c.blocks[lx + lz * CX + y * CX * CZ];
+  }
+
+  // Pour les collisions : un chunk non chargé est considéré plein (on ne tombe pas dans le vide)
+  isSolidAt(x, y, z) {
+    const b = this.getBlock(x, y, z);
+    return b === undefined ? true : isSolid(b);
+  }
+
+  // Hauteur du sol (premier bloc solide en partant du haut)
+  surfaceY(x, z) {
+    for (let y = CY - 1; y >= 0; y--) {
+      const b = this.getBlock(x, y, z);
+      if (b !== undefined && isSolid(b)) return y + 1;
+    }
+    return SEA + 1;
+  }
+
+  biomeAt(x, z) { return this.gen.column(Math.floor(x), Math.floor(z)).biome; }
+
+  // Point d'apparition : terre ferme la plus proche de l'origine (spirale sur le générateur)
+  findSpawn() {
+    for (let r = 0; r < 400; r += 4) {
+      const steps = Math.max(1, Math.floor((2 * Math.PI * r) / 4));
+      for (let i = 0; i < steps; i++) {
+        const a = (i / steps) * Math.PI * 2;
+        const x = Math.round(Math.cos(a) * r), z = Math.round(Math.sin(a) * r);
+        const { h } = this.gen.column(x, z);
+        if (h > SEA + 1) return new THREE.Vector3(x + 0.5, h + 1, z + 0.5);
+      }
+    }
+    return new THREE.Vector3(0.5, CY - 2, 0.5);
+  }
+
+  /*
+    Raycast DDA voxel (Amanatides & Woo) : distance jusqu'au premier bloc solide,
+    ou maxDist. Utilisé pour empêcher la caméra de traverser le terrain.
+  */
+  raycast(origin, dir, maxDist, test = isSolid) {
+    let x = Math.floor(origin.x), y = Math.floor(origin.y), z = Math.floor(origin.z);
+    const sx = Math.sign(dir.x), sy = Math.sign(dir.y), sz = Math.sign(dir.z);
+    const tdx = sx ? Math.abs(1 / dir.x) : Infinity;
+    const tdy = sy ? Math.abs(1 / dir.y) : Infinity;
+    const tdz = sz ? Math.abs(1 / dir.z) : Infinity;
+    let tx = sx ? ((sx > 0 ? x + 1 - origin.x : origin.x - x) * tdx) : Infinity;
+    let ty = sy ? ((sy > 0 ? y + 1 - origin.y : origin.y - y) * tdy) : Infinity;
+    let tz = sz ? ((sz > 0 ? z + 1 - origin.z : origin.z - z) * tdz) : Infinity;
+    let t = 0;
+    while (t <= maxDist) {
+      const b = this.getBlock(x, y, z);
+      if (b !== undefined && test(b)) return t;
+      if (tx < ty && tx < tz) { x += sx; t = tx; tx += tdx; }
+      else if (ty < tz) { y += sy; t = ty; ty += tdy; }
+      else { z += sz; t = tz; tz += tdz; }
+    }
+    return maxDist;
+  }
+
+  cameraRaycast(origin, dir, maxDist) { return this.raycast(origin, dir, maxDist, blocksCamera); }
+
+  get stats() {
+    let tris = 0;
+    for (const c of this.chunks.values()) for (const m of [c.solid, c.water]) if (m) tris += m.geometry.index.count / 3;
+    return { chunks: this.chunks.size, pending: this.pending.size + (this.queue?.length || 0), tris };
+  }
+}
