@@ -227,12 +227,12 @@ export class ChibiRig {
   }
 
   // ---------- Actions ----------
-  // 'attack' (coup du bras droit) | 'hurt' (recul)
+  // Actions : slash1 | slash2 | slam | throw | roll | hurt (voir ACTIONS)
   play(action) {
     this.action = action;
     this.actionT = 0;
-    if (action === 'attack') this.setExpression('attack', 0.45);
-    if (action === 'hurt') this.setExpression('hurt', 0.6);
+    const e = ACTIONS[action]?.expr;
+    if (e) this.setExpression(e, ACTIONS[action].duration + 0.15);
   }
 
   // Impulsion de squash & stretch (>1 étire, <1 écrase)
@@ -303,22 +303,15 @@ export class ChibiRig {
       }, bl.swim);
     }
 
-    // Action superposée (attaque / dégât)
+    // Action superposée : animation par images-clés (voir ACTIONS en bas du fichier)
+    let rollAngle = null;
     if (this.action) {
       this.actionT += dt;
-      const a = this.actionT;
-      if (this.action === 'attack') {
-        const d = 0.38;
-        // Armé (0 -> 0.12 s) puis frappe vers l'avant
-        const wind = Math.min(1, a / 0.12);
-        const strike = THREE.MathUtils.clamp((a - 0.12) / 0.1, 0, 1);
-        T.shR = THREE.MathUtils.lerp(-2.7 * wind, 0.7, strike);
-        T.torsoY = THREE.MathUtils.lerp(0.5 * wind, -0.6, strike);
-        T.elbow = -0.2;
-        if (a > d) this.action = null;
-      } else if (this.action === 'hurt') {
-        T.torsoX = -0.4; T.neckX = -0.3; T.shZ = 0.9;
-        if (a > 0.35) this.action = null;
+      const A = ACTIONS[this.action];
+      if (!A || this.actionT >= A.duration) this.action = null;
+      else {
+        sampleKeys(A.keys, this.actionT, T);
+        if (this.action === 'roll') rollAngle = (this.actionT / A.duration) * Math.PI * 2;
       }
     }
 
@@ -327,13 +320,18 @@ export class ChibiRig {
     lerp(L.hip.rotation, 'x', T.hipL); lerp(Rr.hip.rotation, 'x', T.hipR);
     lerp(L.knee.rotation, 'x', T.kneeL); lerp(Rr.knee.rotation, 'x', T.kneeR);
     const [AL, AR] = [this.arms[1], this.arms[0]];
-    const fast = this.action === 'attack' ? 1 - Math.exp(-dt * 40) : k;
+    const fast = this.action ? 1 - Math.exp(-dt * 40) : k;
     lerp(AL.shoulder.rotation, 'x', T.shL); lerp(AR.shoulder.rotation, 'x', T.shR, fast);
-    lerp(AL.shoulder.rotation, 'z', T.shZ); lerp(AR.shoulder.rotation, 'z', -T.shZ);
-    lerp(AL.elbow.rotation, 'x', T.elbow); lerp(AR.elbow.rotation, 'x', T.elbow);
+    lerp(AL.shoulder.rotation, 'z', T.shZ); lerp(AR.shoulder.rotation, 'z', T.shRz ?? -T.shZ, fast);
+    lerp(AL.elbow.rotation, 'x', T.elbow); lerp(AR.elbow.rotation, 'x', T.elbowR ?? T.elbow, fast);
     lerp(this.torso.rotation, 'x', T.torsoX); lerp(this.torso.rotation, 'y', T.torsoY, fast);
     lerp(this.neck.rotation, 'x', T.neckX); lerp(this.neck.rotation, 'z', T.neckZ);
-    lerp(this.tilt.rotation, 'x', T.tiltX, 1 - Math.exp(-dt * 6));
+    // Roulade : rotation complète imposée (pas d'amortissement)
+    if (rollAngle !== null) this.tilt.rotation.x = rollAngle;
+    else {
+      if (this.tilt.rotation.x > Math.PI) this.tilt.rotation.x -= Math.PI * 2;
+      lerp(this.tilt.rotation, 'x', T.tiltX, 1 - Math.exp(-dt * 6));
+    }
     lerp(this.hips.position, 'y', 0.42 - 0.6 + T.bobY);
     this.torso.scale.y = 1 + 0.03 * breathe * ground * (1 - walk);
 
@@ -375,4 +373,53 @@ export class ChibiRig {
 // Mélange en place des angles de B dans A selon w
 function mix(A, B, w) {
   for (const key in B) A[key] += (B[key] - A[key]) * w;
+}
+
+/*
+  Images-clés des actions : [temps, { angles cibles }]. Interpolation lissée entre clés ;
+  avant la 1re / après la dernière clé, la pose de locomotion reprend la main.
+  shR / shRz / elbowR = bras droit (porte l'arme), torsoY = rotation du buste.
+*/
+const ACTIONS = {
+  slash1: { duration: 0.34, expr: 'attack', keys: [
+    [0.0, { shR: -0.6, shRz: -0.4, torsoY: 0.2 }],
+    [0.1, { shR: -1.4, shRz: -1.3, torsoY: 0.8, elbowR: -0.5 }],
+    [0.2, { shR: -1.5, shRz: 0.4, torsoY: -0.8, elbowR: -0.05 }],
+    [0.34, { shR: -0.8, shRz: 0.0, torsoY: -0.4, elbowR: -0.3 }],
+  ] },
+  slash2: { duration: 0.34, expr: 'attack', keys: [
+    [0.0, { shR: -0.8, shRz: 0.2, torsoY: -0.4 }],
+    [0.1, { shR: -1.5, shRz: 0.5, torsoY: -0.9, elbowR: -0.6 }],
+    [0.2, { shR: -1.4, shRz: -1.3, torsoY: 0.8, elbowR: -0.05 }],
+    [0.34, { shR: -0.7, shRz: -0.6, torsoY: 0.3, elbowR: -0.3 }],
+  ] },
+  slam: { duration: 0.5, expr: 'attack', keys: [
+    [0.0, { shR: -1.0, shRz: -0.2, torsoX: 0 }],
+    [0.17, { shR: -3.0, shRz: -0.1, torsoX: -0.3, elbowR: -0.3, neckX: -0.2 }],
+    [0.28, { shR: -0.6, shRz: -0.1, torsoX: 0.5, elbowR: 0, neckX: 0.15 }],
+    [0.5, { shR: -0.6, shRz: -0.2, torsoX: 0.25, elbowR: -0.2 }],
+  ] },
+  throw: { duration: 0.3, expr: 'attack', keys: [
+    [0.0, { shR: -1.0, torsoY: 0.2 }],
+    [0.09, { shR: -2.7, shRz: -0.3, torsoY: 0.5, elbowR: -0.8 }],
+    [0.17, { shR: -1.2, shRz: -0.1, torsoY: -0.4, elbowR: 0 }],
+    [0.3, { shR: -0.6, torsoY: -0.1 }],
+  ] },
+  roll: { duration: 0.42, expr: 'surprised', keys: [
+    [0.0, { hipL: -1.3, hipR: -1.3, kneeL: 2.0, kneeR: 2.0, shL: -1.0, shR: -1.0, shZ: 0.3, elbow: -1.6, neckX: 0.4 }],
+    [0.42, { hipL: -1.3, hipR: -1.3, kneeL: 2.0, kneeR: 2.0, shL: -1.0, shR: -1.0, shZ: 0.3, elbow: -1.6, neckX: 0.4 }],
+  ] },
+  hurt: { duration: 0.35, expr: 'hurt', keys: [
+    [0.0, { torsoX: -0.4, neckX: -0.3, shZ: 0.9 }],
+    [0.35, { torsoX: -0.1, neckX: -0.1, shZ: 0.4 }],
+  ] },
+};
+
+function sampleKeys(keys, t, T) {
+  let i = 0;
+  while (i < keys.length - 2 && t > keys[i + 1][0]) i++;
+  const [t0, a] = keys[i], [t1, b] = keys[Math.min(i + 1, keys.length - 1)];
+  let u = t1 > t0 ? THREE.MathUtils.clamp((t - t0) / (t1 - t0), 0, 1) : 1;
+  u = u * u * (3 - 2 * u);
+  for (const k in b) T[k] = (a[k] ?? b[k]) + (b[k] - (a[k] ?? b[k])) * u;
 }

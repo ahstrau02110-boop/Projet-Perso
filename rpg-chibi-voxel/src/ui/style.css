@@ -38,3 +38,33 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe8ff; fon
 #debug.hidden { display: none; }
 #settings { margin-top: 14px; padding-top: 12px; border-top: 3px dashed #e6dccd; cursor: default; font-weight: 800; font-size: 14px; }
 #settings input { width: 100%; accent-color: #ff8fb1; }
+/* Barres en pilules */
+#bars { position: absolute; left: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 8px; }
+.bar {
+  position: relative; width: 260px; height: 24px; border-radius: 999px; overflow: hidden;
+  background: #fffaf3; border: 3px solid var(--ink); box-shadow: 0 3px 0 var(--ink);
+}
+.bar.small { width: 200px; height: 14px; }
+.bar .fill { position: absolute; inset: 0; width: 100%; border-radius: 999px; transition: width 0.12s; }
+#hp .fill { background: linear-gradient(#ffb3c8, #ff8fb1); }
+#stamina .fill { background: linear-gradient(#ffeaa0, #ffd25e); }
+#stamina.exhausted .fill { background: #e6dccd; }
+.bar .txt { position: absolute; inset: 0; text-align: center; font-weight: 800; font-size: 13px; line-height: 18px; }
+#crosshair {
+  position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  border-radius: 50%; background: #fffaf3; border: 2px solid var(--ink); opacity: 0.85;
+}
+#vignette {
+  position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(255, 90, 130, 0.75) 100%);
+}
+#numbers { position: absolute; inset: 0; overflow: hidden; }
+.dmg {
+  position: absolute; left: 0; top: 0; font-weight: 900; font-size: 22px; color: #fffaf3;
+  -webkit-text-stroke: 1.5px var(--ink); paint-order: stroke fill; text-shadow: 0 2px 0 var(--ink); white-space: nowrap;
+}
+.dmg.crit { color: #ffd25e; font-size: 30px; }
+.dmg.hurt { color: #ff8fb1; }
+#ko { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+#ko.hidden { display: none; }
+#ko .card { font-size: 22px; font-weight: 900; }

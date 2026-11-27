@@ -8,6 +8,11 @@ import { Lighting } from './Lighting.js';
 import { World } from '../world/World.js';
 import { Player } from '../entities/Player.js';
 import { Hud } from '../ui/Hud.js';
+import { Combat } from '../systems/Combat.js';
+import { Projectiles } from '../systems/Projectiles.js';
+import { Particles } from '../systems/Particles.js';
+import { TrainingDummy } from '../entities/TrainingDummy.js';
+import { isSolid } from '../world/blocks.js';
 
 export class Game {
   constructor(container) {
@@ -36,10 +41,20 @@ export class Game {
     this.world = new World(this.scene, seed, view);
     this.setViewDistance(view);
 
-    this.player = new Player(this.scene);
-    this.player.position.copy(this.world.findSpawn());
+    this.combat = new Combat(this);
+    this.projectiles = new Projectiles(this);
+    this.particles = new Particles(this.scene);
+    this.entities = [];
+    this.hitstop = 0;
+
+    this.player = new Player(this);
+    this.player.spawnPoint = this.world.findSpawn();
+    this.player.position.copy(this.player.spawnPoint);
+    this.combat.add(this.player);
+    this._dummiesPlaced = false;
     this.cam.snap(this.player.position);
     this.cam.raycast = (from, dir, max) => Math.max(0.6, this.world.cameraRaycast(from, dir, max) - 0.3);
+    this.cam.aimRaycast = (from, dir, max) => this.world.raycast(from, dir, max, isSolid);
 
     this.hud = new Hud(this);
     this.paused = true;
@@ -62,11 +77,33 @@ export class Game {
     const s = this.renderer.getDrawingBufferSize(new THREE.Vector2());
     this.outline.setSize(s.x, s.y);
   }
-  update(dt) {
+  // Mannequins d'entraînement autour du point de départ (cibles de test du combat)
+  _placeDummies() {
+    const sp = this.player.spawnPoint;
+    const spots = [[4, 3, false], [-4, 4, false], [1, 7, false], [-10, -8, true]];
+    for (const [dx, dz] of spots) if (!this.world.isLoaded(sp.x + dx, sp.z + dz)) return;
+    for (const [dx, dz, launcher] of spots) {
+      const x = Math.floor(sp.x + dx) + 0.5, z = Math.floor(sp.z + dz) + 0.5;
+      const y = this.world.surfaceY(Math.floor(x), Math.floor(z));
+      this.entities.push(new TrainingDummy(this, new THREE.Vector3(x, y, z), { launcher }));
+    }
+    this._dummiesPlaced = true;
+  }
+
+  update(rawDt) {
+    // Arrêt sur image (hitstop) : la simulation ralentit, le rendu continue
+    let dt = rawDt;
+    if (this.hitstop > 0) { this.hitstop -= rawDt; dt = rawDt * 0.08; }
     this.world.update(this.player.position);
+    if (!this._dummiesPlaced) this._placeDummies();
     // On attend que le chunk sous le joueur soit chargé avant de simuler
     const p = this.player.position;
-    if (!this.paused && this.world.isLoaded(p.x, p.z)) this.player.update(dt, this.input, this.cam, this.world);
+    if (!this.paused && this.world.isLoaded(p.x, p.z)) {
+      this.player.update(dt, this.input, this.cam, this.world);
+      for (const e of this.entities) e.update(dt);
+      this.projectiles.update(dt);
+    }
+    this.particles.update(dt);
     if (this.input.justPressed('F3')) this.hud.toggleDebug();
     this.cam.update(dt, p);
     // Caméra collée au héros (passage étroit) : on le masque pour ne pas boucher la vue
@@ -75,7 +112,7 @@ export class Game {
     this.sky.update(this.camera);
     this.renderer.info.reset();
     this.outline.render(this.scene, this.camera);
-    this.hud.update();
+    this.hud.update(rawDt);
     this.input.endFrame();
   }
 }
