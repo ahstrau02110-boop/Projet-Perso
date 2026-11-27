@@ -1,7 +1,9 @@
 import * as THREE from 'three';
 import { createGenerator, CX, CY, CZ, SEA, ISLAND } from './generator.js';
 import { BLOCK_COLORS } from './blocks.js';
-import { B, isSolid, blocksCamera } from './blocks.js';
+import { B, isSolid, blocksCamera, isDecor } from './blocks.js';
+import { sampleHF } from './lowpolyMesher.js';
+import { Decor } from './Decor.js';
 import { toonGradient, patchToon } from '../core/ToonMaterials.js';
 
 const key = (cx, cz) => `${cx},${cz}`;
@@ -22,6 +24,10 @@ export class World {
     this.genOpts = opts.island ? { island: true, biome: opts.biome } : {};
     this.gen = createGenerator(seed, this.genOpts); // copie locale pour biome / spawn
     this.bounded = !!opts.island;
+    // Rendu : 'lowpoly' (défaut) ou 'voxel' (?voxel dans l'URL)
+    this.style = opts.style || 'lowpoly';
+    this.lowpoly = this.style === 'lowpoly';
+    if (this.lowpoly) this.decor = new Decor(scene, this.gen.island?.biome ?? 0, seed);
     this.total = this.bounded ? ISLAND.chunks * ISLAND.chunks : Infinity;
     this.viewDistance = viewDistance;
     this.chunks = new Map(); // key -> { cx, cz, blocks, solid, water }
@@ -97,7 +103,7 @@ export class World {
       if (this.chunks.has(k) || this.pending.has(k)) continue;
       this.pending.add(k);
       w.busy++;
-      w.postMessage({ seed: this.seed, cx, cz, opts: this.genOpts });
+      w.postMessage({ seed: this.seed, cx, cz, opts: this.genOpts, style: this.style });
     }
     // Upload GPU limité par frame pour lisser les pics
     for (let i = 0; i < 3 && this.uploads.length; i++) this._build(this.uploads.shift());
@@ -115,8 +121,13 @@ export class World {
     this.uploads.push(data);
   }
 
-  _build({ cx, cz, blocks, mesh }) {
-    const c = { cx, cz, blocks, solid: null, water: null };
+  _build({ cx, cz, blocks, mesh, decor }) {
+    const c = { cx, cz, blocks, solid: null, water: null, hf: mesh.hf || null };
+    if (this.decor) {
+      for (const o of decor) this.decor.add(o);
+      // Toute l'île est chargée : on construit le décor instancié en une fois
+      if (this.chunks.size + 1 >= this.total) queueMicrotask(() => this.decor.build());
+    }
     c.solid = this._makeMesh(mesh.solid, this.solidMat, true);
     c.water = this._makeMesh(mesh.water, this.waterMat, false);
     this.chunks.set(key(cx, cz), c);
@@ -149,12 +160,12 @@ export class World {
   }
 
   _makeMesh(part, mat, shadows) {
-    if (!part.index.length) return null;
+    if (!part.position.length) return null;
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(part.position, 3));
-    g.setAttribute('normal', new THREE.BufferAttribute(part.normal, 3, true));
+    g.setAttribute('normal', new THREE.BufferAttribute(part.normal, 3, part.normal instanceof Int8Array));
     g.setAttribute('color', new THREE.BufferAttribute(part.color, 3));
-    g.setIndex(new THREE.BufferAttribute(part.index, 1));
+    if (part.index) g.setIndex(new THREE.BufferAttribute(part.index, 1));
     g.computeBoundingSphere();
     g.computeBoundingBox();
     const m = new THREE.Mesh(g, mat);
@@ -189,14 +200,34 @@ export class World {
     return c.blocks[lx + lz * CX + y * CX * CZ];
   }
 
-  // Pour les collisions : un chunk non chargé est considéré plein (on ne tombe pas dans le vide)
+  // Pour les collisions : un chunk non chargé est considéré plein (on ne tombe pas dans le vide).
+  // En low-poly, seul le décor est solide : le sol est donné par groundHeight().
   isSolidAt(x, y, z) {
     const b = this.getBlock(x, y, z);
-    return b === undefined ? true : isSolid(b);
+    if (b === undefined) return true;
+    return this.lowpoly ? isDecor(b) : isSolid(b);
+  }
+
+  // Hauteur du relief low-poly en (x, z) ; -Infinity hors des chunks chargés
+  groundHeight(x, z) {
+    const cx = Math.floor(x / CX), cz = Math.floor(z / CZ);
+    const c = this.chunks.get(key(cx, cz));
+    if (!c?.hf) return -Infinity;
+    return sampleHF(c.hf, x - cx * CX, z - cz * CZ);
+  }
+
+  // Le rayon traverse-t-il le relief ? (marche par pas de 0,25 m) → distance ou maxDist
+  groundRaycast(origin, dir, maxDist) {
+    for (let t = 0; t <= maxDist; t += 0.25) {
+      const x = origin.x + dir.x * t, y = origin.y + dir.y * t, z = origin.z + dir.z * t;
+      if (y < this.groundHeight(x, z)) return Math.max(0, t - 0.25);
+    }
+    return maxDist;
   }
 
   // Hauteur du sol (premier bloc solide en partant du haut)
   surfaceY(x, z) {
+    if (this.lowpoly) { const h = this.groundHeight(x + 0.5, z + 0.5); if (h > -Infinity) return h; }
     for (let y = CY - 1; y >= 0; y--) {
       const b = this.getBlock(x, y, z);
       if (b !== undefined && isSolid(b)) return y + 1;
@@ -244,11 +275,19 @@ export class World {
     return maxDist;
   }
 
-  cameraRaycast(origin, dir, maxDist) { return this.raycast(origin, dir, maxDist, blocksCamera); }
+  cameraRaycast(origin, dir, maxDist) {
+    if (this.lowpoly) return Math.min(this.groundRaycast(origin, dir, maxDist), this.raycast(origin, dir, maxDist, (b) => b === B.ROCK || b === B.PILLAR));
+    return this.raycast(origin, dir, maxDist, blocksCamera);
+  }
+  // Visée / projectiles : relief + décor en low-poly, voxels sinon
+  shotRaycast(origin, dir, maxDist) {
+    if (!this.lowpoly) return this.raycast(origin, dir, maxDist, isSolid);
+    return Math.min(this.groundRaycast(origin, dir, maxDist), this.raycast(origin, dir, maxDist, isDecor));
+  }
 
   get stats() {
     let tris = 0;
-    for (const c of this.chunks.values()) for (const m of [c.solid, c.water]) if (m) tris += m.geometry.index.count / 3;
+    for (const c of this.chunks.values()) for (const m of [c.solid, c.water]) if (m) tris += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3;
     return { chunks: this.chunks.size, pending: this.pending.size + (this.queue?.length || 0), tris };
   }
 }

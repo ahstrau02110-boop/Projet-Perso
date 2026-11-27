@@ -55,7 +55,7 @@ export class Projectiles {
       const len = step.length();
       const pos = p.g.position;
       // Terrain : raycast voxel sur le pas de déplacement
-      const hitDist = world.raycast(pos, step.clone().divideScalar(len || 1), len);
+      const hitDist = world.shotRaycast(pos, step.clone().divideScalar(len || 1), len);
       let dead = p.life <= 0;
       if (hitDist < len) {
         pos.addScaledVector(step, hitDist / len);

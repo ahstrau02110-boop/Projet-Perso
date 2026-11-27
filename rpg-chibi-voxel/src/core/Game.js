@@ -13,7 +13,6 @@ import { Projectiles } from '../systems/Projectiles.js';
 import { Particles } from '../systems/Particles.js';
 import { TrainingDummy } from '../entities/TrainingDummy.js';
 import { Run } from '../systems/Run.js';
-import { isSolid } from '../world/blocks.js';
 
 export class Game {
   constructor(container) {
@@ -40,7 +39,8 @@ export class Game {
     const qs = new URLSearchParams(location.search).get('seed');
     const seed = qs ? parseInt(qs, 10) || 1 : Math.floor(Math.random() * 1e9);
     // Île compacte entièrement chargée (pas de streaming)
-    this.world = new World(this.scene, seed, 6, { island: true });
+    const style = new URLSearchParams(location.search).has('voxel') ? 'voxel' : 'lowpoly';
+    this.world = new World(this.scene, seed, 6, { island: true, style });
     this.sky.setFogRange(60, 175);
 
     this.combat = new Combat(this);
@@ -60,7 +60,7 @@ export class Game {
     this._dummiesPlaced = false;
     this.cam.snap(this.player.position);
     this.cam.raycast = (from, dir, max) => Math.max(0.6, this.world.cameraRaycast(from, dir, max) - 0.3);
-    this.cam.aimRaycast = (from, dir, max) => this.world.raycast(from, dir, max, isSolid);
+    this.cam.aimRaycast = (from, dir, max) => this.world.shotRaycast(from, dir, max);
 
     this.hud = new Hud(this);
     this.paused = true;

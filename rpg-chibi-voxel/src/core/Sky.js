@@ -3,9 +3,9 @@ import * as THREE from 'three';
 // Ciel dégradé pastel (sphère inversée qui suit la caméra) + couleur de brouillard assortie
 export class Sky {
   constructor(scene) {
-    this.top = new THREE.Color('#9ccdff');
-    this.horizon = new THREE.Color('#ffe3ef');
-    this.bottom = new THREE.Color('#fff4e0');
+    this.top = new THREE.Color('#6fa8e6');
+    this.horizon = new THREE.Color('#d9e8f2');
+    this.bottom = new THREE.Color('#e8eef0');
     const mat = new THREE.ShaderMaterial({
       side: THREE.BackSide,
       depthWrite: false,

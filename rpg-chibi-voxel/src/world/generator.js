@@ -141,10 +141,10 @@ function islandName(r) {
   Remplit un volume rembourré (PAD blocs de chaque côté) pour qu'un chunk puisse être
   maillé sans connaître ses voisins : les bords sont recalculés de façon déterministe.
 */
-export const PAD = 1;
+export const PAD = 2; // 2 colonnes : le relief low-poly lisse sur un noyau 4x4
 export const S = CX + PAD * 2;
 
-export function fillVolume(gen, cx, cz) {
+export function fillVolume(gen, cx, cz, decor = null) {
   const vol = new Uint8Array(S * S * CY);
   const ox = cx * CX - PAD, oz = cz * CZ - PAD;
   const idx = (x, y, z) => x + z * S + y * S * S;
@@ -169,7 +169,7 @@ export function fillVolume(gen, cx, cz) {
       }
     }
   }
-  decorate(gen, vol, cx, cz, idx);
+  decorate(gen, vol, cx, cz, idx, decor);
   return vol;
 }
 
@@ -177,9 +177,15 @@ export function fillVolume(gen, cx, cz) {
 const CELL = 6;
 const DENSITY = [0.22, 0.6, 0.3, 0.4];
 
-function decorate(gen, vol, cx, cz, idx) {
+/*
+  decor (optionnel) reçoit la liste des objets de décor dont l'ancre est dans ce chunk,
+  pour le rendu low-poly (les voxels restent posés pour les collisions).
+*/
+function decorate(gen, vol, cx, cz, idx, decor) {
   const ox = cx * CX - PAD, oz = cz * CZ - PAD;
-  if (gen.island) pillars(gen, vol, ox, oz, idx);
+  const mine = (x, z) => decor && x >= cx * CX && x < cx * CX + CX && z >= cz * CZ && z < cz * CZ + CZ;
+  const add = (o) => { if (mine(Math.floor(o.x), Math.floor(o.z))) decor.push(o); };
+  if (gen.island) pillars(gen, vol, ox, oz, idx, add);
   const R = 3; // rayon max d'un arbre
   const gx0 = Math.floor((ox - R) / CELL), gx1 = Math.floor((ox + S + R) / CELL);
   const gz0 = Math.floor((oz - R) / CELL), gz1 = Math.floor((oz + S + R) / CELL);
@@ -206,7 +212,8 @@ function decorate(gen, vol, cx, cz, idx) {
       // Rochers (obstacles) en mode île
       if (gen.island && hash2(wx, wz, gen.seed + 5) < 0.18) {
         const rad = 1 + r4 * 0.9;
-        const rock = biome === 2 ? B.SANDSTONE : B.STONE;
+        const rock = B.ROCK;
+        add({ t: 'rock', x: wx + 0.5, y: y0 + 0.3, z: wz + 0.5, s: rad, r: r4, biome });
         for (let dy = -1; dy <= 2; dy++)
           for (let dz = -2; dz <= 2; dz++)
             for (let dx = -2; dx <= 2; dx++)
@@ -217,10 +224,12 @@ function decorate(gen, vol, cx, cz, idx) {
       if (biome === 2) {
         // Cactus
         const th = 2 + Math.floor(r4 * 3);
+        add({ t: 'cactus', x: wx + 0.5, y: y0, z: wz + 0.5, h: th, r: r4 });
         for (let y = 0; y < th; y++) set(wx, y0 + y, wz, B.CACTUS, true);
       } else if (biome === 3) {
         // Sapin en couches
         const th = 5 + Math.floor(r4 * 2);
+        add({ t: 'pine', x: wx + 0.5, y: y0, z: wz + 0.5, h: th, r: r4 });
         for (let y = 0; y < th; y++) set(wx, y0 + y, wz, B.WOOD, true);
         const layers = [2, 2, 1, 1, 0];
         layers.forEach((rad, i) => {
@@ -229,15 +238,17 @@ function decorate(gen, vol, cx, cz, idx) {
             for (let dx = -rad; dx <= rad; dx++)
               if (Math.abs(dx) + Math.abs(dz) <= rad + 1 && (dx || dz || i === layers.length - 1)) set(wx + dx, y, wz + dz, B.PINE);
         });
-        set(wx, y0 + 2 + layers.length, wz, B.SNOW);
+        set(wx, y0 + 2 + layers.length, wz, B.PINE);
       } else if (biome === 0 && r4 < 0.45) {
         // Buisson
+        add({ t: 'bush', x: wx + 0.5 + (r4 < 0.2 ? 0.5 : 0), y: y0, z: wz + 0.5, s: r4 < 0.2 ? 1.3 : 0.9, r: r4 });
         set(wx, y0, wz, B.LEAVES);
         if (r4 < 0.2) set(wx + 1, y0, wz, B.LEAVES);
       } else {
         // Arbre rond (menthe en forêt, cerisier rose en prairie)
         const leaf = biome === 0 || r4 < 0.12 ? B.BLOSSOM : B.LEAVES;
         const th = 4 + Math.floor(r4 * 2);
+        add({ t: 'tree', x: wx + 0.5, y: y0, z: wz + 0.5, h: th, leaf: leaf === B.BLOSSOM ? 'blossom' : 'leaves', biome, r: r4 });
         for (let y = 0; y < th; y++) set(wx, y0 + y, wz, B.WOOD, true);
         const cy = y0 + th;
         for (let dy = -1; dy <= 2; dy++)
@@ -252,8 +263,8 @@ function decorate(gen, vol, cx, cz, idx) {
 }
 
 // Piliers autour des arènes : couverture et repères visuels
-function pillars(gen, vol, ox, oz, idx) {
-  const mat = gen.island.biome === 2 ? B.SANDSTONE : gen.island.biome === 3 ? B.SNOW : B.STONE;
+function pillars(gen, vol, ox, oz, idx, add) {
+  const mat = B.PILLAR;
   for (const a of gen.island.arenas) {
     if (a.kind === 'start') continue;
     const n = a.kind === 'boss' ? 8 : 6;
@@ -262,9 +273,10 @@ function pillars(gen, vol, ox, oz, idx) {
       const px = Math.floor(a.x + Math.cos(ang) * (a.r - 1.5));
       const pz = Math.floor(a.z + Math.sin(ang) * (a.r - 1.5));
       const lx = px - ox, lz = pz - oz;
-      if (lx < 0 || lz < 0 || lx >= S || lz >= S) continue;
       const top = a.kind === 'boss' ? 5 : 3 + (i % 2);
-      for (let y = a.level + 1; y <= a.level + top; y++) vol[idx(lx, y, lz)] = y === a.level + top ? B.STONE : mat;
+      add({ t: 'pillar', x: px + 0.5, y: a.level + 1, z: pz + 0.5, h: top, r: i / n });
+      if (lx < 0 || lz < 0 || lx >= S || lz >= S) continue;
+      for (let y = a.level + 1; y <= a.level + top; y++) vol[idx(lx, y, lz)] = mat;
     }
   }
 }

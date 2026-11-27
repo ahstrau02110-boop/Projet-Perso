@@ -3,9 +3,9 @@ import * as THREE from 'three';
 // Éclairage doux : hémisphère pastel + soleil directionnel avec ombre qui suit le joueur
 export class Lighting {
   constructor(scene) {
-    this.hemi = new THREE.HemisphereLight('#fff2fb', '#c9d8ff', 1.4);
+    this.hemi = new THREE.HemisphereLight('#f4f7ff', '#b8c7a8', 1.05);
     scene.add(this.hemi);
-    this.sun = new THREE.DirectionalLight('#fff6e6', 2.2);
+    this.sun = new THREE.DirectionalLight('#fff1dc', 2.7);
     this.sunDir = new THREE.Vector3(0.5, 1, 0.35).normalize();
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.set(1024, 1024);

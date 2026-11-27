@@ -1,7 +1,7 @@
 # Mollune
 
-Roguelike d'action au combat martial façon shonen, sur une île voxel pastel générée à chaque run.
-Héros et créatures chibi-stickman, rendu toon à contours. Vite + Three.js, tout est généré en code.
+Roguelike d'action au combat martial façon shonen, sur une île générée à chaque run.
+Combattants humains stylisés (glTF skinnés, cel-shading à contours), terrain low-poly en facettes. Vite + Three.js.
 
 ## Lancer
 ```bash
@@ -9,7 +9,7 @@ npm install
 npm run dev      # développement
 npm run build    # build statique dans dist/
 ```
-Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mannequins d'entraînement.
+Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mannequins d'entraînement. `?voxel` : ancien rendu en cubes.
 
 ## Contrôles
 - ZQSD / flèches : déplacement · Souris : caméra · Molette : zoom · Maj : courir
@@ -21,7 +21,7 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mann
 
 ## Architecture
 - `src/core` : boucle, entrées, caméra, rendu (toon, contours, ciel, lumière)
-- `src/world` : île (8x8 chunks), génération, meshing, biomes, physique voxel
+- `src/world` : île (8x8 chunks), génération voxel, rendu low-poly (relief en facettes + décor instancié) ou voxel, physique
 - `src/entities` : joueur, mobs, armes, accessoires de tenue, mannequins
   - `character/` : interface `Character` + `AnimationController` / `ActionHandle` (modèle interchangeable : rig procédural ou glTF skinné)
 - `src/systems` : run, vagues, combat, vie/endurance, projectiles, particules
@@ -36,7 +36,7 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mann
 - [x] 4. Combat révisé (combo, finisher, garde, contre parfait, riposte, ki, roulade)
 - [x] 5. Ennemis et vagues (5 mobs par biome + mini-boss, attaques télégraphiées et contrables)
 - [x] 6. Boucle de run (5 zones / 8 vagues, mini-boss, boss final, récompenses, bilan, menace)
-- [ ] Changement de DA (humains semi-réalistes cel-shading) : 1/5 abstraction du rig ✔ · 2/5 héros glTF + locomotion ✔ · 3/5 animations de combat ✔ · 4/5 ennemis humains ✔
+- [x] Changement de DA (humains semi-réalistes cel-shading) : rig abstrait, héros et ennemis glTF, animations de combat, terrain low-poly harmonisé
 - [ ] 7. Système d'objets
 - [ ] 8. Synergies, fusion, styles, boss final
 - [ ] 9. Méta-progression, menu, sauvegarde, sons

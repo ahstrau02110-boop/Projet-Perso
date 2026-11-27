@@ -17,9 +17,25 @@ export function moveBody(world, body, dt) {
   body.stepped = 0;
   for (let i = 0; i < steps; i++) {
     vertical(world, body, v.y * h);
+    if (world.lowpoly) ground(world, body, wasGround);
     const canStep = (body.onGround || wasGround || body.canStepAir) && body.stepHeight > 0;
     horizontal(world, body, 'x', v.x * h, canStep);
     horizontal(world, body, 'z', v.z * h, canStep);
+  }
+}
+
+/*
+  Relief low-poly : on ne descend jamais sous le sol ; en marchant (au sol, sans saut),
+  on reste « collé » au relief dans les descentes (petite tolérance).
+*/
+function ground(world, body, wasGround) {
+  const p = body.position;
+  const gh = world.groundHeight(p.x, p.z);
+  if (gh === -Infinity) return;
+  if (p.y < gh || (wasGround && body.velocity.y <= 0 && p.y - gh < 0.3)) {
+    p.y = gh;
+    if (body.velocity.y < 0) body.velocity.y = 0;
+    body.onGround = true;
   }
 }
 

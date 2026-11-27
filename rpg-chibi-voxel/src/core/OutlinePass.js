@@ -61,7 +61,8 @@ export class OutlinePass {
           // Pli : laplacien de 1/z, normalisé
           float ic = 1.0 / zc;
           float lap = abs((1.0/zl + 1.0/zr + 1.0/zd + 1.0/zu) - 4.0 * ic) / ic;
-          float crease = smoothstep(0.0015, 0.005, lap);
+          // Plis moins sensibles et seulement de près : pas de gribouillis sur le relief en facettes
+          float crease = smoothstep(0.006, 0.016, lap) * (1.0 - smoothstep(6.0, 22.0, zc));
 
           float edge = max(sil, crease);
           // Pas de trait sur le ciel ; fondu avec le brouillard
