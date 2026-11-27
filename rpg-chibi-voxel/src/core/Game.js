@@ -13,6 +13,9 @@ import { Projectiles } from '../systems/Projectiles.js';
 import { Particles } from '../systems/Particles.js';
 import { TrainingDummy } from '../entities/TrainingDummy.js';
 import { Run } from '../systems/Run.js';
+import { Spells } from '../systems/Spells.js';
+import { Relics } from '../systems/Relics.js';
+import { Vfx } from '../systems/Vfx.js';
 
 export class Game {
   constructor(container) {
@@ -46,6 +49,9 @@ export class Game {
     this.combat = new Combat(this);
     this.projectiles = new Projectiles(this);
     this.particles = new Particles(this.scene);
+    this.vfx = new Vfx(this);
+    this.spells = new Spells(this);
+    this.relics = new Relics(this);
     this.entities = [];
     this.mobs = [];
     this.kills = 0;
@@ -124,8 +130,10 @@ export class Game {
       this.run?.update(dt);
       if (this.run && this.run.state !== 'over') this.run.stats.time += rawDt; // temps réel (hors ralentis)
       this.projectiles.update(dt);
+      this.spells.update(dt);
     }
     this.particles.update(dt);
+    this.vfx.update(dt);
     if (this.input.justPressed('F3')) this.hud.toggleDebug();
     this.cam.update(dt, p);
     // Caméra collée au héros (passage étroit) : on le masque pour ne pas boucher la vue

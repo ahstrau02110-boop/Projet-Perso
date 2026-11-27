@@ -4,7 +4,9 @@ import { toon } from '../core/ToonMaterials.js';
 import { moveBody } from '../world/VoxelPhysics.js';
 import { B } from '../world/blocks.js';
 import { Vitals } from '../systems/Vitals.js';
-import { makeSword, SwingTrail } from './Weapons.js';
+import { SwingTrail, buildWeaponModel } from './Weapons.js';
+import { SPELLS, KI, MAX_SPELL_SLOTS } from '../data/spells.js';
+import { RELICS } from '../data/relics.js';
 import { WEAPONS, KI_WAVE, GUARD } from '../data/weapons.js';
 
 // Réglages de déplacement
@@ -54,15 +56,22 @@ export class Player {
     this.charge = null; // charge de ki en cours
     this.bufferedSet = 'moves';
     // Modificateurs gagnés pendant la run (récompenses, reliques)
-    this.stats = { meleeMult: 1, kiMult: 1, kiCostMult: 1, speedMult: 1, parryBonus: 0, regenMult: 1, finisherMult: 1, revives: 0 };
+    this.stats = {
+      meleeMult: 1, kiMult: 1, kiCostMult: 1, speedMult: 1, parryBonus: 0, regenMult: 1, finisherMult: 1, revives: 0,
+      attackSpeed: 1, crit: 0, dodgeCostMult: 1, spellMult: 1, bounces: 0, cooldownMult: 1,
+    };
+    // Inventaire de run : armes possédées, sorts (id, niveau, recharge), reliques
+    this.weapons = ['poings'];
+    this.spells = [];
+    this.relics = [];
+    this.ki = 0; this.kiMax = KI.max;
     this.guarding = false; this.guardT = 0;
     this.counterT = 0; // fenêtre de riposte après un contre parfait
     this.stunT = 0;
     this.deadT = 0;
-    this.sword = makeSword({ tilt: 0 }); // tenue calée par le socket weapon_r
-    this.char.socket('weapon_r').add(this.sword);
-    this.sword.visible = this.weapon.model === 'sword';
+    this.weaponModel = {};
     this.trail = new SwingTrail(scene, '#fff6d8');
+    this._mountWeapon();
     this.glider = this._buildGlider();
     this.root.add(this.glider);
     scene.add(this.root);
@@ -118,6 +127,8 @@ export class Player {
     const g = this.game;
     if (this.guardT <= GUARD.parryWindow + this.stats.parryBonus) {
       this.counterT = GUARD.counterWindow;
+      this.gainKi('parry');
+      g.relics?.emit('parry', {});
       this.invuln = Math.max(this.invuln, 0.3);
       g.slowmo(0.25, 0.4);
       g.hud.callout('CONTRE !', '#9fe8ff');
@@ -211,6 +222,8 @@ export class Player {
     const v = this.velocity;
     this.vitals.regenMult = this.stats.regenMult;
     this.vitals.update(dt);
+    for (const s of this.spells) if (s.cd > 0) s.cd = Math.max(0, s.cd - dt);
+    this.game.relics?.tick(dt);
     if (this.invuln > 0) this.invuln -= dt;
     if (this.throwCd > 0) this.throwCd -= dt;
     if (this.counterT > 0) this.counterT -= dt;
@@ -363,7 +376,9 @@ export class Player {
     }
 
     this._updateGlider(dt);
-    this.trail.update(this.sword.userData.base, this.sword.userData.tip, this.sword.visible && !!this.attack && this.attack.h.near('impact', 0.04, 0.03));
+    const wm = this.weaponModel.right;
+    if (wm?.userData.tip) this.trail.update(wm.userData.base, wm.userData.tip, !!this.attack && this.attack.h.near('impact', 0.04, 0.03));
+    else this.trail.update(this.root, this.root, false);
     // Clignotement pendant l'invulnérabilité après un coup
     this.char.body.visible = !(this.invuln > 0 && !this.roll && Math.floor(this.invuln * 20) % 2 === 0);
     // Les clips de nage sont centrés sur la racine : on remonte le modèle à la surface
@@ -385,14 +400,22 @@ export class Player {
     const canAct = (this.mode === 'ground' || this.mode === 'air') && this.stunT <= 0 && !this.grabbed;
 
     // Changement d'arme (temporaire, avant le système d'objets) : X
-    if (input.justPressed('KeyX') && !this.attack) this.setWeapon(this.weapon === WEAPONS.poings ? WEAPONS.epee : WEAPONS.poings);
+    // X : arme suivante parmi celles possédées
+    if (input.justPressed('KeyX') && !this.attack && this.weapons.length > 1) {
+      const i = this.weapons.indexOf(this.weapon.id);
+      this.setWeapon(WEAPONS[this.weapons[(i + 1) % this.weapons.length]]);
+    }
+    // Sorts : touches 1, 2, 3
+    ['Digit1', 'Digit2', 'Digit3'].forEach((k, i) => {
+      if (input.justPressed(k) && canAct && !this.attack && !this.grab) this.game.spells.cast(this, i);
+    });
 
     // ---------- Esquive directionnelle (C au sol) ----------
     if (this.roll) {
       const h = this.roll.h;
       if (h.in('iframes')) this.invuln = Math.max(this.invuln, 0.02);
       if (h.done || h.cancelled) this.roll = null;
-    } else if (grounded && canAct && input.justPressed('KeyC') && this.vitals.spend(ROLL.cost)) {
+    } else if (grounded && canAct && input.justPressed('KeyC') && this.vitals.spend(ROLL.cost * this.stats.dodgeCostMult)) {
       // Direction relative à la caméra : avant = roulade, arrière / côtés = pas d'esquive
       const axis = input.moveAxis();
       const f = cam.forward(), r = new THREE.Vector3(-f.z, 0, f.x);
@@ -522,7 +545,13 @@ export class Player {
   // Position monde de l'os qui frappe (ou devant le perso si non défini)
   _effectorPos(m) {
     const p = new THREE.Vector3();
-    if (m.effector === 'blade' && this.sword.visible) return this.sword.userData.tip.getWorldPosition(p);
+    if (m.effector === 'blade' && this.weaponModel.right?.userData.tip) {
+      // Milieu entre la poignée et la pointe : la lame entière touche
+      const a = this.weaponModel.right.userData.tip.getWorldPosition(p);
+      const b = this.weaponModel.right.userData.base.getWorldPosition(new THREE.Vector3());
+      return a.lerp(b, 0.3);
+    }
+    if (m.effector === 'body') return p.copy(this.position).setY(this.position.y + 1.0);
     if (m.effector && this.char.isGltf) {
       const bone = this.char.model.getObjectByName(m.effector);
       if (bone) return bone.getWorldPosition(p);
@@ -628,6 +657,9 @@ export class Player {
     if (!mag) { const f = cam.forward(); this.facing = Math.atan2(f.x, f.z); }
     const fx = Math.sin(this.facing), fz = Math.cos(this.facing);
     this.attack = { move: m, i, set, hits: new Set(), h: this.char.anim.play(m.anim) };
+    // Vitesse propre à l'arme × vitesse d'attaque (reliques)
+    const k = (m.speed || 1) * this.stats.attackSpeed;
+    if (k !== 1) this.char.anim.setSpeed(this.attack.h, this.attack.h.speed * k);
     if (this.mode === 'ground') {
       // Élan : vitesse imposée pendant LUNGE_T, calée pour finir à bonne distance de la cible
       const want = mag ? Math.max(0, mag.dist - (m.range || 1.1)) : m.lunge * LUNGE_T;
@@ -638,9 +670,39 @@ export class Player {
 
   setWeapon(w) {
     this.weapon = w;
-    this.sword.visible = w.model === 'sword';
+    this._mountWeapon();
     this.game.hud.callout(w.name, '#fff1c9');
   }
+
+  // Remplace le modèle d'arme dans les mains (sockets weapon_r / weapon_l ou mains)
+  _mountWeapon() {
+    for (const m of [this.weaponModel.right, this.weaponModel.left]) m?.parent?.remove(m);
+    this.weaponModel = buildWeaponModel(this.weapon.model);
+    const { right, left, onHands, socket } = this.weaponModel;
+    if (right) this.char.socket(socket || (onHands ? 'hand_r' : 'weapon_r')).add(right);
+    if (left) this.char.socket(onHands ? 'hand_l' : 'weapon_l').add(left);
+  }
+
+  addWeapon(id) {
+    if (!this.weapons.includes(id)) this.weapons.push(id);
+    this.setWeapon(WEAPONS[id]);
+  }
+  // Nouveau sort (emplacement libre) ou montée de niveau d'un sort possédé
+  addSpell(id) {
+    const s = this.spells.find((x) => x.id === id);
+    if (s) s.level = Math.min(SPELLS[id].levels.length, s.level + 1);
+    else if (this.spells.length < MAX_SPELL_SLOTS) this.spells.push({ id, level: 1, cd: 0, max: 1 });
+  }
+  addRelic(id) {
+    if (this.relics.includes(id)) return;
+    this.relics.push(id);
+    RELICS[id].apply?.(this);
+  }
+  gainKi(kind) {
+    const n = kind === 'parry' ? KI.perParry : kind === 'finisher' ? KI.perFinisher : KI.perHit;
+    this.ki = Math.min(this.kiMax, this.ki + n);
+  }
+
 
   _updateGlider(dt) {
     const g = this.glider;

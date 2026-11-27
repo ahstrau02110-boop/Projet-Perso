@@ -6,7 +6,8 @@ import { Assets } from '../../core/Assets.js';
 import { patchToon, toonGradient } from '../../core/ToonMaterials.js';
 import { LOCO_CLIPS } from '../../data/animations.js';
 
-const FADE = 0.2; // crossfade par défaut entre états de locomotion (s)
+const FADE = 0.2;
+const WHITE = new THREE.Color(1, 1, 1); // crossfade par défaut entre états de locomotion (s)
 
 /*
   Contrôleur glTF : AnimationMixer + machine à états de locomotion
@@ -192,7 +193,9 @@ export class GltfCharacter extends Character {
     this.sockets = {
       hand_r: sock('hand_r', 'hand_r'), hand_l: sock('hand_l', 'hand_l'),
       head: sock('Head', 'head'), chest: sock('spine_03', 'chest'), overhead,
-      weapon_r: this._weaponSocket(model),
+      weapon_r: this._weaponSocket(model, 'r'),
+      weapon_l: this._weaponSocket(model, 'l'),
+      pole_r: this._poleSocket(model),
     };
     this.anim = new GltfAnimController(model);
   }
@@ -201,12 +204,12 @@ export class GltfCharacter extends Character {
     l'axe des jointures (auriculaire -> index), comme une poignée tenue dans le poing,
     et placée au creux de la main. Calculé une fois en pose de repos.
   */
-  _weaponSocket(model) {
-    const hand = model.getObjectByName('hand_r');
-    const idx = model.getObjectByName('index_01_r'), pky = model.getObjectByName('pinky_01_r');
-    const mid = model.getObjectByName('middle_01_r');
+  _weaponSocket(model, side = 'r') {
+    const hand = model.getObjectByName(`hand_${side}`);
+    const idx = model.getObjectByName(`index_01_${side}`), pky = model.getObjectByName(`pinky_01_${side}`);
+    const mid = model.getObjectByName(`middle_01_${side}`);
     const s = new THREE.Object3D();
-    s.name = 'socket_weapon_r';
+    s.name = `socket_weapon_${side}`;
     if (!hand || !idx || !pky) return s;
     model.updateMatrixWorld(true);
     const hq = hand.getWorldQuaternion(new THREE.Quaternion()).invert();
@@ -254,6 +257,32 @@ export class GltfCharacter extends Character {
     this.root.updateMatrixWorld(true);
   }
 
-  setFlash(k) { for (const m of this.mats) m.emissive.setScalar(k * 0.6); }
+  // Flash blanc de dégât, mélangé à une teinte d'état éventuelle (brûlure, gel...)
+  // Socket « hampe » (lance) : l'arme prolonge l'avant-bras (-Y = coude → main)
+  _poleSocket(model) {
+    const hand = model.getObjectByName('hand_r'), fore = model.getObjectByName('lowerarm_r');
+    const s = new THREE.Object3D();
+    if (!hand || !fore) return s;
+    model.updateMatrixWorld(true);
+    const hq = hand.getWorldQuaternion(new THREE.Quaternion()).invert();
+    const dir = hand.getWorldPosition(new THREE.Vector3()).sub(fore.getWorldPosition(new THREE.Vector3())).normalize().applyQuaternion(hq);
+    s.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir);
+    s.translateY(-0.06);
+    hand.add(s);
+    return s;
+  }
+
+  setFlash(k) {
+    this._flash = k;
+    for (const m of this.mats) {
+      if (this.tint) m.emissive.copy(this.tint).multiplyScalar(this.tintK).lerp(WHITE, k * 0.6);
+      else m.emissive.setScalar(k * 0.6);
+    }
+  }
+  setTint(color, k = 0.35) {
+    this.tint = color ? (this.tint || new THREE.Color()).set(color) : null;
+    this.tintK = k;
+    this.setFlash(this._flash || 0);
+  }
   dispose() { for (const m of this.mats) m.dispose(); this.anim.mixer.stopAllAction(); }
 }

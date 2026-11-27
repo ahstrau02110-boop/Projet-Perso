@@ -84,3 +84,69 @@ export class SwingTrail {
     this.mesh.visible = n > 1;
   }
 }
+
+/*
+  Autres armes (formes simples, traits épais). Toutes s'orientent comme l'épée :
+  l'axe -Y de l'arme suit l'axe des jointures du poing (socket weapon_r / weapon_l).
+  userData.base / userData.tip : repères pour la traînée et la hitbox « blade ».
+*/
+function markers(g, baseY, tipY) {
+  g.userData.base = new THREE.Object3D(); g.userData.base.position.y = baseY;
+  g.userData.tip = new THREE.Object3D(); g.userData.tip.position.y = tipY;
+  g.add(g.userData.base, g.userData.tip);
+  return g;
+}
+
+export function makeStaff({ wood = '#a9825f', ring = '#ffd25e' } = {}) {
+  const g = new THREE.Group();
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.8, 8), toon(wood));
+  shaft.position.y = -0.1;
+  g.add(shaft);
+  for (const y of [0.75, -0.95]) {
+    const r = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.1, 8), toon(ring));
+    r.position.y = y;
+    g.add(r);
+  }
+  g.traverse((m) => { if (m.isMesh) m.castShadow = true; });
+  return markers(g, -0.3, -1.0);
+}
+
+export function makeSpear({ wood = '#8a6448', blade = '#e7e2ff', tassel = '#ff8f6a' } = {}) {
+  const g = new THREE.Group();
+  // Tenue au tiers arrière : la hampe dépasse un peu derrière la main
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 2.0, 8), toon(wood));
+  shaft.position.y = -0.45;
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.32, 4), toon(blade));
+  tip.rotation.x = Math.PI; // pointe vers -Y
+  tip.position.y = -1.6;
+  const t = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), toon(tassel));
+  t.position.y = -1.4;
+  g.add(shaft, tip, t);
+  g.traverse((m) => { if (m.isMesh) m.castShadow = true; });
+  return markers(g, -0.9, -1.75);
+}
+
+// Gant de fer : coque arrondie autour du poing (socket de la main)
+export function makeGlove({ color = '#b9c2d6', band = '#ff8f6a' } = {}) {
+  const g = new THREE.Group();
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10), toon(color));
+  shell.scale.set(1.25, 1, 1.1);
+  const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.06, 0.06, 10), toon(band));
+  cuff.position.y = 0.0;
+  cuff.rotation.z = Math.PI / 2;
+  g.add(shell, cuff);
+  g.traverse((m) => { if (m.isMesh) m.castShadow = true; });
+  return g;
+}
+
+// Construit le(s) modèle(s) d'une arme : { right, left } (null si mains nues)
+export function buildWeaponModel(model) {
+  switch (model) {
+    case 'sword': return { right: makeSword({ tilt: 0 }) };
+    case 'staff': return { right: makeStaff() };
+    case 'spear': return { right: makeSpear(), socket: 'pole_r' };
+    case 'blades': return { right: makeSword({ tilt: 0, length: 0.42, blade: '#cfe9ff' }), left: makeSword({ tilt: 0, length: 0.42, blade: '#cfe9ff' }) };
+    case 'gloves': return { right: makeGlove(), left: makeGlove(), onHands: true };
+    default: return {};
+  }
+}

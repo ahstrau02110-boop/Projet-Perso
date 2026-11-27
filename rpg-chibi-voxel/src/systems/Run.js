@@ -130,7 +130,7 @@ export class Run {
 
   _openReward() {
     this.state = 'reward';
-    const choices = rollRewards(this.rand, 3);
+    const choices = rollRewards(this.rand, this.game.player, 3);
     this.game.hud.showRewards(choices, (r) => this._pick(r));
   }
 

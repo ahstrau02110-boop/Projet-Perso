@@ -36,6 +36,21 @@ export const ACTION_EVENTS = {
   swordA: { clip: 'Sword_Regular_A', speed: 1.2, impact: [0.18, 0.29], chain: 0.3, end: 0.43 },
   swordB: { clip: 'Sword_Regular_B', speed: 1.2, impact: [0.19, 0.31], chain: 0.34, end: 0.53 },
   swordC: { clip: 'Sword_Attack', speed: 1.15, impact: [0.38, 0.5], chain: 0.95, end: 0.95 },
+  // Bâton (clips d'épée, plus amples)
+  staffA: { clip: 'Sword_Regular_B', speed: 1.05, impact: [0.18, 0.33], chain: 0.36, end: 0.53 },
+  staffB: { clip: 'Sword_Regular_A', speed: 1.05, impact: [0.17, 0.3], chain: 0.32, end: 0.43 },
+  staffC: { clip: 'Sword_Attack', speed: 1.0, impact: [0.36, 0.52], chain: 0.95, end: 0.95 },
+  // Lames jumelles (rapides) + tourbillon
+  bladeA: { clip: 'Sword_Regular_A', speed: 1.5, impact: [0.17, 0.29], chain: 0.27, end: 0.43 },
+  bladeB: { clip: 'Sword_Regular_B', speed: 1.5, impact: [0.18, 0.31], chain: 0.3, end: 0.53 },
+  bladeC: { clip: 'Sword_Regular_C', speed: 1.3, impact: [0.35, 0.95], chain: 1.2, end: 1.2 },
+  // Lance : estocs (clip créé par images-clés) + ruée perforante
+  spearA: { clip: 'Spear_Thrust', speed: 1.2, impact: [0.16, 0.26], chain: 0.3, end: 0.5 },
+  spearB: { clip: 'Spear_Thrust', speed: 1.4, impact: [0.16, 0.26], chain: 0.3, end: 0.5 },
+  spearC: { clip: 'Spear_Thrust', speed: 1.0, dash: [0.02, 0.2], impact: [0.15, 0.3], chain: 0.5, end: 0.5 },
+  // Sorts (haut du corps)
+  cast: { clip: 'Spell_Simple_Shoot', speed: 1.3, release: 0.06, end: 0.5, layer: 'upper' },
+  castWide: { clip: 'OverhandThrow', speed: 1.6, release: 0.38, end: 0.9, layer: 'upper' },
   // Riposte (après contre parfait) : ruée puis coup tournant
   counterKick: { clip: 'Kick_Round', speed: 1.5, dash: [0, 0.2], impact: [0.22, 0.36], chain: 0.7, end: 0.7 },
   counterSlash: { clip: 'Sword_Dash', speed: 1.6, dash: [0, 0.25], impact: [0.26, 0.4], chain: 0.9, end: 0.9 },

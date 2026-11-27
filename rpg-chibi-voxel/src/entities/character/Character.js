@@ -23,6 +23,7 @@ export class Character {
   get exprBusy() { return false; }
   bounce() {}
   setFlash() {}
+  setTint() {}
   spawnScale(k) { this.body.scale.setScalar(k); }
   dispose() {}
 }

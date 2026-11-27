@@ -52,6 +52,7 @@ export class Mob {
     this.patternI = 0;
     this.removed = false;
     this.grabbedBy = null; // saisi par le joueur (null = saisissable)
+    this.status = {}; // effets d'état : burn, slow, freeze, stun
 
     // Visuel : personnage derrière l'interface Character (modèle choisi par la variante)
     this.char = createCharacter({ model: variant.model || 'chibi', shoes: variant.outfit, headR: 0.36, height: 1.78, ...variant, flash: true });
@@ -100,6 +101,36 @@ export class Mob {
     this.char.setExpression('hurt', this.t);
   }
 
+  /*
+    Effets d'état (sorts, reliques) :
+      burn { t, dps }  dégâts sur la durée     slow { t, f }  vitesse × f
+      freeze { t }     gelé sur place          stun { t }     étourdi
+  */
+  addStatus(type, p) {
+    if (!this.alive) return;
+    this.status[type] = { ...p, acc: 0 };
+    if ((type === 'freeze' || type === 'stun') && !this.isBoss) {
+      this._cancelAttack();
+      if (this.state !== 'launched' && this.state !== 'down') { this.state = 'stagger'; this.t = Math.max(this.t, p.t); }
+    }
+  }
+  _updateStatus(dt) {
+    const st = this.status, g = this.game;
+    for (const k in st) { st[k].t -= dt; if (st[k].t <= 0) delete st[k]; }
+    if (st.burn) {
+      st.burn.acc += dt;
+      if (st.burn.acc >= 0.5) {
+        st.burn.acc -= 0.5;
+        g.combat.hit(this, { damage: st.burn.dps * 0.5, kind: 'status', source: g.player });
+        g.particles.burst(this.position.clone().setY(this.position.y + 1), { n: 3, color: '#ff8f4a', speed: 0.8, up: 2, size: 0.08, life: 0.4, gravity: -3 });
+      }
+    }
+    // Ralenti / gel : vitesse des déplacements et des animations
+    this.speedMult = st.freeze ? 0 : st.slow ? st.slow.f : 1;
+    this.char.anim.timeScale = st.freeze ? 0 : this.speedMult;
+    this.char.setTint(st.freeze ? '#7fc8ff' : st.burn ? '#ff7a3a' : st.slow ? '#9fd8ff' : null, st.freeze ? 0.55 : 0.3);
+  }
+
   onGrabbed() {
     this._cancelAttack();
     this.state = 'grabbed';
@@ -107,8 +138,9 @@ export class Mob {
   }
 
   onHit(info) {
-    this.flash = 1;
+    this.flash = info.kind === 'status' ? 0.4 : 1;
     if (!this.alive) return this._die(info);
+    if (info.kind === 'status') return; // brûlure : pas de réaction
     if (info.throwForce) {
       // Projeté par une saisie : vole loin, retombe au sol
       this._cancelAttack();
@@ -161,6 +193,9 @@ export class Mob {
   }
 
   _die(info) {
+    this.status = {};
+    this.char.setTint(null);
+    this.char.anim.timeScale = 1;
     this.state = 'dead';
     this.t = this.char.isGltf ? 1.8 : 0.45;
     this.char.anim.stop();
@@ -183,6 +218,13 @@ export class Mob {
     const g = this.game;
     const p = g.player;
     const v = this.velocity;
+    this._updateStatus(dt);
+    // Gelé : le temps de l'IA s'arrête aussi (le mob reste figé)
+    if (this.status.freeze && this.state !== 'dead') {
+      this.char.setFlash(this.flash = Math.max(0, this.flash - dt * 7));
+      this.char.anim.update(dt);
+      return;
+    }
     this.t -= dt;
     if (this.cooldown > 0) this.cooldown -= dt;
     if (this.flash > 0) this.flash = Math.max(0, this.flash - dt * 7);
@@ -274,7 +316,7 @@ export class Mob {
     // Déplacement (au sol, hors attaques) + séparation entre mobs
     const ground = !['attack', 'launched', 'dead'].includes(this.state);
     if (ground) {
-      let tx = Math.sin(wishDir) * speed * wish, tz = Math.cos(wishDir) * speed * wish;
+      let tx = Math.sin(wishDir) * speed * wish * (this.speedMult ?? 1), tz = Math.cos(wishDir) * speed * wish * (this.speedMult ?? 1);
       for (const o of g.mobs) {
         if (o === this || !o.alive) continue;
         const ox = this.position.x - o.position.x, oz = this.position.z - o.position.z;

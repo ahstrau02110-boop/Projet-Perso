@@ -66,6 +66,13 @@ export const AUTHORED = {
     Hit_Right: { keys: [
       [0, {}], [0.08, { spine_01: [0, 0.3, -0.45], neck_01: [0, 0, -0.3], upperarm_r: [0, 0, 0.5] }], [0.4, {}],
     ] },
+    // Estoc de lance : bras tendus vers l'avant, buste projeté
+    Spear_Thrust: { keys: [
+      [0, { upperarm_r: [-0.6, 0, 0.3], lowerarm_r: [-1.6, 0, 0], upperarm_l: [-0.9, 0, -0.5], lowerarm_l: [-1.0, 0, 0], spine_01: [0, 0.5, 0], thigh_l: [-0.4, 0, 0], calf_l: [0.4, 0, 0], thigh_r: [0.3, 0, 0], calf_r: [0.3, 0, 0], pelvis_pos: [0, -0.06, 0] }],
+      [0.1, { upperarm_r: [-0.3, 0, 0.45], lowerarm_r: [-1.9, 0, 0], upperarm_l: [-0.8, 0, -0.5], lowerarm_l: [-1.2, 0, 0], spine_01: [-0.1, 0.7, 0], thigh_l: [-0.4, 0, 0], calf_l: [0.4, 0, 0], thigh_r: [0.3, 0, 0], calf_r: [0.3, 0, 0], pelvis_pos: [0, -0.08, -0.05] }],
+      [0.2, { upperarm_r: [-1.5, 0, 0.15], lowerarm_r: [-0.1, 0, 0], upperarm_l: [-1.45, 0, -0.2], lowerarm_l: [-0.2, 0, 0], spine_01: [0.25, -0.2, 0], thigh_l: [-0.7, 0, 0], calf_l: [0.5, 0, 0], thigh_r: [0.5, 0, 0], calf_r: [0.1, 0, 0], pelvis_pos: [0, -0.12, 0.15] }],
+      [0.5, { upperarm_r: [-0.6, 0, 0.3], lowerarm_r: [-1.6, 0, 0], upperarm_l: [-0.9, 0, -0.5], lowerarm_l: [-1.0, 0, 0], spine_01: [0, 0.5, 0], thigh_l: [-0.4, 0, 0], calf_l: [0.4, 0, 0], thigh_r: [0.3, 0, 0], calf_r: [0.3, 0, 0], pelvis_pos: [0, -0.06, 0] }],
+    ] },
     Grab: { keys: [
       [0, g({})],
       [0.15, { upperarm_r: [-1.45, 0, 0.25], lowerarm_r: [-0.4, 0, 0], upperarm_l: [-1.45, 0, -0.25], lowerarm_l: [-0.4, 0, 0], spine_01: [0.25, 0, 0], pelvis_pos: [0, -0.05, 0.08] }],

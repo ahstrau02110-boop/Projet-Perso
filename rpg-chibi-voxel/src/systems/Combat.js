@@ -34,6 +34,16 @@ export class Combat {
     return null;
   }
 
+  // Dégâts de zone autour de pos (ennemis de la source) ; renvoie les cibles touchées
+  area(pos, radius, damage, source, info = {}) {
+    const hits = this.querySphere(pos.clone().setY(pos.y + 0.6), radius, source.team);
+    for (const t of hits) {
+      const dir = t.position.clone().sub(pos).setY(0);
+      this.hit(t, { damage, source, from: pos, dir: dir.lengthSq() > 1e-4 ? dir.normalize() : null, kind: 'spell', ...info });
+    }
+    return hits;
+  }
+
   /*
     Applique un coup : dégâts (variance ±10 %, critique 10 %), recul, retours visuels.
     info = { damage, from, dir, source, kind: 'melee'|'ranged', knock }
@@ -47,8 +57,19 @@ export class Combat {
       info.source?.stagger?.(1.2);
       return 'parry';
     }
-    if (target.invuln > 0) return false;
-    const crit = !guard && Math.random() < 0.1;
+    if (target.invuln > 0) {
+      // Esquive parfaite : coup évité pendant l'invulnérabilité d'une esquive
+      if (target.roll && !target.roll.perfect) {
+        target.roll.perfect = true;
+        this.game.hud.callout('ESQUIVE PARFAITE', '#cfe9ff');
+        this.game.slowmo(0.4, 0.3);
+        this.game.relics?.emit('perfectDodge', {});
+      }
+      return false;
+    }
+    const status = info.kind === 'status';
+    const critChance = 0.1 + (info.source?.stats?.crit || 0);
+    const crit = !guard && !status && Math.random() < critChance;
     // Garde : dégâts réduits ; cible étourdie (après un contre) : dégâts majorés
     const mult = (guard === 'block' ? GUARD.blockFactor : 1) * (target.state === 'stagger' ? 1.5 : 1);
     const dmg = Math.max(1, Math.round(info.damage * mult * (0.9 + Math.random() * 0.2) * (crit ? 1.75 : 1)));
@@ -68,11 +89,22 @@ export class Combat {
     const at = target.position.clone();
     at.y += target.height * 0.7;
     g.hud.damageNumber(at, dmg, { crit, toPlayer: target === g.player });
-    g.particles.burst(at, { n: crit ? 14 : 8, color: crit ? '#ffd25e' : '#ffffff', speed: 3.5, up: 2.5, size: 0.1, life: 0.45 });
+    if (!status) g.particles.burst(at, { n: crit ? 14 : 8, color: crit ? '#ffd25e' : '#ffffff', speed: 3.5, up: 2.5, size: 0.1, life: 0.45 });
     // Arrêt sur image + secousse : on sent l'impact
     if (info.kind === 'melee') g.hitstop = Math.max(g.hitstop, crit ? 0.09 : 0.06);
-    g.cam.shake(target === g.player ? 0.35 : crit ? 0.25 : 0.12);
+    if (!status) g.cam.shake(target === g.player ? 0.35 : crit ? 0.25 : 0.12);
     if (info.source?.vitals) info.source.vitals.combatTimer = 0;
+
+    // Coups du joueur : jauge de ki + événements de reliques
+    const p = g.player;
+    if (info.source === p && target !== p) {
+      if (info.kind === 'melee') p.gainKi?.(info.finisher ? 'finisher' : 'hit');
+      if (info.kind === 'melee' || info.kind === 'spell' || info.kind === 'ranged') {
+        g.relics?.emit('hit', { target, damage: dmg, info });
+        if (info.finisher) g.relics?.emit('finisher', { target, damage: dmg });
+      }
+      if (!target.alive) g.relics?.emit('kill', { target });
+    }
     return true;
   }
 }

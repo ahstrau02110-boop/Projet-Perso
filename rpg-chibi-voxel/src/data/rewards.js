@@ -35,15 +35,56 @@ export const REWARDS = [
     desc: 'Une fois par run : revient à 50 % de vie au lieu du K.O.', apply: (p) => { p.stats.revives += 1; } },
 ];
 
-// Tirage de n récompenses distinctes, pondéré par rareté
-export function rollRewards(rand, n = 3) {
-  const pool = [...REWARDS];
+import { WEAPONS } from './weapons.js';
+import { SPELLS, MAX_SPELL_SLOTS } from './spells.js';
+import { RELICS } from './relics.js';
+
+export const TYPE_LABEL = { soin: 'Soin', amelioration: 'Amélioration', arme: 'Arme', sort: 'Sort', relique: 'Relique' };
+
+/*
+  Construit la liste des récompenses possibles selon l'inventaire du joueur :
+  soins / améliorations, armes non possédées, sorts nouveaux (si emplacement libre)
+  ou montée de niveau d'un sort possédé, reliques non possédées.
+*/
+export function rewardPool(player) {
+  const pool = REWARDS.map((r) => ({ ...r, key: r.id }));
+  for (const w of Object.values(WEAPONS)) {
+    if (player.weapons.includes(w.id)) continue;
+    pool.push({ key: `w_${w.id}`, type: 'arme', name: w.name, icon: w.icon, rarity: w.rarity, desc: w.desc, apply: (p) => p.addWeapon(w.id) });
+  }
+  for (const sp of Object.values(SPELLS)) {
+    const owned = player.spells.find((x) => x.id === sp.id);
+    if (owned && owned.level >= sp.levels.length) continue;
+    if (!owned && player.spells.length >= MAX_SPELL_SLOTS) continue;
+    const lvl = owned ? owned.level + 1 : 1;
+    const L = sp.levels[lvl - 1], P = owned ? sp.levels[lvl - 2] : null;
+    const up = P ? ` Niv. ${lvl} : ${Math.round(L.damage)} dégâts, recharge ${L.cooldown}s.` : '';
+    pool.push({
+      key: `s_${sp.id}`, type: 'sort', name: owned ? `${sp.name} +` : sp.name, icon: sp.icon,
+      rarity: owned ? (lvl === 3 ? 'epique' : 'rare') : sp.rarity, desc: (owned ? 'Amélioration.' : sp.desc) + up, level: lvl,
+      apply: (p) => p.addSpell(sp.id),
+    });
+  }
+  for (const r of Object.values(RELICS)) {
+    if (player.relics.includes(r.id)) continue;
+    pool.push({ key: `r_${r.id}`, type: 'relique', name: r.name, icon: r.icon, rarity: r.rarity, desc: r.desc, apply: (p) => p.addRelic(r.id) });
+  }
+  return pool;
+}
+
+// Poids par type : on favorise un peu le contenu « build » (armes, sorts, reliques)
+const TYPE_WEIGHT = { soin: 0.7, amelioration: 0.8, arme: 1.0, sort: 1.3, relique: 1.4 };
+
+// Tirage de n récompenses distinctes, pondéré par rareté et type
+export function rollRewards(rand, player, n = 3) {
+  const pool = rewardPool(player);
+  const weight = (r) => RARITY[r.rarity].weight * (TYPE_WEIGHT[r.type] || 1) * (r.type === 'soin' && player.vitals.hp < player.vitals.maxHp * 0.5 ? 3 : 1);
   const out = [];
   while (out.length < n && pool.length) {
-    const total = pool.reduce((s, r) => s + RARITY[r.rarity].weight, 0);
+    const total = pool.reduce((s, r) => s + weight(r), 0);
     let x = rand() * total;
     let i = 0;
-    for (; i < pool.length - 1; i++) { x -= RARITY[pool[i].rarity].weight; if (x <= 0) break; }
+    for (; i < pool.length - 1; i++) { x -= weight(pool[i]); if (x <= 0) break; }
     out.push(pool.splice(i, 1)[0]);
   }
   return out;

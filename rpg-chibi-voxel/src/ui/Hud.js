@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { BIOME_NAMES } from '../world/generator.js';
-import { RARITY } from '../data/rewards.js';
+import { RARITY, TYPE_LABEL } from '../data/rewards.js';
+import { Kit } from './Kit.js';
 
 /*
   HUD : barres en pilules (vie / endurance), réticule, chiffres de dégâts projetés en 3D,
@@ -21,6 +22,7 @@ export class Hud {
     this.ko = document.getElementById('ko');
     this.layer = document.getElementById('numbers');
     this.numbers = [];
+    this.kit = new Kit(game);
     this.bars = new Map(); // mob -> élément barre de vie
     this.bossEl = document.getElementById('boss');
     this.waveEl = document.getElementById('wave');
@@ -111,7 +113,7 @@ export class Hud {
       el.className = `rcard ${r.rarity}`;
       el.style.setProperty('--rar', rar.color);
       el.innerHTML = `<span class="key">${i + 1}</span><span class="icon">${r.icon}</span>
-        <b>${r.name}</b><span class="rar">${rar.label} · ${r.type === 'soin' ? 'Soin' : 'Amélioration'}</span><p>${r.desc}</p>`;
+        <b>${r.name}</b><span class="rar">${rar.label} · ${TYPE_LABEL[r.type]}</span><p>${r.desc}</p>`;
       el.addEventListener('click', () => this._choose(r));
       list.appendChild(el);
     });
@@ -164,7 +166,11 @@ export class Hud {
     });
   }
 
+  flashSlot(i) { this.kit.flashSlot(i); }
+  pulseRelic(id) { this.kit.pulseRelic(id); }
+
   update(dt) {
+    this.kit.update();
     const g = this.game;
     const v = g.player.vitals;
     // Barres (chaque frame : fluide)

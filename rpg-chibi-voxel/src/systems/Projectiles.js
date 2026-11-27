@@ -11,7 +11,7 @@ export class Projectiles {
     this.game = game;
     this.list = [];
   }
-  spawn({ from, dir, speed = 22, gravity = 3, damage = 10, team = 'player', color = '#ffe27a', radius = 0.14, life = 2.5, owner = null }) {
+  spawn({ from, dir, speed = 22, gravity = 3, damage = 10, team = 'player', color = '#ffe27a', radius = 0.14, life = 2.5, owner = null, onImpact = null }) {
     const g = new THREE.Group();
     const core = new THREE.Mesh(geo, toon(color));
     core.scale.setScalar(radius);
@@ -22,7 +22,7 @@ export class Projectiles {
     g.add(core, halo);
     g.position.copy(from);
     this.game.scene.add(g);
-    this.list.push({ g, core, halo, vel: dir.clone().normalize().multiplyScalar(speed), gravity, damage, team, color, radius, life, owner });
+    this.list.push({ g, core, halo, vel: dir.clone().normalize().multiplyScalar(speed), gravity, damage, team, color, radius, life, owner, onImpact });
   }
   // Contre parfait sur un projectile : renvoyé vers son lanceur, plus rapide et plus fort
   _reflect(p, by) {
@@ -65,12 +65,17 @@ export class Projectiles {
         // Cibles
         const t = combat.queryPoint(pos, p.radius, p.team);
         if (t) {
-          const res = combat.hit(t, { damage: p.damage, from: pos, dir: p.vel, source: p.owner, kind: 'ranged' });
-          if (res === 'parry') this._reflect(p, t);
-          else dead = true;
+          if (p.onImpact) { p.onImpact(pos.clone(), t); p.onImpact = null; dead = true; }
+          else {
+            const res = combat.hit(t, { damage: p.damage, from: pos, dir: p.vel, source: p.owner, kind: 'ranged' });
+            if (res === 'parry') this._reflect(p, t);
+            else dead = true;
+          }
         }
       }
       p.halo.scale.setScalar(p.radius * (2 + Math.sin(performance.now() / 60) * 0.3));
+      // Sort explosif : explose aussi contre le décor ou en fin de course
+      if (dead && p.onImpact) { p.onImpact(pos.clone(), null); p.onImpact = null; }
       if (dead) {
         particles.burst(pos, { n: 7, color: p.color, speed: 2.5, up: 2, size: 0.1, life: 0.4 });
         this.game.scene.remove(p.g);

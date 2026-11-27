@@ -16,7 +16,8 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mann
 - Espace : sauter / planeur en l'air · Eau : Espace monter, C plonger
 - Clic gauche : poings (jab, cross, crochet-finisher) · F : pieds (avant, circulaire, hache-finisher) · R : saisie + projection
 - Clic droit maintenu : garde · levée au bon moment = contre parfait (renvoie les projectiles), puis clic = riposte
-- E : onde de ki (maintenir = charge) · C + direction : esquive (roulade avant, pas arrière/latéraux) · X : changer d'arme
+- E : onde de ki (maintenir = charge) · 1 2 3 : sorts (coûtent du ki, gagné en frappant) · C + direction : esquive (roulade avant, pas arrière/latéraux)
+- X : arme suivante · Tab : inventaire (info-bulles au survol quand la souris est libre)
 - Échap : pause · F3 : debug
 
 ## Architecture
@@ -24,8 +25,8 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mann
 - `src/world` : île (8x8 chunks), génération voxel, rendu low-poly (relief en facettes + décor instancié) ou voxel, physique
 - `src/entities` : joueur, mobs, armes, accessoires de tenue, mannequins
   - `character/` : interface `Character` + `AnimationController` / `ActionHandle` (modèle interchangeable : rig procédural ou glTF skinné)
-- `src/systems` : run, vagues, combat, vie/endurance, projectiles, particules
-- `src/data` : contenu (armes/movesets, événements d'animation, garde, techniques, bestiaire, récompenses)
+- `src/systems` : run, vagues, combat, sorts, reliques, effets visuels, vie/endurance, projectiles, particules
+- `src/data` : contenu — armes/movesets (`weapons.js`), sorts (`spells.js`), reliques (`relics.js`), récompenses, événements d'animation, bestiaire
 - `public/assets/characters`, `public/assets/animations` : modèles glTF/GLB et clips
 - `src/ui` : HUD · `src/workers` : génération en Web Worker · `src/dev` : outil de calibrage des impacts de clips
 
@@ -37,7 +38,7 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mann
 - [x] 5. Ennemis et vagues (5 mobs par biome + mini-boss, attaques télégraphiées et contrables)
 - [x] 6. Boucle de run (5 zones / 8 vagues, mini-boss, boss final, récompenses, bilan, menace)
 - [x] Changement de DA (humains semi-réalistes cel-shading) : rig abstrait, héros et ennemis glTF, animations de combat, terrain low-poly harmonisé
-- [ ] 7. Système d'objets
+- [x] 7. Système d'objets (6 armes à movesets, 4 sorts à 3 niveaux, 14 reliques, raretés, UI de run)
 - [ ] 8. Synergies, fusion, styles, boss final
 - [ ] 9. Méta-progression, menu, sauvegarde, sons
 - [ ] 10. Équilibrage et optimisation
