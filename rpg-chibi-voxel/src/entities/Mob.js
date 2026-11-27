@@ -1,6 +1,5 @@
 import * as THREE from 'three';
-import { ChibiRig } from './ChibiRig.js';
-import { PARTS } from './MobParts.js';
+import { createCharacter } from './character/createCharacter.js';
 import { Alert, GroundZone } from './Telegraph.js';
 import { Vitals } from '../systems/Vitals.js';
 import { moveBody } from '../world/VoxelPhysics.js';
@@ -45,22 +44,12 @@ export class Mob {
     this.patternI = 0;
     this.removed = false;
 
-    // Visuel : rig chibi + pièces de créature, matériaux clonés (flash blanc individuel)
-    this.rig = new ChibiRig({ skin: variant.skin, outfit: variant.outfit, shoes: variant.outfit, headR: 0.36 });
-    const R = 0.36;
-    for (const p of variant.parts || []) PARTS[p]?.(this.rig, R, variant);
-    this.mats = new Map();
-    this.rig.root.traverse((m) => {
-      if (!m.isMesh || !m.material.isMeshToonMaterial) return;
-      if (!this.mats.has(m.material)) this.mats.set(m.material, m.material.clone());
-      m.material = this.mats.get(m.material);
-      // Ombres seulement pour tête/torse (économie de rendu)
-      m.castShadow = m.geometry.type === 'SphereGeometry' || m.geometry.type === 'CapsuleGeometry';
-    });
-    this.root = this.rig.root;
+    // Visuel : personnage derrière l'interface Character (modèle choisi par la variante)
+    this.char = createCharacter({ model: variant.model || 'chibi', shoes: variant.outfit, headR: 0.36, ...variant, flash: true });
+    this.root = this.char.root;
     this.root.scale.setScalar(sc);
     this.position = this.root.position.copy(pos);
-    this.alert = new Alert(this.rig.squash, 1.75);
+    this.alert = new Alert(this.char.socket('overhead'), 1.75);
     this.zone = new GroundZone(game.scene, this.kind === 'jumper' || this.kind === 'boss' ? 'circle' : 'lane');
     if (this.kind === 'boss') this.lane = new GroundZone(game.scene, 'lane');
     this.flash = 0;
@@ -68,7 +57,7 @@ export class Mob {
     game.scene.add(this.root);
     game.combat.add(this);
     // Apparition : sort du sol
-    this.rig.squash.scale.set(0.01, 0.01, 0.01);
+    this.char.spawnScale(0.01);
     game.particles.burst(pos.clone().setY(pos.y + 0.2), { n: 10, color: variant.outfit, speed: 2.5, up: 3, size: 0.12, life: 0.5 });
   }
 
@@ -85,7 +74,7 @@ export class Mob {
     }
     g.position.y = 1.65;
     g.visible = false;
-    this.rig.squash.add(g);
+    this.char.socket('overhead').add(g);
     return g;
   }
 
@@ -95,7 +84,7 @@ export class Mob {
     this._cancelAttack();
     this.state = 'stagger';
     this.t = duration * (this.isBoss ? 0.7 : 1);
-    this.rig.setExpression('hurt', this.t);
+    this.char.setExpression('hurt', this.t);
   }
 
   onHit(info) {
@@ -105,14 +94,14 @@ export class Mob {
     const k = info.blocked ? 0 : 1;
     // Super-armure : seul un finisher ou une grosse accumulation interrompt le boss
     const breaks = !this.A.superArmor || info.finisher || this.poise >= this.A.poise;
-    if (this.state === 'stagger') { this.rig.bounce(-2); return; }
+    if (this.state === 'stagger') { this.char.bounce(-2); return; }
     if (info.finisher && !this.isBoss) {
       // Finisher : projeté en l'air et en arrière
       this._cancelAttack();
       this.state = 'launched';
       this.velocity.set(info.dir.x * 9, 8, info.dir.z * 9);
       this.onGround = false;
-      this.rig.play('hurt');
+      this.char.anim.play('hurt');
       return;
     }
     if (breaks) {
@@ -127,8 +116,8 @@ export class Mob {
       }
       this.velocity.x += info.dir.x * 4 * k / this.scale;
       this.velocity.z += info.dir.z * 4 * k / this.scale;
-      this.rig.play('hurt');
-    } else this.rig.bounce(-2.5);
+      this.char.anim.play('hurt');
+    } else this.char.bounce(-2.5);
   }
 
   _die(info) {
@@ -137,7 +126,7 @@ export class Mob {
     this._cancelAttack();
     this.game.combat.remove(this);
     this.velocity.set(info.dir.x * 6, 6, info.dir.z * 6);
-    this.rig.setExpression('hurt');
+    this.char.setExpression('hurt');
     this.game.onMobKilled?.(this);
   }
 
@@ -156,7 +145,7 @@ export class Mob {
     this.t -= dt;
     if (this.cooldown > 0) this.cooldown -= dt;
     if (this.flash > 0) this.flash = Math.max(0, this.flash - dt * 7);
-    for (const m of this.mats.values()) m.emissive.setScalar(this.flash * 0.7);
+    this.char.setFlash(this.flash);
     this.dizzy.visible = this.state === 'stagger';
     if (this.dizzy.visible) this.dizzy.rotation.y += dt * 6;
 
@@ -170,8 +159,8 @@ export class Mob {
         // Grossit en 0,5 s puis passe en poursuite
         this.spawnT = (this.spawnT || 0) + dt;
         const k = Math.min(1, this.spawnT / 0.5);
-        this.rig.squash.scale.setScalar(k);
-        if (k >= 1) { this.state = 'chase'; this.rig.bounce(5); }
+        this.char.spawnScale(k);
+        if (k >= 1) { this.state = 'chase'; this.char.bounce(5); }
         turn = 0;
         break;
       }
@@ -195,14 +184,14 @@ export class Mob {
       case 'hurt': if (this.t <= 0) this.state = 'chase'; turn = 0; break;
       case 'launched':
         turn = 0;
-        if (this.onGround && v.y <= 0) { this.state = 'down'; this.t = 0.6; this.rig.bounce(-6); }
+        if (this.onGround && v.y <= 0) { this.state = 'down'; this.t = 0.6; this.char.bounce(-6); }
         break;
-      case 'down': turn = 0; if (this.t <= 0) { this.state = 'chase'; this.rig.bounce(5); } break;
-      case 'stagger': turn = 0; if (this.t <= 0) { this.state = 'chase'; this.rig.setExpression('neutral'); } break;
+      case 'down': turn = 0; if (this.t <= 0) { this.state = 'chase'; this.char.bounce(5); } break;
+      case 'stagger': turn = 0; if (this.t <= 0) { this.state = 'chase'; this.char.setExpression('neutral'); } break;
       case 'dead': {
         turn = 0;
         const k = Math.max(0, this.t / 0.45);
-        this.rig.squash.scale.set(1 + (1 - k) * 0.6, k, 1 + (1 - k) * 0.6);
+        this.char.body.scale.set(1 + (1 - k) * 0.6, k, 1 + (1 - k) * 0.6);
         if (this.t <= 0) this._remove();
         break;
       }
@@ -241,10 +230,11 @@ export class Mob {
 
     // Animation
     const hs = Math.hypot(v.x, v.z);
-    this.rig.update(dt, {
+    this.char.anim.setLocomotion({
       speed: this.state === 'attack' ? 0 : hs, run: Math.min(1, hs / 6), grounded: this.onGround,
       vy: v.y, mode: this.onGround ? 'ground' : 'air', stunned: this.state === 'stagger',
     });
+    this.char.anim.update(dt);
   }
 
   _beginWindup(dist) {
@@ -258,8 +248,8 @@ export class Mob {
     const windup = A.windup * (move === 'charge' ? 1.15 : 1);
     this.attack = { move, windup, target: null };
     this.t = windup;
-    this.rig.setExpression('attack', windup + 0.3);
-    this.rig.bounce(-1.5);
+    this.char.setExpression('attack', windup + 0.3);
+    this.char.bounce(-1.5);
   }
 
   // Armé : télégraphe visible, verrouillage de la cible dans le dernier tiers
@@ -281,7 +271,7 @@ export class Mob {
       this.zone.showCircle(pos, this.A.aoe, prog);
     }
     // Petit tremblement d'armé
-    this.rig.squash.position.x = Math.sin(prog * 60) * 0.02 * prog;
+    this.char.body.position.x = Math.sin(prog * 60) * 0.02 * prog;
     if (this.t <= 0) this._release();
   }
 
@@ -289,7 +279,7 @@ export class Mob {
     const a = this.attack;
     const g = this.game;
     this.alert.hide();
-    this.rig.squash.position.x = 0;
+    this.char.body.position.x = 0;
     this.state = 'attack';
     this.facing = this.lockYaw ?? this.facing;
     const f = tmp.set(Math.sin(this.facing), 0, Math.cos(this.facing));
@@ -298,16 +288,16 @@ export class Mob {
       case 'brawler': case 'swarm': case 'punch':
         this.t = 0.22;
         this.velocity.x = f.x * this.A.lunge; this.velocity.z = f.z * this.A.lunge;
-        this.rig.play(Math.random() < 0.5 ? 'slash1' : 'slash2');
+        this.char.anim.play(Math.random() < 0.5 ? 'slash1' : 'slash2');
         break;
       case 'charger': case 'charge':
         this.t = this.A.chargeTime;
         this.chargeDir = f.clone();
-        this.rig.play('counter');
+        this.char.anim.play('counter');
         break;
       case 'shooter': {
         this.t = 0.25;
-        this.rig.play('throw');
+        this.char.anim.play('throw');
         const from = this.position.clone(); from.y += 1.2 * this.scale;
         const pp = g.player.position.clone(); pp.y += 0.8;
         // Visée avec un peu d'anticipation
@@ -323,14 +313,14 @@ export class Mob {
         this.velocity.set((to.x - this.position.x) / T, GRAVITY * T / 2, (to.z - this.position.z) / T);
         this.onGround = false;
         this.t = T + 0.3;
-        this.rig.bounce(6);
+        this.char.bounce(6);
         break;
       }
       case 'slam':
         this.t = 1.0;
         this.velocity.y = 6;
         this.onGround = false;
-        this.rig.play('slam');
+        this.char.anim.play('slam');
         break;
     }
   }
@@ -371,7 +361,7 @@ export class Mob {
           hitPlayer(this.A.damage * (a.move === 'slam' ? 1.3 : 1), this.A.aoe, c);
           g.particles.burst(this.position, { n: 16, color: '#f3ead8', speed: 5, up: 2, size: 0.14, life: 0.5 });
           g.cam.shake(this.isBoss ? 0.35 : 0.15);
-          this.rig.bounce(-7);
+          this.char.bounce(-7);
           this._endAttack();
           return;
         }
@@ -394,7 +384,7 @@ export class Mob {
     g.scene.remove(this.root);
     this.zone.dispose(g.scene);
     this.lane?.dispose(g.scene);
-    for (const m of this.mats.values()) m.dispose();
+    this.char.dispose();
     this.removed = true;
   }
 }

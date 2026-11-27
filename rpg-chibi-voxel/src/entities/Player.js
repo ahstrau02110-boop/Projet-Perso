@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { ChibiRig } from './ChibiRig.js';
+import { createCharacter } from './character/createCharacter.js';
 import { toon } from '../core/ToonMaterials.js';
 import { moveBody } from '../world/VoxelPhysics.js';
 import { B } from '../world/blocks.js';
@@ -12,19 +12,19 @@ const WALK = 4.2, RUN = 7.2, SWIM = 2.6, SWIM_FAST = 4.0, GLIDE = 6.5;
 const GRAVITY = 24, JUMP_V = 8.2, GLIDE_FALL = 2.0;
 const COYOTE = 0.12, BUFFER = 0.13;
 
-const ROLL = { duration: 0.42, speed: 9, iframes: 0.32, cost: 22 };
+const ROLL = { speed: 9, cost: 22 }; // timings : src/data/animations.js (roll)
 
 
 /*
-  Joueur : contrôleur + physique + rig. Modes :
+  Joueur : contrôleur + physique + personnage (interface Character). Modes :
   ground (au sol) · air (saut/chute) · glide (planeur, Espace en l'air) · swim (eau profonde)
 */
 export class Player {
   constructor(game) {
     const scene = game.scene;
     this.game = game;
-    this.rig = new ChibiRig({ outfit: '#8fd3c7', shoes: '#6aa9c9', scarf: '#ffb86b', sprout: '#9ee6a8' });
-    this.root = this.rig.root;
+    this.char = createCharacter({ model: 'chibi', outfit: '#8fd3c7', shoes: '#6aa9c9', scarf: '#ffb86b', sprout: '#9ee6a8' });
+    this.root = this.char.root;
     this.position = this.root.position;
     this.velocity = new THREE.Vector3();
     this.halfWidth = 0.28;
@@ -46,7 +46,7 @@ export class Player {
     this.comboBuffer = 0;
     this.roll = null;
     this.throwCd = 0;
-    this.throwT = -1;
+    this.throwH = null;
     this.weapon = WEAPONS.epee;
     // Modificateurs gagnés pendant la run (récompenses, reliques)
     this.stats = { meleeMult: 1, kiMult: 1, kiCostMult: 1, speedMult: 1, parryBonus: 0, regenMult: 1, finisherMult: 1, revives: 0 };
@@ -55,10 +55,10 @@ export class Player {
     this.stunT = 0;
     this.deadT = 0;
     this.sword = makeSword();
-    this.rig.handR.add(this.sword);
+    this.char.socket('hand_r').add(this.sword);
     this.trail = new SwingTrail(scene, '#fff6d8');
     this.glider = this._buildGlider();
-    this.rig.root.add(this.glider);
+    this.root.add(this.glider);
     scene.add(this.root);
   }
 
@@ -117,12 +117,12 @@ export class Player {
       g.hud.callout('CONTRE !', '#9fe8ff');
       g.hud.speedBurst(0.4);
       g.cam.kick(8);
-      g.particles.burst(this.rig.handL.getWorldPosition(new THREE.Vector3()), { n: 16, color: '#9fe8ff', speed: 5, up: 3, size: 0.12, life: 0.5 });
-      this.rig.setExpression('attack', 0.8);
+      g.particles.burst(this.char.socket('hand_l').getWorldPosition(new THREE.Vector3()), { n: 16, color: '#9fe8ff', speed: 5, up: 3, size: 0.12, life: 0.5 });
+      this.char.setExpression('attack', 0.8);
       return 'parry';
     }
     if (this.vitals.spend(GUARD.blockCost + info.damage * 0.8)) {
-      g.particles.burst(this.rig.handL.getWorldPosition(new THREE.Vector3()), { n: 6, color: '#cfe3ff', speed: 2.5, up: 1.5, size: 0.1 });
+      g.particles.burst(this.char.socket('hand_l').getWorldPosition(new THREE.Vector3()), { n: 6, color: '#cfe3ff', speed: 2.5, up: 1.5, size: 0.1 });
       return 'block';
     }
     // Garde brisée
@@ -140,7 +140,7 @@ export class Player {
     this.onGround = false;
     this.attack = null;
     if (this.mode === 'glide') this.mode = 'air';
-    this.rig.play('hurt');
+    this.char.anim.play('hurt');
     this.game?.hud.hurtFlash(damage);
     if (!this.alive) this._die();
   }
@@ -156,7 +156,7 @@ export class Player {
     }
     this.mode = 'dead';
     this.deadT = 2.5;
-    this.rig.setExpression('hurt');
+    this.char.setExpression('hurt');
     this.attack = this.roll = null;
   }
   respawn(pos) {
@@ -164,7 +164,7 @@ export class Player {
     this.velocity.set(0, 0, 0);
     this.vitals.reset();
     this.mode = 'air';
-    this.rig.setExpression('happy', 1.2);
+    this.char.setExpression('happy', 1.2);
     this.root.rotation.x = 0;
   }
 
@@ -193,7 +193,8 @@ export class Player {
       v.y = Math.max(v.y - GRAVITY * dt, -32);
       moveBody(world, this, dt);
       this.root.rotation.x += (-1.45 - this.root.rotation.x) * (1 - Math.exp(-dt * 10));
-      this.rig.update(dt, { speed: 0, run: 0, grounded: true, vy: 0, mode: 'ground' });
+      this.char.anim.setLocomotion({ speed: 0, run: 0, grounded: true, vy: 0, mode: 'ground' });
+      this.char.anim.update(dt);
       if (this.deadT <= 0) {
         if (this.game.run) this.game.run.defeat();
         else this.respawn(this.spawnPoint);
@@ -226,7 +227,7 @@ export class Player {
       this.coyote = this.jumpBuffer = 0;
       this.mode = 'air';
       jumped = true;
-      this.rig.bounce(7); // étirement au décollage
+      this.char.bounce(7); // étirement au décollage
     }
 
     // Planeur : Espace en l'air (en descente) pour ouvrir, Espace de nouveau pour fermer
@@ -254,7 +255,7 @@ export class Player {
     if (this.guarding) speed *= 0.35;
     if (this.stunT > 0) speed = 0;
     const k = 1 - Math.exp(-dt * accel);
-    const dashing = this.attack?.move.dash && this.attack.t < 0.14;
+    const dashing = this.attack?.move.dash && this.attack.h.in('dash');
     if (dashing) {
       // Ruée de riposte : vitesse imposée par _combat
     } else if (this.roll) {
@@ -291,7 +292,7 @@ export class Player {
     // Réception : squash proportionnel à la vitesse d'impact ; grosse chute = grimace
     if (this.onGround && !wasGround && wasMode !== 'swim') {
       const impact = -vyBefore;
-      this.rig.bounce(-Math.min(9, impact * 0.55));
+      this.char.bounce(-Math.min(9, impact * 0.55));
       if (impact > 17) {
         // Dégâts de chute
         this.game.combat.hit(this, { damage: (impact - 17) * 3.5, kind: 'fall' });
@@ -315,22 +316,23 @@ export class Player {
 
 
     // Expression d'ambiance
-    if (this.mode !== wasMode && this.rig.exprT <= 0) {
-      if (this.mode === 'glide') this.rig.setExpression('happy');
-      else if (wasMode === 'glide' || this.mode === 'ground') this.rig.setExpression('neutral');
-      if (this.mode === 'swim') this.rig.setExpression('surprised', 0.6);
+    if (this.mode !== wasMode && !this.char.exprBusy) {
+      if (this.mode === 'glide') this.char.setExpression('happy');
+      else if (wasMode === 'glide' || this.mode === 'ground') this.char.setExpression('neutral');
+      if (this.mode === 'swim') this.char.setExpression('surprised', 0.6);
     }
 
     this._updateGlider(dt);
-    this.trail.update(this.sword.userData.base, this.sword.userData.tip, !!this.attack && this.attack.t >= this.attack.move.active[0] - 0.04 && this.attack.t <= this.attack.move.active[1] + 0.03);
+    this.trail.update(this.sword.userData.base, this.sword.userData.tip, !!this.attack && this.attack.h.near('impact', 0.04, 0.03));
     // Clignotement pendant l'invulnérabilité après un coup
-    this.rig.squash.visible = !(this.invuln > 0 && !this.roll && Math.floor(this.invuln * 20) % 2 === 0);
-    this.rig.squash.position.y = this.visualY;
-    this.rig.update(dt, {
+    this.char.body.visible = !(this.invuln > 0 && !this.roll && Math.floor(this.invuln * 20) % 2 === 0);
+    this.char.body.position.y = this.visualY;
+    this.char.anim.setLocomotion({
       speed: hs, run: THREE.MathUtils.clamp((hs - WALK) / (RUN - WALK), 0, 1),
       grounded: this.mode === 'ground', vy: v.y, mode: this.mode,
       guard: this.guarding, stunned: this.stunT > 0,
     });
+    this.char.anim.update(dt);
   }
 
   _combat(dt, input, cam, wish, moving) {
@@ -339,15 +341,14 @@ export class Player {
 
     // Roulade (C au sol) : invulnérable au début, annule une attaque
     if (this.roll) {
-      this.roll.t += dt;
-      if (this.roll.t < ROLL.iframes) this.invuln = Math.max(this.invuln, 0.02);
-      if (this.roll.t >= ROLL.duration) this.roll = null;
+      const h = this.roll.h;
+      if (h.in('iframes')) this.invuln = Math.max(this.invuln, 0.02);
+      if (h.done || h.cancelled) this.roll = null;
     } else if (grounded && input.justPressed('KeyC') && this.vitals.spend(ROLL.cost)) {
       const dir = moving ? wish.clone() : new THREE.Vector3(Math.sin(this.facing), 0, Math.cos(this.facing));
-      this.roll = { t: 0, dir };
       this.attack = null;
       face(dir.x, dir.z);
-      this.rig.play('roll');
+      this.roll = { dir, h: this.char.anim.play('roll') };
       this.game.particles.burst(this.position, { n: 6, color: '#f3ead8', speed: 2, up: 1, size: 0.12, life: 0.4 });
       return;
     }
@@ -377,17 +378,16 @@ export class Player {
     }
     if (this.attack) {
       const a = this.attack;
-      a.t += dt;
-      const m = a.move;
+      const m = a.move, h = a.h;
       // Ruée de la riposte vers la cible
-      if (m.dash && a.t < 0.14) {
+      if (m.dash && h.in('dash')) {
         // Vitesse calculée pour arriver au contact de la cible en ~0,14 s
         const sp = a.dashSpeed ?? m.dash * 2;
         this.velocity.x = Math.sin(this.facing) * sp;
         this.velocity.z = Math.cos(this.facing) * sp;
       }
       // Fenêtre active : la hitbox (sphère devant le héros) touche chaque cible une fois
-      if (a.t >= m.active[0] && a.t <= m.active[1]) {
+      if (h.in('impact')) {
         const c = this.position.clone();
         c.x += Math.sin(this.facing) * m.reach;
         c.z += Math.cos(this.facing) * m.reach;
@@ -404,8 +404,8 @@ export class Player {
         if (a.i === 2 && !a.shook && grounded) { a.shook = true; this.game.cam.shake(0.15); this.game.particles.burst(c.setY(this.position.y + 0.1), { n: 10, color: '#f3ead8', speed: 4, up: 1.5, size: 0.12 }); }
       }
       const next = a.i + 1;
-      if (this.comboBuffer > 0 && a.i >= 0 && next < this.weapon.moves.length && a.t >= m.chain) this._startMove(next, cam);
-      else if (a.t >= m.duration) this.attack = null;
+      if (this.comboBuffer > 0 && a.i >= 0 && next < this.weapon.moves.length && h.passed('chain')) this._startMove(next, cam);
+      else if (h.done || h.cancelled) this.attack = null;
     } else if (this.comboBuffer > 0 && canAct && !this.guarding) {
       this._startMove(0, cam);
     }
@@ -413,16 +413,16 @@ export class Player {
     // Onde de ki (E) : projectile vers le point visé par le réticule
     if (input.justPressed('KeyE') && canAct && !this.attack && this.throwCd <= 0 && this.vitals.spend(KI_WAVE.cost * this.stats.kiCostMult)) {
       this.throwCd = KI_WAVE.cooldown;
-      this.throwT = 0;
       const f = cam.forward();
       face(f.x, f.z);
-      this.rig.play('throw');
+      this.throwH = this.char.anim.play('throw');
     }
-    if (this.throwT >= 0) {
-      this.throwT += dt;
-      if (this.throwT >= KI_WAVE.release) {
-        this.throwT = -1;
-        const from = this.rig.handR.getWorldPosition(new THREE.Vector3());
+    if (this.throwH) {
+      const h = this.throwH;
+      if (h.cancelled) this.throwH = null;
+      else if (h.passed('release')) {
+        this.throwH = null;
+        const from = this.char.socket('hand_r').getWorldPosition(new THREE.Vector3());
         from.y += 0.15;
         const target = cam.aimPoint(60);
         const k = KI_WAVE;
@@ -450,19 +450,18 @@ export class Player {
       const d = (t.position.x - this.position.x) ** 2 + (t.position.z - this.position.z) ** 2;
       if (d < bd) { bd = d; best = t; }
     }
-    this.attack = { move: m, i: -1, t: 0, hits: new Set() };
+    this.attack = { move: m, i: -1, hits: new Set(), h: this.char.anim.play(m.anim) };
     if (best) {
       this.facing = Math.atan2(best.position.x - this.position.x, best.position.z - this.position.z);
       this.attack.dashSpeed = Math.min(50, Math.max(0, Math.sqrt(bd) - 1.1) / 0.14);
     }
     this.game.particles.burst(this.position, { n: 8, color: '#9fe8ff', speed: 3, up: 1, size: 0.12, life: 0.4 });
-    this.rig.play(m.anim);
   }
 
   _startMove(i, cam) {
     const m = this.weapon.moves[i];
     if (!this.vitals.spend(m.cost)) { this.comboBuffer = 0; return; }
-    this.attack = { move: m, i, t: 0, hits: new Set() };
+    this.attack = { move: m, i, hits: new Set(), h: this.char.anim.play(m.anim) };
     this.comboBuffer = 0;
     // On frappe dans la direction de la caméra (visée naturelle)
     const f = cam.forward();
@@ -471,7 +470,6 @@ export class Player {
       this.velocity.x = f.x * m.lunge;
       this.velocity.z = f.z * m.lunge;
     }
-    this.rig.play(m.anim);
   }
 
   _updateGlider(dt) {
@@ -482,6 +480,6 @@ export class Player {
     g.scale.setScalar(s);
     g.visible = s > 0.01;
     // Léger roulis de la voile
-    g.rotation.z = Math.sin(this.rig.time * 2.1) * 0.05;
+    g.rotation.z = Math.sin(this.char.anim.time * 2.1) * 0.05;
   }
 }
