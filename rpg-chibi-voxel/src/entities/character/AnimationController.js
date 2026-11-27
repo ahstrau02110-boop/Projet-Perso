@@ -78,6 +78,9 @@ export class AnimationController {
     this._onPlay(name, h);
     return h;
   }
+  // Change la vitesse d'une action en cours (anticipation au ralenti puis frappe)
+  setSpeed(h, speed) { h.speed = speed; this._onSpeed(h); }
+  _onSpeed() {}
   stopUpper() { if (this.upper) { this.upper.cancelled = true; this.upper = null; this._onStopUpper(); } }
   stop() { if (this.current) this.current.cancelled = true; this.current = null; this._onStop(); }
   update(dt) {

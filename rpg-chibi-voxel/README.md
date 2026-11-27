@@ -22,7 +22,7 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mann
 ## Architecture
 - `src/core` : boucle, entrées, caméra, rendu (toon, contours, ciel, lumière)
 - `src/world` : île (8x8 chunks), génération, meshing, biomes, physique voxel
-- `src/entities` : joueur, mobs, armes, mannequins
+- `src/entities` : joueur, mobs, armes, accessoires de tenue, mannequins
   - `character/` : interface `Character` + `AnimationController` / `ActionHandle` (modèle interchangeable : rig procédural ou glTF skinné)
 - `src/systems` : run, vagues, combat, vie/endurance, projectiles, particules
 - `src/data` : contenu (armes/movesets, événements d'animation, garde, techniques, bestiaire, récompenses)
@@ -36,7 +36,7 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mann
 - [x] 4. Combat révisé (combo, finisher, garde, contre parfait, riposte, ki, roulade)
 - [x] 5. Ennemis et vagues (5 mobs par biome + mini-boss, attaques télégraphiées et contrables)
 - [x] 6. Boucle de run (5 zones / 8 vagues, mini-boss, boss final, récompenses, bilan, menace)
-- [ ] Changement de DA (humains semi-réalistes cel-shading) : 1/5 abstraction du rig ✔ · 2/5 héros glTF + locomotion ✔ · 3/5 animations de combat ✔
+- [ ] Changement de DA (humains semi-réalistes cel-shading) : 1/5 abstraction du rig ✔ · 2/5 héros glTF + locomotion ✔ · 3/5 animations de combat ✔ · 4/5 ennemis humains ✔
 - [ ] 7. Système d'objets
 - [ ] 8. Synergies, fusion, styles, boss final
 - [ ] 9. Méta-progression, menu, sauvegarde, sons

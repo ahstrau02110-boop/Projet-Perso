@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { createCharacter } from './character/createCharacter.js';
+import { ACCESSORIES } from './Accessories.js';
 import { Alert, GroundZone } from './Telegraph.js';
 import { Vitals } from '../systems/Vitals.js';
 import { moveBody } from '../world/VoxelPhysics.js';
@@ -7,6 +8,12 @@ import { B } from '../world/blocks.js';
 import { ARCHETYPES } from '../data/mobs.js';
 
 const GRAVITY = 24;
+
+// Actions d'animation selon le type de modèle (glTF humain ou ancien rig chibi)
+const ANIMS = {
+  gltf: { punch: ['mobJab', 'mobCross', 'mobHook'], charge: 'mobDash', shoot: 'mobThrow', leap: 'mobLeap', slam: 'mobSlam', bossPunch: ['mobHook', 'mobCross'] },
+  chibi: { punch: ['slash1', 'slash2'], charge: 'counter', shoot: 'throw', leap: null, slam: 'slam', bossPunch: ['slash1', 'slash2'] },
+};
 const tmp = new THREE.Vector3();
 
 /*
@@ -27,9 +34,10 @@ export class Mob {
     this.level = level;
     this.team = 'enemy';
     const sc = (this.scale = A.scale || 1);
-    this.radius = 0.32 * sc;
-    this.height = 1.4 * sc;
-    this.halfWidth = 0.28 * sc;
+    const human = variant.model === 'gltf';
+    this.radius = (human ? 0.35 : 0.32) * sc;
+    this.height = (human ? 1.75 : 1.4) * sc;
+    this.halfWidth = (human ? 0.3 : 0.28) * sc;
     this.stepHeight = 1;
     this.vitals = new Vitals({ hp: Math.round(A.hp * hpMult * (1 + (level - 1) * 0.35)) });
     this.damageMult = 1 + (level - 1) * 0.2;
@@ -46,11 +54,13 @@ export class Mob {
     this.grabbedBy = null; // saisi par le joueur (null = saisissable)
 
     // Visuel : personnage derrière l'interface Character (modèle choisi par la variante)
-    this.char = createCharacter({ model: variant.model || 'chibi', shoes: variant.outfit, headR: 0.36, ...variant, flash: true });
+    this.char = createCharacter({ model: variant.model || 'chibi', shoes: variant.outfit, headR: 0.36, height: 1.78, ...variant, flash: true });
+    if (this.char.isGltf) for (const acc of variant.accessories || []) ACCESSORIES[acc]?.(this.char, variant.acc || {});
+    this.anims = ANIMS[this.char.isGltf ? 'gltf' : 'chibi'];
     this.root = this.char.root;
     this.root.scale.setScalar(sc);
     this.position = this.root.position.copy(pos);
-    this.alert = new Alert(this.char.socket('overhead'), 1.75);
+    this.alert = new Alert(this.char.socket('overhead'), this.char.isGltf ? 0 : 1.75);
     this.zone = new GroundZone(game.scene, this.kind === 'jumper' || this.kind === 'boss' ? 'circle' : 'lane');
     if (this.kind === 'boss') this.lane = new GroundZone(game.scene, 'lane');
     this.flash = 0;
@@ -58,7 +68,9 @@ export class Mob {
     game.scene.add(this.root);
     game.combat.add(this);
     // Apparition : sort du sol
-    this.char.spawnScale(0.01);
+    // Apparition : un humain se relève du sol, l'ancien rig grossit
+    if (this.char.isGltf) this.char.anim.play('getUp');
+    else this.char.spawnScale(0.01);
     game.particles.burst(pos.clone().setY(pos.y + 0.2), { n: 10, color: variant.outfit, speed: 2.5, up: 3, size: 0.12, life: 0.5 });
   }
 
@@ -73,7 +85,7 @@ export class Mob {
       s.position.set(Math.cos(a) * 0.3, 0, Math.sin(a) * 0.3);
       g.add(s);
     }
-    g.position.y = 1.65;
+    g.position.y = this.char.isGltf ? -0.1 : 1.65;
     g.visible = false;
     this.char.socket('overhead').add(g);
     return g;
@@ -103,7 +115,7 @@ export class Mob {
       this.state = 'launched';
       this.velocity.set(info.dir.x * info.throwForce, 7, info.dir.z * info.throwForce);
       this.onGround = false;
-      this.char.anim.play('hurt');
+      this.char.anim.play(this.char.isGltf ? 'knockdown' : 'hurt');
       return;
     }
     this.poise += info.damage;
@@ -117,7 +129,7 @@ export class Mob {
       this.state = 'launched';
       this.velocity.set(info.dir.x * 9, 8, info.dir.z * 9);
       this.onGround = false;
-      this.char.anim.play('hurt');
+      this.char.anim.play(this.char.isGltf ? 'knockdown' : 'hurt');
       return;
     }
     if (breaks) {
@@ -132,13 +144,26 @@ export class Mob {
       }
       this.velocity.x += info.dir.x * 4 * k / this.scale;
       this.velocity.z += info.dir.z * 4 * k / this.scale;
-      this.char.anim.play('hurt');
+      if (this.state !== 'launched') this.char.anim.play(this._hitAnim(info.dir, info.damage >= 20));
     } else this.char.bounce(-2.5);
+  }
+
+  // Réaction directionnelle : dir = sens de la poussée reçue
+  _hitAnim(dir, heavy) {
+    if (!this.char.isGltf) return 'hurt';
+    if (heavy) return 'hitHeavy';
+    const d = Math.atan2(dir.x, dir.z) - this.facing;
+    const a = Math.abs(Math.atan2(Math.sin(d), Math.cos(d)));
+    if (a > 2.3) return 'hitFront';
+    if (a < 0.8) return 'hitBack';
+    const side = Math.sin(this.facing) * dir.z - Math.cos(this.facing) * dir.x;
+    return side > 0 ? 'hitRight' : 'hitLeft';
   }
 
   _die(info) {
     this.state = 'dead';
-    this.t = 0.45;
+    this.t = this.char.isGltf ? 1.8 : 0.45;
+    this.char.anim.stop();
     this._cancelAttack();
     this.game.combat.remove(this);
     this.velocity.set(info.dir.x * 6, 6, info.dir.z * 6);
@@ -183,9 +208,13 @@ export class Mob {
       case 'spawn': {
         // Grossit en 0,5 s puis passe en poursuite
         this.spawnT = (this.spawnT || 0) + dt;
-        const k = Math.min(1, this.spawnT / 0.5);
-        this.char.spawnScale(k);
-        if (k >= 1) { this.state = 'chase'; this.char.bounce(5); }
+        if (this.char.isGltf) {
+          if (this.spawnT > 1.0) this.state = 'chase';
+        } else {
+          const k = Math.min(1, this.spawnT / 0.5);
+          this.char.spawnScale(k);
+          if (k >= 1) { this.state = 'chase'; this.char.bounce(5); }
+        }
         turn = 0;
         break;
       }
@@ -211,12 +240,24 @@ export class Mob {
         turn = 0;
         if (this.onGround && v.y <= 0) { this.state = 'down'; this.t = 0.6; this.char.bounce(-6); }
         break;
-      case 'down': turn = 0; if (this.t <= 0) { this.state = 'chase'; this.char.bounce(5); } break;
+      case 'down':
+        turn = 0;
+        // Humain : au sol puis se relève (clip), invulnérable aux réactions pendant ce temps
+        if (this.t <= 0 && !this.gettingUp) {
+          if (this.char.isGltf) { this.gettingUp = true; this.t = 1.0; this.char.anim.play('getUp'); }
+          else { this.state = 'chase'; this.char.bounce(5); }
+        } else if (this.t <= 0) { this.gettingUp = false; this.state = 'chase'; }
+        break;
       case 'stagger': turn = 0; if (this.t <= 0) { this.state = 'chase'; this.char.setExpression('neutral'); } break;
       case 'dead': {
         turn = 0;
-        const k = Math.max(0, this.t / 0.45);
-        this.char.body.scale.set(1 + (1 - k) * 0.6, k, 1 + (1 - k) * 0.6);
+        if (this.char.isGltf) {
+          // Animation de mort puis le corps s'enfonce dans le sol
+          if (this.t < 0.6) this.char.body.position.y = -(0.6 - this.t) * 1.2;
+        } else {
+          const k = Math.max(0, this.t / 0.45);
+          this.char.body.scale.set(1 + (1 - k) * 0.6, k, 1 + (1 - k) * 0.6);
+        }
         if (this.t <= 0) this._remove();
         break;
       }
@@ -256,8 +297,8 @@ export class Mob {
     // Animation
     const hs = Math.hypot(v.x, v.z);
     this.char.anim.setLocomotion({
-      speed: this.state === 'attack' ? 0 : hs, run: Math.min(1, hs / 6), grounded: this.onGround,
-      vy: v.y, mode: this.onGround ? 'ground' : 'air', stunned: this.state === 'stagger',
+      speed: this.state === 'attack' && this.attack?.move !== 'charger' && this.attack?.move !== 'charge' ? 0 : hs, run: Math.min(1, hs / 6), grounded: this.onGround,
+      vy: v.y, mode: this.state === 'dead' ? 'dead' : this.onGround ? 'ground' : 'air', stunned: this.state === 'stagger',
     });
     this.char.anim.update(dt);
   }
@@ -273,6 +314,15 @@ export class Mob {
     const windup = A.windup * (move === 'charge' ? 1.15 : 1);
     this.attack = { move, windup, target: null };
     this.t = windup;
+    // Anticipation : le clip d'attaque est joué au ralenti jusqu'au moment de l'impact
+    const an = this.anims;
+    const pick = (l) => l[Math.floor(Math.random() * l.length)];
+    const name = { brawler: pick(an.punch), swarm: an.punch[0], punch: pick(an.bossPunch), charger: an.charge, charge: an.charge, shooter: an.shoot, jumper: an.leap, slam: an.slam }[move];
+    if (name && this.char.isGltf) {
+      const h = this.char.anim.play(name);
+      this.char.anim.setSpeed(h, (h.ev.impact ? h.ev.impact[0] : 0.2) * 0.92 / windup);
+      this.attack.anim = h;
+    } else this.attack.animName = name;
     this.char.setExpression('attack', windup + 0.3);
     this.char.bounce(-1.5);
   }
@@ -307,22 +357,22 @@ export class Mob {
     this.char.body.position.x = 0;
     this.state = 'attack';
     this.facing = this.lockYaw ?? this.facing;
+    // Fin de l'anticipation : le clip repart à pleine vitesse (ou démarre pour l'ancien rig)
+    if (a.anim) this.char.anim.setSpeed(a.anim, a.anim.ev.speed || 1);
+    else if (a.animName) this.char.anim.play(a.animName);
     const f = tmp.set(Math.sin(this.facing), 0, Math.cos(this.facing));
     a.hit = false;
     switch (a.move) {
       case 'brawler': case 'swarm': case 'punch':
         this.t = 0.22;
         this.velocity.x = f.x * this.A.lunge; this.velocity.z = f.z * this.A.lunge;
-        this.char.anim.play(Math.random() < 0.5 ? 'slash1' : 'slash2');
         break;
       case 'charger': case 'charge':
         this.t = this.A.chargeTime;
         this.chargeDir = f.clone();
-        this.char.anim.play('counter');
         break;
       case 'shooter': {
         this.t = 0.25;
-        this.char.anim.play('throw');
         const from = this.position.clone(); from.y += 1.2 * this.scale;
         const pp = g.player.position.clone(); pp.y += 0.8;
         // Visée avec un peu d'anticipation
@@ -345,7 +395,6 @@ export class Mob {
         this.t = 1.0;
         this.velocity.y = 6;
         this.onGround = false;
-        this.char.anim.play('slam');
         break;
     }
   }

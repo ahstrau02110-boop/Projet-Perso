@@ -37,7 +37,7 @@ export class Waves {
     }
     if (last && z.boss === 'final') {
       const v = MINIBOSS[this.biome];
-      out.push({ variant: { ...v, name: `${v.name} Suprême` }, level: level + 1, boss: true, scale: 2.3, hpMult: 2.2 });
+      out.push({ variant: { ...v, name: `${v.name} Suprême` }, level: level + 1, boss: true, scale: 1.7, hpMult: 2.2 });
       budget *= 0.35;
     }
     let guard = 0;

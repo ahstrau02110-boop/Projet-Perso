@@ -60,6 +60,17 @@ export const ACTION_EVENTS = {
   hitHeavy: { clip: 'Hit_Head', speed: 0.9, end: 0.43 },
   knockback: { clip: 'Hit_Knockback', speed: 1, end: 0.83 },
   getUp: { clip: 'LayToIdle', speed: 1.3, end: 1.53 },
+
+  // Ennemis : pendant l'armé le clip est joué au ralenti jusqu'à `impact`,
+  // puis à vitesse normale au déclenchement (anticipation lisible)
+  mobJab: { clip: 'Punch_Jab', speed: 1.2, impact: [0.2, 0.3], end: 0.62 },
+  mobCross: { clip: 'Punch_Cross', speed: 1.2, impact: [0.3, 0.41], end: 0.74 },
+  mobHook: { clip: 'Melee_Hook', speed: 1, impact: [0.22, 0.32], end: 0.47 },
+  mobDash: { clip: 'Shield_Dash', speed: 1.2, impact: [0.23, 0.4], end: 1.1 },
+  mobThrow: { clip: 'OverhandThrow', speed: 1.3, impact: [0.36, 0.42], end: 0.95 },
+  mobLeap: { clip: 'NinjaJump_Start', speed: 1, impact: [0.45, 0.55], end: 0.97 },
+  knockdown: { clip: 'Hit_Knockback', speed: 1, end: 999 }, // reste au sol (dernière image) jusqu'au relevé
+  mobSlam: { clip: 'Kick_Axe', speed: 1, impact: [0.39, 0.48], end: 0.8 },
 };
 
 /*

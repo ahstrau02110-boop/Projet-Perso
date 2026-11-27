@@ -115,6 +115,10 @@ class GltfAnimController extends AnimationController {
     if (from) a.crossFadeFrom(from, 0.07, false);
     this.oneShot = a;
   }
+  _onSpeed(h) {
+    if (h === this.current && this.oneShot) this.oneShot.timeScale = h.speed;
+    else if (h === this.upper && this.upperAction) this.upperAction.timeScale = h.speed;
+  }
   _onStopUpper() {
     if (this.upperAction) { this.upperAction.fadeOut(0.15); this.upperAction = null; }
   }
@@ -215,6 +219,39 @@ export class GltfCharacter extends Character {
     s.translateY(0.06);
     hand.add(s);
     return s;
+  }
+
+  /*
+    Socket enfant d'un os dont les axes valent ceux du personnage (Y haut, Z avant)
+    dans la pose de repos : les accessoires se modélisent sans connaître l'orientation de l'os.
+  */
+  alignedSocket(boneName) {
+    const key = `aligned_${boneName}`;
+    if (this.sockets[key]) return this.sockets[key];
+    const bone = this.model.getObjectByName(boneName);
+    const s = new THREE.Object3D();
+    if (bone) {
+      this.restPose(() => {
+        const q = bone.getWorldQuaternion(new THREE.Quaternion());
+        const rq = this.root.getWorldQuaternion(new THREE.Quaternion());
+        s.quaternion.copy(q.invert().multiply(rq));
+        // Compense l'échelle du modèle pour garder des tailles en mètres
+        s.scale.setScalar(1 / this.model.scale.x);
+      });
+      bone.add(s);
+    }
+    this.sockets[key] = s;
+    return s;
+  }
+  // Exécute fn avec le squelette en pose de repos (sans perturber l'animation en cours)
+  restPose(fn) {
+    const saved = [];
+    this.model.traverse((o) => { if (o.isBone) saved.push([o, o.quaternion.clone(), o.position.clone()]); });
+    this.model.traverse((o) => { if (o.isSkinnedMesh) o.skeleton.pose(); });
+    this.root.updateMatrixWorld(true);
+    fn();
+    for (const [o, q, p] of saved) { o.quaternion.copy(q); o.position.copy(p); }
+    this.root.updateMatrixWorld(true);
   }
 
   setFlash(k) { for (const m of this.mats) m.emissive.setScalar(k * 0.6); }
