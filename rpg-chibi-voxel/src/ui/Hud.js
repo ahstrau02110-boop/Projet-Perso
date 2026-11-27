@@ -20,6 +20,9 @@ export class Hud {
     this.ko = document.getElementById('ko');
     this.layer = document.getElementById('numbers');
     this.numbers = [];
+    this.bars = new Map(); // mob -> élément barre de vie
+    this.bossEl = document.getElementById('boss');
+    this.waveEl = document.getElementById('wave');
     this.start.addEventListener('click', () => game.input.requestLock());
 
     this.loadEl = document.getElementById('loading');
@@ -58,6 +61,26 @@ export class Hud {
     el.style.opacity = 1;
     clearTimeout(this._sl);
     this._sl = setTimeout(() => { el.style.transition = 'opacity 0.3s'; el.style.opacity = 0; }, duration * 1000);
+  }
+  // Petite barre de vie en pilule au-dessus d'un mob (visible quand blessé)
+  mobBar(m) {
+    if (m.isBoss) return;
+    const el = document.createElement('div');
+    el.className = 'mobbar';
+    el.innerHTML = '<div class="fill"></div>';
+    this.layer.appendChild(el);
+    this.bars.set(m, el);
+  }
+  removeMobBar(m) {
+    this.bars.get(m)?.remove();
+    this.bars.delete(m);
+    if (m === this.boss) { this.boss = null; this.bossEl.classList.add('hidden'); }
+  }
+  // Grande barre du mini-boss en haut de l'écran
+  bossBar(m) {
+    this.boss = m;
+    this.bossEl.querySelector('.name').textContent = m.name;
+    this.bossEl.classList.remove('hidden');
   }
   toggleDebug() { this.debug.classList.toggle('hidden'); }
 
@@ -102,6 +125,23 @@ export class Hud {
       n.el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${s})`;
       n.el.style.opacity = n.t > 0.6 ? 1 - (n.t - 0.6) / 0.3 : 1;
     }
+
+    // Barres de vie des mobs
+    for (const [m, el] of this.bars) {
+      if (m.removed || !m.alive) { this.removeMobBar(m); continue; }
+      const v = m.vitals;
+      if (v.hp >= v.maxHp || m.state === 'spawn') { el.style.opacity = 0; continue; }
+      this._v.copy(m.position);
+      this._v.y += m.height + 0.35;
+      this._v.project(g.camera);
+      if (this._v.z > 1) { el.style.opacity = 0; continue; }
+      el.style.opacity = 1;
+      el.style.transform = `translate(${(this._v.x * 0.5 + 0.5) * w}px, ${(-this._v.y * 0.5 + 0.5) * h}px) translate(-50%, -50%)`;
+      el.firstChild.style.width = `${(v.hp / v.maxHp) * 100}%`;
+      el.classList.toggle('stagger', m.state === 'stagger');
+    }
+    if (this.boss) this.bossEl.querySelector('.fill').style.width = `${(this.boss.vitals.hp / this.boss.vitals.maxHp) * 100}%`;
+    if (g.waves) this.waveEl.textContent = `Vague ${g.waves.wave} · ${g.waves.remaining} ennemi${g.waves.remaining > 1 ? 's' : ''}`;
 
     const now = performance.now();
     if (now - this._t < 250) return;

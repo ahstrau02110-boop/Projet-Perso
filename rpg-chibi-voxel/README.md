@@ -9,7 +9,7 @@ npm install
 npm run dev      # développement
 npm run build    # build statique dans dist/
 ```
-Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon).
+Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mannequins d'entraînement.
 
 ## Contrôles
 - ZQSD / flèches : déplacement · Souris : caméra · Molette : zoom · Maj : courir
@@ -23,7 +23,7 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon).
 - `src/world` : île (8x8 chunks), génération, meshing, biomes, physique voxel
 - `src/entities` : joueur, rig chibi-stickman, armes, mannequins
 - `src/systems` : combat, vie/endurance, projectiles, particules
-- `src/data` : contenu (armes/movesets, garde, techniques)
+- `src/data` : contenu (armes/movesets, garde, techniques, bestiaire)
 - `src/ui` : HUD · `src/workers` : génération en Web Worker
 
 ## Avancement
@@ -31,7 +31,7 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon).
 - [x] 2. Monde voxel et biomes → île compacte par seed (biome unique, arènes, obstacles)
 - [x] 3. Héros chibi-stickman (rig, animations, nage, planeur)
 - [x] 4. Combat révisé (combo, finisher, garde, contre parfait, riposte, ki, roulade)
-- [ ] 5. Ennemis et vagues
+- [x] 5. Ennemis et vagues (5 mobs par biome + mini-boss, attaques télégraphiées et contrables)
 - [ ] 6. Boucle de run
 - [ ] 7. Système d'objets
 - [ ] 8. Synergies, fusion, styles, boss final

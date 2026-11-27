@@ -49,7 +49,8 @@ export class Combat {
     }
     if (target.invuln > 0) return false;
     const crit = !guard && Math.random() < 0.1;
-    const mult = guard === 'block' ? GUARD.blockFactor : 1;
+    // Garde : dégâts réduits ; cible étourdie (après un contre) : dégâts majorés
+    const mult = (guard === 'block' ? GUARD.blockFactor : 1) * (target.state === 'stagger' ? 1.5 : 1);
     const dmg = Math.max(1, Math.round(info.damage * mult * (0.9 + Math.random() * 0.2) * (crit ? 1.75 : 1)));
     target.vitals.damage(dmg);
     const dir = info.dir ? new THREE.Vector3(info.dir.x, 0, info.dir.z) : new THREE.Vector3();

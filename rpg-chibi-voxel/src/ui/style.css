@@ -91,3 +91,16 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe8ff; fon
   -webkit-mask-image: radial-gradient(circle, transparent 38%, black 75%);
   mask-image: radial-gradient(circle, transparent 38%, black 75%);
 }
+.mobbar {
+  position: absolute; left: 0; top: 0; width: 56px; height: 10px; border-radius: 999px; overflow: hidden;
+  background: #fffaf3; border: 2px solid var(--ink); opacity: 0;
+}
+.mobbar .fill { height: 100%; width: 100%; background: #ff8fb1; border-radius: 999px; }
+.mobbar.stagger .fill { background: #ffd25e; }
+#wave { position: absolute; top: 52px; left: 50%; transform: translateX(-50%); font-size: 13px; background: #fff1c9; }
+#wave:empty { display: none; }
+#boss { position: absolute; top: 92px; left: 50%; transform: translateX(-50%); text-align: center; }
+#boss.hidden { display: none; }
+#boss .name { font-weight: 900; font-size: 18px; color: #fffaf3; -webkit-text-stroke: 1.5px var(--ink); paint-order: stroke fill; text-shadow: 0 2px 0 var(--ink); }
+#boss .bar { width: 420px; height: 20px; margin-top: 4px; }
+#boss .fill { background: linear-gradient(#ffb3c8, #ff6f9a); }

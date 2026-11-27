@@ -380,7 +380,7 @@ export class Player {
           a.hits.add(t);
           if (m.finisher && a.hits.size === 1) this._finisherFx();
           this.game.combat.hit(t, {
-            damage: m.damage, from: this.position, source: this, kind: 'melee',
+            damage: m.damage, from: this.position, source: this, kind: 'melee', finisher: !!m.finisher,
             dir: new THREE.Vector3(Math.sin(this.facing), 0, Math.cos(this.facing)),
           });
         }

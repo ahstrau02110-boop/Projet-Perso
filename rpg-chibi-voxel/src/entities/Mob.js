@@ -1,0 +1,399 @@
+import * as THREE from 'three';
+import { ChibiRig } from './ChibiRig.js';
+import { PARTS } from './MobParts.js';
+import { Alert, GroundZone } from './Telegraph.js';
+import { Vitals } from '../systems/Vitals.js';
+import { moveBody } from '../world/VoxelPhysics.js';
+import { B } from '../world/blocks.js';
+import { ARCHETYPES } from '../data/mobs.js';
+
+const GRAVITY = 24;
+const tmp = new THREE.Vector3();
+
+/*
+  Mob générique piloté par les données (archétype + variante).
+  Machine à états : spawn > chase > windup (télégraphe) > attack > recover
+                    + réactions : hurt (flinch), launched (projeté), down, stagger (après contre), dead.
+  `level` multiplie vie et dégâts (difficulté croissante des vagues).
+*/
+export class Mob {
+  constructor(game, variant, pos, { level = 1, boss = false } = {}) {
+    this.game = game;
+    this.variant = variant;
+    const A = (this.A = { ...ARCHETYPES[variant.archetype] });
+    this.kind = variant.archetype;
+    this.isBoss = boss || this.kind === 'boss';
+    this.name = variant.name;
+    this.level = level;
+    this.team = 'enemy';
+    const sc = (this.scale = A.scale || 1);
+    this.radius = 0.32 * sc;
+    this.height = 1.4 * sc;
+    this.halfWidth = 0.28 * sc;
+    this.stepHeight = 1;
+    this.vitals = new Vitals({ hp: Math.round(A.hp * (1 + (level - 1) * 0.35)) });
+    this.damageMult = 1 + (level - 1) * 0.2;
+    this.velocity = new THREE.Vector3();
+    this.onGround = false;
+    this.invuln = 0;
+    this.facing = Math.random() * Math.PI * 2;
+    this.state = 'spawn';
+    this.t = 0;
+    this.poise = 0;
+    this.cooldown = 0.5 + Math.random();
+    this.patternI = 0;
+    this.removed = false;
+
+    // Visuel : rig chibi + pièces de créature, matériaux clonés (flash blanc individuel)
+    this.rig = new ChibiRig({ skin: variant.skin, outfit: variant.outfit, shoes: variant.outfit, headR: 0.36 });
+    const R = 0.36;
+    for (const p of variant.parts || []) PARTS[p]?.(this.rig, R, variant);
+    this.mats = new Map();
+    this.rig.root.traverse((m) => {
+      if (!m.isMesh || !m.material.isMeshToonMaterial) return;
+      if (!this.mats.has(m.material)) this.mats.set(m.material, m.material.clone());
+      m.material = this.mats.get(m.material);
+      // Ombres seulement pour tête/torse (économie de rendu)
+      m.castShadow = m.geometry.type === 'SphereGeometry' || m.geometry.type === 'CapsuleGeometry';
+    });
+    this.root = this.rig.root;
+    this.root.scale.setScalar(sc);
+    this.position = this.root.position.copy(pos);
+    this.alert = new Alert(this.rig.squash, 1.75);
+    this.zone = new GroundZone(game.scene, this.kind === 'jumper' || this.kind === 'boss' ? 'circle' : 'lane');
+    if (this.kind === 'boss') this.lane = new GroundZone(game.scene, 'lane');
+    this.flash = 0;
+    this.dizzy = this._buildDizzy();
+    game.scene.add(this.root);
+    game.combat.add(this);
+    // Apparition : sort du sol
+    this.rig.squash.scale.set(0.01, 0.01, 0.01);
+    game.particles.burst(pos.clone().setY(pos.y + 0.2), { n: 10, color: variant.outfit, speed: 2.5, up: 3, size: 0.12, life: 0.5 });
+  }
+
+  get alive() { return this.vitals.alive; }
+
+  // Étoiles de vertige (étourdi après un contre parfait)
+  _buildDizzy() {
+    const g = new THREE.Group();
+    for (let i = 0; i < 3; i++) {
+      const s = new THREE.Mesh(new THREE.OctahedronGeometry(0.07), new THREE.MeshBasicMaterial({ color: '#ffd25e' }));
+      const a = (i / 3) * Math.PI * 2;
+      s.position.set(Math.cos(a) * 0.3, 0, Math.sin(a) * 0.3);
+      g.add(s);
+    }
+    g.position.y = 1.65;
+    g.visible = false;
+    this.rig.squash.add(g);
+    return g;
+  }
+
+  // ---------- Réactions ----------
+  stagger(duration) {
+    if (!this.alive) return;
+    this._cancelAttack();
+    this.state = 'stagger';
+    this.t = duration * (this.isBoss ? 0.7 : 1);
+    this.rig.setExpression('hurt', this.t);
+  }
+
+  onHit(info) {
+    this.flash = 1;
+    if (!this.alive) return this._die(info);
+    this.poise += info.damage;
+    const k = info.blocked ? 0 : 1;
+    // Super-armure : seul un finisher ou une grosse accumulation interrompt le boss
+    const breaks = !this.A.superArmor || info.finisher || this.poise >= this.A.poise;
+    if (this.state === 'stagger') { this.rig.bounce(-2); return; }
+    if (info.finisher && !this.isBoss) {
+      // Finisher : projeté en l'air et en arrière
+      this._cancelAttack();
+      this.state = 'launched';
+      this.velocity.set(info.dir.x * 9, 8, info.dir.z * 9);
+      this.onGround = false;
+      this.rig.play('hurt');
+      return;
+    }
+    if (breaks) {
+      this.poise = 0;
+      this._cancelAttack();
+      if (this.state === 'launched') {
+        // Jongle : un coup en l'air relance un peu
+        this.velocity.y = Math.max(this.velocity.y, 4.5);
+      } else {
+        this.state = 'hurt';
+        this.t = this.isBoss ? 0.25 : 0.38;
+      }
+      this.velocity.x += info.dir.x * 4 * k / this.scale;
+      this.velocity.z += info.dir.z * 4 * k / this.scale;
+      this.rig.play('hurt');
+    } else this.rig.bounce(-2.5);
+  }
+
+  _die(info) {
+    this.state = 'dead';
+    this.t = 0.45;
+    this._cancelAttack();
+    this.game.combat.remove(this);
+    this.velocity.set(info.dir.x * 6, 6, info.dir.z * 6);
+    this.rig.setExpression('hurt');
+    this.game.onMobKilled?.(this);
+  }
+
+  _cancelAttack() {
+    this.alert.hide();
+    this.zone.hide();
+    this.lane?.hide();
+    this.attack = null;
+  }
+
+  // ---------- IA ----------
+  update(dt) {
+    const g = this.game;
+    const p = g.player;
+    const v = this.velocity;
+    this.t -= dt;
+    if (this.cooldown > 0) this.cooldown -= dt;
+    if (this.flash > 0) this.flash = Math.max(0, this.flash - dt * 7);
+    for (const m of this.mats.values()) m.emissive.setScalar(this.flash * 0.7);
+    this.dizzy.visible = this.state === 'stagger';
+    if (this.dizzy.visible) this.dizzy.rotation.y += dt * 6;
+
+    const dx = p.position.x - this.position.x, dz = p.position.z - this.position.z;
+    const dist = Math.hypot(dx, dz);
+    const toPlayer = Math.atan2(dx, dz);
+    let wish = 0, wishDir = toPlayer, speed = this.A.speed, turn = 8;
+
+    switch (this.state) {
+      case 'spawn': {
+        // Grossit en 0,5 s puis passe en poursuite
+        this.spawnT = (this.spawnT || 0) + dt;
+        const k = Math.min(1, this.spawnT / 0.5);
+        this.rig.squash.scale.setScalar(k);
+        if (k >= 1) { this.state = 'chase'; this.rig.bounce(5); }
+        turn = 0;
+        break;
+      }
+      case 'chase': {
+        if (!p.alive) { wish = 0; break; }
+        if (this.kind === 'shooter') {
+          // Garde ses distances, tourne autour du joueur
+          if (dist < this.A.keep - 2) { wish = 1; wishDir = toPlayer + Math.PI; }
+          else if (dist > this.A.keep + 2) wish = 1;
+          else { wish = 0.6; wishDir = toPlayer + Math.PI / 2 * (this.strafe ||= Math.random() < 0.5 ? 1 : -1); }
+        } else wish = dist > (this.kind === 'boss' ? 2 : 1.1) ? 1 : 0;
+        if (this.cooldown <= 0 && dist < this.A.range && Math.abs(p.position.y - this.position.y) < 3) this._beginWindup(dist);
+        break;
+      }
+      case 'windup': this._windup(dt, dist, toPlayer); turn = this.t > this.A.windup * 0.3 ? 10 : 0; wishDir = toPlayer; break;
+      case 'attack': this._attack(dt); turn = 0; break;
+      case 'recover':
+        if (this.t <= 0) { this.state = 'chase'; this.cooldown = 0.4 + Math.random() * 0.8; }
+        turn = 3;
+        break;
+      case 'hurt': if (this.t <= 0) this.state = 'chase'; turn = 0; break;
+      case 'launched':
+        turn = 0;
+        if (this.onGround && v.y <= 0) { this.state = 'down'; this.t = 0.6; this.rig.bounce(-6); }
+        break;
+      case 'down': turn = 0; if (this.t <= 0) { this.state = 'chase'; this.rig.bounce(5); } break;
+      case 'stagger': turn = 0; if (this.t <= 0) { this.state = 'chase'; this.rig.setExpression('neutral'); } break;
+      case 'dead': {
+        turn = 0;
+        const k = Math.max(0, this.t / 0.45);
+        this.rig.squash.scale.set(1 + (1 - k) * 0.6, k, 1 + (1 - k) * 0.6);
+        if (this.t <= 0) this._remove();
+        break;
+      }
+    }
+
+    // Orientation
+    if (turn > 0) {
+      let d = wishDir - this.facing;
+      d = Math.atan2(Math.sin(d), Math.cos(d));
+      this.facing += d * Math.min(1, dt * turn);
+    }
+    this.root.rotation.y = this.facing;
+
+    // Déplacement (au sol, hors attaques) + séparation entre mobs
+    const ground = !['attack', 'launched', 'dead'].includes(this.state);
+    if (ground) {
+      let tx = Math.sin(wishDir) * speed * wish, tz = Math.cos(wishDir) * speed * wish;
+      for (const o of g.mobs) {
+        if (o === this || !o.alive) continue;
+        const ox = this.position.x - o.position.x, oz = this.position.z - o.position.z;
+        const d2 = ox * ox + oz * oz, min = this.radius + o.radius + 0.4;
+        if (d2 < min * min && d2 > 1e-4) { const d = Math.sqrt(d2); tx += (ox / d) * 3; tz += (oz / d) * 3; }
+      }
+      const k = 1 - Math.exp(-dt * (this.onGround ? 10 : 2));
+      v.x += (tx - v.x) * k;
+      v.z += (tz - v.z) * k;
+    }
+    // Eau : flotte doucement
+    const inWater = g.world.getBlock(Math.floor(this.position.x), Math.floor(this.position.y + 0.3), Math.floor(this.position.z)) === B.WATER;
+    if (inWater) v.y += (1.5 - v.y) * (1 - Math.exp(-dt * 4));
+    else v.y = Math.max(v.y - GRAVITY * (this.state === 'launched' && v.y < 0 ? 0.75 : 1) * dt, -30);
+    this.canStepAir = inWater;
+    moveBody(g.world, this, dt);
+    // Saute par-dessus un obstacle en poursuite
+    if (this.hitWall && this.onGround && this.state === 'chase' && wish > 0) v.y = 8;
+
+    // Animation
+    const hs = Math.hypot(v.x, v.z);
+    this.rig.update(dt, {
+      speed: this.state === 'attack' ? 0 : hs, run: Math.min(1, hs / 6), grounded: this.onGround,
+      vy: v.y, mode: this.onGround ? 'ground' : 'air', stunned: this.state === 'stagger',
+    });
+  }
+
+  _beginWindup(dist) {
+    const A = this.A;
+    this.state = 'windup';
+    let move = this.kind;
+    if (this.kind === 'boss') {
+      move = A.pattern[this.patternI++ % A.pattern.length];
+      if (move === 'charge' && dist < 4) move = 'slam';
+    }
+    const windup = A.windup * (move === 'charge' ? 1.15 : 1);
+    this.attack = { move, windup, target: null };
+    this.t = windup;
+    this.rig.setExpression('attack', windup + 0.3);
+    this.rig.bounce(-1.5);
+  }
+
+  // Armé : télégraphe visible, verrouillage de la cible dans le dernier tiers
+  _windup(dt, dist, toPlayer) {
+    const a = this.attack;
+    const prog = 1 - this.t / a.windup;
+    this.alert.show(prog);
+    const p = this.game.player.position;
+    const lockLate = prog < 0.7;
+    if (lockLate) this.lockYaw = toPlayer;
+    const pos = this.position;
+    if (a.move === 'charger' || a.move === 'charge') {
+      const len = this.A.chargeSpeed * this.A.chargeTime;
+      (this.lane || this.zone).showLane(pos, lockLate ? this.facing : this.lockYaw, len, 1.2 * this.scale, prog);
+    } else if (a.move === 'jumper') {
+      if (lockLate) a.target = p.clone();
+      this.zone.showCircle(a.target, this.A.aoe, prog);
+    } else if (a.move === 'slam') {
+      this.zone.showCircle(pos, this.A.aoe, prog);
+    }
+    // Petit tremblement d'armé
+    this.rig.squash.position.x = Math.sin(prog * 60) * 0.02 * prog;
+    if (this.t <= 0) this._release();
+  }
+
+  _release() {
+    const a = this.attack;
+    const g = this.game;
+    this.alert.hide();
+    this.rig.squash.position.x = 0;
+    this.state = 'attack';
+    this.facing = this.lockYaw ?? this.facing;
+    const f = tmp.set(Math.sin(this.facing), 0, Math.cos(this.facing));
+    a.hit = false;
+    switch (a.move) {
+      case 'brawler': case 'swarm': case 'punch':
+        this.t = 0.22;
+        this.velocity.x = f.x * this.A.lunge; this.velocity.z = f.z * this.A.lunge;
+        this.rig.play(Math.random() < 0.5 ? 'slash1' : 'slash2');
+        break;
+      case 'charger': case 'charge':
+        this.t = this.A.chargeTime;
+        this.chargeDir = f.clone();
+        this.rig.play('counter');
+        break;
+      case 'shooter': {
+        this.t = 0.25;
+        this.rig.play('throw');
+        const from = this.position.clone(); from.y += 1.2 * this.scale;
+        const pp = g.player.position.clone(); pp.y += 0.8;
+        // Visée avec un peu d'anticipation
+        pp.addScaledVector(g.player.velocity, from.distanceTo(pp) / this.A.projSpeed * 0.5);
+        g.projectiles.spawn({ from, dir: pp.sub(from), speed: this.A.projSpeed, gravity: 0, damage: this.A.damage * this.damageMult, team: 'enemy', color: this.variant.projColor || '#ff9fbf', radius: 0.2, life: 3, owner: this });
+        this.zone.hide();
+        break;
+      }
+      case 'jumper': {
+        // Bond balistique vers la cible verrouillée
+        const T = this.A.airTime;
+        const to = a.target || g.player.position;
+        this.velocity.set((to.x - this.position.x) / T, GRAVITY * T / 2, (to.z - this.position.z) / T);
+        this.onGround = false;
+        this.t = T + 0.3;
+        this.rig.bounce(6);
+        break;
+      }
+      case 'slam':
+        this.t = 1.0;
+        this.velocity.y = 6;
+        this.onGround = false;
+        this.rig.play('slam');
+        break;
+    }
+  }
+
+  _attack(dt) {
+    const a = this.attack;
+    const g = this.game;
+    const p = g.player;
+    const f = tmp.set(Math.sin(this.facing), 0, Math.cos(this.facing));
+    const hitPlayer = (dmg, radius, center) => {
+      if (a.hit) return;
+      if (p.alive && g.combat.querySphere(center, radius, this.team).includes(p)) {
+        a.hit = true;
+        g.combat.hit(p, { damage: dmg * this.damageMult, from: this.position, dir: f.clone(), source: this, kind: 'melee' });
+      }
+    };
+    switch (a.move) {
+      case 'brawler': case 'swarm': case 'punch': {
+        const c = this.position.clone().addScaledVector(f, (this.A.range * 0.6) * this.scale);
+        c.y += 0.7 * this.scale;
+        hitPlayer(this.A.damage, this.A.hitRadius * this.scale, c);
+        break;
+      }
+      case 'charger': case 'charge': {
+        this.velocity.x = this.chargeDir.x * this.A.chargeSpeed;
+        this.velocity.z = this.chargeDir.z * this.A.chargeSpeed;
+        const c = this.position.clone(); c.y += 0.7 * this.scale;
+        hitPlayer(this.A.damage, 0.8 * this.scale, c);
+        g.particles.burst(this.position, { n: 1, color: '#f3ead8', speed: 1, up: 1, size: 0.12, life: 0.3 });
+        // Percute un mur : sonné un instant
+        if (this.hitWall) { this._endAttack(); this.state = 'stagger'; this.t = 0.9; g.cam.shake(0.1); return; }
+        break;
+      }
+      case 'jumper': case 'slam':
+        if (this.onGround && this.velocity.y <= 0 && this.t < (a.move === 'slam' ? 0.9 : this.A.airTime)) {
+          // Onde de choc à l'atterrissage
+          const c = this.position.clone(); c.y += 0.5;
+          hitPlayer(this.A.damage * (a.move === 'slam' ? 1.3 : 1), this.A.aoe, c);
+          g.particles.burst(this.position, { n: 16, color: '#f3ead8', speed: 5, up: 2, size: 0.14, life: 0.5 });
+          g.cam.shake(this.isBoss ? 0.35 : 0.15);
+          this.rig.bounce(-7);
+          this._endAttack();
+          return;
+        }
+        break;
+    }
+    if (a.move === 'charger' || a.move === 'charge') this.zone.hide(), this.lane?.hide();
+    if (this.t <= 0) this._endAttack();
+  }
+
+  _endAttack() {
+    this._cancelAttack();
+    this.state = 'recover';
+    this.t = this.A.recover;
+    this.cooldown = this.A.recover;
+  }
+
+  _remove() {
+    const g = this.game;
+    g.particles.burst(this.position.clone().setY(this.position.y + 0.6 * this.scale), { n: this.isBoss ? 40 : 16, color: this.variant.outfit, speed: 4, up: 4, size: 0.14, life: 0.7 });
+    g.scene.remove(this.root);
+    this.zone.dispose(g.scene);
+    this.lane?.dispose(g.scene);
+    for (const m of this.mats.values()) m.dispose();
+    this.removed = true;
+  }
+}
