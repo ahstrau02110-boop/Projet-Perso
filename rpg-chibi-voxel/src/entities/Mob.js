@@ -43,6 +43,7 @@ export class Mob {
     this.cooldown = 0.5 + Math.random();
     this.patternI = 0;
     this.removed = false;
+    this.grabbedBy = null; // saisi par le joueur (null = saisissable)
 
     // Visuel : personnage derrière l'interface Character (modèle choisi par la variante)
     this.char = createCharacter({ model: variant.model || 'chibi', shoes: variant.outfit, headR: 0.36, ...variant, flash: true });
@@ -87,9 +88,24 @@ export class Mob {
     this.char.setExpression('hurt', this.t);
   }
 
+  onGrabbed() {
+    this._cancelAttack();
+    this.state = 'grabbed';
+    this.char.setExpression('surprised', 1);
+  }
+
   onHit(info) {
     this.flash = 1;
     if (!this.alive) return this._die(info);
+    if (info.throwForce) {
+      // Projeté par une saisie : vole loin, retombe au sol
+      this._cancelAttack();
+      this.state = 'launched';
+      this.velocity.set(info.dir.x * info.throwForce, 7, info.dir.z * info.throwForce);
+      this.onGround = false;
+      this.char.anim.play('hurt');
+      return;
+    }
     this.poise += info.damage;
     const k = info.blocked ? 0 : 1;
     // Super-armure : seul un finisher ou une grosse accumulation interrompt le boss
@@ -153,6 +169,15 @@ export class Mob {
     const dist = Math.hypot(dx, dz);
     const toPlayer = Math.atan2(dx, dz);
     let wish = 0, wishDir = toPlayer, speed = this.A.speed, turn = 8;
+
+    if (this.grabbedBy) {
+      // Tenu par le joueur : pas d'IA ni de physique (position imposée par la saisie)
+      this.root.rotation.y = this.facing;
+      this.char.anim.setLocomotion({ speed: 0, run: 0, grounded: false, vy: 0, mode: 'air', stunned: true });
+      this.char.anim.update(dt);
+      return;
+    }
+    if (this.state === 'grabbed') this.state = 'launched';
 
     switch (this.state) {
       case 'spawn': {

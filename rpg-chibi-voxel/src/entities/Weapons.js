@@ -6,10 +6,10 @@ import { toon } from '../core/ToonMaterials.js';
   avec des repères base/tip pour la traînée de coup.
   Orientation : la lame prolonge l'avant-bras (-Y), inclinée vers l'avant.
 */
-export function makeSword({ blade = '#e7e2ff', guard = '#ffcf6e', grip = '#b98a6a', length = 0.62 } = {}) {
+export function makeSword({ blade = '#e7e2ff', guard = '#ffcf6e', grip = '#b98a6a', length = 0.62, tilt = -1.0 } = {}) {
   const g = new THREE.Group();
   const pivot = new THREE.Group();
-  pivot.rotation.x = -1.0; // inclinaison vers l'avant
+  pivot.rotation.x = tilt; // inclinaison vers l'avant (0 si le socket oriente déjà l'arme)
   g.add(pivot);
   const gripM = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.16, 8), toon(grip));
   gripM.position.y = 0.0;

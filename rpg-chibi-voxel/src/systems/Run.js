@@ -154,6 +154,7 @@ export class Run {
     this.state = 'victory';
     this.barrier.visible = false;
     this.game.hud.callout('VICTOIRE !', '#ffd25e');
+    this.game.player.celebrate = true; // danse de victoire
     this.game.slowmo(0.3, 1.2);
     this.timer = 2.8;
     localStorage.setItem(THREAT_KEY, String(this.threat + 1));

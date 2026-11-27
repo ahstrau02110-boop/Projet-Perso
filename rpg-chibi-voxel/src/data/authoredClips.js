@@ -1,0 +1,75 @@
+/*
+  Clips d'animation créés par images-clés sur le squelette commun (absents de la bibliothèque UAL).
+  Chaque image-clé donne, par os, une rotation [x, y, z] (radians) exprimée dans le repère
+  « monde » du personnage (regarde vers +Z, droite = -X), appliquée à partir de la pose de base.
+  Les rotations se cumulent le long de la chaîne (cuisse puis tibia...). `pelvis_pos` = décalage (m).
+  Rappels : X négatif sur une cuisse = jambe vers l'avant ; X positif sur un tibia = genou plié.
+*/
+const GUARD = { // poings levés devant le visage (boxe)
+  upperarm_r: [-0.9, 0, 0.35], lowerarm_r: [-1.9, 0, 0], upperarm_l: [-0.9, 0, -0.35], lowerarm_l: [-1.9, 0, 0],
+};
+const g = (o) => ({ ...GUARD, ...o });
+
+export const AUTHORED = {
+  base: 'Idle_Loop', // pose de départ échantillonnée (t = 0)
+  clips: {
+    Guard_Fists: { loop: true, keys: [
+      [0, g({ spine_01: [0.08, 0.25, 0], pelvis_pos: [0, -0.06, 0], thigh_l: [-0.25, 0, 0], calf_l: [0.35, 0, 0], thigh_r: [0.15, 0, 0], calf_r: [0.3, 0, 0] })],
+      [0.6, g({ spine_01: [0.1, 0.25, 0], pelvis_pos: [0, -0.08, 0], thigh_l: [-0.28, 0, 0], calf_l: [0.4, 0, 0], thigh_r: [0.15, 0, 0], calf_r: [0.35, 0, 0] })],
+      [1.2, g({ spine_01: [0.08, 0.25, 0], pelvis_pos: [0, -0.06, 0], thigh_l: [-0.25, 0, 0], calf_l: [0.35, 0, 0], thigh_r: [0.15, 0, 0], calf_r: [0.3, 0, 0] })],
+    ] },
+    Kick_Front: { keys: [
+      [0, g({})],
+      [0.12, g({ thigh_r: [-1.35, 0, 0], calf_r: [1.6, 0, 0], spine_01: [-0.15, 0, 0], pelvis_pos: [0, -0.03, 0] })],
+      [0.22, g({ thigh_r: [-1.5, 0, 0], calf_r: [0.1, 0, 0], foot_r: [0.4, 0, 0], spine_01: [-0.3, 0, 0], pelvis_pos: [0, -0.02, 0.05] })],
+      [0.36, g({ thigh_r: [-1.3, 0, 0], calf_r: [1.5, 0, 0], spine_01: [-0.15, 0, 0] })],
+      [0.6, g({})],
+    ] },
+    Kick_Round: { keys: [
+      [0, g({})],
+      [0.15, g({ pelvis: [0, 0.6, 0], thigh_r: [-0.6, 0, -0.9], calf_r: [1.5, 0, 0], spine_01: [0, -0.3, 0.2], thigh_l: [0, 0, 0] })],
+      [0.3, g({ pelvis: [0, 1.25, 0], thigh_r: [-0.4, 0, -1.45], calf_r: [0.15, 0, 0], spine_01: [0, -0.5, 0.45], foot_l: [0, 0, 0] })],
+      [0.45, g({ pelvis: [0, 0.9, 0], thigh_r: [-0.5, 0, -1.0], calf_r: [1.4, 0, 0], spine_01: [0, -0.3, 0.2] })],
+      [0.7, g({})],
+    ] },
+    Kick_Axe: { keys: [
+      [0, g({})],
+      [0.25, g({ thigh_r: [-2.3, 0, -0.15], calf_r: [0.1, 0, 0], spine_01: [-0.35, 0, 0], pelvis_pos: [0, 0.05, 0], thigh_l: [0.1, 0, 0] })],
+      [0.42, g({ thigh_r: [-0.35, 0, 0], calf_r: [0.05, 0, 0], spine_01: [0.4, 0, 0], pelvis_pos: [0, -0.16, 0.12], thigh_l: [0.4, 0, 0], calf_l: [0.6, 0, 0] })],
+      [0.55, g({ thigh_r: [-0.3, 0, 0], calf_r: [0.3, 0, 0], spine_01: [0.35, 0, 0], pelvis_pos: [0, -0.18, 0.1], thigh_l: [0.4, 0, 0], calf_l: [0.6, 0, 0] })],
+      [0.8, g({})],
+    ] },
+    Dodge_Back: { keys: [
+      [0, g({})],
+      [0.12, g({ spine_01: [-0.3, 0, 0], pelvis_pos: [0, -0.12, 0], thigh_l: [-0.7, 0, 0], calf_l: [1.1, 0, 0], thigh_r: [0.3, 0, 0], calf_r: [0.4, 0, 0] })],
+      [0.3, g({ spine_01: [-0.15, 0, 0], pelvis_pos: [0, -0.08, 0], thigh_l: [-0.3, 0, 0], calf_l: [0.5, 0, 0] })],
+      [0.45, g({})],
+    ] },
+    Dodge_Left: { keys: [
+      [0, g({})],
+      [0.12, g({ spine_01: [0, 0, -0.4], pelvis_pos: [0, -0.15, 0], thigh_r: [0, 0, -0.6], thigh_l: [-0.3, 0, -0.2], calf_l: [0.8, 0, 0] })],
+      [0.3, g({ spine_01: [0, 0, -0.2], pelvis_pos: [0, -0.1, 0], thigh_r: [0, 0, -0.3] })],
+      [0.45, g({})],
+    ] },
+    Dodge_Right: { keys: [
+      [0, g({})],
+      [0.12, g({ spine_01: [0, 0, 0.4], pelvis_pos: [0, -0.15, 0], thigh_l: [0, 0, 0.6], thigh_r: [-0.3, 0, 0.2], calf_r: [0.8, 0, 0] })],
+      [0.3, g({ spine_01: [0, 0, 0.2], pelvis_pos: [0, -0.1, 0], thigh_l: [0, 0, 0.3] })],
+      [0.45, g({})],
+    ] },
+    Hit_Back: { keys: [
+      [0, {}], [0.08, { spine_01: [0.5, 0, 0], neck_01: [0.3, 0, 0], upperarm_r: [0.3, 0, -0.3], upperarm_l: [0.3, 0, 0.3] }], [0.4, {}],
+    ] },
+    Hit_Left: { keys: [
+      [0, {}], [0.08, { spine_01: [0, -0.3, 0.45], neck_01: [0, 0, 0.3], upperarm_l: [0, 0, -0.5] }], [0.4, {}],
+    ] },
+    Hit_Right: { keys: [
+      [0, {}], [0.08, { spine_01: [0, 0.3, -0.45], neck_01: [0, 0, -0.3], upperarm_r: [0, 0, 0.5] }], [0.4, {}],
+    ] },
+    Grab: { keys: [
+      [0, g({})],
+      [0.15, { upperarm_r: [-1.45, 0, 0.25], lowerarm_r: [-0.4, 0, 0], upperarm_l: [-1.45, 0, -0.25], lowerarm_l: [-0.4, 0, 0], spine_01: [0.25, 0, 0], pelvis_pos: [0, -0.05, 0.08] }],
+      [0.35, { upperarm_r: [-1.2, 0, 0.35], lowerarm_r: [-0.9, 0, 0], upperarm_l: [-1.2, 0, -0.35], lowerarm_l: [-0.9, 0, 0], spine_01: [0.1, 0, 0] }],
+    ] },
+  },
+};

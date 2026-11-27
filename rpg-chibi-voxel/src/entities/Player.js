@@ -12,7 +12,8 @@ const WALK = 4.2, RUN = 7.2, SWIM = 2.6, SWIM_FAST = 4.0, GLIDE = 6.5;
 const GRAVITY = 24, JUMP_V = 8.2, GLIDE_FALL = 2.0;
 const COYOTE = 0.12, BUFFER = 0.13;
 
-const ROLL = { speed: 9, cost: 22 }; // timings : src/data/animations.js (roll)
+const LUNGE_T = 0.12; // durée de l'élan d'attaque (s)
+const ROLL = { cost: 22 }; // timings : src/data/animations.js (dodge*)
 
 
 /*
@@ -48,17 +49,19 @@ export class Player {
     this.roll = null;
     this.throwCd = 0;
     this.throwH = null;
-    this.weapon = WEAPONS.epee;
+    this.weapon = WEAPONS.poings;
+    this.grab = null; // saisie en cours
+    this.charge = null; // charge de ki en cours
+    this.bufferedSet = 'moves';
     // Modificateurs gagnés pendant la run (récompenses, reliques)
     this.stats = { meleeMult: 1, kiMult: 1, kiCostMult: 1, speedMult: 1, parryBonus: 0, regenMult: 1, finisherMult: 1, revives: 0 };
     this.guarding = false; this.guardT = 0;
     this.counterT = 0; // fenêtre de riposte après un contre parfait
     this.stunT = 0;
     this.deadT = 0;
-    this.sword = makeSword();
-    this.char.socket('hand_r').add(this.sword);
-    // Modèle humain : arme masquée tant que les sockets d'arme ne sont pas calés (étape 3)
-    this.sword.visible = !this.char.isGltf;
+    this.sword = makeSword({ tilt: 0 }); // tenue calée par le socket weapon_r
+    this.char.socket('weapon_r').add(this.sword);
+    this.sword.visible = this.weapon.model === 'sword';
     this.trail = new SwingTrail(scene, '#fff6d8');
     this.glider = this._buildGlider();
     this.root.add(this.glider);
@@ -135,18 +138,42 @@ export class Player {
     return null;
   }
 
-  // Coup reçu : recul, invulnérabilité courte, grimace
-  onHit({ dir, damage }) {
+  /*
+    Coup reçu : réaction selon l'angle d'arrivée du coup (face, dos, gauche, droite),
+    plus lourde si les dégâts sont importants ; recul et invulnérabilité courte.
+  */
+  onHit({ dir, damage, kind }) {
     this.invuln = 0.6;
-    this.velocity.x = dir.x * 7; this.velocity.z = dir.z * 7;
-    this.velocity.y = Math.max(this.velocity.y, 4);
+    const heavy = damage >= 16;
+    this.velocity.x = dir.x * (heavy ? 9 : 6); this.velocity.z = dir.z * (heavy ? 9 : 6);
+    this.velocity.y = Math.max(this.velocity.y, heavy ? 5 : 3);
     this.onGround = false;
     this.attack = null;
+    this.grab = null;
+    this.charge = null;
+    this.char.anim.stopUpper?.();
     if (this.mode === 'glide') this.mode = 'air';
-    this.char.anim.play('hurt');
+    if (kind !== 'fall') this.char.anim.play(this._hitAnim(dir, heavy));
     this.game?.hud.hurtFlash(damage);
     if (!this.alive) this._die();
   }
+  // Choix de la réaction : dir = sens de la poussée (de l'attaquant vers nous)
+  _hitAnim(dir, heavy) {
+    if (!this.char.isGltf) return 'hurt';
+    if (heavy) return dir.lengthSq() > 0.01 && this._relAngle(dir) > 2.3 ? 'knockback' : 'hitHeavy';
+    if (dir.lengthSq() < 0.01) return 'hitFront';
+    const a = this._relAngle(dir); // 0 = poussé vers l'avant (frappé dans le dos)
+    if (a < 0.8) return 'hitBack';
+    if (a > 2.3) return 'hitFront';
+    // Poussé vers notre gauche = frappé par la droite
+    const side = Math.sin(this.facing) * dir.z - Math.cos(this.facing) * dir.x;
+    return side > 0 ? 'hitRight' : 'hitLeft';
+  }
+  _relAngle(dir) {
+    const d = Math.atan2(dir.x, dir.z) - this.facing;
+    return Math.abs(Math.atan2(Math.sin(d), Math.cos(d)));
+  }
+
   _die() {
     // Plume de phénix : renaissance à 50 %
     if (this.stats.revives > 0) {
@@ -259,14 +286,21 @@ export class Player {
     if (this.mode !== 'glide') speed *= this.stats.speedMult;
     if (this.attack) speed *= 0.25; // on se déplace peu en frappant
     if (this.guarding) speed *= 0.35;
+    if (this.grab) speed = 0;
+    if (this.charge?.anim) speed *= 0.5;
+    if (this.celebrate) speed = 0;
     if (this.stunT > 0) speed = 0;
     const k = 1 - Math.exp(-dt * accel);
     const dashing = this.attack?.move.dash && this.attack.h.in('dash');
+    const lunge = this.attack?.lunge;
     if (dashing) {
       // Ruée de riposte : vitesse imposée par _combat
+    } else if (lunge && lunge.t > 0) {
+      v.x = lunge.x; v.z = lunge.z;
+      lunge.t -= dt;
     } else if (this.roll) {
       // Roulade : vitesse imposée dans la direction choisie
-      v.x = this.roll.dir.x * ROLL.speed; v.z = this.roll.dir.z * ROLL.speed;
+      v.x = this.roll.dir.x * this.roll.speed; v.z = this.roll.dir.z * this.roll.speed;
     } else {
       v.x += (wish.x * speed - v.x) * k;
       v.z += (wish.z * speed - v.z) * k;
@@ -338,7 +372,7 @@ export class Player {
     this.char.body.position.y = this.visualY + this.swimLift;
     this.char.anim.setLocomotion({
       speed: hs, run: THREE.MathUtils.clamp((hs - WALK) / (RUN - WALK), 0, 1),
-      grounded: this.mode === 'ground', vy: v.y, mode: this.mode,
+      grounded: this.mode === 'ground', vy: v.y, mode: this.celebrate ? 'victory' : this.mode,
       guard: this.guarding, stunned: this.stunT > 0,
     });
     this.char.anim.update(dt);
@@ -346,27 +380,38 @@ export class Player {
 
   _combat(dt, input, cam, wish, moving) {
     const grounded = this.mode === 'ground';
+    const g = this.game;
     const face = (x, z) => { this.facing = Math.atan2(x, z); };
+    const canAct = (this.mode === 'ground' || this.mode === 'air') && this.stunT <= 0 && !this.grabbed;
 
-    // Roulade (C au sol) : invulnérable au début, annule une attaque
+    // Changement d'arme (temporaire, avant le système d'objets) : X
+    if (input.justPressed('KeyX') && !this.attack) this.setWeapon(this.weapon === WEAPONS.poings ? WEAPONS.epee : WEAPONS.poings);
+
+    // ---------- Esquive directionnelle (C au sol) ----------
     if (this.roll) {
       const h = this.roll.h;
       if (h.in('iframes')) this.invuln = Math.max(this.invuln, 0.02);
       if (h.done || h.cancelled) this.roll = null;
-    } else if (grounded && input.justPressed('KeyC') && this.vitals.spend(ROLL.cost)) {
-      const dir = moving ? wish.clone() : new THREE.Vector3(Math.sin(this.facing), 0, Math.cos(this.facing));
+    } else if (grounded && canAct && input.justPressed('KeyC') && this.vitals.spend(ROLL.cost)) {
+      // Direction relative à la caméra : avant = roulade, arrière / côtés = pas d'esquive
+      const axis = input.moveAxis();
+      const f = cam.forward(), r = new THREE.Vector3(-f.z, 0, f.x);
+      let anim = 'dodgeBack', dir = f.clone().negate();
+      if (axis.y > 0) { anim = 'dodgeFwd'; dir = wish.clone(); }
+      else if (axis.x < 0) { anim = 'dodgeLeft'; dir = r.clone().negate(); }
+      else if (axis.x > 0) { anim = 'dodgeRight'; dir = r.clone(); }
+      else if (axis.y < 0) { anim = 'dodgeBack'; dir = f.clone().negate(); }
+      // Pas latéraux / arrière : on garde le regard vers l'avant de la caméra
+      if (anim === 'dodgeFwd') face(dir.x, dir.z); else face(f.x, f.z);
       this.attack = null;
-      face(dir.x, dir.z);
-      this.roll = { dir, h: this.char.anim.play('roll') };
-      this.game.particles.burst(this.position, { n: 6, color: '#f3ead8', speed: 2, up: 1, size: 0.12, life: 0.4 });
+      this.roll = { dir: dir.normalize(), h: this.char.anim.play(anim), speed: anim === 'dodgeFwd' ? 8 : 9.5 };
+      g.particles.burst(this.position, { n: 6, color: '#f3ead8', speed: 2, up: 1, size: 0.12, life: 0.4 });
       return;
     }
     if (this.roll) return;
 
-    const canAct = (this.mode === 'ground' || this.mode === 'air') && this.stunT <= 0;
-
-    // Garde (clic droit maintenu) : face à la caméra, déplacement lent
-    const wantGuard = input.mouse.buttons.has(2) && canAct && !this.attack;
+    // ---------- Garde (clic droit maintenu) ----------
+    const wantGuard = input.mouse.buttons.has(2) && canAct && !this.attack && !this.grab;
     if (wantGuard) {
       if (!this.guarding) this.guardT = 0;
       this.guarding = true;
@@ -375,56 +420,89 @@ export class Player {
       face(f.x, f.z);
     } else this.guarding = false;
 
-    // Combo de mêlée (clic gauche) avec tampon d'appui
-    if (input.mouse.clicked.has(0)) this.comboBuffer = 0.3;
+    // Tampons d'appui : clic gauche = poings / arme, F = pieds
+    if (input.mouse.clicked.has(0)) { this.comboBuffer = 0.3; this.bufferedSet = 'moves'; }
+    else if (input.justPressed('KeyF')) { this.comboBuffer = 0.3; this.bufferedSet = 'kicks'; }
     else this.comboBuffer -= dt;
 
     // Riposte : clic pendant la fenêtre qui suit un contre parfait
     if (this.counterT > 0 && this.comboBuffer > 0 && canAct) {
       this.counterT = 0;
       this.guarding = false;
+      this.comboBuffer = 0;
       this._startCounter();
     }
+
+    // ---------- Saisie / projection (R) ----------
+    if (this.grab) this._updateGrab(dt);
+    else if (input.justPressed('KeyR') && grounded && canAct && !this.attack && this.vitals.spend(12)) {
+      this.grab = { h: this.char.anim.play('grab'), target: null, phase: 'reach' };
+      this._magnet(2.2);
+    }
+
+    // ---------- Combos ----------
     if (this.attack) {
       const a = this.attack;
       const m = a.move, h = a.h;
       // Ruée de la riposte vers la cible
       if (m.dash && h.in('dash')) {
-        // Vitesse calculée pour arriver au contact de la cible en ~0,14 s
         const sp = a.dashSpeed ?? m.dash * 2;
         this.velocity.x = Math.sin(this.facing) * sp;
         this.velocity.z = Math.cos(this.facing) * sp;
       }
-      // Fenêtre active : la hitbox (sphère devant le héros) touche chaque cible une fois
+      // Fenêtre d'impact : hitbox sphérique sur l'os qui frappe (poing, pied, lame)
       if (h.in('impact')) {
-        const c = this.position.clone();
-        c.x += Math.sin(this.facing) * m.reach;
-        c.z += Math.cos(this.facing) * m.reach;
-        c.y += 0.7;
-        for (const t of this.game.combat.querySphere(c, m.radius, this.team)) {
+        const c = this._effectorPos(m);
+        for (const t of g.combat.querySphere(c, m.radius, this.team)) {
           if (a.hits.has(t)) continue;
           a.hits.add(t);
           if (m.finisher && a.hits.size === 1) this._finisherFx();
-          this.game.combat.hit(t, {
+          g.combat.hit(t, {
             damage: m.damage * this.stats.meleeMult * (m.finisher ? this.stats.finisherMult : 1), from: this.position, source: this, kind: 'melee', finisher: !!m.finisher,
             dir: new THREE.Vector3(Math.sin(this.facing), 0, Math.cos(this.facing)),
           });
         }
-        if (a.i === 2 && !a.shook && grounded) { a.shook = true; this.game.cam.shake(0.15); this.game.particles.burst(c.setY(this.position.y + 0.1), { n: 10, color: '#f3ead8', speed: 4, up: 1.5, size: 0.12 }); }
+        if (m.finisher && !a.shook && grounded) { a.shook = true; g.cam.shake(0.15); g.particles.burst(c.setY(this.position.y + 0.1), { n: 10, color: '#f3ead8', speed: 4, up: 1.5, size: 0.12 }); }
       }
-      const next = a.i + 1;
-      if (this.comboBuffer > 0 && a.i >= 0 && next < this.weapon.moves.length && h.passed('chain')) this._startMove(next, cam);
-      else if (h.done || h.cancelled) this.attack = null;
-    } else if (this.comboBuffer > 0 && canAct && !this.guarding) {
-      this._startMove(0, cam);
+      // Enchaînement : même série ou bascule poings <-> pieds
+      if (this.comboBuffer > 0 && a.i >= 0 && h.passed('chain')) {
+        const set = this.bufferedSet;
+        const list = this.weapon[set];
+        const next = set === a.set ? a.i + 1 : Math.min(a.i + 1, list.length - 1);
+        if (next < list.length) this._startMove(set, next, cam);
+      } else if (h.done || h.cancelled) this.attack = null;
+    } else if (this.comboBuffer > 0 && canAct && !this.guarding && !this.grab) {
+      this._startMove(this.bufferedSet, 0, cam);
     }
 
-    // Onde de ki (E) : projectile vers le point visé par le réticule
-    if (input.justPressed('KeyE') && canAct && !this.attack && this.throwCd <= 0 && this.vitals.spend(KI_WAVE.cost * this.stats.kiCostMult)) {
-      this.throwCd = KI_WAVE.cooldown;
-      const f = cam.forward();
-      face(f.x, f.z);
-      this.throwH = this.char.anim.play('throw');
+    // ---------- Ki (E) : tap = onde, maintien = charge puis tir puissant ----------
+    if (input.justPressed('KeyE') && canAct && this.throwCd <= 0 && !this.charge) {
+      this.charge = { t: 0 };
+    }
+    if (this.charge) {
+      const c = this.charge;
+      c.t += dt;
+      if (c.t > 0.3 && !c.anim) {
+        c.anim = true;
+        this.char.anim.play('charge');
+        g.hud.callout('CHARGE…', '#9fe8ff');
+      }
+      if (c.anim && c.t > 0.83 && !c.hold) { c.hold = this.char.anim.play('chargeHold'); }
+      if (c.anim) {
+        if (Math.random() < 0.5) g.particles.burst(this.char.socket('hand_r').getWorldPosition(new THREE.Vector3()), { n: 1, color: '#9fe8ff', speed: 1, up: 1, size: 0.08, life: 0.3, gravity: -2 });
+        this.vitals.staminaDelay = 0.5;
+      }
+      if (!input.down('KeyE')) {
+        const power = c.anim ? Math.min(2.6, 1 + c.t) : 1;
+        this.charge = null;
+        if (this.vitals.spend(KI_WAVE.cost * this.stats.kiCostMult * (power > 1 ? 1.6 : 1))) {
+          this.throwCd = KI_WAVE.cooldown;
+          const f = cam.forward();
+          face(f.x, f.z);
+          this.throwH = this.char.anim.play('ki');
+          this.throwPower = power;
+        } else this.char.anim.stopUpper();
+      }
     }
     if (this.throwH) {
       const h = this.throwH;
@@ -432,11 +510,84 @@ export class Player {
       else if (h.passed('release')) {
         this.throwH = null;
         const from = this.char.socket('hand_r').getWorldPosition(new THREE.Vector3());
-        from.y += 0.15;
+        from.y += 0.1;
         const target = cam.aimPoint(60);
-        const k = KI_WAVE;
-        this.game.projectiles.spawn({ from, dir: target.sub(from), speed: k.speed, gravity: 0, damage: k.damage * this.stats.kiMult, team: 'player', color: k.color, radius: k.radius, owner: this });
+        const k = KI_WAVE, pw = this.throwPower || 1;
+        g.projectiles.spawn({ from, dir: target.sub(from), speed: k.speed, gravity: 0, damage: k.damage * this.stats.kiMult * pw, team: 'player', color: pw > 1 ? '#c9f4ff' : k.color, radius: k.radius * Math.sqrt(pw), owner: this });
+        if (pw > 1.5) { g.cam.kick(5); g.cam.shake(0.15); }
       }
+    }
+  }
+
+  // Position monde de l'os qui frappe (ou devant le perso si non défini)
+  _effectorPos(m) {
+    const p = new THREE.Vector3();
+    if (m.effector === 'blade' && this.sword.visible) return this.sword.userData.tip.getWorldPosition(p);
+    if (m.effector && this.char.isGltf) {
+      const bone = this.char.model.getObjectByName(m.effector);
+      if (bone) return bone.getWorldPosition(p);
+    }
+    p.copy(this.position);
+    p.x += Math.sin(this.facing) * m.reach;
+    p.z += Math.cos(this.facing) * m.reach;
+    p.y += 1.1;
+    return p;
+  }
+
+  /*
+    Magnétisme : choisit l'ennemi le plus pertinent devant soi (distance + angle) dans `range`,
+    se tourne vers lui et renvoie { target, dist } pour caler l'élan.
+  */
+  _magnet(range = 3.2, cone = 1.2) {
+    const f = this.game.cam.forward();
+    let best = null, score = Infinity, bd = 0;
+    for (const t of this.game.combat.targets) {
+      if (t === this || !t.alive || t.team === this.team) continue;
+      const dx = t.position.x - this.position.x, dz = t.position.z - this.position.z;
+      const d = Math.hypot(dx, dz);
+      if (d > range) continue;
+      const ang = Math.abs(Math.atan2(Math.sin(Math.atan2(dx, dz) - Math.atan2(f.x, f.z)), Math.cos(Math.atan2(dx, dz) - Math.atan2(f.x, f.z))));
+      if (ang > cone) continue;
+      const sc = d + ang * 2;
+      if (sc < score) { score = sc; best = t; bd = d; }
+    }
+    if (best) this.facing = Math.atan2(best.position.x - this.position.x, best.position.z - this.position.z);
+    return best ? { target: best, dist: bd } : null;
+  }
+
+  // Saisie : on attrape la cible pendant l'impact, on la soulève puis on la projette
+  _updateGrab() {
+    const gr = this.grab;
+    const g = this.game;
+    const fwd = new THREE.Vector3(Math.sin(this.facing), 0, Math.cos(this.facing));
+    if (gr.phase === 'reach') {
+      if (gr.h.in('impact') && !gr.target) {
+        const c = this._effectorPos({ effector: 'hand_r', reach: 0.8 });
+        const t = g.combat.querySphere(c, 0.7, this.team).find((m) => m.grabbedBy !== undefined && !m.isBoss);
+        if (t) { gr.target = t; t.grabbedBy = this; t.onGrabbed?.(); g.hitstop = 0.05; }
+      }
+      if (gr.h.done || gr.h.cancelled) {
+        if (!gr.target) { this.grab = null; return; }
+        gr.phase = 'hurl';
+        gr.h = this.char.anim.play('hurl');
+      }
+    }
+    if (gr.target) {
+      // La cible suit la main droite pendant la saisie
+      const hand = this.char.socket('hand_r').getWorldPosition(new THREE.Vector3());
+      gr.target.position.set(hand.x, hand.y - 1.0, hand.z);
+      gr.target.velocity.set(0, 0, 0);
+    }
+    if (gr.phase === 'hurl' && gr.h.passed('release') && gr.target) {
+      const t = gr.target;
+      t.grabbedBy = null;
+      gr.target = null;
+      this._finisherFx();
+      g.combat.hit(t, { damage: 24 * this.stats.meleeMult, from: this.position, source: this, kind: 'melee', finisher: true, dir: fwd, throwForce: 14 });
+    }
+    if (gr.phase === 'hurl' && (gr.h.done || gr.h.cancelled)) {
+      if (gr.target) gr.target.grabbedBy = null;
+      this.grab = null;
     }
   }
 
@@ -459,26 +610,36 @@ export class Player {
       const d = (t.position.x - this.position.x) ** 2 + (t.position.z - this.position.z) ** 2;
       if (d < bd) { bd = d; best = t; }
     }
-    this.attack = { move: m, i: -1, hits: new Set(), h: this.char.anim.play(m.anim) };
+    this.attack = { move: m, i: -1, set: 'counter', hits: new Set(), h: this.char.anim.play(m.anim) };
     if (best) {
       this.facing = Math.atan2(best.position.x - this.position.x, best.position.z - this.position.z);
-      this.attack.dashSpeed = Math.min(50, Math.max(0, Math.sqrt(bd) - 1.1) / 0.14);
+      const dashT = this.attack.h.ev.dash ? (this.attack.h.ev.dash[1] / this.attack.h.speed) : 0.14;
+      this.attack.dashSpeed = Math.min(50, Math.max(0, Math.sqrt(bd) - 1.1) / dashT);
     }
     this.game.particles.burst(this.position, { n: 8, color: '#9fe8ff', speed: 3, up: 1, size: 0.12, life: 0.4 });
   }
 
-  _startMove(i, cam) {
-    const m = this.weapon.moves[i];
+  _startMove(set, i, cam) {
+    const m = this.weapon[set][i];
     if (!this.vitals.spend(m.cost)) { this.comboBuffer = 0; return; }
-    this.attack = { move: m, i, hits: new Set(), h: this.char.anim.play(m.anim) };
     this.comboBuffer = 0;
-    // On frappe dans la direction de la caméra (visée naturelle)
-    const f = cam.forward();
-    this.facing = Math.atan2(f.x, f.z);
+    // Magnétisme vers la cible ; sinon on frappe dans la direction de la caméra
+    const mag = this._magnet(3.4);
+    if (!mag) { const f = cam.forward(); this.facing = Math.atan2(f.x, f.z); }
+    const fx = Math.sin(this.facing), fz = Math.cos(this.facing);
+    this.attack = { move: m, i, set, hits: new Set(), h: this.char.anim.play(m.anim) };
     if (this.mode === 'ground') {
-      this.velocity.x = f.x * m.lunge;
-      this.velocity.z = f.z * m.lunge;
+      // Élan : vitesse imposée pendant LUNGE_T, calée pour finir à bonne distance de la cible
+      const want = mag ? Math.max(0, mag.dist - (m.range || 1.1)) : m.lunge * LUNGE_T;
+      const sp = Math.min(want / LUNGE_T, m.lunge * 4);
+      this.attack.lunge = { x: fx * sp, z: fz * sp, t: LUNGE_T };
     }
+  }
+
+  setWeapon(w) {
+    this.weapon = w;
+    this.sword.visible = w.model === 'sword';
+    this.game.hud.callout(w.name, '#fff1c9');
   }
 
   _updateGlider(dt) {

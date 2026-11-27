@@ -7,19 +7,22 @@ import { ACTION_EVENTS } from '../../data/animations.js';
   fired('release') → vrai une seule fois, à la frame où le marqueur est franchi
 */
 export class ActionHandle {
+  // Les marqueurs sont en temps du clip ; t avance en temps de jeu × speed
   constructor(name, events = ACTION_EVENTS[name] || { duration: 0.3 }) {
     this.name = name;
     this.ev = events;
+    this.speed = events.speed || 1;
+    this.end = events.end ?? events.duration;
     this.t = 0;
     this.prevT = -1;
     this.done = false;
     this.cancelled = false;
   }
-  get duration() { return this.ev.duration; }
+  get duration() { return this.end / this.speed; } // durée en temps de jeu
   advance(dt) {
     this.prevT = this.t;
-    this.t += dt;
-    if (this.t >= this.ev.duration) this.done = true;
+    this.t += dt * this.speed;
+    if (this.t >= this.end) this.done = true;
   }
   in(win) {
     const w = this.ev[win];
@@ -62,11 +65,20 @@ export class AnimationController {
   }
   setLocomotion(state) { this.loco = state; }
   play(name) {
+    const h = new ActionHandle(name);
+    // Couche haut du corps : n'interrompt pas l'action plein corps en cours
+    if (h.ev.layer === 'upper') {
+      if (this.upper && !this.upper.done) this.upper.cancelled = true;
+      this.upper = h;
+      this._onPlay(name, h);
+      return h;
+    }
     if (this.current && !this.current.done) this.current.cancelled = true;
-    this.current = new ActionHandle(name);
-    this._onPlay(name);
-    return this.current;
+    this.current = h;
+    this._onPlay(name, h);
+    return h;
   }
+  stopUpper() { if (this.upper) { this.upper.cancelled = true; this.upper = null; this._onStopUpper(); } }
   stop() { if (this.current) this.current.cancelled = true; this.current = null; this._onStop(); }
   update(dt) {
     const d = dt * this.timeScale;
@@ -75,10 +87,15 @@ export class AnimationController {
       this.current.advance(d);
       if (this.current.done) this.current = null;
     }
+    if (this.upper) {
+      this.upper.advance(d);
+      if (this.upper.done) { this.upper = null; this._onStopUpper(); }
+    }
     this._animate(d);
   }
   // À implémenter par les sous-classes
   _onPlay() {}
   _onStop() {}
+  _onStopUpper() {}
   _animate() {}
 }

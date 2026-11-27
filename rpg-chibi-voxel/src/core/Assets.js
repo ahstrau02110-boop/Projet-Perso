@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { buildAuthoredClips } from '../entities/character/buildAuthoredClips.js';
 
 /*
   Chargement des assets glTF (Universal Animation Library de Quaternius, CC0) :
@@ -31,6 +33,8 @@ export async function loadAssets(onProgress = () => {}) {
     }
     onProgress(++done / SOURCES.length);
   }));
+  // Clips créés par images-clés (coups de pied, esquives latérales, réactions, saisie...)
+  Object.assign(Assets.clips, buildAuthoredClips(cloneSkinned(Assets.models.mannequin.scene), Assets.clips));
   Assets.ready = true;
   return Assets;
 }

@@ -10,6 +10,7 @@
   sur les frames du clip (marqueurs placés à la main, glTF n'ayant pas d'événements).
 */
 export const ACTION_EVENTS = {
+  // --- Rig chibi (mobs, en attendant l'étape 4) : temps en secondes, vitesse 1 ---
   slash1: { duration: 0.34, impact: [0.1, 0.22], chain: 0.18 },
   slash2: { duration: 0.34, impact: [0.1, 0.22], chain: 0.18 },
   slam: { duration: 0.5, impact: [0.24, 0.34], chain: 0.5 },
@@ -17,22 +18,53 @@ export const ACTION_EVENTS = {
   throw: { duration: 0.3, release: 0.11 },
   roll: { duration: 0.42, iframes: [0, 0.32] },
   hurt: { duration: 0.35 },
+
+  /*
+    --- Personnages glTF : marqueurs en TEMPS DU CLIP (s), joués à `speed` ---
+    Impacts mesurés sur les clips (extension max. de la main / du pied vers l'avant).
+    layer: 'upper' = haut du corps seulement (les jambes gardent la locomotion).
+  */
+  // Poings
+  jab: { clip: 'Punch_Jab', speed: 1.35, impact: [0.19, 0.29], chain: 0.3, end: 0.62 },
+  cross: { clip: 'Punch_Cross', speed: 1.35, impact: [0.3, 0.41], chain: 0.42, end: 0.74 },
+  hook: { clip: 'Melee_Hook', speed: 0.95, impact: [0.22, 0.32], chain: 0.47, end: 0.47 },
+  // Pieds (clips créés par images-clés, src/data/authoredClips.js)
+  kickFront: { clip: 'Kick_Front', speed: 1.2, impact: [0.18, 0.27], chain: 0.33, end: 0.6 },
+  kickRound: { clip: 'Kick_Round', speed: 1.15, impact: [0.25, 0.35], chain: 0.42, end: 0.7 },
+  kickAxe: { clip: 'Kick_Axe', speed: 1.0, impact: [0.39, 0.48], chain: 0.8, end: 0.8 },
+  // Épée
+  swordA: { clip: 'Sword_Regular_A', speed: 1.2, impact: [0.18, 0.29], chain: 0.3, end: 0.43 },
+  swordB: { clip: 'Sword_Regular_B', speed: 1.2, impact: [0.19, 0.31], chain: 0.34, end: 0.53 },
+  swordC: { clip: 'Sword_Attack', speed: 1.15, impact: [0.38, 0.5], chain: 0.95, end: 0.95 },
+  // Riposte (après contre parfait) : ruée puis coup tournant
+  counterKick: { clip: 'Kick_Round', speed: 1.5, dash: [0, 0.2], impact: [0.22, 0.36], chain: 0.7, end: 0.7 },
+  counterSlash: { clip: 'Sword_Dash', speed: 1.6, dash: [0, 0.25], impact: [0.26, 0.4], chain: 0.9, end: 0.9 },
+  // Saisie / projection
+  grab: { clip: 'Grab', speed: 1.3, impact: [0.1, 0.22], end: 0.35 },
+  hurl: { clip: 'OverhandThrow', speed: 1.4, release: 0.38, end: 0.95 },
+  // Techniques / sorts (haut du corps)
+  ki: { clip: 'Spell_Simple_Shoot', speed: 1.2, release: 0.06, end: 0.5, layer: 'upper' },
+  charge: { clip: 'Spell_Simple_Enter', speed: 1, end: 0.53, layer: 'upper' },
+  chargeHold: { clip: 'Spell_Simple_Idle_Loop', speed: 1, end: 999, layer: 'upper', loop: true },
+  beam: { clip: 'Spell_Simple_Idle_Loop', speed: 1, end: 999, layer: 'upper', loop: true },
+  // Esquives (invulnérables pendant iframes)
+  dodgeFwd: { clip: 'Roll', speed: 1.7, iframes: [0, 0.6], end: 1.1 },
+  dodgeBack: { clip: 'Dodge_Back', speed: 1, iframes: [0, 0.28], end: 0.45 },
+  dodgeLeft: { clip: 'Dodge_Left', speed: 1, iframes: [0, 0.28], end: 0.45 },
+  dodgeRight: { clip: 'Dodge_Right', speed: 1, iframes: [0, 0.28], end: 0.45 },
+  // Réactions aux coups (directionnelles) et K.O.
+  hitFront: { clip: 'Hit_Chest', speed: 1, end: 0.33 },
+  hitBack: { clip: 'Hit_Back', speed: 1, end: 0.4 },
+  hitLeft: { clip: 'Hit_Left', speed: 1, end: 0.4 },
+  hitRight: { clip: 'Hit_Right', speed: 1, end: 0.4 },
+  hitHeavy: { clip: 'Hit_Head', speed: 0.9, end: 0.43 },
+  knockback: { clip: 'Hit_Knockback', speed: 1, end: 0.83 },
+  getUp: { clip: 'LayToIdle', speed: 1.3, end: 1.53 },
 };
 
 /*
-  Correspondance actions / états → clips glTF (Universal Animation Library, Quaternius).
-  Pour changer d'animation : modifier le nom du clip ici.
+  États de locomotion → clips glTF (Universal Animation Library, Quaternius).
 */
-export const ACTION_CLIPS = {
-  slash1: 'Punch_Jab',
-  slash2: 'Punch_Cross',
-  slam: 'Melee_Hook',
-  counter: 'Melee_Hook',
-  throw: 'Spell_Simple_Shoot',
-  roll: 'Roll',
-  hurt: 'Hit_Chest',
-};
-
 // Locomotion : clip + vitesse (m/s) à laquelle le clip est « calé » (évite le patinage)
 export const LOCO_CLIPS = {
   idle: { clip: 'Idle_Loop' },
@@ -45,7 +77,9 @@ export const LOCO_CLIPS = {
   glide: { clip: 'NinjaJump_Idle_Loop' },
   swimIdle: { clip: 'Swim_Idle_Loop' },
   swim: { clip: 'Swim_Fwd_Loop', speed: 2.6 },
-  guard: { clip: 'Idle_Shield_Loop' },
+  guard: { clip: 'Guard_Fists' },
+  guardSword: { clip: 'Sword_Block', once: true },
+  victory: { clip: 'Dance_Loop' },
   stunned: { clip: 'Idle_No_Loop' },
   dead: { clip: 'Death01', once: true },
 };

@@ -14,9 +14,10 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mann
 ## Contrôles
 - ZQSD / flèches : déplacement · Souris : caméra · Molette : zoom · Maj : courir
 - Espace : sauter / planeur en l'air · Eau : Espace monter, C plonger
-- Clic gauche : combo (3e coup = finisher au ralenti)
+- Clic gauche : poings (jab, cross, crochet-finisher) · F : pieds (avant, circulaire, hache-finisher) · R : saisie + projection
 - Clic droit maintenu : garde · levée au bon moment = contre parfait (renvoie les projectiles), puis clic = riposte
-- E : onde de ki · C (au sol) : roulade · Échap : pause · F3 : debug
+- E : onde de ki (maintenir = charge) · C + direction : esquive (roulade avant, pas arrière/latéraux) · X : changer d'arme
+- Échap : pause · F3 : debug
 
 ## Architecture
 - `src/core` : boucle, entrées, caméra, rendu (toon, contours, ciel, lumière)
@@ -26,7 +27,7 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mann
 - `src/systems` : run, vagues, combat, vie/endurance, projectiles, particules
 - `src/data` : contenu (armes/movesets, événements d'animation, garde, techniques, bestiaire, récompenses)
 - `public/assets/characters`, `public/assets/animations` : modèles glTF/GLB et clips
-- `src/ui` : HUD · `src/workers` : génération en Web Worker
+- `src/ui` : HUD · `src/workers` : génération en Web Worker · `src/dev` : outil de calibrage des impacts de clips
 
 ## Avancement
 - [x] 1. Socle (rendu toon + contours, caméra, contrôles)
@@ -35,7 +36,7 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mann
 - [x] 4. Combat révisé (combo, finisher, garde, contre parfait, riposte, ki, roulade)
 - [x] 5. Ennemis et vagues (5 mobs par biome + mini-boss, attaques télégraphiées et contrables)
 - [x] 6. Boucle de run (5 zones / 8 vagues, mini-boss, boss final, récompenses, bilan, menace)
-- [ ] Changement de DA (humains semi-réalistes cel-shading) : 1/5 abstraction du rig ✔ · 2/5 héros glTF + locomotion ✔
+- [ ] Changement de DA (humains semi-réalistes cel-shading) : 1/5 abstraction du rig ✔ · 2/5 héros glTF + locomotion ✔ · 3/5 animations de combat ✔
 - [ ] 7. Système d'objets
 - [ ] 8. Synergies, fusion, styles, boss final
 - [ ] 9. Méta-progression, menu, sauvegarde, sons
@@ -43,3 +44,4 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mann
 
 ## Crédits
 - Animations et mannequins : *Universal Animation Library* 1 & 2 — Quaternius (CC0)
+- Coups de pied, esquives latérales, réactions directionnelles, saisie, garde : clips créés par images-clés (`src/data/authoredClips.js`)

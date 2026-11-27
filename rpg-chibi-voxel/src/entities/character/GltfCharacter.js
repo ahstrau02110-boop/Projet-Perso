@@ -4,7 +4,7 @@ import { Character } from './Character.js';
 import { AnimationController } from './AnimationController.js';
 import { Assets } from '../../core/Assets.js';
 import { patchToon, toonGradient } from '../../core/ToonMaterials.js';
-import { ACTION_EVENTS, ACTION_CLIPS, LOCO_CLIPS } from '../../data/animations.js';
+import { LOCO_CLIPS } from '../../data/animations.js';
 
 const FADE = 0.2; // crossfade par défaut entre états de locomotion (s)
 
@@ -17,6 +17,10 @@ class GltfAnimController extends AnimationController {
   constructor(model) {
     super();
     this.mixer = new THREE.AnimationMixer(model);
+    // Os du haut du corps (à partir de spine_02) pour la couche « upper »
+    this.upperBones = new Set();
+    model.getObjectByName('spine_02')?.traverse((o) => { if (o.isBone) this.upperBones.add(o.name); });
+    this.upperAction = null;
     this.actions = new Map();
     this.base = null; // AnimationAction de locomotion courante
     this.baseKey = null;
@@ -39,6 +43,7 @@ class GltfAnimController extends AnimationController {
   _locoKey() {
     const l = this.loco;
     if (l.mode === 'dead') return 'dead';
+    if (l.mode === 'victory') return 'victory';
     if (l.mode === 'swim') return l.speed > 0.5 ? 'swim' : 'swimIdle';
     if (l.mode === 'glide') return 'glide';
     if (l.mode === 'air') return l.vy > 2 && this.prevMode !== 'air' ? 'jumpStart' : (this.baseKey === 'jumpStart' && this.base?.isRunning() ? 'jumpStart' : 'fall');
@@ -73,20 +78,45 @@ class GltfAnimController extends AnimationController {
     a.timeScale = def.speed ? THREE.MathUtils.clamp(this.loco.speed / def.speed, 0.6, 1.7) : (def.timeScale || 1);
   }
 
-  _onPlay(name) {
-    const a = this._action(ACTION_CLIPS[name]);
+  // Version « haut du corps » d'un clip (pistes des os à partir de spine_02), mise en cache
+  _upperClip(name) {
+    const key = `${name}__upper`;
+    if (!Assets.clips[key]) {
+      const src = Assets.clips[name];
+      Assets.clips[key] = new THREE.AnimationClip(key, src.duration,
+        src.tracks.filter((t) => this.upperBones.has(t.name.split('.')[0])));
+    }
+    return key;
+  }
+
+  _onPlay(name, h) {
+    const ev = h.ev;
+    if (!ev.clip) return;
+    const upper = ev.layer === 'upper';
+    const a = this._action(upper ? this._upperClip(ev.clip) : ev.clip);
     if (!a) return;
-    const ev = ACTION_EVENTS[name] || { duration: 0.3 };
     a.reset();
-    a.setLoop(THREE.LoopOnce, 1);
-    a.clampWhenFinished = true;
-    // Le clip est joué pour durer exactement la durée de l'action (événements cohérents)
-    a.timeScale = a.getClip().duration / ev.duration;
+    a.setLoop(ev.loop ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
+    a.clampWhenFinished = !ev.loop;
+    a.timeScale = ev.speed || 1;
+    a.enabled = true;
+    if (upper) {
+      // Poids élevé : domine la locomotion sur les os du haut, les jambes restent libres
+      const prev = this.upperAction;
+      a.play();
+      a._scheduleFading(0.08, 0, 30); // fondu d'entrée jusqu'au poids 30 (fadeIn s'arrête à 1)
+      if (prev && prev !== a) prev.fadeOut(0.08);
+      this.upperAction = a;
+      return;
+    }
     a.setEffectiveWeight(1);
     a.play();
     const from = this.oneShot && this.oneShot !== a ? this.oneShot : this.base;
-    if (from) a.crossFadeFrom(from, 0.06, false);
+    if (from) a.crossFadeFrom(from, 0.07, false);
     this.oneShot = a;
+  }
+  _onStopUpper() {
+    if (this.upperAction) { this.upperAction.fadeOut(0.15); this.upperAction = null; }
   }
   _onStop() { this._endOneShot(); }
   _endOneShot() {
@@ -158,9 +188,35 @@ export class GltfCharacter extends Character {
     this.sockets = {
       hand_r: sock('hand_r', 'hand_r'), hand_l: sock('hand_l', 'hand_l'),
       head: sock('Head', 'head'), chest: sock('spine_03', 'chest'), overhead,
+      weapon_r: this._weaponSocket(model),
     };
     this.anim = new GltfAnimController(model);
   }
+  /*
+    Socket d'arme dans la main droite : la lame (axe -Y de l'arme) est orientée selon
+    l'axe des jointures (auriculaire -> index), comme une poignée tenue dans le poing,
+    et placée au creux de la main. Calculé une fois en pose de repos.
+  */
+  _weaponSocket(model) {
+    const hand = model.getObjectByName('hand_r');
+    const idx = model.getObjectByName('index_01_r'), pky = model.getObjectByName('pinky_01_r');
+    const mid = model.getObjectByName('middle_01_r');
+    const s = new THREE.Object3D();
+    s.name = 'socket_weapon_r';
+    if (!hand || !idx || !pky) return s;
+    model.updateMatrixWorld(true);
+    const hq = hand.getWorldQuaternion(new THREE.Quaternion()).invert();
+    const a = idx.getWorldPosition(new THREE.Vector3()), b = pky.getWorldPosition(new THREE.Vector3());
+    const dir = a.sub(b).normalize().applyQuaternion(hq);
+    s.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir);
+    // Creux de la main : à mi-chemin du poignet et de la base des doigts
+    if (mid) s.position.copy(hand.worldToLocal(mid.getWorldPosition(new THREE.Vector3()))).multiplyScalar(0.55);
+    // La poignée (y ≈ 0 de l'arme) est au centre : on décale pour que la garde dépasse côté pouce
+    s.translateY(0.06);
+    hand.add(s);
+    return s;
+  }
+
   setFlash(k) { for (const m of this.mats) m.emissive.setScalar(k * 0.6); }
   dispose() { for (const m of this.mats) m.dispose(); this.anim.mixer.stopAllAction(); }
 }
