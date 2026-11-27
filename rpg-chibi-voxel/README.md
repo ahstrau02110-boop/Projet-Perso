@@ -25,7 +25,7 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mann
   - `character/` : interface `Character` + `AnimationController` / `ActionHandle` (modèle interchangeable : rig procédural ou glTF skinné)
 - `src/systems` : run, vagues, combat, vie/endurance, projectiles, particules
 - `src/data` : contenu (armes/movesets, événements d'animation, garde, techniques, bestiaire, récompenses)
-- `public/assets/characters`, `public/assets/animations` : modèles glTF/GLB et clips (packs CC0)
+- `public/assets/characters`, `public/assets/animations` : modèles glTF/GLB et clips
 - `src/ui` : HUD · `src/workers` : génération en Web Worker
 
 ## Avancement
@@ -35,8 +35,11 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mann
 - [x] 4. Combat révisé (combo, finisher, garde, contre parfait, riposte, ki, roulade)
 - [x] 5. Ennemis et vagues (5 mobs par biome + mini-boss, attaques télégraphiées et contrables)
 - [x] 6. Boucle de run (5 zones / 8 vagues, mini-boss, boss final, récompenses, bilan, menace)
-- [ ] Changement de DA (humains semi-réalistes cel-shading) : 1/5 abstraction du rig ✔
+- [ ] Changement de DA (humains semi-réalistes cel-shading) : 1/5 abstraction du rig ✔ · 2/5 héros glTF + locomotion ✔
 - [ ] 7. Système d'objets
 - [ ] 8. Synergies, fusion, styles, boss final
 - [ ] 9. Méta-progression, menu, sauvegarde, sons
 - [ ] 10. Équilibrage et optimisation
+
+## Crédits
+- Animations et mannequins : *Universal Animation Library* 1 & 2 — Quaternius (CC0)

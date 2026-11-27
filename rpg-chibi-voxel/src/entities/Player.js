@@ -23,12 +23,13 @@ export class Player {
   constructor(game) {
     const scene = game.scene;
     this.game = game;
-    this.char = createCharacter({ model: 'chibi', outfit: '#8fd3c7', shoes: '#6aa9c9', scarf: '#ffb86b', sprout: '#9ee6a8' });
+    // Héros : mannequin humanoïde glTF (Quaternius, CC0), recoloré
+    this.char = createCharacter({ model: 'gltf', asset: 'mannequin', height: 1.78, colors: { M_Main: '#6f8fb8', M_Joints: '#2e2a3a' } });
     this.root = this.char.root;
     this.position = this.root.position;
     this.velocity = new THREE.Vector3();
-    this.halfWidth = 0.28;
-    this.height = 1.35;
+    this.halfWidth = 0.3;
+    this.height = 1.75;
     this.stepHeight = 1;
     this.onGround = false;
     this.mode = 'air';
@@ -56,6 +57,8 @@ export class Player {
     this.deadT = 0;
     this.sword = makeSword();
     this.char.socket('hand_r').add(this.sword);
+    // Modèle humain : arme masquée tant que les sockets d'arme ne sont pas calés (étape 3)
+    this.sword.visible = !this.char.isGltf;
     this.trail = new SwingTrail(scene, '#fff6d8');
     this.glider = this._buildGlider();
     this.root.add(this.glider);
@@ -89,7 +92,7 @@ export class Player {
       line.rotation.z = -s * 0.5;
       g.add(line);
     }
-    g.position.y = 0.55;
+    g.position.y = 0.95; // voile au-dessus d'un humain de 1,8 m
     g.scale.setScalar(0.001);
     g.visible = false;
     return g;
@@ -192,8 +195,9 @@ export class Player {
       v.x *= Math.exp(-dt * 6); v.z *= Math.exp(-dt * 6);
       v.y = Math.max(v.y - GRAVITY * dt, -32);
       moveBody(world, this, dt);
-      this.root.rotation.x += (-1.45 - this.root.rotation.x) * (1 - Math.exp(-dt * 10));
-      this.char.anim.setLocomotion({ speed: 0, run: 0, grounded: true, vy: 0, mode: 'ground' });
+      // Modèle sans animation de mort : on bascule le corps
+      if (!this.char.hasDeathAnim) this.root.rotation.x += (-1.45 - this.root.rotation.x) * (1 - Math.exp(-dt * 10));
+      this.char.anim.setLocomotion({ speed: 0, run: 0, grounded: true, vy: 0, mode: 'dead' });
       this.char.anim.update(dt);
       if (this.deadT <= 0) {
         if (this.game.run) this.game.run.defeat();
@@ -213,8 +217,10 @@ export class Player {
 
     this.waterDepth = this._waterDepth(world);
     const wasMode = this.mode;
-    if (this.waterDepth > 0.75) this.mode = 'swim';
-    else if (this.mode === 'swim' && this.waterDepth > 0.45) this.mode = 'swim';
+    // Seuils de nage proportionnels à la taille du personnage
+    const H = this.height;
+    if (this.waterDepth > H * 0.6) this.mode = 'swim';
+    else if (this.mode === 'swim' && this.waterDepth > H * 0.4) this.mode = 'swim';
     else if (this.onGround) this.mode = 'ground';
     else if (this.mode !== 'glide') this.mode = 'air';
 
@@ -269,12 +275,12 @@ export class Player {
     // Vertical
     if (this.mode === 'swim') {
       // Flottaison : la tête reste hors de l'eau ; Espace remonte, C / Ctrl plonge
-      let target = THREE.MathUtils.clamp((this.waterDepth - 0.85) * 4, -1.5, 2.5);
+      let target = THREE.MathUtils.clamp((this.waterDepth - H * 0.62) * 4, -1.5, 2.5);
       if (input.down('Space')) target = 2.6;
       if (input.down('KeyC')) target = -2.6;
       v.y += (target - v.y) * (1 - Math.exp(-dt * 5));
       // Sortie de l'eau : saut quand on touche un bord en surface
-      if (input.justPressed('Space') && this.hitWall && this.waterDepth < 1.3) { v.y = JUMP_V * 0.9; this.mode = 'air'; }
+      if (input.justPressed('Space') && this.hitWall && this.waterDepth < H * 0.95) { v.y = JUMP_V * 0.9; this.mode = 'air'; }
     } else if (this.mode === 'glide') {
       v.y = Math.max(v.y - GRAVITY * dt, -GLIDE_FALL);
       if (v.y < -GLIDE_FALL + 0.01) v.y += (-GLIDE_FALL - v.y) * (1 - Math.exp(-dt * 4));
@@ -323,10 +329,13 @@ export class Player {
     }
 
     this._updateGlider(dt);
-    this.trail.update(this.sword.userData.base, this.sword.userData.tip, !!this.attack && this.attack.h.near('impact', 0.04, 0.03));
+    this.trail.update(this.sword.userData.base, this.sword.userData.tip, this.sword.visible && !!this.attack && this.attack.h.near('impact', 0.04, 0.03));
     // Clignotement pendant l'invulnérabilité après un coup
     this.char.body.visible = !(this.invuln > 0 && !this.roll && Math.floor(this.invuln * 20) % 2 === 0);
-    this.char.body.position.y = this.visualY;
+    // Les clips de nage sont centrés sur la racine : on remonte le modèle à la surface
+    const lift = this.mode === 'swim' && this.char.isGltf ? this.waterDepth - 0.15 : 0;
+    this.swimLift = (this.swimLift || 0) + (lift - (this.swimLift || 0)) * (1 - Math.exp(-dt * 6));
+    this.char.body.position.y = this.visualY + this.swimLift;
     this.char.anim.setLocomotion({
       speed: hs, run: THREE.MathUtils.clamp((hs - WALK) / (RUN - WALK), 0, 1),
       grounded: this.mode === 'ground', vy: v.y, mode: this.mode,

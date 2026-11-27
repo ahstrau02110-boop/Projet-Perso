@@ -34,6 +34,7 @@ export class Game {
 
     this.input = new Input(this.renderer.domElement);
     this.cam = new ThirdPersonCamera(this.camera, this.input);
+    this.cam.offsetY = 1.5; // vise le haut du torse d'un humain
 
     // Graine : ?seed=123 dans l'URL, sinon aléatoire
     const qs = new URLSearchParams(location.search).get('seed');
