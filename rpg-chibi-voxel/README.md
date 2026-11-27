@@ -11,7 +11,7 @@ npm run build    # build statique dans dist/
 ```
 
 ## Contrôles
-ZQSD / flèches : déplacement · Souris : caméra · Molette : zoom · Maj : courir · Espace : sauter · Échap : pause (réglage distance de vue) · F3 : debug
+ZQSD / flèches : déplacement · Souris : caméra · Molette : zoom · Maj : courir · Espace : sauter / planeur en l'air · Eau : Espace monter, C plonger · Échap : pause (réglage distance de vue) · F3 : debug
 
 Graine du monde : `?seed=1234` dans l'URL (aléatoire sinon).
 
@@ -26,7 +26,7 @@ Graine du monde : `?seed=1234` dans l'URL (aléatoire sinon).
 ## Avancement
 - [x] Phase 1 : socle (rendu toon + contours, caméra 3e personne, ZQSD/souris)
 - [x] Phase 2 : monde voxel infini avec biomes (Prairie Douce, Forêt Menthe, Désert Crème, Neiges Bleutées)
-- [ ] Phase 3 : joueur chibi-stickman
+- [x] Phase 3 : joueur chibi-stickman (rig réutilisable, animations procédurales, nage, planeur)
 - [ ] Phase 4 : combat
 - [ ] Phase 5 : ennemis et IA
 - [ ] Phase 6 : progression

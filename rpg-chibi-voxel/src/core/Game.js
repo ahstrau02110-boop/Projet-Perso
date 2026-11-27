@@ -6,7 +6,7 @@ import { OutlinePass } from './OutlinePass.js';
 import { Sky } from './Sky.js';
 import { Lighting } from './Lighting.js';
 import { World } from '../world/World.js';
-import { PlaceholderHero } from '../entities/PlaceholderHero.js';
+import { Player } from '../entities/Player.js';
 import { Hud } from '../ui/Hud.js';
 
 export class Game {
@@ -36,7 +36,7 @@ export class Game {
     this.world = new World(this.scene, seed, view);
     this.setViewDistance(view);
 
-    this.player = new PlaceholderHero(this.scene);
+    this.player = new Player(this.scene);
     this.player.position.copy(this.world.findSpawn());
     this.cam.snap(this.player.position);
     this.cam.raycast = (from, dir, max) => Math.max(0.6, this.world.cameraRaycast(from, dir, max) - 0.3);
@@ -69,6 +69,8 @@ export class Game {
     if (!this.paused && this.world.isLoaded(p.x, p.z)) this.player.update(dt, this.input, this.cam, this.world);
     if (this.input.justPressed('F3')) this.hud.toggleDebug();
     this.cam.update(dt, p);
+    // Caméra collée au héros (passage étroit) : on le masque pour ne pas boucher la vue
+    this.player.root.visible = this.cam.currentDist > 1.1;
     this.lighting.follow(p);
     this.sky.update(this.camera);
     this.renderer.info.reset();

@@ -23,7 +23,7 @@ export class World {
 
     this.solidMat = patchToon(new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: toonGradient() }));
     this.waterMat = patchToon(new THREE.MeshToonMaterial({
-      vertexColors: true, gradientMap: toonGradient(), transparent: true, opacity: 0.6, depthWrite: false,
+      vertexColors: true, gradientMap: toonGradient(), transparent: true, opacity: 0.6, depthWrite: true, // écrit la profondeur : pas de contours sous l'eau
     }));
 
     const n = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 4) - 1));

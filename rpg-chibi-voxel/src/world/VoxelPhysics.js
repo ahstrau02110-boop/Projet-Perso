@@ -17,7 +17,7 @@ export function moveBody(world, body, dt) {
   body.stepped = 0;
   for (let i = 0; i < steps; i++) {
     vertical(world, body, v.y * h);
-    const canStep = (body.onGround || wasGround) && body.stepHeight > 0;
+    const canStep = (body.onGround || wasGround || body.canStepAir) && body.stepHeight > 0;
     horizontal(world, body, 'x', v.x * h, canStep);
     horizontal(world, body, 'z', v.z * h, canStep);
   }

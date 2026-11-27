@@ -14,6 +14,7 @@ export class ThirdPersonCamera {
     this.offsetY = 1.1; // vise un peu au-dessus des pieds (tête chibi)
     // Fonction optionnelle de collision : (from, to) -> distance max libre
     this.raycast = null;
+    this.currentDist = this.distance;
   }
   update(dt, targetPos) {
     const m = this.input.mouse;
@@ -32,6 +33,7 @@ export class ThirdPersonCamera {
     const dir = new THREE.Vector3(Math.sin(this.yaw) * cp, Math.sin(this.pitch), Math.cos(this.yaw) * cp);
     let dist = this.distance;
     if (this.raycast) dist = Math.min(dist, this.raycast(this.focus, dir, dist));
+    this.currentDist = dist;
     this.camera.position.copy(this.focus).addScaledVector(dir, dist);
     this.camera.lookAt(this.focus);
   }
