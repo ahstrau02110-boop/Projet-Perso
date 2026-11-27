@@ -48,6 +48,8 @@ export class Player {
     this.throwCd = 0;
     this.throwT = -1;
     this.weapon = WEAPONS.epee;
+    // Modificateurs gagnés pendant la run (récompenses, reliques)
+    this.stats = { meleeMult: 1, kiMult: 1, kiCostMult: 1, speedMult: 1, parryBonus: 0, regenMult: 1, finisherMult: 1, revives: 0 };
     this.guarding = false; this.guardT = 0;
     this.counterT = 0; // fenêtre de riposte après un contre parfait
     this.stunT = 0;
@@ -108,7 +110,7 @@ export class Player {
       if ((Math.sin(this.facing) * tx + Math.cos(this.facing) * tz) / l < -0.2) return null; // attaqué de dos
     }
     const g = this.game;
-    if (this.guardT <= GUARD.parryWindow) {
+    if (this.guardT <= GUARD.parryWindow + this.stats.parryBonus) {
       this.counterT = GUARD.counterWindow;
       this.invuln = Math.max(this.invuln, 0.3);
       g.slowmo(0.25, 0.4);
@@ -143,6 +145,15 @@ export class Player {
     if (!this.alive) this._die();
   }
   _die() {
+    // Plume de phénix : renaissance à 50 %
+    if (this.stats.revives > 0) {
+      this.stats.revives--;
+      this.vitals.hp = this.vitals.maxHp * 0.5;
+      this.invuln = 2;
+      this.game.hud.callout('RENAISSANCE !', '#ffb86b');
+      this.game.particles.burst(this.position, { n: 30, color: '#ffb86b', speed: 5, up: 5, size: 0.15, life: 0.9 });
+      return;
+    }
     this.mode = 'dead';
     this.deadT = 2.5;
     this.rig.setExpression('hurt');
@@ -168,6 +179,7 @@ export class Player {
 
   update(dt, input, cam, world) {
     const v = this.velocity;
+    this.vitals.regenMult = this.stats.regenMult;
     this.vitals.update(dt);
     if (this.invuln > 0) this.invuln -= dt;
     if (this.throwCd > 0) this.throwCd -= dt;
@@ -182,7 +194,11 @@ export class Player {
       moveBody(world, this, dt);
       this.root.rotation.x += (-1.45 - this.root.rotation.x) * (1 - Math.exp(-dt * 10));
       this.rig.update(dt, { speed: 0, run: 0, grounded: true, vy: 0, mode: 'ground' });
-      if (this.deadT <= 0) this.respawn(this.spawnPoint);
+      if (this.deadT <= 0) {
+        if (this.game.run) this.game.run.defeat();
+        else this.respawn(this.spawnPoint);
+        this.deadT = Infinity;
+      }
       return;
     }
     const axis = input.moveAxis();
@@ -233,6 +249,7 @@ export class Player {
       // Sans entrée, le planeur continue tout droit
       if (!moving) wish.set(Math.sin(this.facing), 0, Math.cos(this.facing)).multiplyScalar(0.7);
     }
+    if (this.mode !== 'glide') speed *= this.stats.speedMult;
     if (this.attack) speed *= 0.25; // on se déplace peu en frappant
     if (this.guarding) speed *= 0.35;
     if (this.stunT > 0) speed = 0;
@@ -380,7 +397,7 @@ export class Player {
           a.hits.add(t);
           if (m.finisher && a.hits.size === 1) this._finisherFx();
           this.game.combat.hit(t, {
-            damage: m.damage, from: this.position, source: this, kind: 'melee', finisher: !!m.finisher,
+            damage: m.damage * this.stats.meleeMult * (m.finisher ? this.stats.finisherMult : 1), from: this.position, source: this, kind: 'melee', finisher: !!m.finisher,
             dir: new THREE.Vector3(Math.sin(this.facing), 0, Math.cos(this.facing)),
           });
         }
@@ -394,7 +411,7 @@ export class Player {
     }
 
     // Onde de ki (E) : projectile vers le point visé par le réticule
-    if (input.justPressed('KeyE') && canAct && !this.attack && this.throwCd <= 0 && this.vitals.spend(KI_WAVE.cost)) {
+    if (input.justPressed('KeyE') && canAct && !this.attack && this.throwCd <= 0 && this.vitals.spend(KI_WAVE.cost * this.stats.kiCostMult)) {
       this.throwCd = KI_WAVE.cooldown;
       this.throwT = 0;
       const f = cam.forward();
@@ -409,7 +426,7 @@ export class Player {
         from.y += 0.15;
         const target = cam.aimPoint(60);
         const k = KI_WAVE;
-        this.game.projectiles.spawn({ from, dir: target.sub(from), speed: k.speed, gravity: 0, damage: k.damage, team: 'player', color: k.color, radius: k.radius, owner: this });
+        this.game.projectiles.spawn({ from, dir: target.sub(from), speed: k.speed, gravity: 0, damage: k.damage * this.stats.kiMult, team: 'player', color: k.color, radius: k.radius, owner: this });
       }
     }
   }

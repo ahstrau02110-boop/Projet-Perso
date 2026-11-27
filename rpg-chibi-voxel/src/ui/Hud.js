@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { BIOME_NAMES } from '../world/generator.js';
+import { RARITY } from '../data/rewards.js';
 
 /*
   HUD : barres en pilules (vie / endurance), réticule, chiffres de dégâts projetés en 3D,
@@ -32,9 +33,22 @@ export class Hud {
 
     game.input.onLockChange = (locked) => {
       game.paused = !locked;
+      // Écrans modaux (récompenses, bilan) : pas d'écran pause par-dessus
+      if (game.modal) return;
       this.start.classList.toggle('hidden', locked);
       this.start.querySelector('p').textContent = 'Cliquer pour reprendre';
     };
+    this.rewardEl = document.getElementById('reward');
+    this.summaryEl = document.getElementById('summary');
+    this.guideEl = document.getElementById('guide');
+    const threat = parseInt(localStorage.getItem('mollune.threat') || '0', 10);
+    this.start.querySelector('p').textContent = threat ? `Cliquer pour commencer la run · Menace ${threat}` : 'Cliquer pour commencer la run';
+    // Touches 1/2/3 pour choisir une récompense
+    addEventListener('keydown', (e) => {
+      if (!this._rewardCb) return;
+      const i = ['Digit1', 'Digit2', 'Digit3', 'Numpad1', 'Numpad2', 'Numpad3'].indexOf(e.code) % 3;
+      if (i >= 0 && this._choices[i]) this._choose(this._choices[i]);
+    });
     this._t = 0;
     this._biome = -1;
     this._v = new THREE.Vector3();
@@ -82,6 +96,55 @@ export class Hud {
     this.bossEl.querySelector('.name').textContent = m.name;
     this.bossEl.classList.remove('hidden');
   }
+  // ---------- Écran de récompenses ----------
+  showRewards(choices, cb) {
+    const g = this.game;
+    g.modal = true;
+    document.exitPointerLock?.();
+    this._choices = choices;
+    this._rewardCb = cb;
+    const list = this.rewardEl.querySelector('.cards');
+    list.innerHTML = '';
+    choices.forEach((r, i) => {
+      const rar = RARITY[r.rarity];
+      const el = document.createElement('button');
+      el.className = `rcard ${r.rarity}`;
+      el.style.setProperty('--rar', rar.color);
+      el.innerHTML = `<span class="key">${i + 1}</span><span class="icon">${r.icon}</span>
+        <b>${r.name}</b><span class="rar">${rar.label} · ${r.type === 'soin' ? 'Soin' : 'Amélioration'}</span><p>${r.desc}</p>`;
+      el.addEventListener('click', () => this._choose(r));
+      list.appendChild(el);
+    });
+    this.rewardEl.classList.remove('hidden');
+  }
+  _choose(r) {
+    const cb = this._rewardCb;
+    this._rewardCb = null;
+    this.rewardEl.classList.add('hidden');
+    this.game.modal = false;
+    this.game.input.requestLock(); // geste utilisateur : on reprend la souris
+    cb(r);
+  }
+
+  // ---------- Bilan de fin de run ----------
+  showSummary(s) {
+    const g = this.game;
+    g.modal = true;
+    document.exitPointerLock?.();
+    const mm = Math.floor(s.time / 60), ss = String(Math.floor(s.time % 60)).padStart(2, '0');
+    const el = this.summaryEl;
+    el.querySelector('h1').textContent = s.victory ? 'Victoire !' : 'Run terminée';
+    el.querySelector('h1').className = s.victory ? 'win' : 'lose';
+    el.querySelector('.sub').textContent = `${s.island} · graine ${s.seed} · menace ${s.threat}`;
+    el.querySelector('.stats').innerHTML = [
+      ['Temps', `${mm}:${ss}`], ['Zone atteinte', `${s.zone} / 5`], ['Vagues', `${s.waves} / ${s.totalWaves}`],
+      ['Ennemis vaincus', s.kills], ['Dégâts infligés', Math.round(s.dealt)], ['Dégâts subis', Math.round(s.taken)],
+    ].map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
+    el.querySelector('.loot').innerHTML = s.rewards.map((r) => `<span title="${r.name}" style="--rar:${RARITY[r.rarity].color}">${r.icon}</span>`).join('') || '<i>aucune</i>';
+    el.querySelector('.next').textContent = s.victory ? `Nouvelle run (menace ${s.threat + 1})` : 'Nouvelle run';
+    el.classList.remove('hidden');
+  }
+
   toggleDebug() { this.debug.classList.toggle('hidden'); }
 
   // Chiffre de dégâts flottant au-dessus d'une position monde
@@ -141,7 +204,22 @@ export class Hud {
       el.classList.toggle('stagger', m.state === 'stagger');
     }
     if (this.boss) this.bossEl.querySelector('.fill').style.width = `${(this.boss.vitals.hp / this.boss.vitals.maxHp) * 100}%`;
-    if (g.waves) this.waveEl.textContent = `Vague ${g.waves.wave} · ${g.waves.remaining} ennemi${g.waves.remaining > 1 ? 's' : ''}`;
+    const run = g.run;
+    if (run) {
+      const w = run.state === 'fight' && run.waves ? ` · ${run.waves.remaining} ennemi${run.waves.remaining > 1 ? 's' : ''}` : '';
+      this.waveEl.textContent = `Zone ${Math.min(run.zoneI + 1, run.zones.length)}/${run.zones.length} · Vague ${run.waveNumber}/${run.totalWaves}${w}`;
+      // Guide vers la prochaine arène : flèche relative à la caméra + distance
+      const tgt = run.guideTarget;
+      this.guideEl.classList.toggle('hidden', !tgt);
+      if (tgt) {
+        const p = g.player.position;
+        const dx = tgt.x - p.x, dz = tgt.z - p.z;
+        const f = g.cam.forward();
+        const ang = Math.atan2(dx, dz) - Math.atan2(f.x, f.z);
+        this.guideEl.querySelector('.arrow').style.transform = `rotate(${-ang}rad)`;
+        this.guideEl.querySelector('.dist').textContent = `${Math.round(Math.hypot(dx, dz))} m`;
+      }
+    }
 
     const now = performance.now();
     if (now - this._t < 250) return;

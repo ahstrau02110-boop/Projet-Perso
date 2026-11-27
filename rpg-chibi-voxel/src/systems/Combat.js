@@ -56,6 +56,12 @@ export class Combat {
     const dir = info.dir ? new THREE.Vector3(info.dir.x, 0, info.dir.z) : new THREE.Vector3();
     if (dir.lengthSq() < 1e-6 && info.from) dir.subVectors(target.position, info.from).setY(0);
     if (dir.lengthSq() > 1e-6) dir.normalize();
+    // Statistiques de run
+    const run = this.game.run;
+    if (run) {
+      if (target === this.game.player) run.stats.taken += dmg;
+      else if (info.source === this.game.player) run.stats.dealt += dmg;
+    }
     target.onHit?.({ ...info, damage: dmg, crit, dir, blocked: guard === 'block' });
 
     const g = this.game;

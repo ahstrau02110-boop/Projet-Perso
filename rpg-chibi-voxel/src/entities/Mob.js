@@ -17,10 +17,11 @@ const tmp = new THREE.Vector3();
   `level` multiplie vie et dégâts (difficulté croissante des vagues).
 */
 export class Mob {
-  constructor(game, variant, pos, { level = 1, boss = false } = {}) {
+  constructor(game, variant, pos, { level = 1, boss = false, scale = null, hpMult = 1 } = {}) {
     this.game = game;
     this.variant = variant;
     const A = (this.A = { ...ARCHETYPES[variant.archetype] });
+    if (scale) A.scale = scale;
     this.kind = variant.archetype;
     this.isBoss = boss || this.kind === 'boss';
     this.name = variant.name;
@@ -31,7 +32,7 @@ export class Mob {
     this.height = 1.4 * sc;
     this.halfWidth = 0.28 * sc;
     this.stepHeight = 1;
-    this.vitals = new Vitals({ hp: Math.round(A.hp * (1 + (level - 1) * 0.35)) });
+    this.vitals = new Vitals({ hp: Math.round(A.hp * hpMult * (1 + (level - 1) * 0.35)) });
     this.damageMult = 1 + (level - 1) * 0.2;
     this.velocity = new THREE.Vector3();
     this.onGround = false;

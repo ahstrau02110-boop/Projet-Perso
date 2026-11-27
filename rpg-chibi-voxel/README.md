@@ -22,8 +22,8 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mann
 - `src/core` : boucle, entrées, caméra, rendu (toon, contours, ciel, lumière)
 - `src/world` : île (8x8 chunks), génération, meshing, biomes, physique voxel
 - `src/entities` : joueur, rig chibi-stickman, armes, mannequins
-- `src/systems` : combat, vie/endurance, projectiles, particules
-- `src/data` : contenu (armes/movesets, garde, techniques, bestiaire)
+- `src/systems` : run, vagues, combat, vie/endurance, projectiles, particules
+- `src/data` : contenu (armes/movesets, garde, techniques, bestiaire, récompenses)
 - `src/ui` : HUD · `src/workers` : génération en Web Worker
 
 ## Avancement
@@ -32,7 +32,7 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mann
 - [x] 3. Héros chibi-stickman (rig, animations, nage, planeur)
 - [x] 4. Combat révisé (combo, finisher, garde, contre parfait, riposte, ki, roulade)
 - [x] 5. Ennemis et vagues (5 mobs par biome + mini-boss, attaques télégraphiées et contrables)
-- [ ] 6. Boucle de run
+- [x] 6. Boucle de run (5 zones / 8 vagues, mini-boss, boss final, récompenses, bilan, menace)
 - [ ] 7. Système d'objets
 - [ ] 8. Synergies, fusion, styles, boss final
 - [ ] 9. Méta-progression, menu, sauvegarde, sons

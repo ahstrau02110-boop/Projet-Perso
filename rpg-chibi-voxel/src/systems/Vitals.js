@@ -6,6 +6,7 @@ export class Vitals {
     this.staminaDelay = 0; // pause de régénération après une dépense
     this.exhausted = false; // vidé : il faut remonter à 25 % avant de resprinter
     this.combatTimer = 0; // temps depuis le dernier coup reçu/donné
+    this.regenMult = 1;
   }
   get alive() { return this.hp > 0; }
   // Dépense ponctuelle ; renvoie false si pas assez d'endurance
@@ -32,7 +33,7 @@ export class Vitals {
   update(dt) {
     this.combatTimer += dt;
     if (this.staminaDelay > 0) this.staminaDelay -= dt;
-    else this.stamina = Math.min(this.maxStamina, this.stamina + 32 * dt);
+    else this.stamina = Math.min(this.maxStamina, this.stamina + 32 * this.regenMult * dt);
     if (this.exhausted && this.stamina >= this.maxStamina * 0.25) this.exhausted = false;
     // Régénération lente de la vie hors combat
     if (this.combatTimer > 6 && this.hp > 0) this.heal(3 * dt);

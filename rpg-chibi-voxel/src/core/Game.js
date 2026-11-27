@@ -12,7 +12,7 @@ import { Combat } from '../systems/Combat.js';
 import { Projectiles } from '../systems/Projectiles.js';
 import { Particles } from '../systems/Particles.js';
 import { TrainingDummy } from '../entities/TrainingDummy.js';
-import { Waves } from '../systems/Waves.js';
+import { Run } from '../systems/Run.js';
 import { isSolid } from '../world/blocks.js';
 
 export class Game {
@@ -97,7 +97,7 @@ export class Game {
   }
 
   addMob(m) { this.mobs.push(m); this.hud.mobBar(m); }
-  onMobKilled(m) { this.kills++; this.hud.removeMobBar(m); }
+  onMobKilled(m) { this.kills++; if (this.run) this.run.stats.kills++; this.hud.removeMobBar(m); }
 
   update(rawDt) {
     // Arrêt sur image (hitstop) : la simulation ralentit, le rendu continue
@@ -110,18 +110,18 @@ export class Game {
     if (!this._dummiesPlaced && this.world.ready) {
       if (new URLSearchParams(location.search).has('dummies')) this._placeDummies();
       else this._dummiesPlaced = true;
-      this.waves = new Waves(this, this.world.gen.island.arenas[0], this.world.gen.island.biome, { seed: this.world.seed });
-      this.waves.start();
+      this.run = new Run(this);
     }
     // On attend que le chunk sous le joueur soit chargé avant de simuler
     const p = this.player.position;
     this.hud.loading(this.world.progress);
-    if (!this.paused && this.world.ready) {
+    if (!this.paused && !this.modal && this.world.ready) {
       this.player.update(dt, this.input, this.cam, this.world);
       for (const e of this.entities) e.update(dt);
       for (const m of this.mobs) m.update(dt);
       this.mobs = this.mobs.filter((m) => !m.removed);
-      this.waves?.update(dt);
+      this.run?.update(dt);
+      if (this.run && this.run.state !== 'over') this.run.stats.time += rawDt; // temps réel (hors ralentis)
       this.projectiles.update(dt);
     }
     this.particles.update(dt);

@@ -23,6 +23,7 @@
         <div id="hp" class="bar"><div class="fill"></div><span class="txt"></span></div>
         <div id="stamina" class="bar small"><div class="fill"></div></div>
       </div>
+      <div id="guide" class="pill hidden"><span class="arrow">▲</span> Arène suivante · <span class="dist"></span></div>
       <div id="ko" class="hidden"><div class="card">K.O. ! Retour au point de départ…</div></div>
     </div>
     <div id="loading" class="overlay"><div class="card"><h1>Mollune</h1><p>Génération de l'île…</p><div class="bar"><div class="fill" style="width:0"></div></div></div></div>
@@ -40,6 +41,20 @@
           <li><b>E</b> : onde de ki · <b>C</b> (au sol) : roulade</li>
           <li><b>Échap</b> : pause · <b>F3</b> : debug</li>
         </ul>
+      </div>
+    </div>
+    <div id="reward" class="overlay modal hidden">
+      <div class="panel"><h2>Choisis une récompense</h2><div class="cards"></div><small>Clic ou touches 1 · 2 · 3</small></div>
+    </div>
+    <div id="summary" class="overlay modal hidden">
+      <div class="card summary">
+        <h1></h1><p class="sub"></p>
+        <div class="stats"></div>
+        <h3>Récompenses</h3><div class="loot"></div>
+        <div class="buttons">
+          <button class="btn next" onclick="location.href = location.pathname">Nouvelle run</button>
+          <button class="btn alt" onclick="location.reload()">Rejouer cette île</button>
+        </div>
       </div>
     </div>
     <script type="module" src="./src/main.js"></script>
