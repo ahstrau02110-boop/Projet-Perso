@@ -37,18 +37,20 @@ export class Game {
     // Graine : ?seed=123 dans l'URL, sinon aléatoire
     const qs = new URLSearchParams(location.search).get('seed');
     const seed = qs ? parseInt(qs, 10) || 1 : Math.floor(Math.random() * 1e9);
-    const view = parseInt(localStorage.getItem('mollune.view') || '6', 10);
-    this.world = new World(this.scene, seed, view);
-    this.setViewDistance(view);
+    // Île compacte entièrement chargée (pas de streaming)
+    this.world = new World(this.scene, seed, 6, { island: true });
+    this.sky.setFogRange(60, 175);
 
     this.combat = new Combat(this);
     this.projectiles = new Projectiles(this);
     this.particles = new Particles(this.scene);
     this.entities = [];
     this.hitstop = 0;
+    this.slowT = 0; this.slowScale = 1;
 
     this.player = new Player(this);
-    this.player.spawnPoint = this.world.findSpawn();
+    const start = this.world.gen.island.arenas[0];
+    this.player.spawnPoint = new THREE.Vector3(start.x + 0.5, start.level + 1.05, start.z + 0.5);
     this.player.position.copy(this.player.spawnPoint);
     this.combat.add(this.player);
     this._dummiesPlaced = false;
@@ -63,6 +65,7 @@ export class Game {
     this.loop = new Loop((dt, t) => this.update(dt, t));
   }
   start() { this.loop.start(); }
+  slowmo(scale, duration) { this.slowScale = scale; this.slowT = Math.max(this.slowT, duration); }
   setViewDistance(d) {
     this.world.setViewDistance(d);
     localStorage.setItem('mollune.view', String(d));
@@ -80,8 +83,8 @@ export class Game {
   // Mannequins d'entraînement autour du point de départ (cibles de test du combat)
   _placeDummies() {
     const sp = this.player.spawnPoint;
-    const spots = [[4, 3, false], [-4, 4, false], [1, 7, false], [-10, -8, true]];
-    for (const [dx, dz] of spots) if (!this.world.isLoaded(sp.x + dx, sp.z + dz)) return;
+    const spots = [[4, 3, false], [-4, 4, false], [1, 6, false], [-6, -5, true]];
+    if (!this.world.ready) return;
     for (const [dx, dz, launcher] of spots) {
       const x = Math.floor(sp.x + dx) + 0.5, z = Math.floor(sp.z + dz) + 0.5;
       const y = this.world.surfaceY(Math.floor(x), Math.floor(z));
@@ -94,11 +97,14 @@ export class Game {
     // Arrêt sur image (hitstop) : la simulation ralentit, le rendu continue
     let dt = rawDt;
     if (this.hitstop > 0) { this.hitstop -= rawDt; dt = rawDt * 0.08; }
+    // Ralenti (finisher, contre parfait)
+    if (this.slowT > 0) { this.slowT -= rawDt; dt *= this.slowScale; }
     this.world.update(this.player.position);
     if (!this._dummiesPlaced) this._placeDummies();
     // On attend que le chunk sous le joueur soit chargé avant de simuler
     const p = this.player.position;
-    if (!this.paused && this.world.isLoaded(p.x, p.z)) {
+    this.hud.loading(this.world.progress);
+    if (!this.paused && this.world.ready) {
       this.player.update(dt, this.input, this.cam, this.world);
       for (const e of this.entities) e.update(dt);
       this.projectiles.update(dt);

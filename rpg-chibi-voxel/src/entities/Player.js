@@ -5,23 +5,15 @@ import { moveBody } from '../world/VoxelPhysics.js';
 import { B } from '../world/blocks.js';
 import { Vitals } from '../systems/Vitals.js';
 import { makeSword, SwingTrail } from './Weapons.js';
+import { WEAPONS, KI_WAVE, GUARD } from '../data/weapons.js';
 
 // Réglages de déplacement
 const WALK = 4.2, RUN = 7.2, SWIM = 2.6, SWIM_FAST = 4.0, GLIDE = 6.5;
 const GRAVITY = 24, JUMP_V = 8.2, GLIDE_FALL = 2.0;
 const COYOTE = 0.12, BUFFER = 0.13;
 
-/*
-  Coups de mêlée (combo de 3). active = fenêtre de la hitbox (s), reach = distance du centre
-  de la sphère devant le joueur, chain = à partir de quand on peut enchaîner.
-*/
-const MOVES = [
-  { anim: 'slash1', duration: 0.34, active: [0.1, 0.22], damage: 14, radius: 0.85, reach: 0.85, lunge: 2.5, cost: 10, chain: 0.18 },
-  { anim: 'slash2', duration: 0.34, active: [0.1, 0.22], damage: 14, radius: 0.85, reach: 0.85, lunge: 2.5, cost: 10, chain: 0.18 },
-  { anim: 'slam', duration: 0.5, active: [0.24, 0.34], damage: 28, radius: 1.25, reach: 1.0, lunge: 4.5, cost: 16, chain: 0.5 },
-];
 const ROLL = { duration: 0.42, speed: 9, iframes: 0.32, cost: 22 };
-const THROW = { cost: 9, cooldown: 0.38, release: 0.11, damage: 11 };
+
 
 /*
   Joueur : contrôleur + physique + rig. Modes :
@@ -55,6 +47,10 @@ export class Player {
     this.roll = null;
     this.throwCd = 0;
     this.throwT = -1;
+    this.weapon = WEAPONS.epee;
+    this.guarding = false; this.guardT = 0;
+    this.counterT = 0; // fenêtre de riposte après un contre parfait
+    this.stunT = 0;
     this.deadT = 0;
     this.sword = makeSword();
     this.rig.handR.add(this.sword);
@@ -99,6 +95,41 @@ export class Player {
 
   get alive() { return this.vitals.alive; }
 
+  /*
+    Appelé par Combat avant d'appliquer des dégâts. Garde levée depuis moins de
+    parryWindow = contre parfait (aucun dégât, ralenti, riposte possible) ;
+    sinon blocage (dégâts réduits, coûte de l'endurance ; garde brisée si vide).
+  */
+  tryGuard(info) {
+    if (!this.guarding || info.kind === 'fall') return null;
+    if (info.from) {
+      const tx = info.from.x - this.position.x, tz = info.from.z - this.position.z;
+      const l = Math.hypot(tx, tz) || 1;
+      if ((Math.sin(this.facing) * tx + Math.cos(this.facing) * tz) / l < -0.2) return null; // attaqué de dos
+    }
+    const g = this.game;
+    if (this.guardT <= GUARD.parryWindow) {
+      this.counterT = GUARD.counterWindow;
+      this.invuln = Math.max(this.invuln, 0.3);
+      g.slowmo(0.25, 0.4);
+      g.hud.callout('CONTRE !', '#9fe8ff');
+      g.hud.speedBurst(0.4);
+      g.cam.kick(8);
+      g.particles.burst(this.rig.handL.getWorldPosition(new THREE.Vector3()), { n: 16, color: '#9fe8ff', speed: 5, up: 3, size: 0.12, life: 0.5 });
+      this.rig.setExpression('attack', 0.8);
+      return 'parry';
+    }
+    if (this.vitals.spend(GUARD.blockCost + info.damage * 0.8)) {
+      g.particles.burst(this.rig.handL.getWorldPosition(new THREE.Vector3()), { n: 6, color: '#cfe3ff', speed: 2.5, up: 1.5, size: 0.1 });
+      return 'block';
+    }
+    // Garde brisée
+    this.guarding = false;
+    this.stunT = GUARD.breakStun;
+    g.hud.callout('GARDE BRISÉE', '#ff8fb1');
+    return null;
+  }
+
   // Coup reçu : recul, invulnérabilité courte, grimace
   onHit({ dir, damage }) {
     this.invuln = 0.6;
@@ -140,6 +171,8 @@ export class Player {
     this.vitals.update(dt);
     if (this.invuln > 0) this.invuln -= dt;
     if (this.throwCd > 0) this.throwCd -= dt;
+    if (this.counterT > 0) this.counterT -= dt;
+    if (this.stunT > 0) this.stunT -= dt;
 
     // K.O. : allongé, puis réapparition au point de départ
     if (this.mode === 'dead') {
@@ -201,8 +234,13 @@ export class Player {
       if (!moving) wish.set(Math.sin(this.facing), 0, Math.cos(this.facing)).multiplyScalar(0.7);
     }
     if (this.attack) speed *= 0.25; // on se déplace peu en frappant
+    if (this.guarding) speed *= 0.35;
+    if (this.stunT > 0) speed = 0;
     const k = 1 - Math.exp(-dt * accel);
-    if (this.roll) {
+    const dashing = this.attack?.move.dash && this.attack.t < 0.14;
+    if (dashing) {
+      // Ruée de riposte : vitesse imposée par _combat
+    } else if (this.roll) {
       // Roulade : vitesse imposée dans la direction choisie
       v.x = this.roll.dir.x * ROLL.speed; v.z = this.roll.dir.z * ROLL.speed;
     } else {
@@ -248,7 +286,7 @@ export class Player {
 
     // Orientation : vers la direction de déplacement
     const hs = Math.hypot(v.x, v.z);
-    if (hs > 0.3 && (moving || this.mode === 'glide') && !this.attack && !this.roll) {
+    if (hs > 0.3 && (moving || this.mode === 'glide') && !this.attack && !this.roll && !this.guarding) {
       const target = Math.atan2(v.x, v.z);
       let d = target - this.facing;
       d = Math.atan2(Math.sin(d), Math.cos(d));
@@ -274,6 +312,7 @@ export class Player {
     this.rig.update(dt, {
       speed: hs, run: THREE.MathUtils.clamp((hs - WALK) / (RUN - WALK), 0, 1),
       grounded: this.mode === 'ground', vy: v.y, mode: this.mode,
+      guard: this.guarding, stunned: this.stunT > 0,
     });
   }
 
@@ -297,14 +336,39 @@ export class Player {
     }
     if (this.roll) return;
 
+    const canAct = (this.mode === 'ground' || this.mode === 'air') && this.stunT <= 0;
+
+    // Garde (clic droit maintenu) : face à la caméra, déplacement lent
+    const wantGuard = input.mouse.buttons.has(2) && canAct && !this.attack;
+    if (wantGuard) {
+      if (!this.guarding) this.guardT = 0;
+      this.guarding = true;
+      this.guardT += dt;
+      const f = cam.forward();
+      face(f.x, f.z);
+    } else this.guarding = false;
+
     // Combo de mêlée (clic gauche) avec tampon d'appui
     if (input.mouse.clicked.has(0)) this.comboBuffer = 0.3;
     else this.comboBuffer -= dt;
-    const canAct = this.mode === 'ground' || this.mode === 'air';
+
+    // Riposte : clic pendant la fenêtre qui suit un contre parfait
+    if (this.counterT > 0 && this.comboBuffer > 0 && canAct) {
+      this.counterT = 0;
+      this.guarding = false;
+      this._startCounter();
+    }
     if (this.attack) {
       const a = this.attack;
       a.t += dt;
       const m = a.move;
+      // Ruée de la riposte vers la cible
+      if (m.dash && a.t < 0.14) {
+        // Vitesse calculée pour arriver au contact de la cible en ~0,14 s
+        const sp = a.dashSpeed ?? m.dash * 2;
+        this.velocity.x = Math.sin(this.facing) * sp;
+        this.velocity.z = Math.cos(this.facing) * sp;
+      }
       // Fenêtre active : la hitbox (sphère devant le héros) touche chaque cible une fois
       if (a.t >= m.active[0] && a.t <= m.active[1]) {
         const c = this.position.clone();
@@ -314,6 +378,7 @@ export class Player {
         for (const t of this.game.combat.querySphere(c, m.radius, this.team)) {
           if (a.hits.has(t)) continue;
           a.hits.add(t);
+          if (m.finisher && a.hits.size === 1) this._finisherFx();
           this.game.combat.hit(t, {
             damage: m.damage, from: this.position, source: this, kind: 'melee',
             dir: new THREE.Vector3(Math.sin(this.facing), 0, Math.cos(this.facing)),
@@ -322,15 +387,15 @@ export class Player {
         if (a.i === 2 && !a.shook && grounded) { a.shook = true; this.game.cam.shake(0.15); this.game.particles.burst(c.setY(this.position.y + 0.1), { n: 10, color: '#f3ead8', speed: 4, up: 1.5, size: 0.12 }); }
       }
       const next = a.i + 1;
-      if (this.comboBuffer > 0 && next < MOVES.length && a.t >= m.chain) this._startMove(next, cam);
+      if (this.comboBuffer > 0 && a.i >= 0 && next < this.weapon.moves.length && a.t >= m.chain) this._startMove(next, cam);
       else if (a.t >= m.duration) this.attack = null;
-    } else if (this.comboBuffer > 0 && canAct) {
+    } else if (this.comboBuffer > 0 && canAct && !this.guarding) {
       this._startMove(0, cam);
     }
 
-    // Lancer (clic droit) : orbe vers le point visé par le réticule
-    if (input.mouse.clicked.has(2) && canAct && !this.attack && this.throwCd <= 0 && this.vitals.spend(THROW.cost)) {
-      this.throwCd = THROW.cooldown;
+    // Onde de ki (E) : projectile vers le point visé par le réticule
+    if (input.justPressed('KeyE') && canAct && !this.attack && this.throwCd <= 0 && this.vitals.spend(KI_WAVE.cost)) {
+      this.throwCd = KI_WAVE.cooldown;
       this.throwT = 0;
       const f = cam.forward();
       face(f.x, f.z);
@@ -338,18 +403,47 @@ export class Player {
     }
     if (this.throwT >= 0) {
       this.throwT += dt;
-      if (this.throwT >= THROW.release) {
+      if (this.throwT >= KI_WAVE.release) {
         this.throwT = -1;
         const from = this.rig.handR.getWorldPosition(new THREE.Vector3());
         from.y += 0.15;
         const target = cam.aimPoint(60);
-        this.game.projectiles.spawn({ from, dir: target.sub(from), speed: 24, gravity: 2, damage: THROW.damage, team: 'player', color: '#ffe27a', owner: this });
+        const k = KI_WAVE;
+        this.game.projectiles.spawn({ from, dir: target.sub(from), speed: k.speed, gravity: 0, damage: k.damage, team: 'player', color: k.color, radius: k.radius, owner: this });
       }
     }
   }
 
+  // Effet de ralenti propre à l'arme sur un finisher
+  _finisherFx() {
+    const fx = this.weapon.finisherFx;
+    const g = this.game;
+    g.slowmo(fx.slowmo, fx.duration);
+    g.hud.callout(fx.callout, fx.color);
+    g.hud.speedBurst(fx.duration);
+    g.cam.kick(10);
+  }
+
+  // Riposte : se tourne vers l'ennemi le plus proche (≤ 9 m) et fonce dessus
+  _startCounter() {
+    const m = this.weapon.counter;
+    let best = null, bd = 81;
+    for (const t of this.game.combat.targets) {
+      if (t === this || !t.alive || t.team === this.team) continue;
+      const d = (t.position.x - this.position.x) ** 2 + (t.position.z - this.position.z) ** 2;
+      if (d < bd) { bd = d; best = t; }
+    }
+    this.attack = { move: m, i: -1, t: 0, hits: new Set() };
+    if (best) {
+      this.facing = Math.atan2(best.position.x - this.position.x, best.position.z - this.position.z);
+      this.attack.dashSpeed = Math.min(50, Math.max(0, Math.sqrt(bd) - 1.1) / 0.14);
+    }
+    this.game.particles.burst(this.position, { n: 8, color: '#9fe8ff', speed: 3, up: 1, size: 0.12, life: 0.4 });
+    this.rig.play(m.anim);
+  }
+
   _startMove(i, cam) {
-    const m = MOVES[i];
+    const m = this.weapon.moves[i];
     if (!this.vitals.spend(m.cost)) { this.comboBuffer = 0; return; }
     this.attack = { move: m, i, t: 0, hits: new Set() };
     this.comboBuffer = 0;

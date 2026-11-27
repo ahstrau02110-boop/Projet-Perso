@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { GUARD } from '../data/weapons.js';
 
 /*
   Registre des entités combattantes + résolution des coups.
@@ -38,14 +39,23 @@ export class Combat {
     info = { damage, from, dir, source, kind: 'melee'|'ranged', knock }
   */
   hit(target, info) {
-    if (!target.alive || target.invuln > 0) return false;
-    const crit = Math.random() < 0.1;
-    const dmg = Math.max(1, Math.round(info.damage * (0.9 + Math.random() * 0.2) * (crit ? 1.75 : 1)));
+    if (!target.alive) return false;
+    // Garde : contre parfait (renvoie 'parry', aucun dégât) ou blocage (dégâts réduits)
+    const guard = target.tryGuard?.(info);
+    if (guard === 'parry') {
+      info.onParried?.(target);
+      info.source?.stagger?.(1.2);
+      return 'parry';
+    }
+    if (target.invuln > 0) return false;
+    const crit = !guard && Math.random() < 0.1;
+    const mult = guard === 'block' ? GUARD.blockFactor : 1;
+    const dmg = Math.max(1, Math.round(info.damage * mult * (0.9 + Math.random() * 0.2) * (crit ? 1.75 : 1)));
     target.vitals.damage(dmg);
     const dir = info.dir ? new THREE.Vector3(info.dir.x, 0, info.dir.z) : new THREE.Vector3();
     if (dir.lengthSq() < 1e-6 && info.from) dir.subVectors(target.position, info.from).setY(0);
     if (dir.lengthSq() > 1e-6) dir.normalize();
-    target.onHit?.({ ...info, damage: dmg, crit, dir });
+    target.onHit?.({ ...info, damage: dmg, crit, dir, blocked: guard === 'block' });
 
     const g = this.game;
     const at = target.position.clone();

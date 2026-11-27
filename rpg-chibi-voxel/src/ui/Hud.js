@@ -22,16 +22,10 @@ export class Hud {
     this.numbers = [];
     this.start.addEventListener('click', () => game.input.requestLock());
 
-    const slider = document.getElementById('view');
-    const label = document.getElementById('viewVal');
-    slider.value = game.world.viewDistance;
-    label.textContent = slider.value;
-    // Le panneau de réglages ne doit pas relancer la partie au clic
-    document.getElementById('settings').addEventListener('click', (e) => e.stopPropagation());
-    slider.addEventListener('input', () => {
-      label.textContent = slider.value;
-      game.setViewDistance(parseInt(slider.value, 10));
-    });
+    this.loadEl = document.getElementById('loading');
+    this.loadFill = document.querySelector('#loading .fill');
+    this.calloutEl = document.getElementById('callout');
+    this.speedlines = document.getElementById('speedlines');
 
     game.input.onLockChange = (locked) => {
       game.paused = !locked;
@@ -41,6 +35,29 @@ export class Hud {
     this._t = 0;
     this._biome = -1;
     this._v = new THREE.Vector3();
+  }
+  // Barre de chargement de l'île (masquée une fois tous les chunks prêts)
+  loading(p) {
+    if (this._loaded) return;
+    this.loadFill.style.width = `${Math.round(p * 100)}%`;
+    if (p >= 1) { this._loaded = true; this.loadEl.classList.add('hidden'); }
+  }
+  // Annonce centrale façon manga (« CONTRE ! », « FINISH ! »)
+  callout(text, color = '#ffd25e') {
+    const el = this.calloutEl;
+    el.textContent = text;
+    el.style.color = color;
+    el.classList.remove('pop');
+    void el.offsetWidth; // relance l'animation CSS
+    el.classList.add('pop');
+  }
+  // Lignes de vitesse radiales (finisher, contre parfait)
+  speedBurst(duration = 0.35) {
+    const el = this.speedlines;
+    el.style.transition = 'none';
+    el.style.opacity = 1;
+    clearTimeout(this._sl);
+    this._sl = setTimeout(() => { el.style.transition = 'opacity 0.3s'; el.style.opacity = 0; }, duration * 1000);
   }
   toggleDebug() { this.debug.classList.toggle('hidden'); }
 
@@ -94,7 +111,7 @@ export class Hud {
     const b = g.world.biomeAt(p.x, p.z);
     if (b !== this._biome) {
       this._biome = b;
-      this.biome.textContent = BIOME_NAMES[b];
+      this.biome.textContent = `${g.world.gen.island?.name ?? ''} · ${BIOME_NAMES[b]}`;
       this.biome.dataset.biome = b;
     }
     if (!this.debug.classList.contains('hidden')) {

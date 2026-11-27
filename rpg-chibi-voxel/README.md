@@ -1,7 +1,7 @@
 # Mollune
 
-RPG d'action en monde ouvert procédural : voxels pastel, héros et créatures chibi-stickman, rendu toon à contours.
-Stack : Vite + Three.js, tout est généré en code (aucune texture ni modèle externe).
+Roguelike d'action au combat martial façon shonen, sur une île voxel pastel générée à chaque run.
+Héros et créatures chibi-stickman, rendu toon à contours. Vite + Three.js, tout est généré en code.
 
 ## Lancer
 ```bash
@@ -9,28 +9,31 @@ npm install
 npm run dev      # développement
 npm run build    # build statique dans dist/
 ```
+Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon).
 
 ## Contrôles
-ZQSD / flèches : déplacement · Souris : caméra · Molette : zoom · Maj : courir · Espace : sauter / planeur en l'air · Eau : Espace monter, C plonger · Clic gauche : combo d'épée · Clic droit : lancer d'orbe · C (au sol) : roulade · Échap : pause (réglage distance de vue) · F3 : debug
-
-Graine du monde : `?seed=1234` dans l'URL (aléatoire sinon).
+- ZQSD / flèches : déplacement · Souris : caméra · Molette : zoom · Maj : courir
+- Espace : sauter / planeur en l'air · Eau : Espace monter, C plonger
+- Clic gauche : combo (3e coup = finisher au ralenti)
+- Clic droit maintenu : garde · levée au bon moment = contre parfait (renvoie les projectiles), puis clic = riposte
+- E : onde de ki · C (au sol) : roulade · Échap : pause · F3 : debug
 
 ## Architecture
 - `src/core` : boucle, entrées, caméra, rendu (toon, contours, ciel, lumière)
-- `src/world` : chunks, génération, meshing, biomes
-- `src/entities` : joueur, mobs, projectiles, rig chibi-stickman
-- `src/systems` : combat, IA, loot, progression
-- `src/ui` : HUD, menus
-- `src/workers` : génération en Web Worker
+- `src/world` : île (8x8 chunks), génération, meshing, biomes, physique voxel
+- `src/entities` : joueur, rig chibi-stickman, armes, mannequins
+- `src/systems` : combat, vie/endurance, projectiles, particules
+- `src/data` : contenu (armes/movesets, garde, techniques)
+- `src/ui` : HUD · `src/workers` : génération en Web Worker
 
 ## Avancement
-- [x] Phase 1 : socle (rendu toon + contours, caméra 3e personne, ZQSD/souris)
-- [x] Phase 2 : monde voxel infini avec biomes (Prairie Douce, Forêt Menthe, Désert Crème, Neiges Bleutées)
-- [x] Phase 3 : joueur chibi-stickman (rig réutilisable, animations procédurales, nage, planeur)
-- [x] Phase 4 : combat (combo d'épée, orbes, hitbox, vie/endurance, roulade, mannequins d'entraînement)
-- [ ] Phase 5 : ennemis et IA
-- [ ] Phase 6 : progression
-- [ ] Phase 7 : loot et inventaire
-- [ ] Phase 8 : donjons, villages, boss
-- [ ] Phase 9 : sons, HUD, carte, sauvegarde, menu
-- [ ] Phase 10 : optimisation
+- [x] 1. Socle (rendu toon + contours, caméra, contrôles)
+- [x] 2. Monde voxel et biomes → île compacte par seed (biome unique, arènes, obstacles)
+- [x] 3. Héros chibi-stickman (rig, animations, nage, planeur)
+- [x] 4. Combat révisé (combo, finisher, garde, contre parfait, riposte, ki, roulade)
+- [ ] 5. Ennemis et vagues
+- [ ] 6. Boucle de run
+- [ ] 7. Système d'objets
+- [ ] 8. Synergies, fusion, styles, boss final
+- [ ] 9. Méta-progression, menu, sauvegarde, sons
+- [ ] 10. Équilibrage et optimisation

@@ -116,7 +116,7 @@ export class ChibiRig {
     this.blinkT = 2 + Math.random() * 3;
     this.expr = 'neutral'; this.exprT = 0;
     this.action = null; this.actionT = 0;
-    this.blend = { air: 0, glide: 0, swim: 0 };
+    this.blend = { air: 0, glide: 0, swim: 0, guard: 0 };
     this.root.traverse((m) => { if (m.isMesh) m.userData.rig = this; });
   }
 
@@ -253,6 +253,7 @@ export class ChibiRig {
     bl.air += ((s.mode === 'air' ? 1 : 0) - bl.air) * kb;
     bl.glide += ((s.mode === 'glide' ? 1 : 0) - bl.glide) * kb;
     bl.swim += ((s.mode === 'swim' ? 1 : 0) - bl.swim) * kb;
+    bl.guard += ((s.guard ? 1 : 0) - bl.guard) * (1 - Math.exp(-dt * 25));
     const ground = Math.max(0, 1 - bl.air - bl.glide - bl.swim);
 
     const walk = Math.min(1, s.speed / 3.5) * (s.grounded ? 1 : 0);
@@ -302,6 +303,14 @@ export class ChibiRig {
         tiltX: 1.05 * Math.min(1, 0.3 + s.speed / 3), bobY: Math.sin(t * 2) * 0.03,
       }, bl.swim);
     }
+
+    // Garde : avant-bras croisés devant le visage, buste un peu en arrière
+    if (bl.guard > 0.01) {
+      mix(T, { shL: -1.5, shR: -1.5, shZ: -0.35, elbow: -1.9, torsoX: -0.05, torsoY: 0, neckX: 0.15 }, bl.guard);
+      T.shRz = 0.35 * bl.guard + (-T.shZ) * (1 - bl.guard);
+    }
+    // Étourdi (garde brisée) : bras ballants, tête qui tourne
+    if (s.stunned) mix(T, { shL: 0.2, shR: 0.2, shZ: 0.5, elbow: 0, torsoX: -0.2, neckZ: Math.sin(t * 9) * 0.3 }, 1);
 
     // Action superposée : animation par images-clés (voir ACTIONS en bas du fichier)
     let rollAngle = null;
@@ -408,6 +417,12 @@ const ACTIONS = {
   roll: { duration: 0.42, expr: 'surprised', keys: [
     [0.0, { hipL: -1.3, hipR: -1.3, kneeL: 2.0, kneeR: 2.0, shL: -1.0, shR: -1.0, shZ: 0.3, elbow: -1.6, neckX: 0.4 }],
     [0.42, { hipL: -1.3, hipR: -1.3, kneeL: 2.0, kneeR: 2.0, shL: -1.0, shR: -1.0, shZ: 0.3, elbow: -1.6, neckX: 0.4 }],
+  ] },
+  counter: { duration: 0.42, expr: 'attack', keys: [
+    [0.0, { shR: -1.2, shRz: -0.8, torsoY: 0.6, torsoX: 0.2 }],
+    [0.08, { shR: -1.6, shRz: -1.0, torsoY: 0.9, torsoX: 0.35, elbowR: -0.2 }],
+    [0.2, { shR: -1.55, shRz: 0.6, torsoY: -1.0, torsoX: 0.35, elbowR: 0 }],
+    [0.42, { shR: -0.8, shRz: 0.1, torsoY: -0.4, torsoX: 0.1 }],
   ] },
   hurt: { duration: 0.35, expr: 'hurt', keys: [
     [0.0, { torsoX: -0.4, neckX: -0.3, shZ: 0.9 }],

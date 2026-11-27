@@ -22,8 +22,28 @@ export class Projectiles {
     g.add(core, halo);
     g.position.copy(from);
     this.game.scene.add(g);
-    this.list.push({ g, halo, vel: dir.clone().normalize().multiplyScalar(speed), gravity, damage, team, color, radius, life, owner });
+    this.list.push({ g, core, halo, vel: dir.clone().normalize().multiplyScalar(speed), gravity, damage, team, color, radius, life, owner });
   }
+  // Contre parfait sur un projectile : renvoyé vers son lanceur, plus rapide et plus fort
+  _reflect(p, by) {
+    const pos = p.g.position;
+    const speed = p.vel.length() * 1.6;
+    if (p.owner?.alive) {
+      const to = p.owner.position.clone();
+      to.y += (p.owner.height || 1) * 0.6;
+      p.vel.subVectors(to, pos).normalize().multiplyScalar(speed);
+    } else p.vel.multiplyScalar(-1.6);
+    p.team = by.team;
+    p.owner = by;
+    p.damage *= 2;
+    p.gravity = 0;
+    p.life = 2;
+    p.color = '#ffd25e';
+    p.core.material = toon('#ffd25e');
+    p.halo.material.color.set('#ffd25e');
+    pos.addScaledVector(p.vel, 0.03);
+  }
+
   update(dt) {
     const { world, combat, particles } = this.game;
     const step = new THREE.Vector3();
@@ -45,8 +65,9 @@ export class Projectiles {
         // Cibles
         const t = combat.queryPoint(pos, p.radius, p.team);
         if (t) {
-          combat.hit(t, { damage: p.damage, from: pos, dir: p.vel, source: p.owner, kind: 'ranged' });
-          dead = true;
+          const res = combat.hit(t, { damage: p.damage, from: pos, dir: p.vel, source: p.owner, kind: 'ranged' });
+          if (res === 'parry') this._reflect(p, t);
+          else dead = true;
         }
       }
       p.halo.scale.setScalar(p.radius * (2 + Math.sin(performance.now() / 60) * 0.3));

@@ -44,6 +44,11 @@ export class ThirdPersonCamera {
     this.currentDist = dist;
     this.camera.position.copy(pivot).addScaledVector(dir, dist);
     this.camera.lookAt(pivot);
+    if (this.fovKick > 0.01) {
+      this.fovKick *= Math.exp(-dt * 5);
+      this.camera.fov = 60 - this.fovKick;
+      this.camera.updateProjectionMatrix();
+    }
     // Secousse : amplitude au carré du « trauma » pour des petits chocs discrets
     if (this.trauma > 0) {
       const a = this.trauma * this.trauma * 0.12;
@@ -57,6 +62,9 @@ export class ThirdPersonCamera {
   forward(out = new THREE.Vector3()) {
     return out.set(-Math.sin(this.yaw), 0, -Math.cos(this.yaw));
   }
+  // Zoom-punch : l'angle de vue se resserre puis revient
+  kick(deg) { this.fovKick = Math.max(this.fovKick || 0, deg); }
+
   shake(amount) { this.trauma = Math.min(1, this.trauma + amount); }
 
   // Point visé par le centre de l'écran (raycast terrain), pour les tirs

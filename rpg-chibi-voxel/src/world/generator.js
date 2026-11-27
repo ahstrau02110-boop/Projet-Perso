@@ -1,4 +1,4 @@
-import { createNoise2D, hash2 } from './noise.js';
+import { createNoise2D, hash2, rng } from './noise.js';
 import { B } from './blocks.js';
 
 export const CX = 16, CZ = 16, CY = 64;
@@ -6,13 +6,16 @@ export const SEA = 22;
 export const BIOME = { PRAIRIE: 0, FOREST: 1, DESERT: 2, SNOW: 3 };
 export const BIOME_NAMES = ['Prairie Douce', 'Forêt Menthe', 'Désert Crème', 'Neiges Bleutées'];
 
+// Île compacte (mode roguelike) : 8x8 chunks, centre en (64, 64)
+export const ISLAND = { chunks: 8, size: 128, center: 64 };
+
 const smooth = (a, b, x) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
 };
 
 // Générateur déterministe : mêmes (seed, x, z) => même monde, côté worker comme côté thread principal
-export function createGenerator(seed) {
+export function createGenerator(seed, opts = {}) {
   const nTemp = createNoise2D(seed + 11);
   const nHum = createNoise2D(seed + 23);
   const nCont = createNoise2D(seed + 37);
@@ -47,6 +50,7 @@ export function createGenerator(seed) {
   const W = [0, 0, 0, 0];
   // Hauteur du terrain et biome dominant d'une colonne
   function column(x, z) {
+    if (island) return islandColumn(x, z);
     const w = biomeWeights(x, z, W);
     const cont = fbm(nCont, x, z, 3, 1 / 300);
     const det = fbm(nDet, x, z, 4, 1 / 52);
@@ -67,7 +71,70 @@ export function createGenerator(seed) {
     return 0.5 + 0.5 * nTint(x / 70, z / 70);
   }
 
-  return { seed, column, biomeWeights, tint };
+  /*
+    ---------- Mode île ----------
+    Biome unique tiré au sort, masque radial bruité (océan autour), arènes aplaties
+    (points d'intérêt où auront lieu les vagues) reliées au plateau de départ central.
+  */
+  const island = opts.island ? makeIsland() : null;
+
+  function rawIslandHeight(x, z, biome) {
+    const cont = fbm(nCont, x, z, 3, 1 / 160);
+    const det = fbm(nDet, x, z, 4, 1 / 40);
+    if (biome === 0) return 26 + det * 4 + cont * 4;
+    if (biome === 1) return 27 + det * 6 + cont * 4;
+    if (biome === 2) return 25 + Math.abs(fbm(nDet, x + 500, z, 2, 1 / 26)) * 6 + cont * 3;
+    const ridge = 1 - Math.abs(fbm(nRidge, x, z, 4, 1 / 70));
+    return 28 + ridge * ridge * 16 + det * 3; // neige : petits pics
+  }
+
+  function makeIsland() {
+    const r = rng(seed * 7 + 3);
+    const biome = opts.biome ?? Math.floor(r() * 4);
+    const c = ISLAND.center;
+    const arenas = [{ x: c, z: c, r: 9, kind: 'start' }];
+    const n = 5;
+    const a0 = r() * Math.PI * 2;
+    for (let i = 0; i < n; i++) {
+      const a = a0 + (i * Math.PI * 2) / n + (r() - 0.5) * 0.5;
+      const d = 31 + r() * 8;
+      arenas.push({ x: c + Math.cos(a) * d, z: c + Math.sin(a) * d, r: i === n - 1 ? 10.5 : 7 + r() * 1.5, kind: i === n - 1 ? 'boss' : 'arena' });
+    }
+    for (const a of arenas) a.level = Math.max(SEA + 2, Math.min(36, Math.round(rawIslandHeight(a.x, a.z, biome))));
+    return { biome, arenas, name: islandName(r) };
+  }
+
+  function islandColumn(x, z) {
+    const biome = island.biome;
+    let h = rawIslandHeight(x, z, biome);
+    // Masque d'île : distance au centre déformée par du bruit
+    const dx = x - ISLAND.center, dz = z - ISLAND.center;
+    const d = Math.sqrt(dx * dx + dz * dz) + fbm(nCont, x + 999, z, 2, 1 / 36) * 8;
+    const m = smooth(58, 45, d);
+    h = (SEA - 6) + (h - (SEA - 6)) * m;
+    // Arènes : plateaux aplatis avec raccord en pente douce
+    let flat = 0, arena = -1;
+    for (let i = 0; i < island.arenas.length; i++) {
+      const a = island.arenas[i];
+      const ad = Math.hypot(x - a.x, z - a.z);
+      const f = smooth(a.r + 7, a.r + 1, ad);
+      if (f > 0) { h = h + (a.level - h) * f; if (f > flat) flat = f; }
+      if (ad < a.r + 1) arena = i;
+    }
+    h = Math.max(3, Math.min(CY - 6, Math.floor(h)));
+    return { h, biome, flat, arena };
+  }
+
+  return { seed, column, biomeWeights, tint, island };
+}
+
+// Nom d'île mignon et aléatoire (syllabes inventées)
+const SYL = ['mo', 'chi', 'pa', 'lu', 'ri', 'na', 'ko', 'pi', 'su', 'ta', 'mi', 'po', 'ne', 'ka', 'lo'];
+const KIND = ['Île', 'Atoll', 'Îlot', 'Récif'];
+function islandName(r) {
+  const w = () => SYL[Math.floor(r() * SYL.length)];
+  const name = w() + w() + (r() < 0.5 ? w() : '');
+  return `${KIND[Math.floor(r() * KIND.length)]} ${name[0].toUpperCase()}${name.slice(1)}`;
 }
 
 /*
@@ -112,6 +179,7 @@ const DENSITY = [0.22, 0.6, 0.3, 0.4];
 
 function decorate(gen, vol, cx, cz, idx) {
   const ox = cx * CX - PAD, oz = cz * CZ - PAD;
+  if (gen.island) pillars(gen, vol, ox, oz, idx);
   const R = 3; // rayon max d'un arbre
   const gx0 = Math.floor((ox - R) / CELL), gx1 = Math.floor((ox + S + R) / CELL);
   const gz0 = Math.floor((oz - R) / CELL), gz1 = Math.floor((oz + S + R) / CELL);
@@ -130,10 +198,21 @@ function decorate(gen, vol, cx, cz, idx) {
       const r3 = hash2(gx, gz, gen.seed + 3);
       const wx = gx * CELL + 1 + Math.floor(r1 * (CELL - 2));
       const wz = gz * CELL + 1 + Math.floor(r2 * (CELL - 2));
-      const { h, biome } = gen.column(wx, wz);
-      if (h <= SEA + 1 || r3 > DENSITY[biome]) continue;
+      const { h, biome, flat = 0 } = gen.column(wx, wz);
+      if (h <= SEA + 1 || r3 > DENSITY[biome] || flat > 0.05) continue;
       const y0 = h + 1;
       const r4 = hash2(wx, wz, gen.seed + 4);
+
+      // Rochers (obstacles) en mode île
+      if (gen.island && hash2(wx, wz, gen.seed + 5) < 0.18) {
+        const rad = 1 + r4 * 0.9;
+        const rock = biome === 2 ? B.SANDSTONE : B.STONE;
+        for (let dy = -1; dy <= 2; dy++)
+          for (let dz = -2; dz <= 2; dz++)
+            for (let dx = -2; dx <= 2; dx++)
+              if (dx * dx + dz * dz + dy * dy * 1.4 <= rad * rad + 0.5) set(wx + dx, y0 + dy, wz + dz, rock, true);
+        continue;
+      }
 
       if (biome === 2) {
         // Cactus
@@ -168,6 +247,24 @@ function decorate(gen, vol, cx, cz, idx) {
               if (d <= 5.2) set(wx + dx, cy + dy, wz + dz, leaf);
             }
       }
+    }
+  }
+}
+
+// Piliers autour des arènes : couverture et repères visuels
+function pillars(gen, vol, ox, oz, idx) {
+  const mat = gen.island.biome === 2 ? B.SANDSTONE : gen.island.biome === 3 ? B.SNOW : B.STONE;
+  for (const a of gen.island.arenas) {
+    if (a.kind === 'start') continue;
+    const n = a.kind === 'boss' ? 8 : 6;
+    for (let i = 0; i < n; i++) {
+      const ang = (i / n) * Math.PI * 2 + 0.3;
+      const px = Math.floor(a.x + Math.cos(ang) * (a.r - 1.5));
+      const pz = Math.floor(a.z + Math.sin(ang) * (a.r - 1.5));
+      const lx = px - ox, lz = pz - oz;
+      if (lx < 0 || lz < 0 || lx >= S || lz >= S) continue;
+      const top = a.kind === 'boss' ? 5 : 3 + (i % 2);
+      for (let y = a.level + 1; y <= a.level + top; y++) vol[idx(lx, y, lz)] = y === a.level + top ? B.STONE : mat;
     }
   }
 }

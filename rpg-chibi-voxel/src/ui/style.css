@@ -68,3 +68,26 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe8ff; fon
 #ko { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 #ko.hidden { display: none; }
 #ko .card { font-size: 22px; font-weight: 900; }
+#loading { z-index: 10; background: #cfe8ff; cursor: default; }
+#loading .bar { margin: 8px auto 0; }
+#loading .fill { background: linear-gradient(#bdeed3, #8fd3c7); }
+#callout {
+  position: absolute; left: 50%; top: 30%; transform: translate(-50%, -50%) scale(0); opacity: 0;
+  font-weight: 900; font-size: 54px; font-style: italic; letter-spacing: 2px; white-space: nowrap;
+  -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 0 5px 0 var(--ink);
+}
+#callout.pop { animation: pop 0.9s ease-out forwards; }
+@keyframes pop {
+  0% { transform: translate(-50%, -50%) scale(2.2) rotate(-8deg); opacity: 0; }
+  15% { transform: translate(-50%, -50%) scale(0.95) rotate(-4deg); opacity: 1; }
+  25% { transform: translate(-50%, -50%) scale(1.05) rotate(-4deg); }
+  75% { opacity: 1; }
+  100% { transform: translate(-50%, -60%) scale(1) rotate(-4deg); opacity: 0; }
+}
+/* Lignes de vitesse : rayons coniques masqués au centre */
+#speedlines {
+  position: absolute; inset: -10%; opacity: 0;
+  background: repeating-conic-gradient(from 0deg, rgba(255,255,255,0.85) 0deg 1.2deg, transparent 1.2deg 7deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 38%, black 75%);
+  mask-image: radial-gradient(circle, transparent 38%, black 75%);
+}

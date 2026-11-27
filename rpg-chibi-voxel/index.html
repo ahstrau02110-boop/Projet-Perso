@@ -12,7 +12,9 @@
       <div id="biome" class="pill">…</div>
       <div id="fps" class="pill">-- FPS</div>
       <pre id="debug" class="hidden"></pre>
+      <div id="speedlines"></div>
       <div id="vignette"></div>
+      <div id="callout"></div>
       <div id="numbers"></div>
       <div id="crosshair"></div>
       <div id="bars">
@@ -21,6 +23,7 @@
       </div>
       <div id="ko" class="hidden"><div class="card">K.O. ! Retour au point de départ…</div></div>
     </div>
+    <div id="loading" class="overlay"><div class="card"><h1>Mollune</h1><p>Génération de l'île…</p><div class="bar"><div class="fill" style="width:0"></div></div></div></div>
     <div id="start" class="overlay">
       <div class="card">
         <h1>Mollune</h1>
@@ -30,14 +33,11 @@
           <li><b>Souris</b> : caméra · <b>Molette</b> : zoom</li>
           <li><b>Maj</b> : courir · <b>Espace</b> : sauter / planeur (en l'air)</li>
           <li>Dans l'eau : <b>Espace</b> monter · <b>C</b> plonger</li>
-          <li><b>Clic gauche</b> : combo d'épée · <b>Clic droit</b> : lancer d'orbe</li>
-          <li><b>C</b> (au sol) : roulade d'esquive</li>
+          <li><b>Clic gauche</b> : combo (3e coup = finisher)</li>
+          <li><b>Clic droit</b> maintenu : garde · au bon moment : <b>contre parfait</b> puis clic = riposte</li>
+          <li><b>E</b> : onde de ki · <b>C</b> (au sol) : roulade</li>
           <li><b>Échap</b> : pause · <b>F3</b> : debug</li>
         </ul>
-        <div id="settings">
-          <label>Distance de vue : <span id="viewVal">6</span> chunks</label>
-          <input id="view" type="range" min="3" max="12" step="1" />
-        </div>
       </div>
     </div>
     <script type="module" src="./src/main.js"></script>

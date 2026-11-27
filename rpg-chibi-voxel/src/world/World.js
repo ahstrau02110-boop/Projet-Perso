@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { createGenerator, CX, CY, CZ, SEA } from './generator.js';
+import { createGenerator, CX, CY, CZ, SEA, ISLAND } from './generator.js';
+import { BLOCK_COLORS } from './blocks.js';
 import { B, isSolid, blocksCamera } from './blocks.js';
 import { toonGradient, patchToon } from '../core/ToonMaterials.js';
 
@@ -11,14 +12,21 @@ const key = (cx, cz) => `${cx},${cz}`;
   distance de vue, accès aux blocs pour les collisions et le raycast.
 */
 export class World {
-  constructor(scene, seed, viewDistance = 6) {
+  /*
+    opts.island = true : île de taille fixe (8x8 chunks) entièrement chargée en mémoire,
+    sans déchargement ; les bords hors île sont des murs invisibles (chunks non chargés = pleins).
+  */
+  constructor(scene, seed, viewDistance = 6, opts = {}) {
     this.scene = scene;
     this.seed = seed;
-    this.gen = createGenerator(seed); // copie locale pour biome / spawn
+    this.genOpts = opts.island ? { island: true, biome: opts.biome } : {};
+    this.gen = createGenerator(seed, this.genOpts); // copie locale pour biome / spawn
+    this.bounded = !!opts.island;
+    this.total = this.bounded ? ISLAND.chunks * ISLAND.chunks : Infinity;
     this.viewDistance = viewDistance;
     this.chunks = new Map(); // key -> { cx, cz, blocks, solid, water }
     this.pending = new Set();
-    this.ready = []; // résultats en attente d'upload GPU
+    this.uploads = []; // résultats en attente d'upload GPU
     this.center = null;
 
     this.solidMat = patchToon(new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: toonGradient() }));
@@ -42,8 +50,21 @@ export class World {
     this.center = null; // force la réévaluation
   }
 
+  get ready() { return this.chunks.size >= this.total; }
+  get progress() { return this.bounded ? this.chunks.size / this.total : 1; }
+
   update(pos) {
     const pcx = Math.floor(pos.x / CX), pcz = Math.floor(pos.z / CZ);
+    if (this.bounded && !this.center) {
+      // Île : on demande tous les chunks une fois, du plus proche au plus lointain
+      this.center = [pcx, pcz];
+      const all = [];
+      for (let cz = 0; cz < ISLAND.chunks; cz++)
+        for (let cx = 0; cx < ISLAND.chunks; cx++) all.push([cx, cz, (cx - pcx) ** 2 + (cz - pcz) ** 2]);
+      this.queue = all.sort((a, b) => a[2] - b[2]);
+      this._buildOcean();
+    }
+    if (this.bounded) return this._pump();
     const r = this.viewDistance;
     if (!this.center || this.center[0] !== pcx || this.center[1] !== pcz) {
       this.center = [pcx, pcz];
@@ -63,6 +84,10 @@ export class World {
         if (dx * dx + dz * dz > lim) this._unload(k, c);
       }
     }
+    this._pump();
+  }
+
+  _pump() {
     // Envoi aux workers (2 tâches max par worker)
     while (this.queue?.length) {
       const w = this.workers.reduce((a, b) => (a.busy <= b.busy ? a : b));
@@ -72,22 +97,22 @@ export class World {
       if (this.chunks.has(k) || this.pending.has(k)) continue;
       this.pending.add(k);
       w.busy++;
-      w.postMessage({ seed: this.seed, cx, cz });
+      w.postMessage({ seed: this.seed, cx, cz, opts: this.genOpts });
     }
     // Upload GPU limité par frame pour lisser les pics
-    for (let i = 0; i < 3 && this.ready.length; i++) this._build(this.ready.shift());
+    for (let i = 0; i < 3 && this.uploads.length; i++) this._build(this.uploads.shift());
   }
 
   _onChunk(data) {
     const k = key(data.cx, data.cz);
     if (!this.pending.has(k)) return; // annulé entre-temps
     this.pending.delete(k);
-    if (this.center) {
+    if (this.center && !this.bounded) {
       const dx = data.cx - this.center[0], dz = data.cz - this.center[1];
       const r = this.viewDistance + 1.5;
       if (dx * dx + dz * dz > r * r) return;
     }
-    this.ready.push(data);
+    this.uploads.push(data);
   }
 
   _build({ cx, cz, blocks, mesh }) {
@@ -95,6 +120,32 @@ export class World {
     c.solid = this._makeMesh(mesh.solid, this.solidMat, true);
     c.water = this._makeMesh(mesh.water, this.waterMat, false);
     this.chunks.set(key(cx, cz), c);
+  }
+
+  // Océan autour de l'île : 4 grands plans d'eau + fond sableux, hors des chunks
+  _buildOcean() {
+    const y = SEA + 1 - 0.14, size = ISLAND.size, far = 320;
+    const water = patchToon(new THREE.MeshToonMaterial({
+      color: BLOCK_COLORS[6][0], gradientMap: toonGradient(), transparent: true, opacity: 0.6,
+    }));
+    const sand = patchToon(new THREE.MeshToonMaterial({ color: BLOCK_COLORS[4][0], gradientMap: toonGradient() }));
+    const g = new THREE.Group();
+    const rects = [
+      [-far, -far, far * 2 + size, far], [-far, size, far * 2 + size, far],
+      [-far, 0, far, size], [size, 0, far, size],
+    ];
+    for (const [x, z, w, d] of rects) {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), water);
+      m.rotation.x = -Math.PI / 2;
+      m.position.set(x + w / 2, y, z + d / 2);
+      m.renderOrder = 1;
+      const bed = new THREE.Mesh(m.geometry, sand);
+      bed.rotation.x = -Math.PI / 2;
+      bed.position.set(x + w / 2, SEA - 5, z + d / 2);
+      g.add(m, bed);
+    }
+    this.scene.add(g);
+    this.ocean = g;
   }
 
   _makeMesh(part, mat, shadows) {
