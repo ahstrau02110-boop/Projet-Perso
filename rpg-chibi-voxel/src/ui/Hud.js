@@ -222,7 +222,8 @@ export class Hud {
       if (this.boss.final) this.bossEl.querySelector('.name').textContent = `${this.boss.name} · phase ${this.boss.phase}/3`;
     }
     const run = g.run;
-    if (run) {
+    if (run?.hudText) this.waveEl.textContent = run.hudText;
+    else if (run) {
       const w = run.state === 'fight' && run.waves ? ` · ${run.waves.remaining} ennemi${run.waves.remaining > 1 ? 's' : ''}` : '';
       this.waveEl.textContent = `Zone ${Math.min(run.zoneI + 1, run.zones.length)}/${run.zones.length} · Vague ${run.waveNumber}/${run.totalWaves}${w}`;
       // Guide vers la prochaine arène : flèche relative à la caméra + distance
@@ -246,7 +247,7 @@ export class Hud {
     const b = g.world.biomeAt(p.x, p.z);
     if (b !== this._biome) {
       this._biome = b;
-      this.biome.textContent = `${g.world.gen.island?.name ?? ''} · ${BIOME_NAMES[b]}`;
+      this.biome.textContent = g.world.name || `${g.world.gen.island?.name ?? ''} · ${BIOME_NAMES[b]}`;
       this.biome.dataset.biome = b;
     }
     if (!this.debug.classList.contains('hidden')) {

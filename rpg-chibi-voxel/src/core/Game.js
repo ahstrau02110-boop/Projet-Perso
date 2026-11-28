@@ -5,7 +5,11 @@ import { ThirdPersonCamera } from './ThirdPersonCamera.js';
 import { OutlinePass } from './OutlinePass.js';
 import { Sky } from './Sky.js';
 import { Lighting } from './Lighting.js';
-import { World } from '../world/World.js';
+import { Arena } from '../duel/Arena.js';
+import { DuelCamera } from '../duel/DuelCamera.js';
+import { Ascension } from '../duel/Ascension.js';
+import { MINIBOSS, BESTIARY } from '../data/mobs.js';
+import { Mob } from '../entities/Mob.js';
 import { Player } from '../entities/Player.js';
 import { Hud } from '../ui/Hud.js';
 import { Combat } from '../systems/Combat.js';
@@ -40,16 +44,16 @@ export class Game {
     this.lighting = new Lighting(this.scene);
 
     this.input = new Input(this.renderer.domElement);
-    this.cam = new ThirdPersonCamera(this.camera, this.input);
+    this.cam = new DuelCamera(this.camera, this.input);
     this.cam.offsetY = 1.5; // vise le haut du torse d'un humain
 
-    // Graine : ?seed=123 dans l'URL, sinon aléatoire
+    // Graine : ?seed=123 ou #seed-123, sinon aléatoire
     const qs = new URLSearchParams(location.search).get('seed') || (location.hash.match(/^#seed-(\d+)$/) || [])[1];
     const seed = qs ? parseInt(qs, 10) || 1 : Math.floor(Math.random() * 1e9);
-    // Île compacte entièrement chargée (pas de streaming)
-    const style = new URLSearchParams(location.search).has('voxel') ? 'voxel' : 'lowpoly';
-    this.world = new World(this.scene, seed, 6, { island: true, style });
-    this.sky.setFogRange(60, 175);
+    // Mode duel : arène fermée (l'île procédurale reste disponible dans src/world)
+    this.world = new Arena(this.scene, { seed, name: 'Cour du dojo' });
+    this.world.basicFloor();
+    this.sky.setFogRange(40, 120);
 
     this.combat = new Combat(this);
     this.projectiles = new Projectiles(this);
@@ -99,8 +103,7 @@ export class Game {
   _spawnPlayer(charDef) {
     if (this.player) { this.scene.remove(this.player.root); this.combat.remove(this.player); }
     this.player = new Player(this, charDef);
-    const start = this.world.gen.island.arenas[0];
-    this.player.spawnPoint = new THREE.Vector3(start.x + 0.5, start.level + 1.05, start.z + 0.5);
+    this.player.spawnPoint = new THREE.Vector3(0, 0.05, -5);
     this.player.position.copy(this.player.spawnPoint);
     this.combat.add(this.player);
   }
@@ -114,9 +117,18 @@ export class Game {
     this.cam.yaw = Math.PI; this.cam.pitch = 0.35;
     this.mode = 'run';
     this.menu.hide();
-    this.run = new Run(this);
+    this.run = new Ascension(this, { floors: 8, makeOpponent: (i, threat) => this._testOpponent(i, threat) });
     this.hud.enterRun();
     this.input.requestLock();
+  }
+
+  // Adversaire provisoire (étape 1) : combattants du bestiaire, champion au dernier étage
+  _testOpponent(i, threat) {
+    const last = i === 7;
+    const v = last ? { ...MINIBOSS[0], name: 'Champion' } : BESTIARY[i % 4][0];
+    const m = new Mob(this, v, new THREE.Vector3(0, 0.05, 5), { level: 1 + i * 0.4 + threat * 0.6, boss: last, hpMult: last ? 1 : 2.5, scale: last ? 1.25 : 1, final: last });
+    m.facing = Math.PI;
+    return m;
   }
 
   // Fin de run : pétales, statistiques et menace enregistrés ; renvoie les pétales gagnés
@@ -177,9 +189,8 @@ export class Game {
   // Menu : la caméra tourne lentement autour de l'île
   _menuCamera(dt) {
     this.menuT = (this.menuT || 0) + dt * 0.05;
-    const c = this.world.gen.island.arenas[0];
-    this.camera.position.set(c.x + Math.cos(this.menuT) * 30, c.level + 13, c.z + Math.sin(this.menuT) * 30);
-    this.camera.lookAt(c.x, c.level + 2, c.z);
+    this.camera.position.set(Math.cos(this.menuT) * 13, 4.5, Math.sin(this.menuT) * 13);
+    this.camera.lookAt(0, 1.2, 0);
   }
   /*
     Résolution adaptative (qualité normale) : si les FPS restent sous 50, on baisse la
