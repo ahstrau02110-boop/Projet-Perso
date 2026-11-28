@@ -177,3 +177,11 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe8ff; fon
 #inventory .it { display: flex; gap: 10px; align-items: flex-start; padding: 6px; border-radius: 12px; box-shadow: inset 0 0 0 3px var(--rar); margin-bottom: 6px; }
 #inventory .it .icon { font-size: 26px; }
 .rcard .rar + p { min-height: 54px; }
+#kit .slot.style { width: 48px; height: 48px; border-radius: 50%; align-self: center; }
+#kit .relic { position: relative; }
+#kit .relic i { position: absolute; right: -4px; bottom: -4px; font-style: normal; font-size: 10px; font-weight: 900; background: var(--ink); color: #fffaf3; border-radius: 999px; padding: 0 4px; line-height: 14px; }
+#kit .syn { pointer-events: auto; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; line-height: 28px; text-align: center; background: #f3e9ff; border: 2px solid var(--ink); box-shadow: 0 0 10px #d3b5ff; }
+#inventory .it.unknown { opacity: 0.5; box-shadow: inset 0 0 0 3px #e6dccd; }
+#boss.final .fill { background: linear-gradient(#ff9f7a, #ff4a4a); }
+#boss.final .bar::before, #boss.final .bar::after { content: ''; position: absolute; top: 0; bottom: 0; width: 3px; background: var(--ink); z-index: 1; }
+#boss.final .bar::before { left: 33%; } #boss.final .bar::after { left: 66%; }

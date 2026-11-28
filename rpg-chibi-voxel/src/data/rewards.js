@@ -37,9 +37,10 @@ export const REWARDS = [
 
 import { WEAPONS } from './weapons.js';
 import { SPELLS, MAX_SPELL_SLOTS } from './spells.js';
-import { RELICS } from './relics.js';
+import { RELICS, MAX_RELIC_LEVEL } from './relics.js';
+import { STYLES } from './styles.js';
 
-export const TYPE_LABEL = { soin: 'Soin', amelioration: 'Amélioration', arme: 'Arme', sort: 'Sort', relique: 'Relique' };
+export const TYPE_LABEL = { soin: 'Soin', amelioration: 'Amélioration', arme: 'Arme', sort: 'Sort', relique: 'Relique', fusion: 'Fusion', style: 'Style' };
 
 /*
   Construit la liste des récompenses possibles selon l'inventaire du joueur :
@@ -49,8 +50,15 @@ export const TYPE_LABEL = { soin: 'Soin', amelioration: 'Amélioration', arme: '
 export function rewardPool(player) {
   const pool = REWARDS.map((r) => ({ ...r, key: r.id }));
   for (const w of Object.values(WEAPONS)) {
-    if (player.weapons.includes(w.id)) continue;
-    pool.push({ key: `w_${w.id}`, type: 'arme', name: w.name, icon: w.icon, rarity: w.rarity, desc: w.desc, apply: (p) => p.addWeapon(w.id) });
+    const lvl = player.weaponLevels[w.id] || 0;
+    if (lvl >= 3) continue;
+    // Arme possédée : fusion (+1 niveau, +20 % de dégâts)
+    if (lvl) pool.push({ key: `w_${w.id}`, type: 'fusion', name: `${w.name} niv. ${lvl + 1}`, icon: w.icon, rarity: lvl === 2 ? 'epique' : 'rare', desc: `Fusion : +20 % de dégâts avec cette arme (niv. ${lvl + 1}).`, apply: (p) => p.addWeapon(w.id) });
+    else pool.push({ key: `w_${w.id}`, type: 'arme', name: w.name, icon: w.icon, rarity: w.rarity, desc: w.desc, apply: (p) => p.addWeapon(w.id) });
+  }
+  for (const st of Object.values(STYLES)) {
+    if (player.styles.includes(st.id)) continue;
+    pool.push({ key: `st_${st.id}`, type: 'style', name: st.name, icon: st.icon, rarity: st.rarity, desc: st.desc + ' (V pour changer de style)', apply: (p) => p.addStyle(st.id) });
   }
   for (const sp of Object.values(SPELLS)) {
     const owned = player.spells.find((x) => x.id === sp.id);
@@ -66,14 +74,19 @@ export function rewardPool(player) {
     });
   }
   for (const r of Object.values(RELICS)) {
-    if (player.relics.includes(r.id)) continue;
+    const lvl = player.relicLevels[r.id] || 0;
+    if (lvl >= MAX_RELIC_LEVEL) continue;
+    if (lvl) {
+      pool.push({ key: `r_${r.id}`, type: 'fusion', name: `${r.name} niv. ${lvl + 1}`, icon: r.icon, rarity: r.rarity, desc: `Fusion : ${r.desc}`, apply: (p) => p.addRelic(r.id) });
+      continue;
+    }
     pool.push({ key: `r_${r.id}`, type: 'relique', name: r.name, icon: r.icon, rarity: r.rarity, desc: r.desc, apply: (p) => p.addRelic(r.id) });
   }
   return pool;
 }
 
 // Poids par type : on favorise un peu le contenu « build » (armes, sorts, reliques)
-const TYPE_WEIGHT = { soin: 0.7, amelioration: 0.8, arme: 1.0, sort: 1.3, relique: 1.4 };
+const TYPE_WEIGHT = { soin: 0.7, amelioration: 0.8, arme: 1.0, sort: 1.3, relique: 1.4, fusion: 0.9, style: 0.8 };
 
 // Tirage de n récompenses distinctes, pondéré par rareté et type
 export function rollRewards(rand, player, n = 3) {

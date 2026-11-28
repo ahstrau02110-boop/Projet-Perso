@@ -17,7 +17,7 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mann
 - Clic gauche : poings (jab, cross, crochet-finisher) · F : pieds (avant, circulaire, hache-finisher) · R : saisie + projection
 - Clic droit maintenu : garde · levée au bon moment = contre parfait (renvoie les projectiles), puis clic = riposte
 - E : onde de ki (maintenir = charge) · 1 2 3 : sorts (coûtent du ki, gagné en frappant) · C + direction : esquive (roulade avant, pas arrière/latéraux)
-- X : arme suivante · Tab : inventaire (info-bulles au survol quand la souris est libre)
+- X : arme suivante · V : style de combat suivant · Tab : inventaire + synergies découvertes (info-bulles au survol quand la souris est libre)
 - Échap : pause · F3 : debug
 
 ## Architecture
@@ -26,7 +26,7 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mann
 - `src/entities` : joueur, mobs, armes, accessoires de tenue, mannequins
   - `character/` : interface `Character` + `AnimationController` / `ActionHandle` (modèle interchangeable : rig procédural ou glTF skinné)
 - `src/systems` : run, vagues, combat, sorts, reliques, effets visuels, vie/endurance, projectiles, particules
-- `src/data` : contenu — armes/movesets (`weapons.js`), sorts (`spells.js`), reliques (`relics.js`), récompenses, événements d'animation, bestiaire
+- `src/data` : contenu — armes/movesets (`weapons.js`), sorts (`spells.js`), reliques (`relics.js`), styles (`styles.js`), synergies (`synergies.js`), récompenses, événements d'animation, bestiaire
 - `public/assets/characters`, `public/assets/animations` : modèles glTF/GLB et clips
 - `src/ui` : HUD · `src/workers` : génération en Web Worker · `src/dev` : outil de calibrage des impacts de clips
 
@@ -39,7 +39,7 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mann
 - [x] 6. Boucle de run (5 zones / 8 vagues, mini-boss, boss final, récompenses, bilan, menace)
 - [x] Changement de DA (humains semi-réalistes cel-shading) : rig abstrait, héros et ennemis glTF, animations de combat, terrain low-poly harmonisé
 - [x] 7. Système d'objets (6 armes à movesets, 4 sorts à 3 niveaux, 14 reliques, raretés, UI de run)
-- [ ] 8. Synergies, fusion, styles, boss final
+- [x] 8. Synergies (8 cachées), fusion (armes/reliques niv. 1-3), 4 styles de combat (V), boss final à 3 phases
 - [ ] 9. Méta-progression, menu, sauvegarde, sons
 - [ ] 10. Équilibrage et optimisation
 

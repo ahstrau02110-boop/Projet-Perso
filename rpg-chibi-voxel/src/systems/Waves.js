@@ -37,7 +37,7 @@ export class Waves {
     }
     if (last && z.boss === 'final') {
       const v = MINIBOSS[this.biome];
-      out.push({ variant: { ...v, name: `${v.name} Suprême` }, level: level + 1, boss: true, scale: 1.7, hpMult: 2.2 });
+      out.push({ variant: { ...v, name: `${v.name} Suprême` }, level: level + 1, boss: true, scale: 1.7, hpMult: 2.2, final: true });
       budget *= 0.35;
     }
     let guard = 0;
@@ -86,7 +86,7 @@ export class Waves {
       this.spawnT -= dt;
       if (this.spawnT <= 0) {
         const q = this.queue.shift();
-        const mob = new Mob(g, q.variant, this._spawnPoint(), { level: q.level, boss: q.boss, scale: q.scale, hpMult: q.hpMult });
+        const mob = new Mob(g, q.variant, this._spawnPoint(), { level: q.level, boss: q.boss, scale: q.scale, hpMult: q.hpMult, final: q.final });
         g.addMob(mob);
         if (q.boss) { this.boss = mob; g.hud.bossBar(mob); }
         this.spawnT = q.variant.archetype === 'swarm' ? 0.15 : 0.45;

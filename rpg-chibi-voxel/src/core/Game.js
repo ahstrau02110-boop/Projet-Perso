@@ -16,6 +16,7 @@ import { Run } from '../systems/Run.js';
 import { Spells } from '../systems/Spells.js';
 import { Relics } from '../systems/Relics.js';
 import { Vfx } from '../systems/Vfx.js';
+import { Synergies } from '../systems/Synergies.js';
 
 export class Game {
   constructor(container) {
@@ -52,6 +53,7 @@ export class Game {
     this.vfx = new Vfx(this);
     this.spells = new Spells(this);
     this.relics = new Relics(this);
+    this.synergies = new Synergies(this);
     this.entities = [];
     this.mobs = [];
     this.kills = 0;

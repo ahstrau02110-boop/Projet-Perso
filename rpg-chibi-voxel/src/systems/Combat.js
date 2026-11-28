@@ -71,7 +71,9 @@ export class Combat {
     const critChance = 0.1 + (info.source?.stats?.crit || 0);
     const crit = !guard && !status && Math.random() < critChance;
     // Garde : dégâts réduits ; cible étourdie (après un contre) : dégâts majorés
-    const mult = (guard === 'block' ? GUARD.blockFactor : 1) * (target.state === 'stagger' ? 1.5 : 1);
+    // Synergie Zéro absolu : ennemis gelés plus fragiles
+    const frozen = target.status?.freeze && this.game.player.syn?.zeroAbsolu ? 1.6 : 1;
+    const mult = (guard === 'block' ? GUARD.blockFactor : 1) * (target.state === 'stagger' ? 1.5 : 1) * frozen;
     const dmg = Math.max(1, Math.round(info.damage * mult * (0.9 + Math.random() * 0.2) * (crit ? 1.75 : 1)));
     target.vitals.damage(dmg);
     const dir = info.dir ? new THREE.Vector3(info.dir.x, 0, info.dir.z) : new THREE.Vector3();

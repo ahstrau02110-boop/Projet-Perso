@@ -5,9 +5,17 @@ import { Alert, GroundZone } from './Telegraph.js';
 import { Vitals } from '../systems/Vitals.js';
 import { moveBody } from '../world/VoxelPhysics.js';
 import { B } from '../world/blocks.js';
-import { ARCHETYPES } from '../data/mobs.js';
+import { ARCHETYPES, BESTIARY } from '../data/mobs.js';
 
 const GRAVITY = 24;
+
+// Boss final : patterns et rythme par phase (wind = durée d'armé ×, spd = vitesse ×)
+const FINAL_PATTERNS = {
+  1: ['punch', 'punch', 'slam', 'charge', 'punch', 'volley'],
+  2: ['punch', 'volley', 'slam', 'summon', 'charge', 'volley', 'punch'],
+  3: ['teleport', 'rings', 'punch', 'volley', 'teleport', 'slam', 'charge', 'rings'],
+};
+const PHASE = { 1: { wind: 1, spd: 1 }, 2: { wind: 0.85, spd: 1.15 }, 3: { wind: 0.7, spd: 1.3 } };
 
 // Actions d'animation selon le type de modèle (glTF humain ou ancien rig chibi)
 const ANIMS = {
@@ -23,7 +31,7 @@ const tmp = new THREE.Vector3();
   `level` multiplie vie et dégâts (difficulté croissante des vagues).
 */
 export class Mob {
-  constructor(game, variant, pos, { level = 1, boss = false, scale = null, hpMult = 1 } = {}) {
+  constructor(game, variant, pos, { level = 1, boss = false, scale = null, hpMult = 1, final = false } = {}) {
     this.game = game;
     this.variant = variant;
     const A = (this.A = { ...ARCHETYPES[variant.archetype] });
@@ -53,6 +61,9 @@ export class Mob {
     this.removed = false;
     this.grabbedBy = null; // saisi par le joueur (null = saisissable)
     this.status = {}; // effets d'état : burn, slow, freeze, stun
+    // Boss final : 3 phases (seuils 66 % / 33 % de vie), patterns de plus en plus agressifs
+    this.final = final;
+    this.phase = 1;
 
     // Visuel : personnage derrière l'interface Character (modèle choisi par la variante)
     this.char = createCharacter({ model: variant.model || 'chibi', shoes: variant.outfit, headR: 0.36, height: 1.78, ...variant, flash: true });
@@ -64,6 +75,7 @@ export class Mob {
     this.alert = new Alert(this.char.socket('overhead'), this.char.isGltf ? 0 : 1.75);
     this.zone = new GroundZone(game.scene, this.kind === 'jumper' || this.kind === 'boss' ? 'circle' : 'lane');
     if (this.kind === 'boss') this.lane = new GroundZone(game.scene, 'lane');
+    if (final) this.ringZones = [0, 1, 2].map(() => new GroundZone(game.scene, 'circle'));
     this.flash = 0;
     this.dizzy = this._buildDizzy();
     game.scene.add(this.root);
@@ -128,7 +140,8 @@ export class Mob {
     // Ralenti / gel : vitesse des déplacements et des animations
     this.speedMult = st.freeze ? 0 : st.slow ? st.slow.f : 1;
     this.char.anim.timeScale = st.freeze ? 0 : this.speedMult;
-    this.char.setTint(st.freeze ? '#7fc8ff' : st.burn ? '#ff7a3a' : st.slow ? '#9fd8ff' : null, st.freeze ? 0.55 : 0.3);
+    const phaseTint = this.final && this.phase > 1 ? (this.phase >= 3 ? '#ff3a3a' : '#ff9a4a') : null;
+    this.char.setTint(st.freeze ? '#7fc8ff' : st.burn ? '#ff7a3a' : st.slow ? '#9fd8ff' : phaseTint, st.freeze ? 0.55 : phaseTint && !st.burn && !st.slow ? (this.phase >= 3 ? 0.35 : 0.2) : 0.3);
   }
 
   onGrabbed() {
@@ -193,6 +206,7 @@ export class Mob {
   }
 
   _die(info) {
+    this.burningOnDeath = !!this.status.burn;
     this.status = {};
     this.char.setTint(null);
     this.char.anim.timeScale = 1;
@@ -207,6 +221,7 @@ export class Mob {
   }
 
   _cancelAttack() {
+    this.ringZones?.forEach((z) => z.hide());
     this.alert.hide();
     this.zone.hide();
     this.lane?.hide();
@@ -225,8 +240,10 @@ export class Mob {
       this.char.anim.update(dt);
       return;
     }
+    if (this.final && this.alive) this._checkPhase();
     this.t -= dt;
     if (this.cooldown > 0) this.cooldown -= dt;
+    if (this.invuln > 0) this.invuln -= dt;
     if (this.flash > 0) this.flash = Math.max(0, this.flash - dt * 7);
     this.char.setFlash(this.flash);
     this.dizzy.visible = this.state === 'stagger';
@@ -278,6 +295,17 @@ export class Mob {
         turn = 3;
         break;
       case 'hurt': if (this.t <= 0) this.state = 'chase'; turn = 0; break;
+      case 'phaseShift':
+        // Transition de phase : invulnérable, cri puis onde de choc qui repousse
+        turn = 0;
+        if (this.t <= 0.5 && !this.shockDone) {
+          this.shockDone = true;
+          g.vfx.blast(this.position, 5, this.phase >= 3 ? '#ff5a5a' : '#ffb86b');
+          g.cam.shake(0.4);
+          if (p.alive && this.position.distanceTo(p.position) < 5) g.combat.hit(p, { damage: 8, from: this.position, source: this, kind: 'melee' });
+        }
+        if (this.t <= 0) { this.state = 'chase'; this.cooldown = 0.3; }
+        break;
       case 'launched':
         turn = 0;
         if (this.onGround && v.y <= 0) { this.state = 'down'; this.t = 0.6; this.char.bounce(-6); }
@@ -345,21 +373,50 @@ export class Mob {
     this.char.anim.update(dt);
   }
 
+  // Seuils de phase du boss final
+  _checkPhase() {
+    const r = this.vitals.hp / this.vitals.maxHp;
+    const next = r < 0.33 ? 3 : r < 0.66 ? 2 : 1;
+    if (next <= this.phase || this.state === 'phaseShift') return;
+    this.phase = next;
+    this._cancelAttack();
+    this.state = 'phaseShift';
+    this.t = 1.6;
+    this.invuln = 1.6;
+    this.shockDone = false;
+    this.patternI = 0;
+    this.A.speed *= PHASE[next].spd / PHASE[next - 1].spd;
+    this.char.anim.play(this.char.isGltf ? 'charge' : 'hurt');
+    this.char.setTint(next >= 3 ? '#ff3a3a' : '#ff9a4a', next >= 3 ? 0.35 : 0.2);
+    this.baseTint = true;
+    const g = this.game;
+    g.hud.callout(next >= 3 ? 'PHASE FINALE !' : 'PHASE 2 !', next >= 3 ? '#ff5a5a' : '#ffb86b');
+    g.slowmo(0.35, 0.6);
+    g.hud.speedBurst(0.6);
+  }
+
   _beginWindup(dist) {
     const A = this.A;
     this.state = 'windup';
     let move = this.kind;
     if (this.kind === 'boss') {
-      move = A.pattern[this.patternI++ % A.pattern.length];
+      const pattern = this.final ? FINAL_PATTERNS[this.phase] : A.pattern;
+      move = this.forceNext || pattern[this.patternI++ % pattern.length];
+      this.forceNext = null;
       if (move === 'charge' && dist < 4) move = 'slam';
+      if (move === 'teleport' && dist < 3) move = 'punch';
     }
-    const windup = A.windup * (move === 'charge' ? 1.15 : 1);
+    let windup = A.windup * (move === 'charge' ? 1.15 : 1) * (this.final ? PHASE[this.phase].wind : 1);
+    if (this.quickWindup) { windup = this.quickWindup; this.quickWindup = 0; }
     this.attack = { move, windup, target: null };
     this.t = windup;
     // Anticipation : le clip d'attaque est joué au ralenti jusqu'au moment de l'impact
     const an = this.anims;
     const pick = (l) => l[Math.floor(Math.random() * l.length)];
-    const name = { brawler: pick(an.punch), swarm: an.punch[0], punch: pick(an.bossPunch), charger: an.charge, charge: an.charge, shooter: an.shoot, jumper: an.leap, slam: an.slam }[move];
+    const name = {
+      brawler: pick(an.punch), swarm: an.punch[0], punch: pick(an.bossPunch), charger: an.charge, charge: an.charge,
+      shooter: an.shoot, jumper: an.leap, slam: an.slam, volley: an.shoot, summon: an.shoot, rings: an.slam, teleport: an.leap,
+    }[move];
     if (name && this.char.isGltf) {
       const h = this.char.anim.play(name);
       this.char.anim.setSpeed(h, (h.ev.impact ? h.ev.impact[0] : 0.2) * 0.92 / windup);
@@ -433,6 +490,52 @@ export class Mob {
         this.char.bounce(6);
         break;
       }
+      case 'volley': {
+        // Salve de projectiles en éventail (renvoyables au contre)
+        this.t = 0.45;
+        const n = this.phase >= 3 ? 5 : 3;
+        const from = this.position.clone(); from.y += 1.5 * this.scale;
+        const to = g.player.position.clone(); to.y += 0.9;
+        const base = to.sub(from);
+        for (let i = 0; i < n; i++) {
+          const d = base.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), (i - (n - 1) / 2) * 0.22);
+          g.projectiles.spawn({ from: from.clone(), dir: d, speed: 12, gravity: 0, damage: this.A.damage * 0.7 * this.damageMult, team: 'enemy', color: '#ff7a59', radius: 0.26, life: 3, owner: this });
+        }
+        break;
+      }
+      case 'summon': {
+        // Invoque deux combattants rapides à ses côtés
+        this.t = 0.6;
+        const swarm = BESTIARY[g.world.gen.island.biome].find((v) => v.archetype === 'swarm');
+        for (const side of [-1, 1]) {
+          const p = this.position.clone();
+          p.x += Math.cos(this.facing) * side * 2.5; p.z -= Math.sin(this.facing) * side * 2.5;
+          const gh = g.world.groundHeight(p.x, p.z);
+          if (gh > -Infinity) p.y = gh;
+          g.addMob(new Mob(g, swarm, p, { level: this.level }));
+        }
+        g.hud.callout('RENFORTS !', '#ff8fb1');
+        break;
+      }
+      case 'rings':
+        // Trois cercles successifs sous les pieds du joueur
+        this.t = 2.3;
+        a.rings = [0, 1, 2].map((i) => ({ at: i * 0.5, pos: null, done: false }));
+        a.ringT = 0;
+        break;
+      case 'teleport': {
+        // Disparaît et réapparaît dans le dos du joueur, puis frappe aussitôt
+        g.particles.burst(this.position.clone().setY(this.position.y + 1), { n: 20, color: '#3b3350', speed: 3, up: 2, size: 0.15, life: 0.5 });
+        const pp = g.player.position, pf = g.player.facing;
+        this.position.set(pp.x - Math.sin(pf) * 2, pp.y + 0.2, pp.z - Math.cos(pf) * 2);
+        this.facing = Math.atan2(pp.x - this.position.x, pp.z - this.position.z);
+        g.particles.burst(this.position.clone().setY(this.position.y + 1), { n: 20, color: '#3b3350', speed: 3, up: 2, size: 0.15, life: 0.5 });
+        this.t = 0.05;
+        this.forceNext = 'punch';
+        this.quickWindup = 0.32;
+        this.afterAttackCooldown = 0;
+        break;
+      }
       case 'slam':
         this.t = 1.0;
         this.velocity.y = 6;
@@ -453,6 +556,26 @@ export class Mob {
         g.combat.hit(p, { damage: dmg * this.damageMult, from: this.position, dir: f.clone(), source: this, kind: 'melee' });
       }
     };
+    if (a.move === 'rings') {
+      // Chaque cercle se pose sur le joueur, se remplit 0,7 s puis frappe
+      a.ringT += dt;
+      a.rings.forEach((r, i) => {
+        const z = this.ringZones[i];
+        if (a.ringT < r.at) return;
+        if (!r.pos) r.pos = p.position.clone();
+        const k = Math.min(1, (a.ringT - r.at) / 0.7);
+        if (!r.done) z.showCircle(r.pos, 2.2, k);
+        if (k >= 1 && !r.done) {
+          r.done = true;
+          z.hide();
+          g.vfx.blast(r.pos, 2.2, '#ff7a59');
+          const c = r.pos.clone(); c.y += 0.6;
+          if (p.alive && g.combat.querySphere(c, 2.2, this.team).includes(p)) g.combat.hit(p, { damage: this.A.damage * 0.9 * this.damageMult, from: r.pos, source: this, kind: 'melee' });
+        }
+      });
+      if (this.t <= 0) { this.ringZones.forEach((z) => z.hide()); this._endAttack(); }
+      return;
+    }
     switch (a.move) {
       case 'brawler': case 'swarm': case 'punch': {
         const c = this.position.clone().addScaledVector(f, (this.A.range * 0.6) * this.scale);
@@ -489,6 +612,8 @@ export class Mob {
 
   _endAttack() {
     this._cancelAttack();
+    // Enchaînement forcé (téléportation → coup immédiat)
+    if (this.forceNext) { this.state = 'chase'; this.cooldown = 0; return; }
     this.state = 'recover';
     this.t = this.A.recover;
     this.cooldown = this.A.recover;
@@ -499,6 +624,7 @@ export class Mob {
     g.particles.burst(this.position.clone().setY(this.position.y + 0.6 * this.scale), { n: this.isBoss ? 40 : 16, color: this.variant.outfit, speed: 4, up: 4, size: 0.14, life: 0.7 });
     g.scene.remove(this.root);
     this.zone.dispose(g.scene);
+    this.ringZones?.forEach((z) => z.dispose(g.scene));
     this.lane?.dispose(g.scene);
     this.char.dispose();
     this.removed = true;

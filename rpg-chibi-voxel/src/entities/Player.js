@@ -6,7 +6,8 @@ import { B } from '../world/blocks.js';
 import { Vitals } from '../systems/Vitals.js';
 import { SwingTrail, buildWeaponModel } from './Weapons.js';
 import { SPELLS, KI, MAX_SPELL_SLOTS } from '../data/spells.js';
-import { RELICS } from '../data/relics.js';
+import { RELICS, MAX_RELIC_LEVEL } from '../data/relics.js';
+import { STYLES } from '../data/styles.js';
 import { WEAPONS, KI_WAVE, GUARD } from '../data/weapons.js';
 
 // Réglages de déplacement
@@ -59,17 +60,30 @@ export class Player {
     this.stats = {
       meleeMult: 1, kiMult: 1, kiCostMult: 1, speedMult: 1, parryBonus: 0, regenMult: 1, finisherMult: 1, revives: 0,
       attackSpeed: 1, crit: 0, dodgeCostMult: 1, spellMult: 1, bounces: 0, cooldownMult: 1,
+      // Styles de combat
+      counterMult: 1, superArmor: 0, costMult: 1, kiGain: 1, spellCostMult: 1, kiTriple: 0, kiCdMult: 1,
     };
     // Inventaire de run : armes possédées, sorts (id, niveau, recharge), reliques
     this.weapons = ['poings'];
     this.spells = [];
     this.relics = [];
+    // Fusion : niveaux des armes et reliques possédées en double ; synergies actives ; styles
+    this.weaponLevels = { poings: 1 };
+    this.relicLevels = {};
+    this.syn = {};
+    this.styles = ['ruisseau'];
+    this.style = 'ruisseau';
     this.ki = 0; this.kiMax = KI.max;
     this.guarding = false; this.guardT = 0;
     this.counterT = 0; // fenêtre de riposte après un contre parfait
     this.stunT = 0;
     this.deadT = 0;
     this.weaponModel = {};
+    // Aura de style : anneau discret au sol, couleur du style actif
+    this.aura = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.62, 32), new THREE.MeshBasicMaterial({ color: '#9fd8ff', transparent: true, opacity: 0.55, depthWrite: false }));
+    this.aura.rotation.x = -Math.PI / 2;
+    this.aura.position.y = 0.04;
+    this.root.add(this.aura);
     this.trail = new SwingTrail(scene, '#fff6d8');
     this._mountWeapon();
     this.glider = this._buildGlider();
@@ -154,6 +168,13 @@ export class Player {
     plus lourde si les dégâts sont importants ; recul et invulnérabilité courte.
   */
   onHit({ dir, damage, kind }) {
+    // Style de l'Ours : l'attaque en cours n'est pas interrompue (super-armure)
+    if (this.stats.superArmor > 0 && this.attack && kind !== 'fall' && this.alive) {
+      this.invuln = 0.25;
+      this.char.setFlash?.(0.6);
+      this.game?.hud.hurtFlash(damage * 0.5);
+      return;
+    }
     this.invuln = 0.6;
     const heavy = damage >= 16;
     this.velocity.x = dir.x * (heavy ? 9 : 6); this.velocity.z = dir.z * (heavy ? 9 : 6);
@@ -405,6 +426,10 @@ export class Player {
       const i = this.weapons.indexOf(this.weapon.id);
       this.setWeapon(WEAPONS[this.weapons[(i + 1) % this.weapons.length]]);
     }
+    // V : style de combat suivant parmi ceux possédés
+    if (input.justPressed('KeyV') && this.styles.length > 1 && !this.attack) {
+      this.setStyle(this.styles[(this.styles.indexOf(this.style) + 1) % this.styles.length]);
+    }
     // Sorts : touches 1, 2, 3
     ['Digit1', 'Digit2', 'Digit3'].forEach((k, i) => {
       if (input.justPressed(k) && canAct && !this.attack && !this.grab) this.game.spells.cast(this, i);
@@ -481,7 +506,7 @@ export class Player {
           a.hits.add(t);
           if (m.finisher && a.hits.size === 1) this._finisherFx();
           g.combat.hit(t, {
-            damage: m.damage * this.stats.meleeMult * (m.finisher ? this.stats.finisherMult : 1), from: this.position, source: this, kind: 'melee', finisher: !!m.finisher,
+            damage: m.damage * this._dmgMult(a, m), from: this.position, source: this, kind: 'melee', finisher: !!m.finisher,
             dir: new THREE.Vector3(Math.sin(this.facing), 0, Math.cos(this.facing)),
           });
         }
@@ -519,7 +544,7 @@ export class Player {
         const power = c.anim ? Math.min(2.6, 1 + c.t) : 1;
         this.charge = null;
         if (this.vitals.spend(KI_WAVE.cost * this.stats.kiCostMult * (power > 1 ? 1.6 : 1))) {
-          this.throwCd = KI_WAVE.cooldown;
+          this.throwCd = KI_WAVE.cooldown * this.stats.kiCdMult;
           const f = cam.forward();
           face(f.x, f.z);
           this.throwH = this.char.anim.play('ki');
@@ -536,7 +561,13 @@ export class Player {
         from.y += 0.1;
         const target = cam.aimPoint(60);
         const k = KI_WAVE, pw = this.throwPower || 1;
-        g.projectiles.spawn({ from, dir: target.sub(from), speed: k.speed, gravity: 0, damage: k.damage * this.stats.kiMult * pw, team: 'player', color: pw > 1 ? '#c9f4ff' : k.color, radius: k.radius * Math.sqrt(pw), owner: this });
+        const dir = target.sub(from);
+        // Style du Faucon : trois ondes en éventail
+        const angles = this.stats.kiTriple > 0 ? [-0.18, 0, 0.18] : [0];
+        for (const a of angles) {
+          const d = dir.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), a);
+          g.projectiles.spawn({ from: from.clone(), dir: d, speed: k.speed, gravity: 0, damage: k.damage * this.stats.kiMult * pw, team: 'player', color: pw > 1 ? '#c9f4ff' : k.color, radius: k.radius * Math.sqrt(pw), owner: this });
+        }
         if (pw > 1.5) { g.cam.kick(5); g.cam.shake(0.15); }
       }
     }
@@ -628,7 +659,19 @@ export class Player {
     g.hud.callout(fx.callout, fx.color);
     g.hud.speedBurst(fx.duration);
     g.cam.kick(10);
+    // Onde de choc de l'arme (gants...) : ×2 avec la synergie Griffe de l'ours
+    if (fx.shockwave) {
+      const k = this.syn.griffeOurs ? 2 : 1;
+      g.vfx.blast(this.position, fx.shockwave.radius * (k > 1 ? 1.3 : 1), fx.color);
+      g.combat.area(this.position, fx.shockwave.radius * (k > 1 ? 1.3 : 1), fx.shockwave.damage * k * this._weaponMult(), this, { kind: 'relic' });
+    }
   }
+
+  // Multiplicateurs de dégâts de mêlée : stats, finisher, riposte, niveau d'arme
+  _dmgMult(a, m) {
+    return this.stats.meleeMult * (m.finisher ? this.stats.finisherMult : 1) * (a.set === 'counter' ? this.stats.counterMult : 1) * this._weaponMult();
+  }
+  _weaponMult() { return 1 + 0.2 * ((this.weaponLevels[this.weapon.id] || 1) - 1); }
 
   // Riposte : se tourne vers l'ennemi le plus proche (≤ 9 m) et fonce dessus
   _startCounter() {
@@ -650,7 +693,7 @@ export class Player {
 
   _startMove(set, i, cam) {
     const m = this.weapon[set][i];
-    if (!this.vitals.spend(m.cost)) { this.comboBuffer = 0; return; }
+    if (!this.vitals.spend(m.cost * this.stats.costMult)) { this.comboBuffer = 0; return; }
     this.comboBuffer = 0;
     // Magnétisme vers la cible ; sinon on frappe dans la direction de la caméra
     const mag = this._magnet(3.4);
@@ -683,24 +726,49 @@ export class Player {
     if (left) this.char.socket(onHands ? 'hand_l' : 'weapon_l').add(left);
   }
 
+  // Nouvelle arme, ou fusion (+1 niveau, +20 % de dégâts par niveau) si déjà possédée
   addWeapon(id) {
-    if (!this.weapons.includes(id)) this.weapons.push(id);
+    if (!this.weapons.includes(id)) { this.weapons.push(id); this.weaponLevels[id] = 1; }
+    else this.weaponLevels[id] = Math.min(3, (this.weaponLevels[id] || 1) + 1);
     this.setWeapon(WEAPONS[id]);
+    this.game.synergies?.refresh();
   }
   // Nouveau sort (emplacement libre) ou montée de niveau d'un sort possédé
   addSpell(id) {
     const s = this.spells.find((x) => x.id === id);
     if (s) s.level = Math.min(SPELLS[id].levels.length, s.level + 1);
     else if (this.spells.length < MAX_SPELL_SLOTS) this.spells.push({ id, level: 1, cd: 0, max: 1 });
+    this.game.synergies?.refresh();
   }
+  // Nouvelle relique, ou fusion (niveau +1, effet renforcé ; apply cumulé)
   addRelic(id) {
-    if (this.relics.includes(id)) return;
-    this.relics.push(id);
+    if (this.relics.includes(id)) {
+      if ((this.relicLevels[id] || 1) >= MAX_RELIC_LEVEL) return;
+      this.relicLevels[id] = (this.relicLevels[id] || 1) + 1;
+    } else { this.relics.push(id); this.relicLevels[id] = 1; }
     RELICS[id].apply?.(this);
+    this.game.synergies?.refresh();
   }
   gainKi(kind) {
     const n = kind === 'parry' ? KI.perParry : kind === 'finisher' ? KI.perFinisher : KI.perHit;
-    this.ki = Math.min(this.kiMax, this.ki + n);
+    this.ki = Math.min(this.kiMax, this.ki + n * this.stats.kiGain);
+  }
+
+  // ---------- Styles de combat ----------
+  addStyle(id) {
+    if (!this.styles.includes(id)) this.styles.push(id);
+    this.setStyle(id);
+  }
+  // Retire les modificateurs de l'ancien style, applique ceux du nouveau
+  setStyle(id) {
+    for (const [k, v] of Object.entries(STYLES[this.style].mods)) this.stats[k] -= v;
+    this.style = id;
+    const st = STYLES[id];
+    for (const [k, v] of Object.entries(st.mods)) this.stats[k] += v;
+    this.aura.material.color.set(st.color);
+    this.game.hud.callout(st.name, st.color);
+    this.game.particles.burst(this.position.clone().setY(this.position.y + 1), { n: 16, color: st.color, speed: 3, up: 2, size: 0.1, life: 0.5 });
+    this.game.synergies?.refresh();
   }
 
 

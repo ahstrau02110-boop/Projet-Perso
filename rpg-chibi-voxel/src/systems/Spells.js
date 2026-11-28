@@ -17,8 +17,9 @@ export class Spells {
     const s = player.spells[slot];
     if (!s || s.cd > 0) return false;
     const def = SPELLS[s.id], L = def.levels[s.level - 1];
-    if (player.ki < L.cost) { this.game.hud.flashSlot(slot, 'ki'); return false; }
-    player.ki -= L.cost;
+    const cost = L.cost * player.stats.spellCostMult;
+    if (player.ki < cost) { this.game.hud.flashSlot(slot, 'ki'); return false; }
+    player.ki -= cost;
     s.cd = L.cooldown * player.stats.cooldownMult;
     s.max = s.cd;
     const f = this.game.cam.forward();

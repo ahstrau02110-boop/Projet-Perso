@@ -96,6 +96,7 @@ export class Hud {
   bossBar(m) {
     this.boss = m;
     this.bossEl.querySelector('.name').textContent = m.name;
+    this.bossEl.classList.toggle('final', !!m.final);
     this.bossEl.classList.remove('hidden');
   }
   // ---------- Écran de récompenses ----------
@@ -209,7 +210,10 @@ export class Hud {
       el.firstChild.style.width = `${(v.hp / v.maxHp) * 100}%`;
       el.classList.toggle('stagger', m.state === 'stagger');
     }
-    if (this.boss) this.bossEl.querySelector('.fill').style.width = `${(this.boss.vitals.hp / this.boss.vitals.maxHp) * 100}%`;
+    if (this.boss) {
+      this.bossEl.querySelector('.fill').style.width = `${(this.boss.vitals.hp / this.boss.vitals.maxHp) * 100}%`;
+      if (this.boss.final) this.bossEl.querySelector('.name').textContent = `${this.boss.name} · phase ${this.boss.phase}/3`;
+    }
     const run = g.run;
     if (run) {
       const w = run.state === 'fight' && run.waves ? ` · ${run.waves.remaining} ennemi${run.waves.remaining > 1 ? 's' : ''}` : '';
