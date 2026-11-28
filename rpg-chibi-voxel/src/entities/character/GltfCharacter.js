@@ -284,5 +284,14 @@ export class GltfCharacter extends Character {
     this.tintK = k;
     this.setFlash(this._flash || 0);
   }
-  dispose() { for (const m of this.mats) m.dispose(); this.anim.mixer.stopAllAction(); }
+  // Libère tout ce qui est propre à l'instance (pas la géométrie partagée du modèle source)
+  dispose() {
+    for (const m of this.mats) m.dispose();
+    this.anim.mixer.stopAllAction();
+    this.anim.mixer.uncacheRoot(this.model);
+    this.root.traverse((o) => {
+      if (o.isSkinnedMesh) o.skeleton.dispose(); // texture des os
+      if (o.isMesh && o.userData.owned) o.geometry.dispose();
+    });
+  }
 }

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { toon } from '../core/ToonMaterials.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 /*
   Accessoires de tenue (accessoires et pièces d'équipement, pas des corps humains) :
@@ -9,7 +10,7 @@ import { toon } from '../core/ToonMaterials.js';
 */
 const M = (geo, color, opts) => {
   const m = new THREE.Mesh(geo, toon(color, opts));
-  m.castShadow = true;
+  m.castShadow = false; // petits accessoires : ombre inutile (économie de rendu)
   return m;
 };
 
@@ -157,3 +158,34 @@ export const ACCESSORIES = {
     s.add(k);
   },
 };
+
+/*
+  Optimisation : fusionne les pièces d'accessoires accrochées à un même socket et partageant
+  le même matériau (une couronne + ses pointes = 1 seul mesh). Divise les appels de dessin.
+*/
+export function mergeAccessories(ch) {
+  for (const [k, sock] of Object.entries(ch.sockets)) {
+    if (!k.startsWith('aligned_')) continue;
+    const byMat = new Map();
+    sock.updateMatrixWorld(true);
+    const inv = new THREE.Matrix4().copy(sock.matrixWorld).invert();
+    sock.traverse((o) => {
+      if (!o.isMesh || o === sock) return;
+      const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+      for (const n of Object.keys(g.attributes)) if (n !== 'position' && n !== 'normal') g.deleteAttribute(n);
+      g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld));
+      if (!byMat.has(o.material)) byMat.set(o.material, []);
+      byMat.get(o.material).push(g);
+    });
+    if (!byMat.size) continue;
+    for (const c of [...sock.children]) sock.remove(c);
+    for (const [mat, geos] of byMat) {
+      const merged = mergeGeometries(geos, false);
+      geos.forEach((g) => g.dispose());
+      if (!merged) continue;
+      const mesh = new THREE.Mesh(merged, mat);
+      mesh.userData.owned = true; // géométrie propre à ce perso : libérée à sa disparition
+      sock.add(mesh);
+    }
+  }
+}

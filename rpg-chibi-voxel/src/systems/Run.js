@@ -50,8 +50,8 @@ export class Run {
       { count: 2, budget: 6, boss: 'mini' },
       { count: 2, budget: 8 },
     ];
-    const zones = order.map((arena, i) => ({ arena, ...plan[i], level: 1 + i * 0.6 + this.threat }));
-    zones.push({ arena: boss, count: 1, budget: 6, boss: 'final', level: 1 + 4 * 0.6 + this.threat });
+    const zones = order.map((arena, i) => ({ arena, ...plan[i], level: 1 + i * 0.5 + this.threat * 0.6 }));
+    zones.push({ arena: boss, count: 1, budget: 6, boss: 'final', level: 1 + 4 * 0.5 + this.threat * 0.6 });
     return zones;
   }
 

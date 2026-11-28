@@ -3,6 +3,9 @@
 Roguelike d'action au combat martial façon shonen, sur une île générée à chaque run.
 Combattants humains stylisés (glTF skinnés, cel-shading à contours), terrain low-poly en facettes. Vite + Three.js.
 
+## Jouer en ligne
+Version publiée (lien privé, partageable depuis claude.ai) : https://claude.ai/artifact/Q1AiSiUuLtR3jRqH6RiAyp
+
 ## Lancer
 ```bash
 npm install
@@ -42,7 +45,13 @@ Au lancement : menu principal (Jouer → choix du personnage, Dojo, Options, Pro
 - [x] 7. Système d'objets (6 armes à movesets, 4 sorts à 3 niveaux, 14 reliques, raretés, UI de run)
 - [x] 8. Synergies (8 cachées), fusion (armes/reliques niv. 1-3), 4 styles de combat (V), boss final à 3 phases
 - [x] 9. Méta-progression (pétales 🌸, dojo, 3 personnages), menu, sauvegarde IndexedDB, sons et musique procéduraux, options (effets réduits, volumes, qualité)
-- [ ] 10. Équilibrage et optimisation
+- [x] 10. Équilibrage (courbe de difficulté plus douce, boss final allégé, raretés) et optimisation
+
+## Performances (scène test : 13 ennemis + boss, avant → après la phase 10)
+- Appels de dessin : 306 → 147 (terrain fusionné par blocs de 2x2 chunks, accessoires fusionnés par os)
+- Triangles : 444k → 325k (ombres réelles pour le boss et les 3 ennemis les plus proches, taches d'ombre instanciées sinon)
+- Animation LOD (mise à jour 1 frame sur 2 ou 3 au loin), résolution adaptative sous 50 FPS
+- Mémoire stable : squelettes, accessoires et effets libérés à la disparition des ennemis
 
 ## Crédits
 - Animations et mannequins : *Universal Animation Library* 1 & 2 — Quaternius (CC0)

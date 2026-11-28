@@ -72,5 +72,6 @@ export class GroundZone {
     scene.remove(this.g);
     this.outline.material.dispose();
     this.fill.material.dispose();
+    this.outline.geometry.dispose(); // géométrie partagée par outline et fill
   }
 }

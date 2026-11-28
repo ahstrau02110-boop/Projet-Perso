@@ -17,7 +17,7 @@ export const ARCHETYPES = {
   jumper: { hp: 44, speed: 3.0, range: 9, windup: 0.55, recover: 0.8, damage: 15, airTime: 0.7, aoe: 2.3, poise: 18, cost: 3, xp: 12 },
   swarm: { hp: 14, speed: 5.2, range: 1.2, windup: 0.32, recover: 0.5, damage: 5, hitRadius: 0.6, lunge: 4, poise: 4, cost: 1, xp: 4, group: 3, scale: 0.82 },
   boss: {
-    hp: 420, speed: 2.7, range: 2.4, windup: 0.7, recover: 0.7, damage: 18, hitRadius: 1.4, lunge: 6,
+    hp: 420, speed: 2.7, range: 2.4, windup: 0.7, recover: 0.7, damage: 15, hitRadius: 1.4, lunge: 6,
     chargeSpeed: 14, chargeTime: 0.8, aoe: 4, poise: 90, superArmor: true, cost: 12, xp: 80, scale: 1.35,
     pattern: ['punch', 'punch', 'slam', 'charge', 'punch', 'slam'],
   },

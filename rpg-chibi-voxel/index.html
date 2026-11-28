@@ -35,7 +35,7 @@
       <div class="card">
         <h1>Pause</h1>
         <p>Cliquer pour reprendre</p>
-        <button class="btn small alt" onclick="event.stopPropagation(); if (confirm('Abandonner la run ? (aucun pétale gagné)')) location.href = location.pathname">Abandonner la run</button>
+        <button class="btn small alt" onclick="event.stopPropagation(); if (this.dataset.armed) { location.hash = ''; location.reload(); } else { this.dataset.armed = 1; this.textContent = 'Cliquer encore pour abandonner (aucun pétale)'; }">Abandonner la run</button>
         <ul class="keys">
           <li><b>ZQSD</b> / flèches : se déplacer</li>
           <li><b>Souris</b> : caméra · <b>Molette</b> : zoom</li>

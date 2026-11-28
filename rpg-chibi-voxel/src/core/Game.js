@@ -44,7 +44,7 @@ export class Game {
     this.cam.offsetY = 1.5; // vise le haut du torse d'un humain
 
     // Graine : ?seed=123 dans l'URL, sinon aléatoire
-    const qs = new URLSearchParams(location.search).get('seed');
+    const qs = new URLSearchParams(location.search).get('seed') || (location.hash.match(/^#seed-(\d+)$/) || [])[1];
     const seed = qs ? parseInt(qs, 10) || 1 : Math.floor(Math.random() * 1e9);
     // Île compacte entièrement chargée (pas de streaming)
     const style = new URLSearchParams(location.search).has('voxel') ? 'voxel' : 'lowpoly';
@@ -74,6 +74,14 @@ export class Game {
     this.cam.snap(this.player.position);
     this.cam.raycast = (from, dir, max) => Math.max(0.6, this.world.cameraRaycast(from, dir, max) - 0.3);
     this.cam.aimRaycast = (from, dir, max) => this.world.shotRaycast(from, dir, max);
+
+    // Taches d'ombre (1 appel de dessin pour tous les mobs éloignés)
+    this.blobs = new THREE.InstancedMesh(new THREE.CircleGeometry(0.45, 16).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({ color: '#000000', transparent: true, opacity: 0.22, depthWrite: false }), 64);
+    this.blobs.frustumCulled = false;
+    this.blobs.count = 0;
+    this.scene.add(this.blobs);
+    this._m4 = new THREE.Matrix4();
 
     this.hud = new Hud(this);
     this.menu = new Menu(this);
@@ -105,6 +113,7 @@ export class Game {
     this.cam.snap(this.player.position);
     this.cam.yaw = Math.PI; this.cam.pitch = 0.35;
     this.mode = 'run';
+    this.menu.hide();
     this.run = new Run(this);
     this.hud.enterRun();
     this.input.requestLock();
@@ -131,14 +140,16 @@ export class Game {
     this.particles.scale = this.reducedFx ? 0.4 : 1;
     document.getElementById('fps').style.display = o.showFps ? '' : 'none';
     const low = o.quality === 'basse';
-    this.renderer.setPixelRatio(low ? 1 : Math.min(devicePixelRatio, 1.5));
+    this.quality = o.quality;
+    this.maxRatio = low ? 1 : Math.min(devicePixelRatio, 1.5);
+    this.ratio = this.maxRatio;
+    this.renderer.setPixelRatio(this.ratio);
     this.lighting.sun.castShadow = !low;
     this.resize();
   }
   slowmo(scale, duration) { this.slowScale = scale; this.slowT = Math.max(this.slowT, duration); }
   setViewDistance(d) {
     this.world.setViewDistance(d);
-    localStorage.setItem('mollune.view', String(d));
     // Brouillard calé sur la distance de vue : les chunks apparaissent dans la brume
     const far = d * 16;
     this.sky.setFogRange(far * 0.45, far * 0.95);
@@ -170,12 +181,43 @@ export class Game {
     this.camera.position.set(c.x + Math.cos(this.menuT) * 30, c.level + 13, c.z + Math.sin(this.menuT) * 30);
     this.camera.lookAt(c.x, c.level + 2, c.z);
   }
+  /*
+    Résolution adaptative (qualité normale) : si les FPS restent sous 50, on baisse la
+    résolution interne par paliers (min 0,7) ; on la remonte quand il y a de la marge.
+  */
+  _adaptResolution(dt) {
+    if (this.quality === 'basse') return;
+    this.adaptT = (this.adaptT || 0) + dt;
+    if (this.adaptT < 2) return;
+    this.adaptT = 0;
+    const fps = this.loop.fps;
+    let r = this.ratio;
+    if (fps < 50 && r > 0.7) r = Math.max(0.7, r - 0.15);
+    else if (fps > 58 && r < this.maxRatio) r = Math.min(this.maxRatio, r + 0.1);
+    if (r !== this.ratio) { this.ratio = r; this.renderer.setPixelRatio(r); this.resize(); }
+  }
+
   _musicMood() {
     const m = this.audio?.music;
     if (!m) return;
     const r = this.run;
     const boss = this.mobs.some((x) => x.alive && x.isBoss);
     m.setMood(this.mode !== 'run' || !r || r.state !== 'fight' ? 'calme' : boss ? 'boss' : 'combat');
+  }
+
+  _updateBlobs() {
+    // Ombre réelle : boss + les 3 ennemis les plus proches (< 14 m) ; tache d'ombre pour les autres
+    const near = this.mobs.filter((m) => m.alive && !m.isBoss && (m.camD ?? 99) < 14).sort((a, b) => a.camD - b.camD).slice(0, 3);
+    for (const m of this.mobs) m.setShadow(m.isBoss || near.includes(m));
+    let n = 0;
+    for (const m of this.mobs) {
+      if (m.castsShadow || n >= 64 || m.state === 'dead') continue;
+      const gh = this.world.groundHeight(m.position.x, m.position.z);
+      this._m4.makeScale(m.scale, 1, m.scale).setPosition(m.position.x, (gh > -Infinity ? gh : m.position.y) + 0.03, m.position.z);
+      this.blobs.setMatrixAt(n++, this._m4);
+    }
+    this.blobs.count = n;
+    this.blobs.instanceMatrix.needsUpdate = true;
   }
 
   addMob(m) { this.mobs.push(m); this.hud.mobBar(m); }
@@ -203,6 +245,7 @@ export class Game {
       for (const e of this.entities) e.update(dt);
       for (const m of this.mobs) m.update(dt);
       this.mobs = this.mobs.filter((m) => !m.removed);
+      this._updateBlobs();
       this.run?.update(dt);
       if (this.run && this.run.state !== 'over') this.run.stats.time += rawDt; // temps réel (hors ralentis)
       this.projectiles.update(dt);
@@ -214,6 +257,7 @@ export class Game {
     if (this.mode === 'menu') this._menuCamera(rawDt);
     else this.cam.update(dt, p);
     this._musicMood();
+    this._adaptResolution(rawDt);
     // Caméra collée au héros (passage étroit) : on le masque pour ne pas boucher la vue
     this.player.root.visible = this.cam.currentDist > 1.1;
     this.lighting.follow(p);

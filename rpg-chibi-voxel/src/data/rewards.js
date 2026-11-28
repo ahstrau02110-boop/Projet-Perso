@@ -6,8 +6,8 @@
 export const RARITY = {
   commun: { weight: 60, color: '#cfe3ff', label: 'Commun' },
   rare: { weight: 28, color: '#9ee6a8', label: 'Rare' },
-  epique: { weight: 10, color: '#d3b5ff', label: 'Épique' },
-  legendaire: { weight: 2, color: '#ffd25e', label: 'Légendaire' },
+  epique: { weight: 12, color: '#d3b5ff', label: 'Épique' },
+  legendaire: { weight: 4, color: '#ffd25e', label: 'Légendaire' },
 };
 
 export const REWARDS = [

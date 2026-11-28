@@ -4,6 +4,13 @@
 */
 const DB = 'mollune', STORE = 'save', KEY = 'profile';
 
+// Stockage local « sûr » : certains contextes (iframe isolée) interdisent localStorage
+const ls = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* sauvegarde indisponible */ } },
+  del(k) { try { localStorage.removeItem(k); } catch { /* idem */ } },
+};
+
 export const DEFAULT_OPTIONS = {
   master: 0.8, music: 0.5, sfx: 0.8,
   sensitivity: 1, reducedFx: false, showFps: true, quality: 'normal', // 'basse' | 'normal'
@@ -13,7 +20,7 @@ export function defaultProfile() {
   return {
     version: 1,
     petals: 0, // monnaie persistante 🌸
-    threat: parseInt(localStorage.getItem('mollune.threat') || '0', 10), // reprise de l'ancienne menace
+    threat: parseInt(ls.get('mollune.threat') || '0', 10), // reprise de l'ancienne menace
     runs: 0, wins: 0, bestThreat: 0, kills: 0,
     unlocked: [], // identifiants « type:id » achetés au dojo
     character: 'kaito',
@@ -38,12 +45,13 @@ export const Save = {
     try {
       const db = await openDb();
       data = await new Promise((res, rej) => {
+        setTimeout(() => rej(new Error('IndexedDB ne répond pas')), 3000);
         const r = db.transaction(STORE).objectStore(STORE).get(KEY);
         r.onsuccess = () => res(r.result || null);
         r.onerror = () => rej(r.error);
       });
     } catch {
-      data = JSON.parse(localStorage.getItem('mollune.profile') || 'null');
+      try { data = JSON.parse(ls.get('mollune.profile') || 'null'); } catch { data = null; }
     }
     const def = defaultProfile();
     this.profile = data ? { ...def, ...data, options: { ...def.options, ...(data.options || {}) } } : def;
@@ -60,7 +68,7 @@ export const Save = {
         tx.onerror = () => rej(tx.error);
       });
     } catch {
-      localStorage.setItem('mollune.profile', JSON.stringify(data));
+      ls.set('mollune.profile', JSON.stringify(data));
     }
   },
   async reset() {
@@ -68,7 +76,7 @@ export const Save = {
     this.profile = defaultProfile();
     this.profile.threat = 0;
     if (opts) this.profile.options = opts;
-    localStorage.removeItem('mollune.threat');
+    ls.del('mollune.threat');
     await this.write();
   },
 };

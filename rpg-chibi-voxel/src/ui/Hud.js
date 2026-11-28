@@ -149,8 +149,8 @@ export class Hud {
     ].map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
     el.querySelector('.loot').innerHTML = s.rewards.map((r) => `<span title="${r.name}" style="--rar:${RARITY[r.rarity].color}">${r.icon}</span>`).join('') || '<i>aucune</i>';
     el.querySelector('.next').textContent = 'Retour au menu';
-    el.querySelector('.next').onclick = () => { location.href = location.pathname; };
-    el.querySelector('.alt').onclick = () => { location.href = `${location.pathname}?seed=${s.seed}`; };
+    el.querySelector('.next').onclick = () => { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]seed=\d+/, '')); location.hash = ''; location.reload(); };
+    el.querySelector('.alt').onclick = () => { location.hash = `seed-${s.seed}`; location.reload(); };
     el.querySelector('.petals').textContent = `+${s.petals} 🌸 pétales (total : ${this.game.save.petals})`;
     el.classList.remove('hidden');
   }

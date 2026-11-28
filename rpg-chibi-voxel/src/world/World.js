@@ -4,6 +4,7 @@ import { BLOCK_COLORS } from './blocks.js';
 import { B, isSolid, blocksCamera, isDecor } from './blocks.js';
 import { sampleHF } from './lowpolyMesher.js';
 import { Decor } from './Decor.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { toonGradient, patchToon } from '../core/ToonMaterials.js';
 
 const key = (cx, cz) => `${cx},${cz}`;
@@ -131,6 +132,39 @@ export class World {
     c.solid = this._makeMesh(mesh.solid, this.solidMat, true);
     c.water = this._makeMesh(mesh.water, this.waterMat, false);
     this.chunks.set(key(cx, cz), c);
+    if (this.bounded && this.chunks.size >= this.total) this._mergeIsland();
+  }
+
+  /*
+    Optimisation : une fois l'île complète, les 64 chunks sont fusionnés par blocs de 2x2
+    (terrain et eau) : ~130 appels de dessin deviennent ~25, tout en gardant
+    un découpage pour l'élimination hors champ.
+  */
+  _mergeIsland() {
+    // Groupes de 2x2 chunks (32 m) : bon compromis appels de dessin / élimination (ombres comprises)
+    const G = 2, n = ISLAND.chunks / G;
+    for (const kind of ['solid', 'water']) {
+      const groups = Array.from({ length: n * n }, () => []);
+      for (const c of this.chunks.values()) {
+        const m = c[kind];
+        if (!m) continue;
+        groups[Math.floor(c.cx / G) + Math.floor(c.cz / G) * n].push(m);
+      }
+      for (const list of groups) {
+        if (!list.length) continue;
+        const merged = mergeGeometries(list.map((m) => m.geometry), false);
+        if (!merged) continue;
+        merged.computeBoundingSphere();
+        const mesh = new THREE.Mesh(merged, list[0].material);
+        mesh.matrixAutoUpdate = false;
+        mesh.castShadow = mesh.receiveShadow = kind === 'solid';
+        if (kind === 'water') mesh.renderOrder = 1;
+        this.scene.add(mesh);
+        for (const m of list) { this.scene.remove(m); m.geometry.dispose(); }
+        (this.merged ||= []).push(mesh);
+      }
+      for (const c of this.chunks.values()) c[kind] = null;
+    }
   }
 
   // Océan autour de l'île : 4 grands plans d'eau + fond sableux, hors des chunks
@@ -287,7 +321,7 @@ export class World {
 
   get stats() {
     let tris = 0;
-    for (const c of this.chunks.values()) for (const m of [c.solid, c.water]) if (m) tris += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3;
+    for (const m of [...[...this.chunks.values()].flatMap((c) => [c.solid, c.water]), ...(this.merged || [])]) if (m) tris += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3;
     return { chunks: this.chunks.size, pending: this.pending.size + (this.queue?.length || 0), tris };
   }
 }

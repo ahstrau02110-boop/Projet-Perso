@@ -58,7 +58,9 @@ export class Menu {
       g.refreshUnlocks();
       return this.render();
     }
-    if (act === 'reset' && confirm('Effacer toute la progression (pétales, déblocages, menace) ?')) {
+    if (act === 'reset') {
+      const btn = this.el.querySelector('[data-act="reset"]');
+      if (!btn.dataset.armed) { btn.dataset.armed = '1'; btn.textContent = 'Cliquer encore pour tout effacer'; return; }
       Save.reset().then(() => { g.refreshUnlocks(); this.render(); });
     }
   }

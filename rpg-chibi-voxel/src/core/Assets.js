@@ -18,11 +18,29 @@ const SOURCES = [
 
 export const Assets = { models: {}, clips: {}, ready: false };
 
+/*
+  Charge un .glb ; si l'hébergement ne sert pas ce type de fichier, repli sur une copie
+  encodée en base64 dans un .json ({ "glb": "..." }) produite à la publication.
+*/
+async function loadGlb(loader, url) {
+  try {
+    // Version publiée : window.__PACKED_ASSETS indique que seules les copies .json existent
+    if (window.__PACKED_ASSETS) throw new Error('packed');
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(r.status);
+    return await loader.parseAsync(await r.arrayBuffer(), '');
+  } catch {
+    const j = await (await fetch(`${url}.json`)).json();
+    const bin = Uint8Array.from(atob(j.glb), (c) => c.charCodeAt(0));
+    return loader.parseAsync(bin.buffer, '');
+  }
+}
+
 export async function loadAssets(onProgress = () => {}) {
   const loader = new GLTFLoader();
   let done = 0;
   await Promise.all(SOURCES.map(async (src) => {
-    const gltf = await loader.loadAsync(BASE + src.file);
+    const gltf = await loadGlb(loader, BASE + src.file);
     if (src.model) Assets.models[src.model] = gltf;
     if (src.clips) {
       for (const clip of gltf.animations) {

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { createCharacter } from './character/createCharacter.js';
-import { ACCESSORIES } from './Accessories.js';
+import { ACCESSORIES, mergeAccessories } from './Accessories.js';
 import { Alert, GroundZone } from './Telegraph.js';
 import { Vitals } from '../systems/Vitals.js';
 import { moveBody } from '../world/VoxelPhysics.js';
@@ -67,7 +67,10 @@ export class Mob {
 
     // Visuel : personnage derrière l'interface Character (modèle choisi par la variante)
     this.char = createCharacter({ model: variant.model || 'chibi', shoes: variant.outfit, headR: 0.36, height: 1.78, ...variant, flash: true });
-    if (this.char.isGltf) for (const acc of variant.accessories || []) ACCESSORIES[acc]?.(this.char, variant.acc || {});
+    if (this.char.isGltf) {
+      for (const acc of variant.accessories || []) ACCESSORIES[acc]?.(this.char, variant.acc || {});
+      mergeAccessories(this.char);
+    }
     this.anims = ANIMS[this.char.isGltf ? 'gltf' : 'chibi'];
     this.root = this.char.root;
     this.root.scale.setScalar(sc);
@@ -88,6 +91,13 @@ export class Mob {
   }
 
   get alive() { return this.vitals.alive; }
+
+  // Ombre portée réelle seulement de près (sinon tache d'ombre simple, voir Game)
+  setShadow(on) {
+    if (this.castsShadow === on) return;
+    this.castsShadow = on;
+    this.char.model?.traverse((o) => { if (o.isSkinnedMesh) o.castShadow = on; });
+  }
 
   // Étoiles de vertige (étourdi après un contre parfait)
   _buildDizzy() {
@@ -358,6 +368,15 @@ export class Mob {
     // Eau : flotte doucement
     const inWater = g.world.getBlock(Math.floor(this.position.x), Math.floor(this.position.y + 0.3), Math.floor(this.position.z)) === B.WATER;
     if (inWater) v.y += (1.5 - v.y) * (1 - Math.exp(-dt * 4));
+    // Tombé à l'eau trop longtemps (projeté...) : il réapparaît dans l'arène (on ne peut pas frapper en nageant)
+    this.waterT = inWater ? (this.waterT || 0) + dt : 0;
+    if (this.waterT > 2.5 && g.run?.zone && this.alive) {
+      const a = g.run.zone.arena;
+      g.particles.burst(this.position, { n: 12, color: '#9fd8ff', speed: 2, up: 3, size: 0.12, life: 0.5 });
+      this.position.set(a.x + (Math.random() - 0.5) * a.r, a.level + 1.5, a.z + (Math.random() - 0.5) * a.r);
+      v.set(0, 0, 0);
+      this.waterT = 0;
+    }
     else v.y = Math.max(v.y - GRAVITY * (this.state === 'launched' && v.y < 0 ? 0.75 : 1) * dt, -30);
     this.canStepAir = inWater;
     moveBody(g.world, this, dt);
@@ -370,7 +389,13 @@ export class Mob {
       speed: this.state === 'attack' && this.attack?.move !== 'charger' && this.attack?.move !== 'charge' ? 0 : hs, run: Math.min(1, hs / 6), grounded: this.onGround,
       vy: v.y, mode: this.state === 'dead' ? 'dead' : this.onGround ? 'ground' : 'air', stunned: this.state === 'stagger',
     });
-    this.char.anim.update(dt);
+    // LOD : loin de la caméra, animation mise à jour moins souvent et pas d'ombre portée
+    const camD = this.position.distanceTo(g.camera.position);
+    this.lodSkip = camD > 40 ? 3 : camD > 22 ? 2 : 1;
+    this.animAcc = (this.animAcc || 0) + dt;
+    this.lodFrame = ((this.lodFrame || 0) + 1) % this.lodSkip;
+    if (this.lodFrame === 0) { this.char.anim.update(this.animAcc); this.animAcc = 0; }
+    this.camD = camD;
   }
 
   // Seuils de phase du boss final
@@ -598,7 +623,7 @@ export class Mob {
         if (this.onGround && this.velocity.y <= 0 && this.t < (a.move === 'slam' ? 0.9 : this.A.airTime)) {
           // Onde de choc à l'atterrissage
           const c = this.position.clone(); c.y += 0.5;
-          hitPlayer(this.A.damage * (a.move === 'slam' ? 1.3 : 1), this.A.aoe, c);
+          hitPlayer(this.A.damage * (a.move === 'slam' ? 1.15 : 1), this.A.aoe, c);
           g.particles.burst(this.position, { n: 16, color: '#f3ead8', speed: 5, up: 2, size: 0.14, life: 0.5 });
           g.cam.shake(this.isBoss ? 0.35 : 0.15);
           this.char.bounce(-7);
@@ -628,6 +653,7 @@ export class Mob {
     this.ringZones?.forEach((z) => z.dispose(g.scene));
     this.lane?.dispose(g.scene);
     this.char.dispose();
+    this.dizzy.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
     this.removed = true;
   }
 }
