@@ -65,6 +65,7 @@ export class Spells {
         g.scene.add(mesh);
         this.waves.push({ mesh, pos, dir: fwd.clone(), dist: 0, L, mult, player, hits: new Set() });
         g.cam.kick(4);
+        g.audio?.sfx.wave();
         break;
       }
       case 'eclair': {
@@ -83,9 +84,11 @@ export class Spells {
           cur = this._nearest(cur.position, 6, hit, player);
         }
         g.cam.shake(0.12);
+        g.audio?.sfx.bolt();
         break;
       }
       case 'glace': {
+        g.audio?.sfx.ice();
         // Éventail de pics de glace devant soi
         const origin = player.position.clone();
         const steps = Math.round(L.range / 0.9);
@@ -116,6 +119,7 @@ export class Spells {
   _fireballBlast(pos, L, mult, player, bounces, hitTarget) {
     const g = this.game;
     g.vfx.blast(pos, L.radius, '#ff8f4a');
+    g.audio?.sfx.fire();
     g.cam.shake(0.12);
     const hits = g.combat.area(pos, L.radius, L.damage * mult, player, { kind: 'spell' });
     if (L.burn) for (const m of hits) m.addStatus?.('burn', { t: 3, dps: L.burn });

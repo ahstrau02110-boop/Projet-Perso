@@ -33,8 +33,9 @@
     <div id="loading" class="overlay"><div class="card"><h1>Mollune</h1><p>Génération de l'île…</p><div class="bar"><div class="fill" style="width:0"></div></div></div></div>
     <div id="start" class="overlay">
       <div class="card">
-        <h1>Mollune</h1>
-        <p>Cliquer pour jouer</p>
+        <h1>Pause</h1>
+        <p>Cliquer pour reprendre</p>
+        <button class="btn small alt" onclick="event.stopPropagation(); if (confirm('Abandonner la run ? (aucun pétale gagné)')) location.href = location.pathname">Abandonner la run</button>
         <ul class="keys">
           <li><b>ZQSD</b> / flèches : se déplacer</li>
           <li><b>Souris</b> : caméra · <b>Molette</b> : zoom</li>
@@ -48,6 +49,7 @@
         </ul>
       </div>
     </div>
+    <div id="menu" class="overlay modal hidden"></div>
     <div id="reward" class="overlay modal hidden">
       <div class="panel"><h2>Choisis une récompense</h2><div class="cards"></div><small>Clic ou touches 1 · 2 · 3</small></div>
     </div>
@@ -55,10 +57,11 @@
       <div class="card summary">
         <h1></h1><p class="sub"></p>
         <div class="stats"></div>
+        <p class="petals"></p>
         <h3>Récompenses</h3><div class="loot"></div>
         <div class="buttons">
-          <button class="btn next" onclick="location.href = location.pathname">Nouvelle run</button>
-          <button class="btn alt" onclick="location.reload()">Rejouer cette île</button>
+          <button class="btn next">Retour au menu</button>
+          <button class="btn alt">Rejouer cette île (même graine)</button>
         </div>
       </div>
     </div>

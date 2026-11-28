@@ -24,11 +24,13 @@ const ROLL = { cost: 22 }; // timings : src/data/animations.js (dodge*)
   ground (au sol) · air (saut/chute) · glide (planeur, Espace en l'air) · swim (eau profonde)
 */
 export class Player {
-  constructor(game) {
+  // charDef : personnage choisi (src/data/unlocks.js, CHARACTERS)
+  constructor(game, charDef = null) {
     const scene = game.scene;
     this.game = game;
+    this.charDef = charDef;
     // Héros : mannequin humanoïde glTF (Quaternius, CC0), recoloré
-    this.char = createCharacter({ model: 'gltf', asset: 'mannequin', height: 1.78, colors: { M_Main: '#6f8fb8', M_Joints: '#2e2a3a' } });
+    this.char = createCharacter({ model: 'gltf', asset: charDef?.asset || 'mannequin', height: 1.78, colors: charDef?.colors || { M_Main: '#6f8fb8', M_Joints: '#2e2a3a' } });
     this.root = this.char.root;
     this.position = this.root.position;
     this.velocity = new THREE.Vector3();
@@ -126,6 +128,19 @@ export class Player {
 
   get alive() { return this.vitals.alive; }
 
+  // Équipement et bonus de départ du personnage
+  applyLoadout(l) {
+    if (!l) return;
+    for (const w of l.weapons) if (!this.weapons.includes(w)) { this.weapons.push(w); this.weaponLevels[w] = 1; }
+    this.weapon = WEAPONS[l.weapons[l.weapons.length - 1]];
+    this._mountWeapon();
+    for (const sp of l.spells) this.addSpell(sp);
+    if (l.style && l.style !== this.style) { if (!this.styles.includes(l.style)) this.styles.push(l.style); this.setStyle(l.style); }
+    for (const [k, v] of Object.entries(l.stats || {})) this.stats[k] += v;
+    if (l.ki) this.ki = l.ki;
+    if (l.hp) { this.vitals.maxHp += l.hp; this.vitals.hp = this.vitals.maxHp; }
+  }
+
   /*
     Appelé par Combat avant d'appliquer des dégâts. Garde levée depuis moins de
     parryWindow = contre parfait (aucun dégât, ralenti, riposte possible) ;
@@ -146,6 +161,7 @@ export class Player {
       this.invuln = Math.max(this.invuln, 0.3);
       g.slowmo(0.25, 0.4);
       g.hud.callout('CONTRE !', '#9fe8ff');
+      g.audio?.sfx.parry();
       g.hud.speedBurst(0.4);
       g.cam.kick(8);
       g.particles.burst(this.char.socket('hand_l').getWorldPosition(new THREE.Vector3()), { n: 16, color: '#9fe8ff', speed: 5, up: 3, size: 0.12, life: 0.5 });
@@ -153,6 +169,7 @@ export class Player {
       return 'parry';
     }
     if (this.vitals.spend(GUARD.blockCost + info.damage * 0.8)) {
+      g.audio?.sfx.block();
       g.particles.burst(this.char.socket('hand_l').getWorldPosition(new THREE.Vector3()), { n: 6, color: '#cfe3ff', speed: 2.5, up: 1.5, size: 0.1 });
       return 'block';
     }
@@ -295,6 +312,7 @@ export class Player {
       this.mode = 'air';
       jumped = true;
       this.char.bounce(7); // étirement au décollage
+      this.game.audio?.sfx.jump();
     }
 
     // Planeur : Espace en l'air (en descente) pour ouvrir, Espace de nouveau pour fermer
@@ -371,7 +389,7 @@ export class Player {
         // Dégâts de chute
         this.game.combat.hit(this, { damage: (impact - 17) * 3.5, kind: 'fall' });
         this.game.particles.burst(this.position, { n: 10, color: '#f3ead8', speed: 3, up: 1.5, size: 0.14 });
-      } else if (impact > 6) this.game.particles.burst(this.position, { n: 4, color: '#f3ead8', speed: 1.5, up: 1, size: 0.1, life: 0.35 });
+      } else if (impact > 6) this.game.audio?.sfx.land(), this.game.particles.burst(this.position, { n: 4, color: '#f3ead8', speed: 1.5, up: 1, size: 0.1, life: 0.35 });
       if (this.mode === 'glide') this.mode = 'ground';
     }
     if (this.onGround && this.mode !== 'swim') this.mode = 'ground';
@@ -453,6 +471,7 @@ export class Player {
       if (anim === 'dodgeFwd') face(dir.x, dir.z); else face(f.x, f.z);
       this.attack = null;
       this.roll = { dir: dir.normalize(), h: this.char.anim.play(anim), speed: anim === 'dodgeFwd' ? 8 : 9.5 };
+      g.audio?.sfx.dodge();
       g.particles.burst(this.position, { n: 6, color: '#f3ead8', speed: 2, up: 1, size: 0.12, life: 0.4 });
       return;
     }
@@ -569,6 +588,7 @@ export class Player {
           g.projectiles.spawn({ from: from.clone(), dir: d, speed: k.speed, gravity: 0, damage: k.damage * this.stats.kiMult * pw, team: 'player', color: pw > 1 ? '#c9f4ff' : k.color, radius: k.radius * Math.sqrt(pw), owner: this });
         }
         if (pw > 1.5) { g.cam.kick(5); g.cam.shake(0.15); }
+        g.audio?.sfx.ki();
       }
     }
   }
@@ -656,6 +676,7 @@ export class Player {
     const fx = this.weapon.finisherFx;
     const g = this.game;
     g.slowmo(fx.slowmo, fx.duration);
+    g.audio?.sfx.finisher();
     g.hud.callout(fx.callout, fx.color);
     g.hud.speedBurst(fx.duration);
     g.cam.kick(10);
@@ -700,6 +721,7 @@ export class Player {
     if (!mag) { const f = cam.forward(); this.facing = Math.atan2(f.x, f.z); }
     const fx = Math.sin(this.facing), fz = Math.cos(this.facing);
     this.attack = { move: m, i, set, hits: new Set(), h: this.char.anim.play(m.anim) };
+    this.game.audio?.sfx.whoosh(!!m.finisher);
     // Vitesse propre à l'arme × vitesse d'attaque (reliques)
     const k = (m.speed || 1) * this.stats.attackSpeed;
     if (k !== 1) this.char.anim.setSpeed(this.attack.h, this.attack.h.speed * k);

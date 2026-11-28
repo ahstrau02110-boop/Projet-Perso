@@ -24,7 +24,8 @@ export class Particles {
     this._c = new THREE.Color();
   }
   // Gerbe de n particules autour de pos
-  burst(pos, { n = 8, color = '#ffffff', speed = 3, up = 2, size = 0.12, life = 0.5, gravity = 9 } = {}) {
+  burst(pos, { n: n0 = 8, color = '#ffffff', speed = 3, up = 2, size = 0.12, life = 0.5, gravity = 9 } = {}) {
+    const n = Math.max(1, Math.round(n0 * (this.scale ?? 1))); // moins de particules en effets réduits
     for (let i = 0; i < n; i++) {
       if (this.p.length >= MAX) this.p.shift();
       const a = Math.random() * Math.PI * 2;

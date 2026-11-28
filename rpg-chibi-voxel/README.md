@@ -9,7 +9,7 @@ npm install
 npm run dev      # développement
 npm run build    # build statique dans dist/
 ```
-Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mannequins d'entraînement. `?voxel` : ancien rendu en cubes.
+Au lancement : menu principal (Jouer → choix du personnage, Dojo, Options, Profil). Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mannequins d'entraînement. `?voxel` : ancien rendu en cubes.
 
 ## Contrôles
 - ZQSD / flèches : déplacement · Souris : caméra · Molette : zoom · Maj : courir
@@ -26,9 +26,10 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mann
 - `src/entities` : joueur, mobs, armes, accessoires de tenue, mannequins
   - `character/` : interface `Character` + `AnimationController` / `ActionHandle` (modèle interchangeable : rig procédural ou glTF skinné)
 - `src/systems` : run, vagues, combat, sorts, reliques, effets visuels, vie/endurance, projectiles, particules
-- `src/data` : contenu — armes/movesets (`weapons.js`), sorts (`spells.js`), reliques (`relics.js`), styles (`styles.js`), synergies (`synergies.js`), récompenses, événements d'animation, bestiaire
+- `src/data` : contenu — armes/movesets (`weapons.js`), sorts (`spells.js`), reliques (`relics.js`), styles (`styles.js`), synergies (`synergies.js`), déblocages et personnages (`unlocks.js`), récompenses, événements d'animation, bestiaire
 - `public/assets/characters`, `public/assets/animations` : modèles glTF/GLB et clips
-- `src/ui` : HUD · `src/workers` : génération en Web Worker · `src/dev` : outil de calibrage des impacts de clips
+- `src/audio` : sons et musique synthétisés (WebAudio, aucun fichier)
+- `src/ui` : HUD, kit, menu principal · `src/workers` : génération en Web Worker · `src/dev` : outil de calibrage des impacts de clips
 
 ## Avancement
 - [x] 1. Socle (rendu toon + contours, caméra, contrôles)
@@ -40,7 +41,7 @@ Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mann
 - [x] Changement de DA (humains semi-réalistes cel-shading) : rig abstrait, héros et ennemis glTF, animations de combat, terrain low-poly harmonisé
 - [x] 7. Système d'objets (6 armes à movesets, 4 sorts à 3 niveaux, 14 reliques, raretés, UI de run)
 - [x] 8. Synergies (8 cachées), fusion (armes/reliques niv. 1-3), 4 styles de combat (V), boss final à 3 phases
-- [ ] 9. Méta-progression, menu, sauvegarde, sons
+- [x] 9. Méta-progression (pétales 🌸, dojo, 3 personnages), menu, sauvegarde IndexedDB, sons et musique procéduraux, options (effets réduits, volumes, qualité)
 - [ ] 10. Équilibrage et optimisation
 
 ## Crédits

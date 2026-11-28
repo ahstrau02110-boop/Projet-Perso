@@ -11,13 +11,12 @@ import { rng } from '../world/noise.js';
     puis zone suivante ; mini-boss à mi-parcours, boss final dans la grande arène.
   Fin : victoire (menace +1 pour la run suivante) ou défaite → écran de bilan.
 */
-const THREAT_KEY = 'mollune.threat';
 
 export class Run {
   constructor(game) {
     this.game = game;
     const isl = game.world.gen.island;
-    this.threat = parseInt(localStorage.getItem(THREAT_KEY) || '0', 10);
+    this.threat = game.save?.threat || 0;
     this.rand = rng(game.world.seed * 13 + 7);
     this.state = 'travel';
     this.zoneI = 0;
@@ -136,6 +135,7 @@ export class Run {
 
   _pick(r) {
     r.apply(this.game.player);
+    this.game.audio?.sfx.pickup();
     this.stats.rewards.push(r);
     this.game.hud.callout(r.name, '#fff1c9');
     if (this.lastOfZone) {
@@ -157,7 +157,7 @@ export class Run {
     this.game.player.celebrate = true; // danse de victoire
     this.game.slowmo(0.3, 1.2);
     this.timer = 2.8;
-    localStorage.setItem(THREAT_KEY, String(this.threat + 1));
+    this.game.audio?.sfx.victory();
   }
 
   // Appelé par le joueur quand il tombe K.O. (sans plume de phénix)
@@ -166,11 +166,14 @@ export class Run {
     this.state = 'defeat';
     this.timer = 2.0;
     this.game.hud.callout('K.O. ...', '#ff8fb1');
+    this.game.audio?.sfx.defeat();
   }
 
   _summary(victory) {
     this.state = 'over';
+    const petals = this.game.endRun({ victory, kills: this.stats.kills, waves: this.stats.wavesCleared, threat: this.threat });
     this.game.hud.showSummary({
+      petals,
       victory,
       island: this.game.world.gen.island.name,
       seed: this.game.world.seed,

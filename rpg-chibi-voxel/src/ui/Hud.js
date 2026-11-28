@@ -26,7 +26,7 @@ export class Hud {
     this.bars = new Map(); // mob -> élément barre de vie
     this.bossEl = document.getElementById('boss');
     this.waveEl = document.getElementById('wave');
-    this.start.addEventListener('click', () => game.input.requestLock());
+    this.start.addEventListener('click', () => { game.audio.unlock(); game.input.requestLock(); });
 
     this.loadEl = document.getElementById('loading');
     this.loadFill = document.querySelector('#loading .fill');
@@ -35,16 +35,17 @@ export class Hud {
 
     game.input.onLockChange = (locked) => {
       game.paused = !locked;
-      // Écrans modaux (récompenses, bilan) : pas d'écran pause par-dessus
-      if (game.modal) return;
+      // Menu ou écrans modaux (récompenses, bilan) : pas d'écran pause par-dessus
+      if (game.modal || game.mode !== 'run') return;
       this.start.classList.toggle('hidden', locked);
       this.start.querySelector('p').textContent = 'Cliquer pour reprendre';
     };
     this.rewardEl = document.getElementById('reward');
     this.summaryEl = document.getElementById('summary');
     this.guideEl = document.getElementById('guide');
-    const threat = parseInt(localStorage.getItem('mollune.threat') || '0', 10);
-    this.start.querySelector('p').textContent = threat ? `Cliquer pour commencer la run · Menace ${threat}` : 'Cliquer pour commencer la run';
+    this.start.classList.add('hidden'); // l'écran de pause n'apparaît qu'en run
+    this.hudEl = document.getElementById('hud');
+    this.hudEl.classList.add('menu');
     // Touches 1/2/3 pour choisir une récompense
     addEventListener('keydown', (e) => {
       if (!this._rewardCb) return;
@@ -71,7 +72,10 @@ export class Hud {
     el.classList.add('pop');
   }
   // Lignes de vitesse radiales (finisher, contre parfait)
+  enterRun() { this.hudEl.classList.remove('menu'); }
+
   speedBurst(duration = 0.35) {
+    if (this.game.reducedFx) return;
     const el = this.speedlines;
     el.style.transition = 'none';
     el.style.opacity = 1;
@@ -144,7 +148,10 @@ export class Hud {
       ['Ennemis vaincus', s.kills], ['Dégâts infligés', Math.round(s.dealt)], ['Dégâts subis', Math.round(s.taken)],
     ].map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
     el.querySelector('.loot').innerHTML = s.rewards.map((r) => `<span title="${r.name}" style="--rar:${RARITY[r.rarity].color}">${r.icon}</span>`).join('') || '<i>aucune</i>';
-    el.querySelector('.next').textContent = s.victory ? `Nouvelle run (menace ${s.threat + 1})` : 'Nouvelle run';
+    el.querySelector('.next').textContent = 'Retour au menu';
+    el.querySelector('.next').onclick = () => { location.href = location.pathname; };
+    el.querySelector('.alt').onclick = () => { location.href = `${location.pathname}?seed=${s.seed}`; };
+    el.querySelector('.petals').textContent = `+${s.petals} 🌸 pétales (total : ${this.game.save.petals})`;
     el.classList.remove('hidden');
   }
 
@@ -160,7 +167,7 @@ export class Hud {
   }
   hurtFlash(dmg) {
     this.vignette.style.transition = 'none';
-    this.vignette.style.opacity = Math.min(0.9, 0.35 + dmg / 40);
+    this.vignette.style.opacity = Math.min(this.game.reducedFx ? 0.35 : 0.9, 0.35 + dmg / 40) * (this.game.reducedFx ? 0.6 : 1);
     requestAnimationFrame(() => {
       this.vignette.style.transition = 'opacity 0.6s ease-out';
       this.vignette.style.opacity = 0;

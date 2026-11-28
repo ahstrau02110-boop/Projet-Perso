@@ -49,21 +49,23 @@ export const TYPE_LABEL = { soin: 'Soin', amelioration: 'Amélioration', arme: '
 */
 export function rewardPool(player) {
   const pool = REWARDS.map((r) => ({ ...r, key: r.id }));
+  // Méta-progression : un objet verrouillé (dojo) n'apparaît pas
+  const ok = (key) => !player.game?.unlocked || player.game.unlocked.has(key);
   for (const w of Object.values(WEAPONS)) {
     const lvl = player.weaponLevels[w.id] || 0;
-    if (lvl >= 3) continue;
+    if (lvl >= 3 || (!lvl && !ok(`weapon:${w.id}`))) continue;
     // Arme possédée : fusion (+1 niveau, +20 % de dégâts)
     if (lvl) pool.push({ key: `w_${w.id}`, type: 'fusion', name: `${w.name} niv. ${lvl + 1}`, icon: w.icon, rarity: lvl === 2 ? 'epique' : 'rare', desc: `Fusion : +20 % de dégâts avec cette arme (niv. ${lvl + 1}).`, apply: (p) => p.addWeapon(w.id) });
     else pool.push({ key: `w_${w.id}`, type: 'arme', name: w.name, icon: w.icon, rarity: w.rarity, desc: w.desc, apply: (p) => p.addWeapon(w.id) });
   }
   for (const st of Object.values(STYLES)) {
-    if (player.styles.includes(st.id)) continue;
+    if (player.styles.includes(st.id) || !ok(`style:${st.id}`)) continue;
     pool.push({ key: `st_${st.id}`, type: 'style', name: st.name, icon: st.icon, rarity: st.rarity, desc: st.desc + ' (V pour changer de style)', apply: (p) => p.addStyle(st.id) });
   }
   for (const sp of Object.values(SPELLS)) {
     const owned = player.spells.find((x) => x.id === sp.id);
     if (owned && owned.level >= sp.levels.length) continue;
-    if (!owned && player.spells.length >= MAX_SPELL_SLOTS) continue;
+    if (!owned && (player.spells.length >= MAX_SPELL_SLOTS || !ok(`spell:${sp.id}`))) continue;
     const lvl = owned ? owned.level + 1 : 1;
     const L = sp.levels[lvl - 1], P = owned ? sp.levels[lvl - 2] : null;
     const up = P ? ` Niv. ${lvl} : ${Math.round(L.damage)} dégâts, recharge ${L.cooldown}s.` : '';
@@ -75,7 +77,7 @@ export function rewardPool(player) {
   }
   for (const r of Object.values(RELICS)) {
     const lvl = player.relicLevels[r.id] || 0;
-    if (lvl >= MAX_RELIC_LEVEL) continue;
+    if (lvl >= MAX_RELIC_LEVEL || (!lvl && !ok(`relic:${r.id}`))) continue;
     if (lvl) {
       pool.push({ key: `r_${r.id}`, type: 'fusion', name: `${r.name} niv. ${lvl + 1}`, icon: r.icon, rarity: r.rarity, desc: `Fusion : ${r.desc}`, apply: (p) => p.addRelic(r.id) });
       continue;

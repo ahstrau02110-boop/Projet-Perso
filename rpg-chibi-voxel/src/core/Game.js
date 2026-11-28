@@ -17,6 +17,10 @@ import { Spells } from '../systems/Spells.js';
 import { Relics } from '../systems/Relics.js';
 import { Vfx } from '../systems/Vfx.js';
 import { Synergies } from '../systems/Synergies.js';
+import { Save } from '../systems/Save.js';
+import { STARTER, CHARACTERS, petalsFor } from '../data/unlocks.js';
+import { AudioSystem } from '../audio/Audio.js';
+import { Menu } from '../ui/Menu.js';
 
 export class Game {
   constructor(container) {
@@ -60,23 +64,77 @@ export class Game {
     this.hitstop = 0;
     this.slowT = 0; this.slowScale = 1;
 
-    this.player = new Player(this);
-    const start = this.world.gen.island.arenas[0];
-    this.player.spawnPoint = new THREE.Vector3(start.x + 0.5, start.level + 1.05, start.z + 0.5);
-    this.player.position.copy(this.player.spawnPoint);
-    this.combat.add(this.player);
+    // Méta-progression (profil chargé avant la création du jeu, voir main.js)
+    this.save = Save.profile;
+    this.refreshUnlocks();
+    this.audio = new AudioSystem();
+    this.mode = 'menu'; // 'menu' | 'run'
+    this._spawnPlayer(CHARACTERS[this.save.character] || CHARACTERS.kaito);
     this._dummiesPlaced = false;
     this.cam.snap(this.player.position);
     this.cam.raycast = (from, dir, max) => Math.max(0.6, this.world.cameraRaycast(from, dir, max) - 0.3);
     this.cam.aimRaycast = (from, dir, max) => this.world.shotRaycast(from, dir, max);
 
     this.hud = new Hud(this);
+    this.menu = new Menu(this);
+    this.applyOptions(this.save.options);
     this.paused = true;
     addEventListener('resize', () => this.resize());
     this.resize();
     this.loop = new Loop((dt, t) => this.update(dt, t));
   }
   start() { this.loop.start(); }
+
+  // Contenu disponible dans les récompenses (départ + achats au dojo)
+  refreshUnlocks() { this.unlocked = new Set([...STARTER, ...Save.profile.unlocked]); }
+
+  _spawnPlayer(charDef) {
+    if (this.player) { this.scene.remove(this.player.root); this.combat.remove(this.player); }
+    this.player = new Player(this, charDef);
+    const start = this.world.gen.island.arenas[0];
+    this.player.spawnPoint = new THREE.Vector3(start.x + 0.5, start.level + 1.05, start.z + 0.5);
+    this.player.position.copy(this.player.spawnPoint);
+    this.combat.add(this.player);
+  }
+
+  // Lance une run avec le personnage choisi (depuis le menu)
+  startRun(charId) {
+    const def = CHARACTERS[charId] || CHARACTERS.kaito;
+    this._spawnPlayer(def);
+    this.player.applyLoadout(def.loadout);
+    this.cam.snap(this.player.position);
+    this.cam.yaw = Math.PI; this.cam.pitch = 0.35;
+    this.mode = 'run';
+    this.run = new Run(this);
+    this.hud.enterRun();
+    this.input.requestLock();
+  }
+
+  // Fin de run : pétales, statistiques et menace enregistrés ; renvoie les pétales gagnés
+  endRun({ victory, kills, waves, threat }) {
+    const p = Save.profile;
+    const petals = petalsFor({ kills, waves, victory, threat });
+    p.petals += petals;
+    p.runs++;
+    p.kills += kills;
+    if (victory) { p.wins++; p.threat = threat + 1; p.bestThreat = Math.max(p.bestThreat, p.threat); }
+    Save.write();
+    return petals;
+  }
+
+  // Options : volumes, sensibilité, effets réduits, FPS, qualité
+  applyOptions(o) {
+    this.audio.setVolumes({ master: o.master, music: o.music, sfx: o.sfx });
+    this.cam.sensitivity = 0.0025 * o.sensitivity;
+    this.reducedFx = !!o.reducedFx;
+    this.cam.reduced = this.reducedFx;
+    this.particles.scale = this.reducedFx ? 0.4 : 1;
+    document.getElementById('fps').style.display = o.showFps ? '' : 'none';
+    const low = o.quality === 'basse';
+    this.renderer.setPixelRatio(low ? 1 : Math.min(devicePixelRatio, 1.5));
+    this.lighting.sun.castShadow = !low;
+    this.resize();
+  }
   slowmo(scale, duration) { this.slowScale = scale; this.slowT = Math.max(this.slowT, duration); }
   setViewDistance(d) {
     this.world.setViewDistance(d);
@@ -105,26 +163,42 @@ export class Game {
     this._dummiesPlaced = true;
   }
 
+  // Menu : la caméra tourne lentement autour de l'île
+  _menuCamera(dt) {
+    this.menuT = (this.menuT || 0) + dt * 0.05;
+    const c = this.world.gen.island.arenas[0];
+    this.camera.position.set(c.x + Math.cos(this.menuT) * 30, c.level + 13, c.z + Math.sin(this.menuT) * 30);
+    this.camera.lookAt(c.x, c.level + 2, c.z);
+  }
+  _musicMood() {
+    const m = this.audio?.music;
+    if (!m) return;
+    const r = this.run;
+    const boss = this.mobs.some((x) => x.alive && x.isBoss);
+    m.setMood(this.mode !== 'run' || !r || r.state !== 'fight' ? 'calme' : boss ? 'boss' : 'combat');
+  }
+
   addMob(m) { this.mobs.push(m); this.hud.mobBar(m); }
   onMobKilled(m) { this.kills++; if (this.run) this.run.stats.kills++; this.hud.removeMobBar(m); }
 
   update(rawDt) {
     // Arrêt sur image (hitstop) : la simulation ralentit, le rendu continue
     let dt = rawDt;
+    if (this.reducedFx) this.hitstop = 0; // effets réduits : pas d'arrêt sur image
     if (this.hitstop > 0) { this.hitstop -= rawDt; dt = rawDt * 0.08; }
     // Ralenti (finisher, contre parfait)
     if (this.slowT > 0) { this.slowT -= rawDt; dt *= this.slowScale; }
     this.world.update(this.player.position);
-    // Île prête : vagues dans l'arène de départ (mannequins seulement avec ?dummies)
+    // Île prête : affichage du menu (mannequins de test avec ?dummies)
     if (!this._dummiesPlaced && this.world.ready) {
       if (new URLSearchParams(location.search).has('dummies')) this._placeDummies();
-      else this._dummiesPlaced = true;
-      this.run = new Run(this);
+      this._dummiesPlaced = true;
+      this.menu.show('main');
     }
     // On attend que le chunk sous le joueur soit chargé avant de simuler
     const p = this.player.position;
     this.hud.loading(this.world.progress);
-    if (!this.paused && !this.modal && this.world.ready) {
+    if (this.mode === 'run' && !this.paused && !this.modal && this.world.ready) {
       this.player.update(dt, this.input, this.cam, this.world);
       for (const e of this.entities) e.update(dt);
       for (const m of this.mobs) m.update(dt);
@@ -137,7 +211,9 @@ export class Game {
     this.particles.update(dt);
     this.vfx.update(dt);
     if (this.input.justPressed('F3')) this.hud.toggleDebug();
-    this.cam.update(dt, p);
+    if (this.mode === 'menu') this._menuCamera(rawDt);
+    else this.cam.update(dt, p);
+    this._musicMood();
     // Caméra collée au héros (passage étroit) : on le masque pour ne pas boucher la vue
     this.player.root.visible = this.cam.currentDist > 1.1;
     this.lighting.follow(p);

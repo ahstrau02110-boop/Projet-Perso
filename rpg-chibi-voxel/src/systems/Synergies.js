@@ -26,6 +26,7 @@ export class Synergies {
           this.discovered.add(id);
           this.game.hud.callout(`SYNERGIE : ${s.name}`, '#d3b5ff');
           this.game.vfx?.blast(p.position, 2.5, '#d3b5ff');
+          this.game.audio?.sfx.synergy();
         }
       }
       p.syn[id] = on;

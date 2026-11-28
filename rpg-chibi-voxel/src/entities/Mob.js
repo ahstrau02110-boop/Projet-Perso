@@ -393,6 +393,7 @@ export class Mob {
     g.hud.callout(next >= 3 ? 'PHASE FINALE !' : 'PHASE 2 !', next >= 3 ? '#ff5a5a' : '#ffb86b');
     g.slowmo(0.35, 0.6);
     g.hud.speedBurst(0.6);
+    g.audio?.sfx.roar();
   }
 
   _beginWindup(dist) {

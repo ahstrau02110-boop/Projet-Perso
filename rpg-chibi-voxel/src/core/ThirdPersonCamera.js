@@ -63,9 +63,9 @@ export class ThirdPersonCamera {
     return out.set(-Math.sin(this.yaw), 0, -Math.cos(this.yaw));
   }
   // Zoom-punch : l'angle de vue se resserre puis revient
-  kick(deg) { this.fovKick = Math.max(this.fovKick || 0, deg); }
+  kick(deg) { if (!this.reduced) this.fovKick = Math.max(this.fovKick || 0, deg); }
 
-  shake(amount) { this.trauma = Math.min(1, this.trauma + amount); }
+  shake(amount) { if (!this.reduced) this.trauma = Math.min(1, this.trauma + amount); }
 
   // Point visé par le centre de l'écran (raycast terrain), pour les tirs
   aimPoint(maxDist = 60) {

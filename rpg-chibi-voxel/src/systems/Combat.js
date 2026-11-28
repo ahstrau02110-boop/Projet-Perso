@@ -91,6 +91,10 @@ export class Combat {
     const at = target.position.clone();
     at.y += target.height * 0.7;
     g.hud.damageNumber(at, dmg, { crit, toPlayer: target === g.player });
+    if (!status) {
+      if (target === g.player) g.audio?.sfx.hurt();
+      else g.audio?.sfx.hit(dmg >= 20 || !!info.finisher, crit);
+    }
     if (!status) g.particles.burst(at, { n: crit ? 14 : 8, color: crit ? '#ffd25e' : '#ffffff', speed: 3.5, up: 2.5, size: 0.1, life: 0.45 });
     // Arrêt sur image + secousse : on sent l'impact
     if (info.kind === 'melee') g.hitstop = Math.max(g.hitstop, crit ? 0.09 : 0.06);

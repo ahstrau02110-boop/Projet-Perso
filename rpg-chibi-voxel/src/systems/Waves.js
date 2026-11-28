@@ -57,6 +57,7 @@ export class Waves {
     this.running = true;
     const boss = this.queue.find((q) => q.boss);
     const g = this.game;
+    if (boss) g.audio?.sfx.roar(); else g.audio?.sfx.gong();
     if (boss) g.hud.callout(this.zone.boss === 'final' ? `BOSS : ${boss.variant.name}` : `MINI-BOSS : ${boss.variant.name}`, '#ff8fb1');
     else g.hud.callout(`VAGUE ${g.run.waveNumber}`, '#fffaf3');
   }
