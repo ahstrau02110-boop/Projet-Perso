@@ -84,6 +84,19 @@ export const ACTION_EVENTS = {
   mobDash: { clip: 'Shield_Dash', speed: 1.2, impact: [0.23, 0.4], end: 1.1 },
   mobThrow: { clip: 'OverhandThrow', speed: 1.3, impact: [0.36, 0.42], end: 0.95 },
   mobLeap: { clip: 'NinjaJump_Start', speed: 1, impact: [0.45, 0.55], end: 0.97 },
+  // Duellistes : coups variés (même principe d'anticipation au ralenti)
+  mobKickF: { clip: 'Kick_Front', speed: 1.1, impact: [0.18, 0.27], end: 0.6 },
+  mobKickR: { clip: 'Kick_Round', speed: 1.05, impact: [0.25, 0.35], end: 0.7 },
+  mobKickAxe: { clip: 'Kick_Axe', speed: 0.95, impact: [0.39, 0.48], end: 0.8 },
+  mobSwordA: { clip: 'Sword_Regular_A', speed: 1.05, impact: [0.18, 0.29], end: 0.43 },
+  mobSwordB: { clip: 'Sword_Regular_B', speed: 1.05, impact: [0.19, 0.31], end: 0.53 },
+  mobSwordHeavy: { clip: 'Sword_Attack', speed: 1.0, impact: [0.38, 0.5], end: 0.95 },
+  mobSpin: { clip: 'Sword_Regular_C', speed: 1.2, impact: [0.35, 0.9], end: 1.2 },
+  mobSpear: { clip: 'Spear_Thrust', speed: 1.0, impact: [0.16, 0.26], end: 0.5 },
+  mobStaff: { clip: 'Sword_Regular_B', speed: 0.95, impact: [0.18, 0.33], end: 0.53 },
+  mobPalm: { clip: 'OverhandThrow', speed: 1.3, impact: [0.36, 0.44], end: 0.95 },
+  mobDashStrike: { clip: 'Sword_Dash', speed: 1.3, impact: [0.26, 0.45], end: 0.9 },
+  duelGuard: { clip: 'Guard_Fists', speed: 1, end: 0.45 },
   knockdown: { clip: 'Hit_Knockback', speed: 1, end: 999 }, // reste au sol (dernière image) jusqu'au relevé
   mobSlam: { clip: 'Kick_Axe', speed: 1, impact: [0.39, 0.48], end: 0.8 },
 };

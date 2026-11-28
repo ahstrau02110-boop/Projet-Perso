@@ -221,3 +221,16 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe8ff; fon
 .opts select { font-family: var(--font); font-weight: 700; border: 2px solid var(--ink); border-radius: 10px; padding: 4px; }
 .summary .petals { font-weight: 900; font-size: 18px; color: #e8679a; }
 #start .btn { margin-top: 12px; }
+/* Posture (barre centrale qui s'étend des deux côtés) */
+.posture { position: relative; height: 10px; border-radius: 999px; background: rgba(255, 250, 243, 0.85); border: 2px solid var(--ink); overflow: hidden; }
+.posture .fill { position: absolute; left: 50%; top: 0; bottom: 0; transform: translateX(-50%); width: 0; background: linear-gradient(90deg, #ffb86b, #ffd25e, #ffb86b); transition: width 0.1s; }
+.broken .posture .fill, .posture.broken .fill { background: #ff5a5a; animation: blink 0.25s infinite alternate; }
+@keyframes blink { to { opacity: 0.45; } }
+#boss .posture { width: 300px; margin: 6px auto 0; }
+#boss { top: 88px; }
+#pposture { position: absolute; left: 50%; bottom: 26px; width: 240px; transform: translateX(-50%); transition: opacity 0.3s; }
+#execute {
+  position: absolute; left: 50%; top: 62%; transform: translateX(-50%); font-weight: 900; font-size: 26px; color: #fffaf3;
+  -webkit-text-stroke: 2px #c0392b; paint-order: stroke fill; text-shadow: 0 3px 0 #3b3350; animation: blink 0.4s infinite alternate;
+}
+#execute.hidden { display: none; }

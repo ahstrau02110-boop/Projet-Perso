@@ -4,6 +4,7 @@ import { toon } from '../core/ToonMaterials.js';
 import { moveBody } from '../world/VoxelPhysics.js';
 import { B } from '../world/blocks.js';
 import { Vitals } from '../systems/Vitals.js';
+import { Posture } from '../duel/Posture.js';
 import { SwingTrail, buildWeaponModel } from './Weapons.js';
 import { SPELLS, KI, MAX_SPELL_SLOTS } from '../data/spells.js';
 import { RELICS, MAX_RELIC_LEVEL } from '../data/relics.js';
@@ -48,6 +49,7 @@ export class Player {
     this.team = 'player';
     this.radius = 0.3;
     this.vitals = new Vitals({ hp: 100, stamina: 100 });
+    this.posture = new Posture(100);
     this.invuln = 0;
     this.attack = null; // { move, i, t, hits:Set }
     this.comboBuffer = 0;
@@ -168,7 +170,8 @@ export class Player {
       this.char.setExpression('attack', 0.8);
       return 'parry';
     }
-    if (this.vitals.spend(GUARD.blockCost + info.damage * 0.8)) {
+    // Blocage : la posture encaisse (voir Combat), plus d'endurance
+    if (this.posture.broken <= 0) {
       g.audio?.sfx.block();
       g.particles.burst(this.char.socket('hand_l').getWorldPosition(new THREE.Vector3()), { n: 6, color: '#cfe3ff', speed: 2.5, up: 1.5, size: 0.1 });
       return 'block';
@@ -206,6 +209,24 @@ export class Player {
     this.game?.hud.hurtFlash(damage);
     if (!this.alive) this._die();
   }
+  // Contré par l'adversaire : recul et courte ouverture
+  stagger(d) {
+    this.attack = null;
+    this.stunT = Math.max(this.stunT, d * 0.5);
+    this.char.anim.play('hitFront');
+    this.game.cam.shake(0.2);
+  }
+
+  // Posture du joueur brisée : garde ouverte, étourdi un instant
+  onPostureBreak() {
+    this.posture.broken = 1.4;
+    this.stunT = 1.4;
+    this.guarding = false;
+    this.attack = null;
+    this.game.hud.callout('POSTURE BRISÉE', '#ff8fb1');
+    this.game.audio?.sfx.hurt();
+  }
+
   // Choix de la réaction : dir = sens de la poussée (de l'attaquant vers nous)
   _hitAnim(dir, heavy) {
     if (!this.char.isGltf) return 'hurt';
@@ -260,6 +281,8 @@ export class Player {
     const v = this.velocity;
     this.vitals.regenMult = this.stats.regenMult;
     this.vitals.update(dt);
+    this.posture.update(dt, this.vitals.hp / this.vitals.maxHp);
+    if (this.posture.broken > 0) { this.posture.broken -= dt; if (this.posture.broken <= 0) this.posture.reset(); }
     for (const s of this.spells) if (s.cd > 0) s.cd = Math.max(0, s.cd - dt);
     this.game.relics?.tick(dt);
     if (this.invuln > 0) this.invuln -= dt;
@@ -487,10 +510,25 @@ export class Player {
       face(f.x, f.z);
     } else this.guarding = false;
 
-    // Tampons d'appui : clic gauche = poings / arme, F = pieds
-    if (input.mouse.clicked.has(0)) { this.comboBuffer = 0.3; this.bufferedSet = 'moves'; }
-    else if (input.justPressed('KeyF')) { this.comboBuffer = 0.3; this.bufferedSet = 'kicks'; }
-    else this.comboBuffer -= dt;
+    /*
+      Clic gauche : coup léger au relâchement ; maintenu 0,35 s = attaque lourde chargée
+      (dégâts et posture ×). F = pieds.
+    */
+    if (input.mouse.clicked.has(0)) { this.lmb = 0; this.lmbHeld = true; }
+    if (this.lmbHeld) {
+      if (input.mouse.buttons.has(0)) {
+        this.lmb += dt;
+        if (this.lmb > 0.15 && Math.random() < 0.4) g.particles.burst(this.char.socket('hand_r').getWorldPosition(new THREE.Vector3()), { n: 1, color: '#ffd25e', speed: 1, up: 1, size: 0.07, life: 0.25, gravity: -2 });
+        if (this.lmb >= 0.35 && canAct && !this.attack && !this.guarding) { this.lmbHeld = false; this._startHeavy(cam); }
+      } else { this.lmbHeld = false; this.comboBuffer = 0.3; this.bufferedSet = 'moves'; }
+    }
+    if (input.justPressed('KeyF')) { this.comboBuffer = 0.3; this.bufferedSet = 'kicks'; }
+    else if (!input.mouse.clicked.has(0)) this.comboBuffer -= dt;
+
+    // Exécution : adversaire à la garde brisée, à portée → R
+    const foe = g.cam.target;
+    this.canExecute = !!(foe?.alive && foe.posture?.broken > 0 && foe.position.distanceTo(this.position) < 3.2);
+    if (this.canExecute && input.justPressed('KeyR') && canAct) { this._execute(foe); return; }
 
     // Riposte : clic pendant la fenêtre qui suit un contre parfait
     if (this.counterT > 0 && this.comboBuffer > 0 && canAct) {
@@ -526,13 +564,14 @@ export class Player {
           if (m.finisher && a.hits.size === 1) this._finisherFx();
           g.combat.hit(t, {
             damage: m.damage * this._dmgMult(a, m), from: this.position, source: this, kind: 'melee', finisher: !!m.finisher,
+            heavy: !!m.heavy, postureMult: m.postureMult, execution: !!m.execution,
             dir: new THREE.Vector3(Math.sin(this.facing), 0, Math.cos(this.facing)),
           });
         }
         if (m.finisher && !a.shook && grounded) { a.shook = true; g.cam.shake(0.15); g.particles.burst(c.setY(this.position.y + 0.1), { n: 10, color: '#f3ead8', speed: 4, up: 1.5, size: 0.12 }); }
       }
       // Enchaînement : même série ou bascule poings <-> pieds
-      if (this.comboBuffer > 0 && a.i >= 0 && h.passed('chain')) {
+      if (this.comboBuffer > 0 && a.i >= 0 && a.set !== 'heavy' && h.passed('chain')) {
         const set = this.bufferedSet;
         const list = this.weapon[set];
         const next = set === a.set ? a.i + 1 : Math.min(a.i + 1, list.length - 1);
@@ -710,6 +749,36 @@ export class Player {
       this.attack.dashSpeed = Math.min(50, Math.max(0, Math.sqrt(bd) - 1.1) / dashT);
     }
     this.game.particles.burst(this.position, { n: 8, color: '#9fe8ff', speed: 3, up: 1, size: 0.12, life: 0.4 });
+  }
+
+  // Attaque lourde : coup final de l'arme, renforcé (dégâts ×1,3, posture ×2)
+  _startHeavy(cam) {
+    const fin = this.weapon.moves[this.weapon.moves.length - 1];
+    const m = { ...fin, damage: fin.damage * 1.3, heavy: true, postureMult: 2, finisher: false, cost: fin.cost * 1.2 };
+    if (!this.vitals.spend(m.cost * this.stats.costMult)) return;
+    const mag = this._magnet(3.6);
+    if (!mag) { const f = cam.forward(); this.facing = Math.atan2(f.x, f.z); }
+    this.attack = { move: m, i: -1, set: 'heavy', hits: new Set(), h: this.char.anim.play(m.anim) };
+    this.char.anim.setSpeed(this.attack.h, this.attack.h.speed * 0.85);
+    const sp = mag ? Math.min(Math.max(0, mag.dist - (m.range || 1.1)) / LUNGE_T, m.lunge * 4) : m.lunge;
+    this.attack.lunge = { x: Math.sin(this.facing) * sp, z: Math.cos(this.facing) * sp, t: LUNGE_T };
+    this.game.audio?.sfx.whoosh(true);
+  }
+
+  // Exécution cinématique sur un adversaire à la garde brisée
+  _execute(foe) {
+    const g = this.game;
+    this.facing = Math.atan2(foe.position.x - this.position.x, foe.position.z - this.position.z);
+    const m = { ...this.weapon.counter, damage: foe.vitals.maxHp * 0.22 + 30, finisher: true, execution: true, radius: 1.4 };
+    this.attack = { move: m, i: -1, set: 'counter', hits: new Set(), h: this.char.anim.play(m.anim) };
+    const d = Math.max(0, foe.position.distanceTo(this.position) - 1.1);
+    this.attack.dashSpeed = d / 0.14;
+    this.invuln = 1.2;
+    g.slowmo(0.25, 0.9);
+    g.cam.kick(14);
+    g.hud.callout('EXÉCUTION !', '#ff5a5a');
+    g.hud.speedBurst(0.9);
+    g.audio?.sfx.finisher();
   }
 
   _startMove(set, i, cam) {

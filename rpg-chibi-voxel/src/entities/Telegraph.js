@@ -8,6 +8,8 @@ import * as THREE from 'three';
 */
 const ALERT = new THREE.MeshBasicMaterial({ color: '#ff7a59', depthTest: false, transparent: true });
 const NOW = new THREE.MeshBasicMaterial({ color: '#ffffff', depthTest: false, transparent: true });
+// Coup imparable : « ! » rouge vif qui ne blanchit pas (pas de contre possible, il faut esquiver)
+const DANGER = new THREE.MeshBasicMaterial({ color: '#ff1e3c', depthTest: false, transparent: true });
 const barG = new THREE.CapsuleGeometry(0.06, 0.22, 4, 8);
 const dotG = new THREE.SphereGeometry(0.07, 8, 6);
 
@@ -24,10 +26,10 @@ export class Alert {
     parent.add(this.g);
   }
   // p = progression de l'armé (0..1)
-  show(p) {
+  show(p, danger = false) {
     this.g.visible = true;
     const now = p > 0.82;
-    this.bar.material = this.dot.material = now ? NOW : ALERT;
+    this.bar.material = this.dot.material = danger ? DANGER : now ? NOW : ALERT;
     const s = p < 0.15 ? p / 0.15 * 1.3 : now ? 1.35 : 1 + Math.sin(p * 40) * 0.06;
     this.g.scale.setScalar(s);
   }

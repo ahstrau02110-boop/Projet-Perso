@@ -36,7 +36,8 @@ export class Ascension {
     this.opponent = this.makeOpponent(this.floor, this.threat);
     g.addMob(this.opponent);
     g.cam.target = this.opponent;
-    if (this.opponent.isBoss) g.hud.bossBar(this.opponent);
+    g.hud.bossBar(this.opponent);
+    g.player.posture?.reset();
     this.waveNumber = this.floor + 1;
     g.hud.callout(this.opponent.title ? `${this.opponent.title}` : `DUEL ${this.floor + 1}`, '#fff1c9');
     g.audio?.sfx.gong();

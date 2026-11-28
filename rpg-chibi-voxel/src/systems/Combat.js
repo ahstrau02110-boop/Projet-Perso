@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GUARD } from '../data/weapons.js';
+import { POSTURE } from '../duel/Posture.js';
 
 /*
   Registre des entités combattantes + résolution des coups.
@@ -51,10 +52,15 @@ export class Combat {
   hit(target, info) {
     if (!target.alive) return false;
     // Garde : contre parfait (renvoie 'parry', aucun dégât) ou blocage (dégâts réduits)
-    const guard = target.tryGuard?.(info);
+    // Coup imparable (signalé en rouge) : ni garde ni contre, il faut esquiver
+    const guard = info.unblockable ? null : target.tryGuard?.(info);
     if (guard === 'parry') {
       info.onParried?.(target);
-      info.source?.stagger?.(1.2);
+      // L'attaquant contré perd l'équilibre (posture) ; brisé = étourdi
+      if (info.source?.posture) {
+        if (info.source.posture.add(POSTURE.parried)) info.source.onPostureBreak?.();
+        else info.source.stagger?.(info.source.duelist ? 0.6 : 1.2);
+      } else info.source?.stagger?.(1.2);
       return 'parry';
     }
     if (target.invuln > 0) {
@@ -76,6 +82,12 @@ export class Combat {
     const mult = (guard === 'block' ? GUARD.blockFactor : 1) * (target.state === 'stagger' ? 1.5 : 1) * frozen;
     const dmg = Math.max(1, Math.round(info.damage * mult * (0.9 + Math.random() * 0.2) * (crit ? 1.75 : 1)));
     target.vitals.damage(dmg);
+    // Posture : encaisser ou bloquer déséquilibre ; coups lourds bien plus
+    if (target.posture && info.kind !== 'status') {
+      const k = (guard === 'block' ? POSTURE.block : POSTURE.hit) * (info.finisher || info.heavy ? POSTURE.heavy : 1);
+      const base = guard === 'block' ? info.damage : dmg;
+      if (target.posture.add(base * k * (info.postureMult || 1))) target.onPostureBreak?.();
+    }
     const dir = info.dir ? new THREE.Vector3(info.dir.x, 0, info.dir.z) : new THREE.Vector3();
     if (dir.lengthSq() < 1e-6 && info.from) dir.subVectors(target.position, info.from).setY(0);
     if (dir.lengthSq() > 1e-6) dir.normalize();

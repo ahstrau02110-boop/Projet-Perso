@@ -150,7 +150,7 @@ export class Mob {
     // Ralenti / gel : vitesse des déplacements et des animations
     this.speedMult = st.freeze ? 0 : st.slow ? st.slow.f : 1;
     this.char.anim.timeScale = st.freeze ? 0 : this.speedMult;
-    const phaseTint = this.final && this.phase > 1 ? (this.phase >= 3 ? '#ff3a3a' : '#ff9a4a') : null;
+    const phaseTint = this.dangerTint || this.phaseTintColor || (this.final && this.phase > 1 ? (this.phase >= 3 ? '#ff3a3a' : '#ff9a4a') : null);
     this.char.setTint(st.freeze ? '#7fc8ff' : st.burn ? '#ff7a3a' : st.slow ? '#9fd8ff' : phaseTint, st.freeze ? 0.55 : phaseTint && !st.burn && !st.slow ? (this.phase >= 3 ? 0.35 : 0.2) : 0.3);
   }
 
@@ -289,6 +289,8 @@ export class Mob {
       }
       case 'chase': {
         if (!p.alive) { wish = 0; break; }
+        // Duelliste : IA de duel dédiée (espacement, tournoiement, choix des attaques)
+        if (this.duelAI) { [wish, wishDir] = this.duelAI(dt, dist, toPlayer); break; }
         if (this.kind === 'shooter') {
           // Garde ses distances, tourne autour du joueur
           if (dist < this.A.keep - 2) { wish = 1; wishDir = toPlayer + Math.PI; }
@@ -456,7 +458,7 @@ export class Mob {
   _windup(dt, dist, toPlayer) {
     const a = this.attack;
     const prog = 1 - this.t / a.windup;
-    this.alert.show(prog);
+    this.alert.show(prog, !!this.attack?.danger);
     const p = this.game.player.position;
     const lockLate = prog < 0.7;
     if (lockLate) this.lockYaw = toPlayer;

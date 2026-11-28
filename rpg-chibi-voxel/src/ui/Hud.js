@@ -25,6 +25,8 @@ export class Hud {
     this.kit = new Kit(game);
     this.bars = new Map(); // mob -> élément barre de vie
     this.bossEl = document.getElementById('boss');
+    this.ppEl = document.getElementById('pposture');
+    this.execEl = document.getElementById('execute');
     this.waveEl = document.getElementById('wave');
     this.start.addEventListener('click', () => { game.audio.unlock(); game.input.requestLock(); });
 
@@ -84,7 +86,7 @@ export class Hud {
   }
   // Petite barre de vie en pilule au-dessus d'un mob (visible quand blessé)
   mobBar(m) {
-    if (m.isBoss) return;
+    if (m.isBoss || m.duelist) return;
     const el = document.createElement('div');
     el.className = 'mobbar';
     el.innerHTML = '<div class="fill"></div>';
@@ -99,7 +101,7 @@ export class Hud {
   // Grande barre du mini-boss en haut de l'écran
   bossBar(m) {
     this.boss = m;
-    this.bossEl.querySelector('.name').textContent = m.name;
+    this.bossEl.querySelector('.name').textContent = m.title || m.name;
     this.bossEl.classList.toggle('final', !!m.final);
     this.bossEl.classList.remove('hidden');
   }
@@ -218,9 +220,24 @@ export class Hud {
       el.classList.toggle('stagger', m.state === 'stagger');
     }
     if (this.boss) {
-      this.bossEl.querySelector('.fill').style.width = `${(this.boss.vitals.hp / this.boss.vitals.maxHp) * 100}%`;
-      if (this.boss.final) this.bossEl.querySelector('.name').textContent = `${this.boss.name} · phase ${this.boss.phase}/3`;
+      const b = this.boss;
+      this.bossEl.querySelector('.fill').style.width = `${(b.vitals.hp / b.vitals.maxHp) * 100}%`;
+      if (b.final && !b.duelist) this.bossEl.querySelector('.name').textContent = `${b.name} · phase ${b.phase}/3`;
+      // Posture de l'adversaire : barre centrale qui s'étend des deux côtés
+      if (b.posture) {
+        const pf = this.bossEl.querySelector('.posture .fill');
+        pf.style.width = `${b.posture.ratio * 100}%`;
+        this.bossEl.classList.toggle('broken', b.posture.broken > 0);
+      }
     }
+    // Posture du joueur + invite d'exécution
+    const pp = g.player.posture;
+    if (pp) {
+      this.ppEl.querySelector('.fill').style.width = `${pp.ratio * 100}%`;
+      this.ppEl.classList.toggle('broken', pp.broken > 0);
+      this.ppEl.style.opacity = pp.value > 1 || pp.broken > 0 ? 1 : 0.35;
+    }
+    this.execEl.classList.toggle('hidden', !g.player.canExecute);
     const run = g.run;
     if (run?.hudText) this.waveEl.textContent = run.hudText;
     else if (run) {

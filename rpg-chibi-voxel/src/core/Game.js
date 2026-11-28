@@ -8,8 +8,9 @@ import { Lighting } from './Lighting.js';
 import { Arena } from '../duel/Arena.js';
 import { DuelCamera } from '../duel/DuelCamera.js';
 import { Ascension } from '../duel/Ascension.js';
-import { MINIBOSS, BESTIARY } from '../data/mobs.js';
-import { Mob } from '../entities/Mob.js';
+import { Duelist } from '../duel/Duelist.js';
+import { pickRoster } from '../data/duelists.js';
+import { rng } from '../world/noise.js';
 import { Player } from '../entities/Player.js';
 import { Hud } from '../ui/Hud.js';
 import { Combat } from '../systems/Combat.js';
@@ -117,18 +118,18 @@ export class Game {
     this.cam.yaw = Math.PI; this.cam.pitch = 0.35;
     this.mode = 'run';
     this.menu.hide();
-    this.run = new Ascension(this, { floors: 8, makeOpponent: (i, threat) => this._testOpponent(i, threat) });
+    // Adversaires de l'ascension, tirés selon la graine (un par étage)
+    this.roster = pickRoster(rng(this.world.seed * 31 + 5));
+    this.run = new Ascension(this, { floors: this.roster.length, makeOpponent: (i, threat) => this._makeDuelist(i, threat) });
     this.hud.enterRun();
     this.input.requestLock();
   }
 
-  // Adversaire provisoire (étape 1) : combattants du bestiaire, champion au dernier étage
-  _testOpponent(i, threat) {
-    const last = i === 7;
-    const v = last ? { ...MINIBOSS[0], name: 'Champion' } : BESTIARY[i % 4][0];
-    const m = new Mob(this, v, new THREE.Vector3(0, 0.05, 5), { level: 1 + i * 0.4 + threat * 0.6, boss: last, hpMult: last ? 1 : 2.5, scale: last ? 1.25 : 1, final: last });
-    m.facing = Math.PI;
-    return m;
+  // Duelliste de l'étage i (niveau selon l'étage et la menace)
+  _makeDuelist(i, threat) {
+    const d = new Duelist(this, this.roster[i], new THREE.Vector3(0, 0.05, 5), { level: 1 + i * 0.25 + threat * 0.5 });
+    d.facing = Math.PI;
+    return d;
   }
 
   // Fin de run : pétales, statistiques et menace enregistrés ; renvoie les pétales gagnés
