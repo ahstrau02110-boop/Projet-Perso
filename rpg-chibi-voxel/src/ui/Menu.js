@@ -80,7 +80,7 @@ export class Menu {
     let body = '';
     if (this.view === 'main') {
       const c = CHARACTERS[p.character];
-      body = `<p class="tag">Roguelike martial · île générée à chaque run</p>
+      body = `<p class="tag">Ascension de duels martiaux · 8 adversaires, un seul vainqueur</p>
         <div class="mbtns">
           <button class="btn big" data-act="view" data-arg="play">▶ Jouer</button>
           <button class="btn alt" data-act="view" data-arg="dojo">🏯 Dojo</button>

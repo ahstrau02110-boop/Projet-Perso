@@ -1,7 +1,7 @@
 # Mollune
 
-Roguelike d'action au combat martial façon shonen, sur une île générée à chaque run.
-Combattants humains stylisés (glTF skinnés, cel-shading à contours), terrain low-poly en facettes. Vite + Three.js.
+Roguelike de duels martiaux en 1 contre 1 : une ascension de 8 adversaires uniques dans des arènes soignées.
+Combattants humains stylisés (glTF skinnés, cel-shading à contours encrés, halo lumineux). Vite + Three.js.
 
 ## Jouer en ligne
 Version publiée (lien privé, partageable depuis claude.ai) : https://claude.ai/artifact/Q1AiSiUuLtR3jRqH6RiAyp
@@ -12,18 +12,25 @@ npm install
 npm run dev      # développement
 npm run build    # build statique dans dist/
 ```
-Au lancement : menu principal (Jouer → choix du personnage, Dojo, Options, Profil). Graine de l'île : `?seed=1234` dans l'URL (aléatoire sinon). `?dummies` : mannequins d'entraînement. `?voxel` : ancien rendu en cubes.
+Au lancement : menu principal (Jouer → choix du personnage, Dojo, Options, Profil). Graine de la run : `?seed=1234` ou `#seed-1234` dans l'URL (aléatoire sinon). `?dummies` : mannequins d'entraînement. `?voxel` : ancien rendu en cubes.
 
 ## Contrôles
 - ZQSD / flèches : déplacement · Souris : caméra · Molette : zoom · Maj : courir
 - Espace : sauter / planeur en l'air · Eau : Espace monter, C plonger
-- Clic gauche : poings (jab, cross, crochet-finisher) · F : pieds (avant, circulaire, hache-finisher) · R : saisie + projection
+- Clic gauche : coups (maintenir = attaque lourde) · F : pieds · R : saisie, ou **exécution** quand la garde adverse est brisée
 - Clic droit maintenu : garde · levée au bon moment = contre parfait (renvoie les projectiles), puis clic = riposte
 - E : onde de ki (maintenir = charge) · 1 2 3 : sorts (coûtent du ki, gagné en frappant) · C + direction : esquive (roulade avant, pas arrière/latéraux)
 - X : arme suivante · V : style de combat suivant · Tab : inventaire + synergies découvertes (info-bulles au survol quand la souris est libre)
 - Échap : pause · F3 : debug
 
+## Le duel
+- **Posture** (barres centrales) : encaisser, bloquer ou être contré la remplit ; pleine = garde brisée.
+- Garde adverse brisée → **R : exécution** cinématique. Ta posture brisée → tu es étourdi.
+- « ! » orange qui blanchit = contre parfait possible ; « ! » **rouge** = coup imparable, il faut esquiver ; attention aux **feintes**.
+- Entre deux duels : récompense, puis choix de la voie (feu de camp, marchand 🪙, entraînement, rencontre).
+
 ## Architecture
+- `src/duel` : arène, caméra de duel, ascension, duellistes, posture, arènes et météo
 - `src/core` : boucle, entrées, caméra, rendu (toon, contours, ciel, lumière)
 - `src/world` : île (8x8 chunks), génération voxel, rendu low-poly (relief en facettes + décor instancié) ou voxel, physique
 - `src/entities` : joueur, mobs, armes, accessoires de tenue, mannequins
@@ -34,7 +41,10 @@ Au lancement : menu principal (Jouer → choix du personnage, Dojo, Options, Pro
 - `src/audio` : sons et musique synthétisés (WebAudio, aucun fichier)
 - `src/ui` : HUD, kit, menu principal · `src/workers` : génération en Web Worker · `src/dev` : outil de calibrage des impacts de clips
 
-## Avancement
+## Avancement (mode duel)
+- [x] Duel 1v1 et caméra verrouillée · posture et exécutions · 10 duellistes (dont champion en 3 phases) · 7 arènes + post-traitement · interludes et monnaie de run
+
+## Avancement (première version, monde ouvert)
 - [x] 1. Socle (rendu toon + contours, caméra, contrôles)
 - [x] 2. Monde voxel et biomes → île compacte par seed (biome unique, arènes, obstacles)
 - [x] 3. Héros chibi-stickman (rig, animations, nage, planeur)

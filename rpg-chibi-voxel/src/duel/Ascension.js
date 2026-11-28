@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { rollRewards } from '../data/rewards.js';
 import { rng } from '../world/noise.js';
 import { ARENA_BY_FLOOR } from './arenas.js';
+import { rollInterludes } from '../data/interludes.js';
 
 /*
   Ascension : une run = une suite de duels (1 contre 1). Entre deux duels, choix de
@@ -22,10 +23,11 @@ export class Ascension {
     // Champs lus par le HUD et la fin de run
     this.waveNumber = 0;
     this.totalWaves = floors;
+    this.ryo = 0; // monnaie de run 🪙
   }
   get hudText() {
     const o = this.opponent;
-    return `Duel ${Math.min(this.floor + 1, this.floors)}/${this.floors}${o?.alive ? ` · ${o.name}` : ''}`;
+    return `Duel ${Math.min(this.floor + 1, this.floors)}/${this.floors} · ${this.ryo} 🪙${o?.alive ? ` · ${o.name}` : ''}`;
   }
   get guideTarget() { return null; }
 
@@ -72,6 +74,9 @@ export class Ascension {
       case 'fight':
         if (!this.opponent.alive) {
           this.stats.wavesCleared++;
+          // Ryō gagnés : base + étage
+          const gain = 20 + this.floor * 6;
+          this.ryo += gain;
           g.cam.target = null;
           if (this.floor >= this.floors - 1) return this._victory();
           g.hud.callout('VICTOIRE DU DUEL', '#bdeed3');
@@ -99,10 +104,26 @@ export class Ascension {
     this.game.audio?.sfx.pickup();
     // Soin partiel entre les duels
     const v = this.game.player.vitals;
-    v.heal(v.maxHp * 0.25);
+    v.heal(v.maxHp * 0.15);
+    // Interlude : choix de la voie (repos, marchand, entraînement, événement)
+    this.state = 'path';
+    setTimeout(() => this.game.hud.showRewards(rollInterludes(this.rand), (c) => this._interlude(c), 'Choisis ta voie'), 250);
+  }
+
+  _interlude(c) {
+    this.pendingSub = false;
+    c.apply(this.game.player, this);
+    if (!this.pendingSub) this._nextFloor();
+  }
+  // Second choix (marchand, événement)
+  subChoice(cards) {
+    this.pendingSub = true;
+    setTimeout(() => this.game.hud.showRewards(cards, (c) => { c.apply(this.game.player, this); this.game.audio?.sfx.pickup(); this._nextFloor(); }, 'Que faire ?'), 250);
+  }
+  _nextFloor() {
     this.floor++;
     this.state = 'intro';
-    this.timer = 1.0;
+    this.timer = 0.6;
   }
 
   _victory() {

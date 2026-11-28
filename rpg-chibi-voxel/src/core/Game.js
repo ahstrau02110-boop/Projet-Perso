@@ -164,6 +164,8 @@ export class Game {
     this.roster = pickRoster(rng(this.world.seed * 31 + 5));
     this.run = new Ascension(this, { floors: this.roster.length, makeOpponent: (i, threat) => this._makeDuelist(i, threat) });
     this.hud.enterRun();
+    // La partie démarre même si le navigateur refuse la capture de la souris (cadre isolé)
+    this.paused = false;
     this.input.requestLock();
   }
 

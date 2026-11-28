@@ -51,8 +51,8 @@ export class Hud {
     // Touches 1/2/3 pour choisir une récompense
     addEventListener('keydown', (e) => {
       if (!this._rewardCb) return;
-      const i = ['Digit1', 'Digit2', 'Digit3', 'Numpad1', 'Numpad2', 'Numpad3'].indexOf(e.code) % 3;
-      if (i >= 0 && this._choices[i]) this._choose(this._choices[i]);
+      const i = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Numpad1', 'Numpad2', 'Numpad3', 'Numpad4'].indexOf(e.code) % 4;
+      if (i >= 0 && this._choices[i] && !this._choices[i].disabled) this._choose(this._choices[i]);
     });
     this._t = 0;
     this._biome = -1;
@@ -119,7 +119,8 @@ export class Hud {
     this.bossEl.classList.remove('hidden');
   }
   // ---------- Écran de récompenses ----------
-  showRewards(choices, cb) {
+  showRewards(choices, cb, title = 'Choisis une récompense') {
+    this.rewardEl.querySelector('h2').textContent = title;
     const g = this.game;
     g.modal = true;
     document.exitPointerLock?.();
@@ -134,7 +135,8 @@ export class Hud {
       el.style.setProperty('--rar', rar.color);
       el.innerHTML = `<span class="key">${i + 1}</span><span class="icon">${r.icon}</span>
         <b>${r.name}</b><span class="rar">${rar.label} · ${TYPE_LABEL[r.type]}</span><p>${r.desc}</p>`;
-      el.addEventListener('click', () => this._choose(r));
+      if (r.disabled) el.classList.add('off');
+      el.addEventListener('click', () => { if (!r.disabled) this._choose(r); });
       list.appendChild(el);
     });
     this.rewardEl.classList.remove('hidden');

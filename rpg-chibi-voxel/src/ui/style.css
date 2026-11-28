@@ -251,3 +251,5 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe8ff; fon
 #versus .right { padding-left: 26px; }
 #versus .vs { font-family: var(--brush); font-size: 64px; color: #ff5a5a; text-shadow: 0 0 18px rgba(255, 90, 90, 0.6); }
 #versus .mid { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; color: #e6dccd; font-weight: 800; font-size: 13px; }
+.rcard.off { opacity: 0.5; filter: grayscale(0.6); cursor: not-allowed; }
+.cards { flex-wrap: wrap; }

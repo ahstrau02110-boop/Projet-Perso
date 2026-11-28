@@ -40,7 +40,7 @@ import { SPELLS, MAX_SPELL_SLOTS } from './spells.js';
 import { RELICS, MAX_RELIC_LEVEL } from './relics.js';
 import { STYLES } from './styles.js';
 
-export const TYPE_LABEL = { soin: 'Soin', amelioration: 'Amélioration', arme: 'Arme', sort: 'Sort', relique: 'Relique', fusion: 'Fusion', style: 'Style' };
+export const TYPE_LABEL = { soin: 'Soin', amelioration: 'Amélioration', arme: 'Arme', sort: 'Sort', relique: 'Relique', fusion: 'Fusion', style: 'Style', repos: 'Repos', marchand: 'Marchand', entrainement: 'Entraînement', evenement: 'Événement' };
 
 /*
   Construit la liste des récompenses possibles selon l'inventaire du joueur :

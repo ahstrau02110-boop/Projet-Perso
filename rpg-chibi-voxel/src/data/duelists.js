@@ -75,7 +75,7 @@ export const DUELISTS = {
   hakuun: {
     style: 'Les trois voies', name: 'Hakuun', title: 'Maître Hakuun', tier: 'champion', boss: true, scale: 1.15, asset: 'mannequin', colors: { M_Main: '#f0eadc', M_Joints: '#2e2a3a' },
     accessories: ['crown', 'cape', 'shoulders'], acc: { a: '#ffd25e', b: '#c0392b' }, weapon: null,
-    hp: 420, posture: 200, speed: 4.0, range: 2.6, aggression: 0.7, blockChance: 0.35, parryChance: 0.2,
+    hp: 360, posture: 200, speed: 4.0, range: 2.6, aggression: 0.7, blockChance: 0.35, parryChance: 0.2,
     moves: [P(['mobJab', 'mobCross', 'mobKickR'], { damage: 12 }), P(['mobKickAxe'], { damage: 20, windup: 0.8, type: 'unblockable', weight: 1 }), P(['mobHook'], { damage: 14, type: 'feint', weight: 2 })],
     phases: [
       { at: 0.66, callout: 'MAÎTRE HAKUUN DÉGAINE', weapon: 'sword', tint: '#ffb86b',
