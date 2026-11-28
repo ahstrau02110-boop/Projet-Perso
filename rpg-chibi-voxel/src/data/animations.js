@@ -117,6 +117,11 @@ export const LOCO_CLIPS = {
   swimIdle: { clip: 'Swim_Idle_Loop' },
   swim: { clip: 'Swim_Fwd_Loop', speed: 2.6 },
   guard: { clip: 'Guard_Fists' },
+  // Déplacements en garde face à l'adversaire (duel)
+  strafeL: { clip: 'Strafe_Left', speed: 1.4 },
+  strafeR: { clip: 'Strafe_Right', speed: 1.4 },
+  back: { clip: 'Walk_Back', speed: 1.3 },
+  advance: { clip: 'Walk_Guard', speed: 1.3 },
   guardSword: { clip: 'Sword_Block', once: true },
   victory: { clip: 'Dance_Loop' },
   stunned: { clip: 'Idle_No_Loop' },

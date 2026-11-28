@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { createCharacter } from './character/createCharacter.js';
+import { localMove } from './character/AnimationController.js';
 import { toon } from '../core/ToonMaterials.js';
 import { moveBody } from '../world/VoxelPhysics.js';
 import { B } from '../world/blocks.js';
@@ -359,6 +360,10 @@ export class Player {
       if (!moving) wish.set(Math.sin(this.facing), 0, Math.cos(this.facing)).multiplyScalar(0.7);
     }
     if (this.mode !== 'glide') speed *= this.stats.speedMult;
+    // Duel : sans sprint, on se déplace en garde face à l'adversaire (pas chassés, recul)
+    const foe = this.game.cam.target;
+    this.lockOn = !!(foe?.alive && this.mode === 'ground' && !sprint && !this.roll && !this.celebrate);
+    if (this.lockOn && moving) speed = Math.min(speed, 3.0);
     if (this.attack) speed *= 0.25; // on se déplace peu en frappant
     if (this.guarding) speed *= 0.35;
     if (this.grab) speed = 0;
@@ -419,7 +424,14 @@ export class Player {
 
     // Orientation : vers la direction de déplacement
     const hs = Math.hypot(v.x, v.z);
-    if (hs > 0.3 && (moving || this.mode === 'glide') && !this.attack && !this.roll && !this.guarding) {
+    if (this.lockOn && !this.attack) {
+      // Reste tourné vers l'adversaire
+      const foe = this.game.cam.target;
+      const target = Math.atan2(foe.position.x - this.position.x, foe.position.z - this.position.z);
+      let d = target - this.facing;
+      d = Math.atan2(Math.sin(d), Math.cos(d));
+      this.facing += d * Math.min(1, dt * 10);
+    } else if (hs > 0.3 && (moving || this.mode === 'glide') && !this.attack && !this.roll && !this.guarding) {
       const target = Math.atan2(v.x, v.z);
       let d = target - this.facing;
       d = Math.atan2(Math.sin(d), Math.cos(d));
@@ -451,6 +463,7 @@ export class Player {
       speed: hs, run: THREE.MathUtils.clamp((hs - WALK) / (RUN - WALK), 0, 1),
       grounded: this.mode === 'ground', vy: v.y, mode: this.celebrate ? 'victory' : this.mode,
       guard: this.guarding, stunned: this.stunT > 0,
+      strafe: this.lockOn && !this.attack ? localMove(v.x, v.z, this.facing) : null,
     });
     this.char.anim.update(dt);
   }

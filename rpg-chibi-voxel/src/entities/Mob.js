@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { createCharacter } from './character/createCharacter.js';
+import { localMove } from './character/AnimationController.js';
 import { ACCESSORIES, mergeAccessories } from './Accessories.js';
 import { Alert, GroundZone } from './Telegraph.js';
 import { Vitals } from '../systems/Vitals.js';
@@ -347,7 +348,9 @@ export class Mob {
 
     // Orientation
     if (turn > 0) {
-      let d = wishDir - this.facing;
+      // Duelliste en garde : reste tourné vers le joueur en tournant autour de lui
+      const faceTo = this.duelist && this.state === 'chase' ? toPlayer : wishDir;
+      let d = faceTo - this.facing;
       d = Math.atan2(Math.sin(d), Math.cos(d));
       this.facing += d * Math.min(1, dt * turn);
     }
@@ -390,6 +393,7 @@ export class Mob {
     this.char.anim.setLocomotion({
       speed: this.state === 'attack' && this.attack?.move !== 'charger' && this.attack?.move !== 'charge' ? 0 : hs, run: Math.min(1, hs / 6), grounded: this.onGround,
       vy: v.y, mode: this.state === 'dead' ? 'dead' : this.onGround ? 'ground' : 'air', stunned: this.state === 'stagger',
+      strafe: this.duelist && this.state === 'chase' ? localMove(v.x, v.z, this.facing) : null,
     });
     // LOD : loin de la caméra, animation mise à jour moins souvent et pas d'ombre portée
     const camD = this.position.distanceTo(g.camera.position);

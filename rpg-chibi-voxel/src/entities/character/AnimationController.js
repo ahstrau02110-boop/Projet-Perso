@@ -102,3 +102,9 @@ export class AnimationController {
   _onStopUpper() {}
   _animate() {}
 }
+
+// Décompose une vitesse horizontale dans le repère du personnage : x = vers sa droite, z = vers l'avant
+export function localMove(vx, vz, facing) {
+  const fx = Math.sin(facing), fz = Math.cos(facing);
+  return { x: vx * -fz + vz * fx, z: vx * fx + vz * fz };
+}

@@ -50,6 +50,13 @@ class GltfAnimController extends AnimationController {
     if (l.mode === 'air') return l.vy > 2 && this.prevMode !== 'air' ? 'jumpStart' : (this.baseKey === 'jumpStart' && this.base?.isRunning() ? 'jumpStart' : 'fall');
     if (this.landT > 0) return 'land';
     if (l.stunned) return 'stunned';
+    if (l.guard && l.speed < 0.3) return 'guard';
+    // Duel : déplacement en garde face à l'adversaire
+    if (l.strafe && l.speed >= 0.3) {
+      const { x, z } = l.strafe;
+      if (Math.abs(x) > Math.abs(z) * 0.8) return x > 0 ? 'strafeR' : 'strafeL';
+      return z < 0 ? 'back' : 'advance';
+    }
     if (l.guard) return 'guard';
     if (l.speed < 0.3) return 'idle';
     if (l.speed < 2.6) return 'walk';
