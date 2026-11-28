@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { B } from '../world/blocks.js';
 import { patchToon, toonGradient } from '../core/ToonMaterials.js';
+import { ARENAS } from './arenas.js';
+import { rng } from '../world/noise.js';
 
 /*
   Arène de duel : sol plat circulaire entouré d'un mur invisible.
@@ -51,6 +53,25 @@ export class Arena {
     m.receiveShadow = true;
     this.group.add(m);
     return m;
+  }
+  // Construit le décor d'une arène (vide l'ancien) ; renvoie sa définition
+  build(id) {
+    const def = ARENAS[id] || ARENAS.dojo;
+    this._clear();
+    def.build({ group: this.group, rand: rng(this.seed + id.length * 97), R: this.radius });
+    this.name = def.name;
+    this.def = def;
+    return def;
+  }
+  _clear() {
+    for (const o of [...this.group.children]) {
+      this.group.remove(o);
+      o.traverse((m) => {
+        if (!m.isMesh) return;
+        m.geometry.dispose();
+        if (!m.material.userData?.shared) m.material.dispose();
+      });
+    }
   }
   dispose() {
     this.scene.remove(this.group);

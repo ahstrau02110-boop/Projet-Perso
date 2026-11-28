@@ -8,6 +8,8 @@ import { Lighting } from './Lighting.js';
 import { Arena } from '../duel/Arena.js';
 import { DuelCamera } from '../duel/DuelCamera.js';
 import { Ascension } from '../duel/Ascension.js';
+import { WIND } from '../duel/arenas.js';
+import { Weather } from '../duel/Weather.js';
 import { Duelist } from '../duel/Duelist.js';
 import { pickRoster } from '../data/duelists.js';
 import { rng } from '../world/noise.js';
@@ -53,8 +55,6 @@ export class Game {
     const seed = qs ? parseInt(qs, 10) || 1 : Math.floor(Math.random() * 1e9);
     // Mode duel : arène fermée (l'île procédurale reste disponible dans src/world)
     this.world = new Arena(this.scene, { seed, name: 'Cour du dojo' });
-    this.world.basicFloor();
-    this.sky.setFogRange(40, 120);
 
     this.combat = new Combat(this);
     this.projectiles = new Projectiles(this);
@@ -88,6 +88,7 @@ export class Game {
     this.scene.add(this.blobs);
     this._m4 = new THREE.Matrix4();
 
+    this.setArena('dojo');
     this.hud = new Hud(this);
     this.menu = new Menu(this);
     this.applyOptions(this.save.options);
@@ -97,6 +98,47 @@ export class Game {
     this.loop = new Loop((dt, t) => this.update(dt, t));
   }
   start() { this.loop.start(); }
+
+  /*
+    Change d'arène : décor, ciel, brouillard, lumières, étalonnage, météo.
+  */
+  setArena(id) {
+    const def = this.world.build(id);
+    const [top, hor, bot] = def.sky;
+    this.sky.top.set(top); this.sky.horizon.set(hor); this.sky.bottom.set(bot);
+    this.scene.fog.color.set(hor);
+    this.sky.setFogRange(def.fog[0], def.fog[1]);
+    const L = this.lighting;
+    L.sun.color.set(def.sun.color); L.sun.intensity = def.sun.intensity;
+    L.sunDir.set(...def.sun.dir).normalize();
+    L.hemi.color.set(def.hemi[0]); L.hemi.groundColor.set(def.hemi[1]); L.hemi.intensity = def.hemi[2];
+    this.baseHemi = def.hemi[2];
+    this.outline.setLook(def.look);
+    this.weather?.dispose();
+    this.weather = def.weather && !this.reducedFx ? new Weather(this.scene, def.weather) : null;
+    this.storm = !!def.storm;
+    this.stormT = 4;
+    this.resize();
+  }
+
+  // Ambiance : vent, météo, orage (éclairs)
+  _ambience(dt) {
+    WIND.value += dt;
+    this.weather?.update(dt, this.camera);
+    const u = this.outline.grade?.uniforms;
+    if (!u) return;
+    if (this.storm) {
+      this.stormT -= dt;
+      if (this.stormT <= 0) {
+        this.stormT = 5 + Math.random() * 8;
+        this.flash = this.reducedFx ? 0.15 : 0.6;
+        setTimeout(() => this.audio?.sfx.thunder(), 300 + Math.random() * 600);
+      }
+    }
+    this.flash = Math.max(0, (this.flash || 0) - dt * 2.5);
+    u.uFlash.value = this.flash;
+    this.lighting.hemi.intensity = (this.baseHemi || 1) * (1 + this.flash * 2);
+  }
 
   // Contenu disponible dans les récompenses (départ + achats au dojo)
   refreshUnlocks() { this.unlocked = new Set([...STARTER, ...Save.profile.unlocked]); }
@@ -158,6 +200,7 @@ export class Game {
     this.ratio = this.maxRatio;
     this.renderer.setPixelRatio(this.ratio);
     this.lighting.sun.castShadow = !low;
+    if (this.outline.bloom) this.outline.bloomOn = !low;
     this.resize();
   }
   slowmo(scale, duration) { this.slowScale = scale; this.slowT = Math.max(this.slowT, duration); }
@@ -269,6 +312,7 @@ export class Game {
     if (this.mode === 'menu') this._menuCamera(rawDt);
     else this.cam.update(dt, p);
     this._musicMood();
+    this._ambience(rawDt);
     this._adaptResolution(rawDt);
     // Caméra collée au héros (passage étroit) : on le masque pour ne pas boucher la vue
     this.player.root.visible = this.cam.currentDist > 1.1;

@@ -74,6 +74,19 @@ export class Hud {
     el.classList.add('pop');
   }
   // Lignes de vitesse radiales (finisher, contre parfait)
+  // Fondu au noir (transitions entre arènes)
+  fade(on) { document.getElementById('fade').classList.toggle('on', on); }
+
+  // Carte de présentation du duel
+  versus(playerName, foe, floor, floors, arena) {
+    const el = document.getElementById('versus');
+    el.querySelector('.left b').textContent = playerName;
+    el.querySelector('.right b').textContent = foe.title || foe.name;
+    el.querySelector('.right i').textContent = foe.duelist?.style || '';
+    el.querySelector('.mid').textContent = `Duel ${floor} / ${floors} · ${arena}`;
+    el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  }
+
   enterRun() { this.hudEl.classList.remove('menu'); }
 
   speedBurst(duration = 0.35) {
@@ -262,8 +275,9 @@ export class Hud {
     const p = g.player.position;
     this.fps.textContent = `${Math.round(g.loop.fps)} FPS`;
     const b = g.world.biomeAt(p.x, p.z);
-    if (b !== this._biome) {
+    if (b !== this._biome || this._arena !== g.world.name) {
       this._biome = b;
+      this._arena = g.world.name;
       this.biome.textContent = g.world.name || `${g.world.gen.island?.name ?? ''} · ${BIOME_NAMES[b]}`;
       this.biome.dataset.biome = b;
     }

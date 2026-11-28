@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { rollRewards } from '../data/rewards.js';
 import { rng } from '../world/noise.js';
+import { ARENA_BY_FLOOR } from './arenas.js';
 
 /*
   Ascension : une run = une suite de duels (1 contre 1). Entre deux duels, choix de
@@ -28,6 +29,20 @@ export class Ascension {
   }
   get guideTarget() { return null; }
 
+  // Transition : fondu au noir, nouvelle arène, carte « VS », puis combat
+  _intro() {
+    const g = this.game;
+    g.hud.fade(true);
+    setTimeout(() => {
+      g.setArena(ARENA_BY_FLOOR[this.floor % ARENA_BY_FLOOR.length]);
+      this._startDuel();
+      g.hud.fade(false);
+      g.hud.versus(g.player.charDef?.name || 'Kaito', this.opponent, this.floor + 1, this.floors, g.world.name);
+    }, 450);
+    this.state = 'vs';
+    this.timer = 3.2;
+  }
+
   _startDuel() {
     const g = this.game;
     // Les combattants reprennent leurs positions face à face
@@ -39,9 +54,8 @@ export class Ascension {
     g.hud.bossBar(this.opponent);
     g.player.posture?.reset();
     this.waveNumber = this.floor + 1;
-    g.hud.callout(this.opponent.title ? `${this.opponent.title}` : `DUEL ${this.floor + 1}`, '#fff1c9');
+    this.opponent.cooldown = 3.2; // n'attaque pas pendant la présentation
     g.audio?.sfx.gong();
-    this.state = 'fight';
   }
 
   update(dt) {
@@ -49,7 +63,11 @@ export class Ascension {
     switch (this.state) {
       case 'intro':
         this.timer -= dt;
-        if (this.timer <= 0) this._startDuel();
+        if (this.timer <= 0) this._intro();
+        break;
+      case 'vs':
+        this.timer -= dt;
+        if (this.timer <= 0) { this.state = 'fight'; g.hud.callout('COMBATTEZ !', '#fff1c9'); }
         break;
       case 'fight':
         if (!this.opponent.alive) {

@@ -72,5 +72,6 @@ export class Sfx {
   synergy() { if (this._ok('syn')) [523, 659, 784, 1046].forEach((f, i) => this._osc('sine', f, f, 0.35, 0.12, i * 0.07)); }
   victory() { if (this._ok('vic', 1)) [523, 659, 784, 1046, 784, 1046].forEach((f, i) => this._osc('triangle', f, f, 0.3, 0.15, i * 0.14)); }
   defeat() { if (this._ok('def', 1)) [392, 349, 311, 262].forEach((f, i) => this._osc('triangle', f, f * 0.99, 0.45, 0.13, i * 0.22)); }
+  thunder() { if (this._ok('thunder', 1)) { this._noise('lowpass', 400, 60, 2.2, 0.5); this._osc('sine', 50, 30, 1.8, 0.35); } }
   click() { if (this._ok('click', 0.02)) this._osc('sine', 880, 660, 0.06, 0.08); }
 }
