@@ -1,0 +1,71 @@
+# CI Veilleurs de Lune : validation des données + tests GUT en headless.
+name: veilleurs-de-lune
+on:
+  push:
+    paths: ["veilleurs-de-lune/**", ".github/workflows/veilleurs-de-lune.yml"]
+  pull_request:
+    paths: ["veilleurs-de-lune/**"]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: veilleurs-de-lune
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer Godot
+        run: |
+          V=$(cat tools/godot_version.txt)
+          curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${V}/Godot_v${V}_linux.x86_64.zip"
+          unzip -q godot.zip && sudo mv Godot_v${V}_linux.x86_64 /usr/local/bin/godot && rm godot.zip
+      - name: Validation des données
+        run: |
+          godot --headless --path . --import >/dev/null 2>&1 || true
+          godot --headless --path . -s tools/validate_data.gd -- --strict
+      - name: Tests GUT
+        run: tools/run_tests.sh
+
+  android:
+    needs: tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: veilleurs-de-lune
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Cache Godot + templates
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot-bin
+            ~/.local/share/godot/export_templates
+          key: godot-${{ hashFiles('veilleurs-de-lune/tools/godot_version.txt') }}
+      - name: Installer Godot + templates
+        run: |
+          V=$(cat tools/godot_version.txt); VT=${V/-/.}
+          mkdir -p ~/godot-bin
+          if [ ! -f ~/godot-bin/godot ]; then
+            curl -sSL -o g.zip "https://github.com/godotengine/godot/releases/download/${V}/Godot_v${V}_linux.x86_64.zip"
+            unzip -q g.zip && mv Godot_v${V}_linux.x86_64 ~/godot-bin/godot && rm g.zip
+          fi
+          if [ ! -d ~/.local/share/godot/export_templates/${VT} ]; then
+            curl -sSL -o t.tpz "https://github.com/godotengine/godot/releases/download/${V}/Godot_v${V}_export_templates.tpz"
+            unzip -q t.tpz -d tpl && mkdir -p ~/.local/share/godot/export_templates && mv tpl/templates ~/.local/share/godot/export_templates/${VT} && rm -rf t.tpz tpl
+          fi
+          sudo ln -sf ~/godot-bin/godot /usr/local/bin/godot
+      - name: SDK Android
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "build-tools;36.1.0" "platforms;android-36" >/dev/null
+      - name: APK debug
+        run: tools/build_android.sh apk debug
+      - name: AAB debug (Gradle)
+        run: tools/build_android.sh aab debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: veilleurs-de-lune-android
+          path: |
+            veilleurs-de-lune/build/*.apk
+            veilleurs-de-lune/build/*.aab

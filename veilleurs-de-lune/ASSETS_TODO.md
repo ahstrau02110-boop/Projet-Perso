@@ -1,0 +1,93 @@
+# ASSETS_TODO
+
+Statuts : ⬜ à produire · 🟨 placeholder en place (`PLACEHOLDER_<nom>` dans le dossier cible) · 🔶 existant à exporter · ✅ livré.
+`*` = ID hors annexe A, à valider.
+
+## Livrer un asset
+1. Exporter en PNG (alpha si détouré) aux formats de l'annexe A.0 : décor 2160×3840, splash 1600×2400, icônes 512×512, UI aux tailles 9-patch.
+2. Déposer le fichier **avec le nom cible exact** dans le dossier indiqué (sans le préfixe `PLACEHOLDER_`). Le registre (`data/assets/asset_registry.json`) le préfère automatiquement au placeholder.
+3. Supprimer le `PLACEHOLDER_` correspondant, lancer `godot --headless --path . -s tools/build_theme.gd` (assets UI) puis `tools/run_tests.sh`.
+4. Cocher ici (✅) et noter la source (ID média Canva).
+
+Contraintes UI 9-patch actuelles : UI-01 marge 64 px sur 256×256 · UI-13 marge 96 px sur 512×512 · UI-02/03 marge 48 px sur 360×144 (forme à pans coupés).
+
+## Tableau
+
+| ID | Fichier(s) | Chemin | Phase | Statut |
+|---|---|---|---|---|
+| BG-01 | `bg_01_sky_moon.png` | `assets/backgrounds/home/` | P0 | 🟨 |
+| BG-02 | `bg_02_mountains.png` | `assets/backgrounds/home/` | P0 | 🟨 |
+| BG-03 | `bg_03_forest.png` | `assets/backgrounds/home/` | P0 | 🟨 |
+| BG-04 | `bg_04_ruins_arch.png` | `assets/backgrounds/home/` | P0 | 🟨 |
+| BG-05 | `bg_05_lake.png` | `assets/backgrounds/home/` | P0 | 🟨 |
+| BG-06 | `bg_06_foreground.png` | `assets/backgrounds/home/` | P0 | 🟨 |
+| LOGO-01 | `logo.png` | `assets/logo/` | P0 | 🟨 |
+| UI-01 | `ui_frame_gold.png` | `assets/ui/frames/` | P0 | 🟨 |
+| UI-02 | `ui_btn_primary_{normal,pressed,disabled}.png` | `assets/ui/buttons/` | P0 | 🟨 |
+| UI-03 | `ui_btn_secondary_{normal,pressed,disabled}.png` | `assets/ui/buttons/` | P0 | 🟨 |
+| UI-04 | `ui_nav_hero_{active,inactive}.png` | `assets/ui/nav/` | P0 | 🟨 |
+| UI-05 | `ui_nav_campaign_{active,inactive}.png` | `assets/ui/nav/` | P0 | 🟨 |
+| UI-06 | `ui_nav_summon_{active,inactive}.png` | `assets/ui/nav/` | P0 | 🟨 |
+| UI-07 | `ui_nav_guild_{active,inactive}.png` | `assets/ui/nav/` | P0 | 🟨 |
+| UI-08 | `ui_nav_shop_{active,inactive}.png` | `assets/ui/nav/` | P0 | 🟨 |
+| UI-09 | `ui_cur_gold.png` | `assets/ui/currency/` | P0 | 🟨 |
+| UI-10 | `ui_cur_gems.png` | `assets/ui/currency/` | P0 | 🟨 |
+| UI-11 | `ui_cur_energy.png` | `assets/ui/currency/` | P0 | 🟨 |
+| UI-12 | `ui_rarity_{common,rare,epic,legendary}.png` | `assets/ui/rarity/` | P0 | 🟨 |
+| UI-13 | `ui_popup_bg.png` | `assets/ui/popup/` | P0 | 🟨 |
+| UI-14 | `ui_divider.png` | `assets/ui/frames/` | P0 | 🟨 |
+| UI-15 * | `ui_icon_settings.png` | `assets/ui/frames/` | P0 | 🟨 |
+| FONT-01 | `cinzel_decorative_bold.ttf` | `assets/fonts/` | P0 | ✅ |
+| FONT-02 | `nunito_sans_variable.ttf` | `assets/fonts/` | P0 | ✅ |
+| FONT-03 | `lilita_one_regular.ttf` | `assets/fonts/` | P1 | ✅ |
+| HERO-S01 | `hero_selene_splash.png` | `assets/heroes/selene/` | P1 | 🔶 Canva MAHcVKaemao |
+| HERO-S02 | `hero_orme_splash.png` | `assets/heroes/orme/` | P1 | ⬜ |
+| HERO-S03 | `hero_cendre_splash.png` | `assets/heroes/cendre/` | P1 | ⬜ |
+| HERO-S04 | `hero_aurele_splash.png` | `assets/heroes/aurele/` | P1 | ⬜ |
+| HERO-B01 | `hero_selene_battle.png + parts/` | `assets/heroes/selene/` | P1 | ⬜ |
+| HERO-B02 | `hero_orme_battle.png + parts/` | `assets/heroes/orme/` | P1 | ⬜ |
+| HERO-B03 | `hero_cendre_battle.png + parts/` | `assets/heroes/cendre/` | P1 | ⬜ |
+| HERO-B04 | `hero_aurele_battle.png + parts/` | `assets/heroes/aurele/` | P1 | ⬜ |
+| EN-01 | `enemy_mist_specter.png + parts/` | `assets/enemies/mist_specter/` | P1 | ⬜ |
+| EN-02 | `enemy_ruin_golem.png + parts/` | `assets/enemies/ruin_golem/` | P1 | ⬜ |
+| EN-03 | `enemy_shadow_wolf.png + parts/` | `assets/enemies/shadow_wolf/` | P1 | ⬜ |
+| EN-04 | `enemy_cracked_gargoyle.png + parts/` | `assets/enemies/cracked_gargoyle/` | P1 | ⬜ |
+| EN-05 | `enemy_phantom_sorcerer.png + parts/` | `assets/enemies/phantom_sorcerer/` | P1 | ⬜ |
+| EN-06 | `enemy_spectral_warrior.png + parts/` | `assets/enemies/spectral_warrior/` | P1 | ⬜ |
+| BOSS-01 | `boss_arch_guardian_{normal,enraged}.png + parts/` | `assets/bosses/arch_guardian/` | P1 | ⬜ |
+| BTL-BG-01 | `battle_forest_edge.png` | `assets/backgrounds/battle/` | P1 | ⬜ |
+| BTL-BG-02 | `battle_ruins.png` | `assets/backgrounds/battle/` | P1 | ⬜ |
+| BTL-BG-03 | `battle_lake_shore.png` | `assets/backgrounds/battle/` | P1 | ⬜ |
+| SK-01 | `sk_01_eclat_lunaire.png` | `assets/icons/skills/` | P1 | ⬜ |
+| SK-02 | `sk_02_maree_argent.png` | `assets/icons/skills/` | P1 | ⬜ |
+| SK-03 | `sk_03_veille_nocturne.png` | `assets/icons/skills/` | P1 | ⬜ |
+| SK-04 | `sk_04_eclipse.png` | `assets/icons/skills/` | P1 | ⬜ |
+| SK-05 | `sk_05_coup_ecorce.png` | `assets/icons/skills/` | P1 | ⬜ |
+| SK-06 | `sk_06_racines_protectrices.png` | `assets/icons/skills/` | P1 | ⬜ |
+| SK-07 | `sk_07_peau_de_chene.png` | `assets/icons/skills/` | P1 | ⬜ |
+| SK-08 | `sk_08_foret_eveillee.png` | `assets/icons/skills/` | P1 | ⬜ |
+| SK-09 | `sk_09_lame_de_braise.png` | `assets/icons/skills/` | P1 | ⬜ |
+| SK-10 | `sk_10_pas_de_cendre.png` | `assets/icons/skills/` | P1 | ⬜ |
+| SK-11 | `sk_11_soif_execution.png` | `assets/icons/skills/` | P1 | ⬜ |
+| SK-12 | `sk_12_tempete_ardente.png` | `assets/icons/skills/` | P1 | ⬜ |
+| SK-13 | `sk_13_rayon_aube.png` | `assets/icons/skills/` | P1 | ⬜ |
+| SK-14 | `sk_14_lumiere_guerisseuse.png` | `assets/icons/skills/` | P1 | ⬜ |
+| SK-15 | `sk_15_grace_solaire.png` | `assets/icons/skills/` | P1 | ⬜ |
+| SK-16 | `sk_16_aube_radieuse.png` | `assets/icons/skills/` | P1 | ⬜ |
+| ST-01 | `st_01_brulure.png` | `assets/icons/status/` | P1 | ⬜ |
+| ST-02 | `st_02_poison.png` | `assets/icons/status/` | P1 | ⬜ |
+| ST-03 | `st_03_etourdi.png` | `assets/icons/status/` | P1 | ⬜ |
+| ST-04 | `st_04_ralenti.png` | `assets/icons/status/` | P1 | ⬜ |
+| ST-05 | `st_05_bouclier.png` | `assets/icons/status/` | P1 | ⬜ |
+| ST-06 | `st_06_regeneration.png` | `assets/icons/status/` | P1 | ⬜ |
+| ST-07 | `st_07_attaque_plus.png` | `assets/icons/status/` | P1 | ⬜ |
+| ST-08 | `st_08_defense_plus.png` | `assets/icons/status/` | P1 | ⬜ |
+| ST-09 | `st_09_provocation.png` | `assets/icons/status/` | P1 | ⬜ |
+| ST-10 | `st_10_marque.png` | `assets/icons/status/` | P1 | ⬜ |
+
+## Sons (hors annexe, à définir)
+IDs appelés par le code, déclarés dans `data/config/audio.json` (à créer) : `ui_tap`, `ui_tab`, `ui_popup_open`. Sans fichier, le jeu reste silencieux (avertissement unique).
+
+## Essais de génération
+- 2026-11-29 · BG-01 via Canva generate-image avec MAHcVL-0rvY en référence → média `MAHcVf7RKWo`, **rejeté** : reprend le sol et l'arche de la référence (consigne « aucun sol » ignorée) et sort en 944×1680. Pistes : générer sans image de référence avec la palette dans le prompt, ou découper le décor de référence en plans (separate-image-layers + remove-background) puis repeindre les raccords.
+- Téléchargement depuis ce conteneur : seule la vignette est accessible (URL signée). Le circuit fiable reste : export PNG depuis Canva par Val, puis dépôt dans le dépôt.
