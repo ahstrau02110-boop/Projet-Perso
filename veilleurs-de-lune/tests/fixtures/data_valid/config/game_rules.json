@@ -1,0 +1,75 @@
+{
+  "factions": {
+    "lune": {
+      "name_key": "faction.lune",
+      "color": "#7C5CFF"
+    },
+    "sylve": {
+      "name_key": "faction.sylve",
+      "color": "#4FD18B"
+    },
+    "abysse": {
+      "name_key": "faction.abysse",
+      "color": "#2EE6D6"
+    },
+    "braise": {
+      "name_key": "faction.braise",
+      "color": "#FF7A3D"
+    },
+    "aube": {
+      "name_key": "faction.aube",
+      "color": "#FFD36B"
+    }
+  },
+  "faction_cycle": [
+    "lune",
+    "sylve",
+    "abysse",
+    "braise",
+    "aube"
+  ],
+  "faction_bonus": {
+    "dmg_dealt": 250,
+    "dmg_taken": 250
+  },
+  "rarities": {
+    "common": {
+      "name_key": "rarity.common",
+      "color": "#8A8F98",
+      "frame": "UI-12-COMMON"
+    },
+    "rare": {
+      "name_key": "rarity.rare",
+      "color": "#3A8DFF",
+      "frame": "UI-12-RARE"
+    },
+    "epic": {
+      "name_key": "rarity.epic",
+      "color": "#9B5CFF",
+      "frame": "UI-12-EPIC"
+    },
+    "legendary": {
+      "name_key": "rarity.legendary",
+      "color": "#FFB62E",
+      "frame": "UI-12-LEGENDARY"
+    }
+  },
+  "battle": {
+    "tick_ms": 100,
+    "max_ms": 90000,
+    "atb_threshold": 10000,
+    "energy_max": 100,
+    "defense_constant": 100,
+    "min_damage": 1,
+    "base_crit_dmg": 1500,
+    "base_accuracy": 1000,
+    "max_trigger_depth": 32
+  },
+  "new_player": {
+    "currencies": {
+      "gold": 1000,
+      "gems": 300,
+      "energy": 60
+    }
+  }
+}

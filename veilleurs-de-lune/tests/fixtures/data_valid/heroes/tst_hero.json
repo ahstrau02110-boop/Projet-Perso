@@ -1,0 +1,30 @@
+{
+  "id": "tst_hero",
+  "name_key": "t.hero",
+  "faction": "lune",
+  "role": "dps",
+  "rarity": "epic",
+  "row_pref": "back",
+  "base_stats": {
+    "hp": 1000,
+    "atk": 100,
+    "def": 50,
+    "spd": 110,
+    "crit_rate": 100
+  },
+  "growth": {
+    "hp": 50,
+    "atk": 5,
+    "def": 2
+  },
+  "skills": {
+    "basic": "tst_basic",
+    "active": "tst_active",
+    "passive": "tst_passive",
+    "ultimate": "tst_ult"
+  },
+  "assets": {
+    "splash": "HERO-S01",
+    "battle": "HERO-B01"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$comment": "Statut (buff/debuff/contrôle) : modificateurs de stats, tick périodique, drapeaux.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name_key", "icon", "category", "dispellable", "stacking"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "name_key": { "$ref": "common.schema.json#/$defs/loc_key" },
+    "icon": { "$ref": "common.schema.json#/$defs/asset_id" },
+    "category": { "type": "string", "enum": ["buff", "debuff", "control"] },
+    "dispellable": { "type": "boolean" },
+    "stacking": { "type": "string", "enum": ["refresh", "stack", "independent", "ignore"] },
+    "max_stacks": { "type": "integer", "minimum": 1, "maximum": 99 },
+    "modifiers": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["stat", "op", "value"],
+        "properties": {
+          "stat": { "$ref": "common.schema.json#/$defs/stat_name" },
+          "op": { "type": "string", "enum": ["add", "mul"] },
+          "value": { "type": "integer", "minimum": -100000, "maximum": 100000 }
+        }
+      }
+    },
+    "tick": {
+      "type": "object", "additionalProperties": false, "required": ["interval_ms", "kind", "mult", "basis"],
+      "properties": {
+        "interval_ms": { "type": "integer", "minimum": 100, "maximum": 60000 },
+        "kind": { "type": "string", "enum": ["damage", "heal"] },
+        "mult": { "$ref": "common.schema.json#/$defs/permille" },
+        "basis": { "type": "string", "enum": ["caster_atk", "target_max_hp"] }
+      }
+    },
+    "flags": {
+      "type": "array", "uniqueItems": true,
+      "items": { "type": "string", "enum": ["stun", "taunt", "mark", "silence", "slow", "shield"] }
+    },
+    "vfx": { "$ref": "common.schema.json#/$defs/id" }
+  }
+}

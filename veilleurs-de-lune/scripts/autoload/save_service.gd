@@ -1,0 +1,79 @@
+extends Node
+## Autoload de sauvegarde : état du joueur + autosauvegarde différée.
+## Sauvegarde forcée à la mise en pause de l'app (Android) et à la fermeture.
+
+const SAVE_PATH := "user://save/profile.vdls"
+const AUTOSAVE_DELAY_S := 2.0
+## Sel embarqué ; combiné à l'identifiant de l'appareil (clé propre à l'appareil).
+const SECRET_SALT := "VdL|nuit#0E1020|veille"
+
+var manager: SaveManager
+var _dirty := false
+var _timer: Timer
+
+
+func _ready() -> void:
+	_timer = Timer.new()
+	_timer.one_shot = true
+	_timer.wait_time = AUTOSAVE_DELAY_S
+	_timer.timeout.connect(save_now)
+	add_child(_timer)
+
+
+## Appelé par l'écran de démarrage une fois GameData chargé.
+func boot(new_player: Dictionary) -> void:
+	manager = SaveManager.new(SAVE_PATH, SECRET_SALT + "|" + OS.get_unique_id(), SaveSchema.VERSION, SaveSchema.registry())
+	var now := int(Time.get_unix_time_from_system())
+	var outcome := manager.load_or_create(func() -> Dictionary: return SaveSchema.default_state(new_player, now))
+	if manager.last_error != "":
+		push_warning("SaveService : " + manager.last_error)
+	manager.data["meta"]["sessions"] = int(manager.data["meta"]["sessions"]) + 1
+	Analytics.log_event("save_loaded", {"outcome": SaveManager.LoadOutcome.keys()[outcome]})
+	EventBus.save_loaded.emit(SaveSchema.VERSION)
+	mark_dirty()
+
+
+func is_ready() -> bool:
+	return manager != null
+
+
+func state() -> Dictionary:
+	return manager.data if manager else {}
+
+
+func get_currency(id: String) -> int:
+	return int(state().get("currencies", {}).get(id, 0))
+
+
+func get_setting(key: String) -> Variant:
+	return state().get("settings", {}).get(key)
+
+
+func set_setting(key: String, value: Variant) -> void:
+	if manager == null:
+		return
+	manager.data["settings"][key] = value
+	EventBus.settings_changed.emit(manager.data["settings"])
+	mark_dirty()
+
+
+func mark_dirty() -> void:
+	_dirty = true
+	if _timer.is_inside_tree():
+		_timer.start()
+
+
+func save_now() -> void:
+	if manager == null or not _dirty:
+		return
+	manager.data["meta"]["last_seen"] = int(Time.get_unix_time_from_system())
+	var err := manager.save()
+	_dirty = err != OK
+	if err != OK:
+		push_error("SaveService : échec d'écriture (%s)" % error_string(err))
+	EventBus.save_completed.emit(err == OK)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		save_now()

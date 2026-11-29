@@ -1,0 +1,237 @@
+class_name DataLoader
+extends RefCounted
+## Charge et valide tout le contenu de data/ :
+##  1. validation de chaque fichier contre son schéma JSON ;
+##  2. construction des définitions typées ;
+##  3. vérification des références croisées (skills, statuts, clés de loc, assets) ;
+##  4. règles sémantiques (cohérence chapitre/étape, type de compétence par emplacement…).
+## Logique pure (aucun autoload) : utilisée par GameData, validate_data.gd et les tests.
+
+const ENTITY_TYPES := {
+	"hero": {"dir": "heroes", "schema": "hero.schema.json"},
+	"skill": {"dir": "skills", "schema": "skill.schema.json"},
+	"status": {"dir": "statuses", "schema": "status.schema.json"},
+	"enemy": {"dir": "enemies", "schema": "enemy.schema.json"},
+	"chapter": {"dir": "chapters", "schema": "chapter.schema.json"},
+	"stage": {"dir": "stages", "schema": "stage.schema.json"},
+}
+
+var root: String
+var schema_dir: String
+var errors: PackedStringArray = []
+var warnings: PackedStringArray = []
+
+## type -> {id -> Dictionary brut normalisé}
+var raw: Dictionary = {}
+var heroes: Dictionary = {}    # id -> HeroDef
+var skills: Dictionary = {}    # id -> SkillDef
+var statuses: Dictionary = {}  # id -> StatusDef
+var enemies: Dictionary = {}   # id -> EnemyDef
+var chapters: Dictionary = {}  # id -> ChapterDef
+var stages: Dictionary = {}    # id -> StageDef
+var rules: Dictionary = {}
+var asset_registry: AssetRegistry
+var loc_keys: Dictionary = {}  # clé -> true
+
+var _validator := SchemaValidator.new()
+
+
+## `schemas_path` vide = <data_root>/schemas (les tests pointent sur les vrais schémas).
+func _init(data_root: String = "res://data", schemas_path: String = "") -> void:
+	root = data_root
+	schema_dir = schemas_path if schemas_path != "" else data_root.path_join("schemas")
+
+
+## Point d'entrée. Retourne true si aucune erreur.
+func load_all() -> bool:
+	errors.clear()
+	warnings.clear()
+	errors.append_array(_validator.load_schema_dir(schema_dir))
+	if not errors.is_empty():
+		return false
+	_load_loc_keys()
+	_load_asset_registry()
+	_load_rules()
+	for type in ENTITY_TYPES.keys():
+		_load_type(type)
+	_build_defs()
+	_check_refs()
+	_check_semantics()
+	return errors.is_empty()
+
+
+func report() -> Dictionary:
+	var counts := {}
+	for type in ENTITY_TYPES.keys():
+		counts[type] = raw.get(type, {}).size()
+	return {
+		"ok": errors.is_empty(),
+		"errors": errors,
+		"warnings": warnings,
+		"counts": counts,
+		"loc_keys": loc_keys.size(),
+		"assets": asset_registry.summary() if asset_registry else {},
+	}
+
+
+func _load_type(type: String) -> void:
+	var info: Dictionary = ENTITY_TYPES[type]
+	var dir_path := root.path_join(info["dir"])
+	raw[type] = {}
+	var dir := DirAccess.open(dir_path)
+	if dir == null:
+		warnings.append("Dossier absent : %s (aucun %s)" % [dir_path, type])
+		return
+	var files := Array(dir.get_files())
+	files.sort()  # ordre stable, indépendant du système de fichiers
+	for file: String in files:
+		if not file.ends_with(".json"):
+			continue
+		var path := dir_path.path_join(file)
+		var data: Variant = JsonUtil.read_json(path, errors)
+		if data == null:
+			continue
+		var errs := _validator.validate(data, info["schema"], path)
+		if not errs.is_empty():
+			errors.append_array(errs)
+			continue
+		data = JsonUtil.normalize_ints(data)
+		var id: String = data["id"]
+		if id != file.get_basename():
+			errors.append("%s : l'id '%s' doit correspondre au nom du fichier" % [path, id])
+		if raw[type].has(id):
+			errors.append("%s : id '%s' dupliqué pour le type %s" % [path, id, type])
+			continue
+		raw[type][id] = data
+
+
+func _load_rules() -> void:
+	var path := root.path_join("config/game_rules.json")
+	var data: Variant = JsonUtil.read_json(path, errors)
+	if data == null:
+		return
+	var errs := _validator.validate(data, "game_rules.schema.json", path)
+	errors.append_array(errs)
+	if errs.is_empty():
+		rules = JsonUtil.normalize_ints(data)
+
+
+func _load_asset_registry() -> void:
+	asset_registry = AssetRegistry.new()
+	var path := root.path_join("assets/asset_registry.json")
+	var data: Variant = JsonUtil.read_json(path, errors)
+	if data == null:
+		return
+	var errs := _validator.validate(data, "asset_registry.schema.json", path)
+	errors.append_array(errs)
+	if errs.is_empty():
+		asset_registry.load_from_dict(data)
+
+
+func _load_loc_keys() -> void:
+	var path := root.path_join("localization/strings.csv")
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		errors.append("%s : fichier de localisation introuvable" % path)
+		return
+	f.get_csv_line()
+	while not f.eof_reached():
+		var row := f.get_csv_line()
+		if row.size() >= 1 and row[0] != "":
+			loc_keys[row[0]] = true
+
+
+func _build_defs() -> void:
+	for id in raw.get("hero", {}):
+		heroes[id] = HeroDef.from_dict(raw["hero"][id])
+	for id in raw.get("skill", {}):
+		skills[id] = SkillDef.from_dict(raw["skill"][id])
+	for id in raw.get("status", {}):
+		statuses[id] = StatusDef.from_dict(raw["status"][id])
+	for id in raw.get("enemy", {}):
+		enemies[id] = EnemyDef.from_dict(raw["enemy"][id])
+	for id in raw.get("chapter", {}):
+		chapters[id] = ChapterDef.from_dict(raw["chapter"][id])
+	for id in raw.get("stage", {}):
+		stages[id] = StageDef.from_dict(raw["stage"][id])
+
+
+func _check_refs() -> void:
+	for ref in _validator.pending_refs:
+		var kind: String = ref["kind"]
+		var value: String = ref["value"]
+		match kind:
+			"@loc":
+				if not loc_keys.has(value):
+					errors.append("%s : clé de localisation inconnue '%s'" % [ref["where"], value])
+			"@asset":
+				if asset_registry == null or not asset_registry.has(value):
+					errors.append("%s : asset '%s' absent du registre" % [ref["where"], value])
+			_:
+				if not raw.get(kind, {}).has(value):
+					errors.append("%s : %s inconnu '%s'" % [ref["where"], kind, value])
+
+
+func _check_semantics() -> void:
+	# Compétences : le type doit correspondre à l'emplacement
+	for owner_type in ["hero", "enemy"]:
+		for id in raw.get(owner_type, {}):
+			var slots: Dictionary = raw[owner_type][id]["skills"]
+			for slot in slots:
+				var sk: SkillDef = skills.get(slots[slot])
+				if sk and sk.kind != slot:
+					errors.append("%s '%s' : la compétence '%s' est de type %s, attendu %s" % [owner_type, id, sk.id, sk.kind, slot])
+	for id in skills:
+		var sk: SkillDef = skills[id]
+		if sk.kind == "active" and sk.cooldown_ms <= 0:
+			errors.append("skill '%s' : une active exige cooldown_ms > 0" % id)
+		if sk.kind == "passive" and sk.trigger.is_empty():
+			errors.append("skill '%s' : une passive exige un trigger" % id)
+		if sk.kind != "passive" and not sk.trigger.is_empty():
+			errors.append("skill '%s' : seul une passive peut avoir un trigger" % id)
+	# Statuts : max_stacks utile seulement en mode stack
+	for id in statuses:
+		var st: StatusDef = statuses[id]
+		if st.stacking == "stack" and st.max_stacks < 2:
+			warnings.append("status '%s' : stacking=stack avec max_stacks < 2" % id)
+	# Chapitres / étapes
+	for cid in chapters:
+		var ch: ChapterDef = chapters[cid]
+		for i in ch.stages.size():
+			var st: StageDef = stages.get(ch.stages[i])
+			if st == null:
+				continue
+			if st.chapter != cid:
+				errors.append("chapter '%s' : l'étape '%s' déclare le chapitre '%s'" % [cid, st.id, st.chapter])
+			if st.index != i + 1:
+				errors.append("chapter '%s' : l'étape '%s' a l'index %d, attendu %d" % [cid, st.id, st.index, i + 1])
+	for sid in stages:
+		var st: StageDef = stages[sid]
+		var ch: ChapterDef = chapters.get(st.chapter)
+		if ch and not (sid in ch.stages):
+			errors.append("stage '%s' : absente de la liste du chapitre '%s'" % [sid, st.chapter])
+		var used: Array[int] = []
+		for f in st.formation:
+			if f["slot"] in used:
+				errors.append("stage '%s' : slot %d occupé deux fois" % [sid, f["slot"]])
+			used.append(f["slot"])
+	# Boss : phases ordonnées par seuil décroissant
+	for eid in enemies:
+		var e: EnemyDef = enemies[eid]
+		var last := 1001
+		for p in e.phases:
+			if p["hp_below"] >= last:
+				errors.append("enemy '%s' : phases non triées par hp_below décroissant" % eid)
+			last = p["hp_below"]
+		if not e.phases.is_empty() and not e.is_boss:
+			warnings.append("enemy '%s' : phases déclarées mais is_boss=false" % eid)
+	# Règles : le cycle de factions couvre les 5 factions
+	if not rules.is_empty():
+		var cycle: Array = rules["faction_cycle"]
+		for f in rules["factions"]:
+			if not (f in cycle):
+				errors.append("game_rules : faction '%s' absente du cycle" % f)
+		for r in rules["rarities"]:
+			var frame: String = rules["rarities"][r]["frame"]
+			if asset_registry and not asset_registry.has(frame):
+				errors.append("game_rules : cadre de rareté '%s' absent du registre" % frame)

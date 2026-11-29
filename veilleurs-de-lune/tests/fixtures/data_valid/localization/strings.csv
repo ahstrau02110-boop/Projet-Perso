@@ -1,0 +1,60 @@
+key,fr,en
+app.title,Veilleurs de Lune,Moon Wardens
+app.tagline,La nuit veille sur ceux qui la gardent.,The night watches over those who guard it.
+boot.loading,Éveil des veilleurs…,Waking the wardens…
+boot.data_error,Données du jeu invalides. Consultez le journal.,Game data is invalid. Check the log.
+nav.heroes,Héros,Heroes
+nav.campaign,Campagne,Campaign
+nav.summon,Invocation,Summon
+nav.guild,Guilde,Guild
+nav.shop,Boutique,Shop
+screen.heroes.title,Héros,Heroes
+screen.heroes.empty,Votre collection de héros apparaîtra ici.,Your hero collection will appear here.
+screen.campaign.title,Campagne,Campaign
+screen.campaign.empty,La carte des terres lunaires s'éveille bientôt.,The lunar realm map awakens soon.
+screen.summon.title,Invocation,Summon
+screen.summon.empty,Le cristal d'invocation se charge…,The summoning crystal is charging…
+screen.guild.title,Guilde,Guild
+screen.guild.empty,Les guildes ouvriront avec le réseau des veilleurs.,Guilds will open with the wardens' network.
+screen.shop.title,Boutique,Shop
+screen.shop.empty,Les marchands de la nuit installent leurs étals.,The night merchants are setting up their stalls.
+home.platform_hint,Votre héros veillera ici.,Your hero will stand watch here.
+currency.gold,Or,Gold
+currency.gems,Gemmes,Gems
+currency.energy,Énergie,Energy
+common.ok,D'accord,OK
+common.cancel,Annuler,Cancel
+common.close,Fermer,Close
+common.confirm,Confirmer,Confirm
+common.coming_soon,Bientôt disponible,Coming soon
+popup.settings.title,Paramètres,Settings
+settings.music,Musique,Music
+settings.sfx,Effets sonores,Sound effects
+settings.gyro,Parallaxe gyroscope,Gyro parallax
+settings.haptics,Vibrations,Haptics
+settings.language,Langue,Language
+settings.language.fr,Français,French
+settings.language.en,Anglais,English
+faction.lune,Lune,Moon
+faction.sylve,Sylve,Sylvan
+faction.abysse,Abysse,Abyss
+faction.braise,Braise,Ember
+faction.aube,Aube,Dawn
+rarity.common,Commun,Common
+rarity.rare,Rare,Rare
+rarity.epic,Épique,Epic
+rarity.legendary,Légendaire,Legendary
+role.tank,Tank,Tank
+role.dps,Dégâts,Damage
+role.assassin,Assassin,Assassin
+role.soutien,Soutien,Support
+role.controle,Contrôle,Control
+save.error,La sauvegarde est corrompue : restauration de la copie de secours.,Save is corrupted: restoring backup.
+t.hero,t.hero fr,t.hero en
+t.tst_basic,t.tst_basic fr,t.tst_basic en
+t.tst_active,t.tst_active fr,t.tst_active en
+t.tst_passive,t.tst_passive fr,t.tst_passive en
+t.tst_ult,t.tst_ult fr,t.tst_ult en
+t.burn,t.burn fr,t.burn en
+t.enemy,t.enemy fr,t.enemy en
+t.ch1,t.ch1 fr,t.ch1 en

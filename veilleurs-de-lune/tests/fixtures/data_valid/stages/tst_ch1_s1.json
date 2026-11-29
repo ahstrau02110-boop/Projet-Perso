@@ -1,0 +1,24 @@
+{
+  "id": "tst_ch1_s1",
+  "chapter": "tst_ch1",
+  "index": 1,
+  "battle_bg": "BTL-BG-01",
+  "recommended_level": 1,
+  "formation": [
+    {
+      "unit": "tst_enemy",
+      "slot": 0,
+      "level": 1
+    },
+    {
+      "unit": "tst_enemy",
+      "slot": 2,
+      "level": 1
+    }
+  ],
+  "rewards": {
+    "first_clear": {
+      "gold": 100
+    }
+  }
+}

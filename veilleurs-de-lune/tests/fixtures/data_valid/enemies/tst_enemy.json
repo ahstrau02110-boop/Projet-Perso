@@ -1,0 +1,22 @@
+{
+  "id": "tst_enemy",
+  "name_key": "t.enemy",
+  "faction": "abysse",
+  "role": "tank",
+  "row_pref": "front",
+  "base_stats": {
+    "hp": 800,
+    "atk": 60,
+    "def": 40,
+    "spd": 90
+  },
+  "growth": {
+    "hp": 40,
+    "atk": 4,
+    "def": 2
+  },
+  "skills": {
+    "basic": "tst_basic"
+  },
+  "asset": "EN-01"
+}

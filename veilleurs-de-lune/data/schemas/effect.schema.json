@@ -1,0 +1,121 @@
+{
+  "$comment": "Effet élémentaire d'une compétence ou d'un statut, discriminé par 'type'.",
+  "type": "object",
+  "discriminator": "type",
+  "oneOf": [
+    { "$ref": "#/$defs/damage" }, { "$ref": "#/$defs/heal" }, { "$ref": "#/$defs/shield" },
+    { "$ref": "#/$defs/apply_status" }, { "$ref": "#/$defs/cleanse" }, { "$ref": "#/$defs/dispel" },
+    { "$ref": "#/$defs/energy" }, { "$ref": "#/$defs/execute" }, { "$ref": "#/$defs/summon" }
+  ],
+  "$defs": {
+    "target": { "oneOf": [ { "type": "string", "enum": ["skill", "self"] }, { "$ref": "common.schema.json#/$defs/targeting" } ] },
+    "damage": {
+      "type": "object", "additionalProperties": false, "required": ["type", "mult"],
+      "properties": {
+        "type": { "const": "damage" },
+        "target": { "$ref": "#/$defs/target" },
+        "chance": { "$ref": "common.schema.json#/$defs/permille" },
+        "condition": { "$ref": "common.schema.json#/$defs/condition" },
+        "mult": { "$ref": "common.schema.json#/$defs/permille" },
+        "stat": { "type": "string", "enum": ["atk", "def", "hp"] },
+        "can_crit": { "type": "boolean" },
+        "ignore_def": { "$ref": "common.schema.json#/$defs/permille" },
+        "bonus_vs_status": {
+          "type": "object", "additionalProperties": false, "required": ["status", "mult"],
+          "properties": { "status": { "type": "string", "x-ref": "status" }, "mult": { "$ref": "common.schema.json#/$defs/permille" } }
+        }
+      }
+    },
+    "heal": {
+      "type": "object", "additionalProperties": false, "required": ["type", "mult"],
+      "properties": {
+        "type": { "const": "heal" },
+        "target": { "$ref": "#/$defs/target" },
+        "chance": { "$ref": "common.schema.json#/$defs/permille" },
+        "condition": { "$ref": "common.schema.json#/$defs/condition" },
+        "mult": { "$ref": "common.schema.json#/$defs/permille" },
+        "stat": { "type": "string", "enum": ["atk", "hp"] },
+        "basis": { "type": "string", "enum": ["caster", "target_max_hp"] }
+      }
+    },
+    "shield": {
+      "type": "object", "additionalProperties": false, "required": ["type", "mult", "duration_ms"],
+      "properties": {
+        "type": { "const": "shield" },
+        "target": { "$ref": "#/$defs/target" },
+        "chance": { "$ref": "common.schema.json#/$defs/permille" },
+        "condition": { "$ref": "common.schema.json#/$defs/condition" },
+        "mult": { "$ref": "common.schema.json#/$defs/permille" },
+        "stat": { "type": "string", "enum": ["atk", "def", "hp"] },
+        "duration_ms": { "$ref": "common.schema.json#/$defs/duration_ms" }
+      }
+    },
+    "apply_status": {
+      "type": "object", "additionalProperties": false, "required": ["type", "status", "duration_ms"],
+      "properties": {
+        "type": { "const": "apply_status" },
+        "target": { "$ref": "#/$defs/target" },
+        "chance": { "$ref": "common.schema.json#/$defs/permille" },
+        "condition": { "$ref": "common.schema.json#/$defs/condition" },
+        "status": { "type": "string", "x-ref": "status" },
+        "duration_ms": { "$ref": "common.schema.json#/$defs/duration_ms" },
+        "stacks": { "type": "integer", "minimum": 1, "maximum": 99 },
+        "potency": { "$ref": "common.schema.json#/$defs/permille" }
+      }
+    },
+    "cleanse": {
+      "type": "object", "additionalProperties": false, "required": ["type", "count"],
+      "properties": {
+        "type": { "const": "cleanse" },
+        "target": { "$ref": "#/$defs/target" },
+        "chance": { "$ref": "common.schema.json#/$defs/permille" },
+        "condition": { "$ref": "common.schema.json#/$defs/condition" },
+        "count": { "type": "integer", "minimum": 1, "maximum": 99 },
+        "category": { "type": "string", "enum": ["debuff", "control", "any_negative"] }
+      }
+    },
+    "dispel": {
+      "type": "object", "additionalProperties": false, "required": ["type", "count"],
+      "properties": {
+        "type": { "const": "dispel" },
+        "target": { "$ref": "#/$defs/target" },
+        "chance": { "$ref": "common.schema.json#/$defs/permille" },
+        "condition": { "$ref": "common.schema.json#/$defs/condition" },
+        "count": { "type": "integer", "minimum": 1, "maximum": 99 }
+      }
+    },
+    "energy": {
+      "type": "object", "additionalProperties": false, "required": ["type", "amount"],
+      "properties": {
+        "type": { "const": "energy" },
+        "target": { "$ref": "#/$defs/target" },
+        "chance": { "$ref": "common.schema.json#/$defs/permille" },
+        "condition": { "$ref": "common.schema.json#/$defs/condition" },
+        "amount": { "type": "integer", "minimum": -100, "maximum": 100 }
+      }
+    },
+    "execute": {
+      "type": "object", "additionalProperties": false, "required": ["type", "threshold"],
+      "properties": {
+        "type": { "const": "execute" },
+        "target": { "$ref": "#/$defs/target" },
+        "chance": { "$ref": "common.schema.json#/$defs/permille" },
+        "condition": { "$ref": "common.schema.json#/$defs/condition" },
+        "threshold": { "$ref": "common.schema.json#/$defs/permille" }
+      }
+    },
+    "summon": {
+      "type": "object", "additionalProperties": false, "required": ["type", "unit", "count"],
+      "properties": {
+        "type": { "const": "summon" },
+        "target": { "$ref": "#/$defs/target" },
+        "chance": { "$ref": "common.schema.json#/$defs/permille" },
+        "condition": { "$ref": "common.schema.json#/$defs/condition" },
+        "unit": { "type": "string", "x-ref": "enemy" },
+        "count": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "slot": { "type": "string", "enum": ["free", "front", "back"] },
+        "level_offset": { "type": "integer", "minimum": -50, "maximum": 50 }
+      }
+    }
+  }
+}

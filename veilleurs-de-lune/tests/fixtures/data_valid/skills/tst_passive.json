@@ -1,0 +1,22 @@
+{
+  "id": "tst_passive",
+  "name_key": "t.tst_passive",
+  "desc_key": "t.tst_passive",
+  "kind": "passive",
+  "icon": "SK-03",
+  "targeting": {
+    "side": "enemy",
+    "selector": "nearest"
+  },
+  "effects": [
+    {
+      "type": "apply_status",
+      "status": "tst_burn",
+      "duration_ms": 3000,
+      "target": "skill"
+    }
+  ],
+  "trigger": {
+    "on": "battle_start"
+  }
+}

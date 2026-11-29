@@ -1,0 +1,33 @@
+{
+  "$comment": "Étape de campagne : formation ennemie (slots 0-1 avant, 2-4 arrière) et récompenses.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "chapter", "index", "battle_bg", "formation", "recommended_level", "rewards"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "chapter": { "type": "string", "x-ref": "chapter" },
+    "index": { "type": "integer", "minimum": 1 },
+    "is_boss": { "type": "boolean" },
+    "battle_bg": { "$ref": "common.schema.json#/$defs/asset_id" },
+    "time_limit_ms": { "type": "integer", "minimum": 10000, "maximum": 300000 },
+    "recommended_level": { "type": "integer", "minimum": 1, "maximum": 500 },
+    "formation": {
+      "type": "array", "minItems": 1, "maxItems": 5,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["unit", "slot", "level"],
+        "properties": {
+          "unit": { "type": "string", "x-ref": "enemy" },
+          "slot": { "type": "integer", "minimum": 0, "maximum": 4 },
+          "level": { "type": "integer", "minimum": 1, "maximum": 500 }
+        }
+      }
+    },
+    "rewards": {
+      "type": "object", "additionalProperties": false, "required": ["first_clear"],
+      "properties": {
+        "first_clear": { "$ref": "common.schema.json#/$defs/rewards" },
+        "repeat": { "$ref": "common.schema.json#/$defs/rewards" }
+      }
+    }
+  }
+}

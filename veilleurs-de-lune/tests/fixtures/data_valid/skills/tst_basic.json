@@ -1,0 +1,17 @@
+{
+  "id": "tst_basic",
+  "name_key": "t.tst_basic",
+  "desc_key": "t.tst_basic",
+  "kind": "basic",
+  "icon": "SK-01",
+  "targeting": {
+    "side": "enemy",
+    "selector": "nearest"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 1000
+    }
+  ]
+}

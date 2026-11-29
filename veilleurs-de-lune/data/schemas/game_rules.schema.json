@@ -1,0 +1,216 @@
+{
+  "$comment": "Règles globales du jeu (constantes pilotées par données).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "factions",
+    "faction_cycle",
+    "faction_bonus",
+    "rarities",
+    "battle",
+    "new_player"
+  ],
+  "properties": {
+    "factions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lune",
+        "sylve",
+        "abysse",
+        "braise",
+        "aube"
+      ],
+      "properties": {
+        "lune": {
+          "$ref": "#/$defs/faction_def"
+        },
+        "sylve": {
+          "$ref": "#/$defs/faction_def"
+        },
+        "abysse": {
+          "$ref": "#/$defs/faction_def"
+        },
+        "braise": {
+          "$ref": "#/$defs/faction_def"
+        },
+        "aube": {
+          "$ref": "#/$defs/faction_def"
+        }
+      }
+    },
+    "faction_cycle": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/faction"
+      }
+    },
+    "faction_bonus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dmg_dealt",
+        "dmg_taken"
+      ],
+      "properties": {
+        "dmg_dealt": {
+          "$ref": "common.schema.json#/$defs/permille"
+        },
+        "dmg_taken": {
+          "$ref": "common.schema.json#/$defs/permille"
+        }
+      }
+    },
+    "rarities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "common",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "properties": {
+        "common": {
+          "$ref": "#/$defs/rarity_def"
+        },
+        "rare": {
+          "$ref": "#/$defs/rarity_def"
+        },
+        "epic": {
+          "$ref": "#/$defs/rarity_def"
+        },
+        "legendary": {
+          "$ref": "#/$defs/rarity_def"
+        }
+      }
+    },
+    "battle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tick_ms",
+        "max_ms",
+        "atb_threshold",
+        "energy_max",
+        "defense_constant",
+        "min_damage"
+      ],
+      "properties": {
+        "tick_ms": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 1000
+        },
+        "max_ms": {
+          "type": "integer",
+          "minimum": 1000
+        },
+        "atb_threshold": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "energy_max": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "defense_constant": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "min_damage": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "base_crit_dmg": {
+          "$ref": "common.schema.json#/$defs/permille"
+        },
+        "base_accuracy": {
+          "$ref": "common.schema.json#/$defs/permille"
+        },
+        "max_trigger_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        }
+      }
+    },
+    "new_player": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currencies"
+      ],
+      "properties": {
+        "currencies": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "gold",
+            "gems",
+            "energy"
+          ],
+          "properties": {
+            "gold": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "gems": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "energy": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "faction_def": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name_key",
+        "color"
+      ],
+      "properties": {
+        "name_key": {
+          "$ref": "common.schema.json#/$defs/loc_key"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        }
+      }
+    },
+    "rarity_def": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name_key",
+        "color",
+        "frame"
+      ],
+      "properties": {
+        "name_key": {
+          "$ref": "common.schema.json#/$defs/loc_key"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "frame": {
+          "$ref": "common.schema.json#/$defs/asset_id"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$comment": "Compétence : basique, active (cooldown), passive (déclencheur) ou ultime (énergie).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name_key", "desc_key", "kind", "icon", "targeting", "effects"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "name_key": { "$ref": "common.schema.json#/$defs/loc_key" },
+    "desc_key": { "$ref": "common.schema.json#/$defs/loc_key" },
+    "kind": { "type": "string", "enum": ["basic", "active", "passive", "ultimate"] },
+    "icon": { "$ref": "common.schema.json#/$defs/asset_id" },
+    "cooldown_ms": { "$ref": "common.schema.json#/$defs/duration_ms" },
+    "initial_cooldown_ms": { "$ref": "common.schema.json#/$defs/duration_ms" },
+    "energy_cost": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "targeting": { "$ref": "common.schema.json#/$defs/targeting" },
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["on"],
+      "properties": {
+        "on": { "type": "string", "enum": ["battle_start", "on_attack", "on_hit_taken", "on_kill", "on_ally_death", "hp_below", "periodic"] },
+        "param": { "type": "integer", "minimum": 0 },
+        "once": { "type": "boolean" }
+      }
+    },
+    "effects": { "type": "array", "minItems": 1, "items": { "$ref": "effect.schema.json" } },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cast_ms": { "$ref": "common.schema.json#/$defs/duration_ms" },
+        "hit_delays_ms": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/duration_ms" } },
+        "lock_ms": { "$ref": "common.schema.json#/$defs/duration_ms" }
+      }
+    },
+    "presentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "anim": { "type": "string", "enum": ["attack", "skill", "ultimate", "none"] },
+        "vfx": { "$ref": "common.schema.json#/$defs/id" },
+        "sfx": { "$ref": "common.schema.json#/$defs/id" },
+        "shake": { "type": "number", "minimum": 0, "maximum": 1 },
+        "hitstop_ms": { "type": "integer", "minimum": 0, "maximum": 300 }
+      }
+    }
+  }
+}

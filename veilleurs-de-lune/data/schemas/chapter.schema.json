@@ -1,0 +1,26 @@
+{
+  "$comment": "Chapitre de campagne : suite ordonnée d'étapes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "index", "name_key", "battle_bgs", "stages"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "index": { "type": "integer", "minimum": 1 },
+    "name_key": { "$ref": "common.schema.json#/$defs/loc_key" },
+    "battle_bgs": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/asset_id" } },
+    "stages": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "x-ref": "stage" } },
+    "unlock": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "requires_chapter": { "type": "string", "x-ref": "chapter" } }
+    },
+    "clear_rewards": { "$ref": "common.schema.json#/$defs/rewards" },
+    "afk_profile": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "gold_per_min": { "type": "integer", "minimum": 0 },
+        "xp_per_min": { "type": "integer", "minimum": 0 },
+        "hero_xp_per_min": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

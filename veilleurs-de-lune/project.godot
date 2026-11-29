@@ -1,0 +1,67 @@
+; Veilleurs de Lune — configuration projet Godot 4.7
+config_version=5
+
+[application]
+
+config/name="Veilleurs de Lune"
+config/version="0.1.0"
+run/main_scene="res://scenes/boot/boot.tscn"
+config/features=PackedStringArray("4.7", "Mobile")
+boot_splash/bg_color=Color(0.054902, 0.0627451, 0.12549, 1)
+boot_splash/show_image=false
+config/icon="res://icon.svg"
+
+[autoload]
+
+EventBus="*res://scripts/autoload/event_bus.gd"
+Loc="*res://scripts/autoload/loc.gd"
+Assets="*res://scripts/autoload/assets.gd"
+GameData="*res://scripts/autoload/game_data.gd"
+SaveService="*res://scripts/autoload/save_service.gd"
+BackendService="*res://scripts/autoload/backend_service.gd"
+Analytics="*res://scripts/autoload/analytics.gd"
+AudioService="*res://scripts/autoload/audio_service.gd"
+
+[display]
+
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+window/size/window_width_override=540
+window/size/window_height_override=960
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+window/vsync/vsync_mode=1
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/gut/plugin.cfg")
+
+[gui]
+
+theme/custom="res://assets/ui/theme/game_theme.tres"
+common/snap_controls_to_pixels=true
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+sensors/enable_accelerometer=true
+sensors/enable_gravity=true
+
+[internationalization]
+
+locale/fallback="fr"
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true
+textures/canvas_textures/default_texture_filter=1
+2d/snap/snap_2d_transforms_to_pixel=false
+environment/defaults/default_clear_color=Color(0.054902, 0.0627451, 0.12549, 1)
+anti_aliasing/quality/msaa_2d=0

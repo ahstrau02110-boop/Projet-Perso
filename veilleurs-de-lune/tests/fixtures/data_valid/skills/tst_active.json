@@ -1,0 +1,18 @@
+{
+  "id": "tst_active",
+  "name_key": "t.tst_active",
+  "desc_key": "t.tst_active",
+  "kind": "active",
+  "icon": "SK-02",
+  "targeting": {
+    "side": "enemy",
+    "selector": "nearest"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 1000
+    }
+  ],
+  "cooldown_ms": 8000
+}

@@ -1,0 +1,28 @@
+{
+  "id": "tst_ult",
+  "name_key": "t.tst_ult",
+  "desc_key": "t.tst_ult",
+  "kind": "ultimate",
+  "icon": "SK-04",
+  "targeting": {
+    "side": "enemy",
+    "selector": "all"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 2200,
+      "can_crit": true
+    },
+    {
+      "type": "heal",
+      "mult": 300,
+      "target": {
+        "side": "ally",
+        "selector": "lowest_hp_pct",
+        "count": 2
+      }
+    }
+  ],
+  "energy_cost": 100
+}

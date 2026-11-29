@@ -1,0 +1,56 @@
+{
+  "$comment": "Ennemi ou boss. Les boss déclarent des phases déclenchées par seuil de PV.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name_key", "faction", "role", "row_pref", "base_stats", "growth", "skills", "asset"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "name_key": { "$ref": "common.schema.json#/$defs/loc_key" },
+    "faction": { "$ref": "common.schema.json#/$defs/faction" },
+    "role": { "$ref": "common.schema.json#/$defs/role" },
+    "row_pref": { "$ref": "common.schema.json#/$defs/row" },
+    "base_stats": { "$ref": "common.schema.json#/$defs/stats" },
+    "growth": { "$ref": "common.schema.json#/$defs/growth" },
+    "skills": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["basic"],
+      "properties": {
+        "basic": { "type": "string", "x-ref": "skill" },
+        "active": { "type": "string", "x-ref": "skill" },
+        "passive": { "type": "string", "x-ref": "skill" },
+        "ultimate": { "type": "string", "x-ref": "skill" }
+      }
+    },
+    "ai": { "$ref": "common.schema.json#/$defs/ai" },
+    "asset": { "$ref": "common.schema.json#/$defs/asset_id" },
+    "rig": { "type": "string", "pattern": "^res://.+\\.tscn$" },
+    "is_boss": { "type": "boolean" },
+    "scale": { "type": "number", "minimum": 0.25, "maximum": 4 },
+    "phases": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["hp_below"],
+        "properties": {
+          "hp_below": { "$ref": "common.schema.json#/$defs/permille" },
+          "asset_state": { "type": "string", "enum": ["normal", "enraged"] },
+          "stat_mods": {
+            "type": "array",
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["stat", "op", "value"],
+              "properties": {
+                "stat": { "$ref": "common.schema.json#/$defs/stat_name" },
+                "op": { "type": "string", "enum": ["add", "mul"] },
+                "value": { "type": "integer" }
+              }
+            }
+          },
+          "add_skills": { "type": "array", "items": { "type": "string", "x-ref": "skill" } },
+          "remove_skills": { "type": "array", "items": { "type": "string", "x-ref": "skill" } },
+          "on_enter_effects": { "type": "array", "items": { "$ref": "effect.schema.json" } }
+        }
+      }
+    }
+  }
+}

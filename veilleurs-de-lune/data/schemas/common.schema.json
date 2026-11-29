@@ -1,0 +1,89 @@
+{
+  "$comment": "Définitions partagées. Unités : pourcentages en ‰ (1000 = 100 %), durées en ms.",
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "minLength": 2, "maxLength": 48 },
+    "loc_key": { "type": "string", "pattern": "^[a-z][a-z0-9_.]*$", "x-loc": true },
+    "asset_id": { "type": "string", "pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+)+$", "x-asset": true },
+    "faction": { "type": "string", "enum": ["lune", "sylve", "abysse", "braise", "aube"] },
+    "role": { "type": "string", "enum": ["tank", "dps", "assassin", "soutien", "controle"] },
+    "rarity": { "type": "string", "enum": ["common", "rare", "epic", "legendary"] },
+    "row": { "type": "string", "enum": ["front", "back"] },
+    "permille": { "type": "integer", "minimum": 0, "maximum": 100000 },
+    "duration_ms": { "type": "integer", "minimum": 0, "maximum": 600000 },
+    "stat_name": { "type": "string", "enum": ["hp", "atk", "def", "spd", "crit_rate", "crit_dmg", "accuracy", "evasion", "energy_on_attack", "energy_on_hit", "heal_bonus", "dmg_bonus", "dmg_reduction"] },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hp", "atk", "def", "spd"],
+      "properties": {
+        "hp": { "type": "integer", "minimum": 1 },
+        "atk": { "type": "integer", "minimum": 0 },
+        "def": { "type": "integer", "minimum": 0 },
+        "spd": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "crit_rate": { "$ref": "#/$defs/permille" },
+        "crit_dmg": { "$ref": "#/$defs/permille" },
+        "accuracy": { "$ref": "#/$defs/permille" },
+        "evasion": { "$ref": "#/$defs/permille" },
+        "energy_on_attack": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "energy_on_hit": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "growth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hp", "atk", "def"],
+      "properties": {
+        "hp": { "type": "integer", "minimum": 0 },
+        "atk": { "type": "integer", "minimum": 0 },
+        "def": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "targeting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["side", "selector"],
+      "properties": {
+        "side": { "type": "string", "enum": ["enemy", "ally", "self"] },
+        "selector": { "type": "string", "enum": ["nearest", "lowest_hp", "lowest_hp_pct", "random", "back_row", "front_row", "all", "highest_atk", "marked", "self"] },
+        "count": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "fallback": { "type": "string", "enum": ["nearest", "random", "none"] },
+        "exclude_self": { "type": "boolean" }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target_hp_below": { "$ref": "#/$defs/permille" },
+        "caster_hp_below": { "$ref": "#/$defs/permille" },
+        "target_has_status": { "type": "string", "x-ref": "status" },
+        "target_lacks_status": { "type": "string", "x-ref": "status" }
+      }
+    },
+    "ai": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ult_policy": { "type": "string", "enum": ["asap", "enemies_ge_n", "ally_hp_below"] },
+        "ult_param": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "rewards": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gold": { "type": "integer", "minimum": 0 },
+        "gems": { "type": "integer", "minimum": 0 },
+        "xp": { "type": "integer", "minimum": 0 },
+        "hero_xp": { "type": "integer", "minimum": 0 },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "qty"],
+            "properties": { "id": { "$ref": "#/$defs/id" }, "qty": { "type": "integer", "minimum": 1 } }
+          }
+        }
+      }
+    }
+  }
+}

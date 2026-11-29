@@ -1,0 +1,12 @@
+{
+  "id": "tst_ch1",
+  "index": 1,
+  "name_key": "t.ch1",
+  "battle_bgs": [
+    "BTL-BG-01"
+  ],
+  "stages": [
+    "tst_ch1_s1",
+    "tst_ch1_s2"
+  ]
+}

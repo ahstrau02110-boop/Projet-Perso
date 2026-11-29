@@ -1,0 +1,20 @@
+{
+  "$comment": "Registre des assets : ID de l'annexe A -> chemin cible. Un PLACEHOLDER_<nom> est utilisé tant que le fichier final manque.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["assets"],
+  "properties": {
+    "assets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false, "required": ["path", "phase"],
+        "properties": {
+          "path": { "type": "string", "pattern": "^res://assets/.+\\.(png|ttf|otf|ogg|wav|tscn)$" },
+          "phase": { "type": "string", "enum": ["P0", "P1", "P2", "P3", "P4", "P5", "P6"] },
+          "variants": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9_]+$" } },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}
