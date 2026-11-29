@@ -40,53 +40,68 @@ Contraintes UI 9-patch actuelles : UI-01 marge 64 px sur 256×256 · UI-13 marge
 | FONT-01 | `cinzel_decorative_bold.ttf` | `assets/fonts/` | P0 | ✅ |
 | FONT-02 | `nunito_sans_variable.ttf` | `assets/fonts/` | P0 | ✅ |
 | FONT-03 | `lilita_one_regular.ttf` | `assets/fonts/` | P1 | ✅ |
-| HERO-S01 | `hero_selene_splash.png` | `assets/heroes/selene/` | P1 | 🔶 Canva MAHcVKaemao |
-| HERO-S02 | `hero_orme_splash.png` | `assets/heroes/orme/` | P1 | ⬜ |
-| HERO-S03 | `hero_cendre_splash.png` | `assets/heroes/cendre/` | P1 | ⬜ |
-| HERO-S04 | `hero_aurele_splash.png` | `assets/heroes/aurele/` | P1 | ⬜ |
-| HERO-B01 | `hero_selene_battle.png + parts/` | `assets/heroes/selene/` | P1 | ⬜ |
-| HERO-B02 | `hero_orme_battle.png + parts/` | `assets/heroes/orme/` | P1 | ⬜ |
-| HERO-B03 | `hero_cendre_battle.png + parts/` | `assets/heroes/cendre/` | P1 | ⬜ |
-| HERO-B04 | `hero_aurele_battle.png + parts/` | `assets/heroes/aurele/` | P1 | ⬜ |
-| EN-01 | `enemy_mist_specter.png + parts/` | `assets/enemies/mist_specter/` | P1 | ⬜ |
-| EN-02 | `enemy_ruin_golem.png + parts/` | `assets/enemies/ruin_golem/` | P1 | ⬜ |
-| EN-03 | `enemy_shadow_wolf.png + parts/` | `assets/enemies/shadow_wolf/` | P1 | ⬜ |
-| EN-04 | `enemy_cracked_gargoyle.png + parts/` | `assets/enemies/cracked_gargoyle/` | P1 | ⬜ |
-| EN-05 | `enemy_phantom_sorcerer.png + parts/` | `assets/enemies/phantom_sorcerer/` | P1 | ⬜ |
-| EN-06 | `enemy_spectral_warrior.png + parts/` | `assets/enemies/spectral_warrior/` | P1 | ⬜ |
-| BOSS-01 | `boss_arch_guardian_{normal,enraged}.png + parts/` | `assets/bosses/arch_guardian/` | P1 | ⬜ |
-| BTL-BG-01 | `battle_forest_edge.png` | `assets/backgrounds/battle/` | P1 | ⬜ |
-| BTL-BG-02 | `battle_ruins.png` | `assets/backgrounds/battle/` | P1 | ⬜ |
-| BTL-BG-03 | `battle_lake_shore.png` | `assets/backgrounds/battle/` | P1 | ⬜ |
-| SK-01 | `sk_01_eclat_lunaire.png` | `assets/icons/skills/` | P1 | ⬜ |
-| SK-02 | `sk_02_maree_argent.png` | `assets/icons/skills/` | P1 | ⬜ |
-| SK-03 | `sk_03_veille_nocturne.png` | `assets/icons/skills/` | P1 | ⬜ |
-| SK-04 | `sk_04_eclipse.png` | `assets/icons/skills/` | P1 | ⬜ |
-| SK-05 | `sk_05_coup_ecorce.png` | `assets/icons/skills/` | P1 | ⬜ |
-| SK-06 | `sk_06_racines_protectrices.png` | `assets/icons/skills/` | P1 | ⬜ |
-| SK-07 | `sk_07_peau_de_chene.png` | `assets/icons/skills/` | P1 | ⬜ |
-| SK-08 | `sk_08_foret_eveillee.png` | `assets/icons/skills/` | P1 | ⬜ |
-| SK-09 | `sk_09_lame_de_braise.png` | `assets/icons/skills/` | P1 | ⬜ |
-| SK-10 | `sk_10_pas_de_cendre.png` | `assets/icons/skills/` | P1 | ⬜ |
-| SK-11 | `sk_11_soif_execution.png` | `assets/icons/skills/` | P1 | ⬜ |
-| SK-12 | `sk_12_tempete_ardente.png` | `assets/icons/skills/` | P1 | ⬜ |
-| SK-13 | `sk_13_rayon_aube.png` | `assets/icons/skills/` | P1 | ⬜ |
-| SK-14 | `sk_14_lumiere_guerisseuse.png` | `assets/icons/skills/` | P1 | ⬜ |
-| SK-15 | `sk_15_grace_solaire.png` | `assets/icons/skills/` | P1 | ⬜ |
-| SK-16 | `sk_16_aube_radieuse.png` | `assets/icons/skills/` | P1 | ⬜ |
-| ST-01 | `st_01_brulure.png` | `assets/icons/status/` | P1 | ⬜ |
-| ST-02 | `st_02_poison.png` | `assets/icons/status/` | P1 | ⬜ |
-| ST-03 | `st_03_etourdi.png` | `assets/icons/status/` | P1 | ⬜ |
-| ST-04 | `st_04_ralenti.png` | `assets/icons/status/` | P1 | ⬜ |
-| ST-05 | `st_05_bouclier.png` | `assets/icons/status/` | P1 | ⬜ |
-| ST-06 | `st_06_regeneration.png` | `assets/icons/status/` | P1 | ⬜ |
-| ST-07 | `st_07_attaque_plus.png` | `assets/icons/status/` | P1 | ⬜ |
-| ST-08 | `st_08_defense_plus.png` | `assets/icons/status/` | P1 | ⬜ |
-| ST-09 | `st_09_provocation.png` | `assets/icons/status/` | P1 | ⬜ |
-| ST-10 | `st_10_marque.png` | `assets/icons/status/` | P1 | ⬜ |
+| HERO-S01 | `hero_selene_splash.png` | `assets/heroes/selene/` | P1 | 🟨 (final = carte Canva MAHcVKaemao, à exporter) |
+| HERO-S02 | `hero_orme_splash.png` | `assets/heroes/orme/` | P1 | 🟨 |
+| HERO-S03 | `hero_cendre_splash.png` | `assets/heroes/cendre/` | P1 | 🟨 |
+| HERO-S04 | `hero_aurele_splash.png` | `assets/heroes/aurele/` | P1 | 🟨 |
+| HERO-B01 | `hero_selene_battle.png + parts/` | `assets/heroes/selene/` | P1 | 🟨 |
+| HERO-B02 | `hero_orme_battle.png + parts/` | `assets/heroes/orme/` | P1 | 🟨 |
+| HERO-B03 | `hero_cendre_battle.png + parts/` | `assets/heroes/cendre/` | P1 | 🟨 |
+| HERO-B04 | `hero_aurele_battle.png + parts/` | `assets/heroes/aurele/` | P1 | 🟨 |
+| EN-01 | `enemy_mist_specter.png + parts/` | `assets/enemies/mist_specter/` | P1 | 🟨 |
+| EN-02 | `enemy_ruin_golem.png + parts/` | `assets/enemies/ruin_golem/` | P1 | 🟨 |
+| EN-03 | `enemy_shadow_wolf.png + parts/` | `assets/enemies/shadow_wolf/` | P1 | 🟨 |
+| EN-04 | `enemy_cracked_gargoyle.png + parts/` | `assets/enemies/cracked_gargoyle/` | P1 | 🟨 |
+| EN-05 | `enemy_phantom_sorcerer.png + parts/` | `assets/enemies/phantom_sorcerer/` | P1 | 🟨 |
+| EN-06 | `enemy_spectral_warrior.png + parts/` | `assets/enemies/spectral_warrior/` | P1 | 🟨 |
+| BOSS-01 | `boss_arch_guardian_{normal,enraged}.png + parts/` | `assets/bosses/arch_guardian/` | P1 | 🟨 |
+| BTL-BG-01 | `battle_forest_edge.png` | `assets/backgrounds/battle/` | P1 | 🟨 |
+| BTL-BG-02 | `battle_ruins.png` | `assets/backgrounds/battle/` | P1 | 🟨 |
+| BTL-BG-03 | `battle_lake_shore.png` | `assets/backgrounds/battle/` | P1 | 🟨 |
+| SK-01 | `sk_01_eclat_lunaire.png` | `assets/icons/skills/` | P1 | 🟨 |
+| SK-02 | `sk_02_maree_argent.png` | `assets/icons/skills/` | P1 | 🟨 |
+| SK-03 | `sk_03_veille_nocturne.png` | `assets/icons/skills/` | P1 | 🟨 |
+| SK-04 | `sk_04_eclipse.png` | `assets/icons/skills/` | P1 | 🟨 |
+| SK-05 | `sk_05_coup_ecorce.png` | `assets/icons/skills/` | P1 | 🟨 |
+| SK-06 | `sk_06_racines_protectrices.png` | `assets/icons/skills/` | P1 | 🟨 |
+| SK-07 | `sk_07_peau_de_chene.png` | `assets/icons/skills/` | P1 | 🟨 |
+| SK-08 | `sk_08_foret_eveillee.png` | `assets/icons/skills/` | P1 | 🟨 |
+| SK-09 | `sk_09_lame_de_braise.png` | `assets/icons/skills/` | P1 | 🟨 |
+| SK-10 | `sk_10_pas_de_cendre.png` | `assets/icons/skills/` | P1 | 🟨 |
+| SK-11 | `sk_11_soif_execution.png` | `assets/icons/skills/` | P1 | 🟨 |
+| SK-12 | `sk_12_tempete_ardente.png` | `assets/icons/skills/` | P1 | 🟨 |
+| SK-13 | `sk_13_rayon_aube.png` | `assets/icons/skills/` | P1 | 🟨 |
+| SK-14 | `sk_14_lumiere_guerisseuse.png` | `assets/icons/skills/` | P1 | 🟨 |
+| SK-15 | `sk_15_grace_solaire.png` | `assets/icons/skills/` | P1 | 🟨 |
+| SK-16 | `sk_16_aube_radieuse.png` | `assets/icons/skills/` | P1 | 🟨 |
+| ST-01 | `st_01_brulure.png` | `assets/icons/status/` | P1 | 🟨 |
+| ST-02 | `st_02_poison.png` | `assets/icons/status/` | P1 | 🟨 |
+| ST-03 | `st_03_etourdi.png` | `assets/icons/status/` | P1 | 🟨 |
+| ST-04 | `st_04_ralenti.png` | `assets/icons/status/` | P1 | 🟨 |
+| ST-05 | `st_05_bouclier.png` | `assets/icons/status/` | P1 | 🟨 |
+| ST-06 | `st_06_regeneration.png` | `assets/icons/status/` | P1 | 🟨 |
+| ST-07 | `st_07_attaque_plus.png` | `assets/icons/status/` | P1 | 🟨 |
+| ST-08 | `st_08_defense_plus.png` | `assets/icons/status/` | P1 | 🟨 |
+| ST-09 | `st_09_provocation.png` | `assets/icons/status/` | P1 | 🟨 |
+| ST-10 | `st_10_marque.png` | `assets/icons/status/` | P1 | 🟨 |
+
+## Pièces de squelette (P1)
+Chaque personnage de combat est découpé en pièces selon son gabarit (`data/rigs/*.json` : taille et pivot de chaque pièce).
+Les placeholders respectent ces tailles ; un asset final doit garder le même cadrage (pivot au même endroit).
+
+| ID | Gabarit | Pièces | Chemin |
+|---|---|---|---|
+| HERO-B01-PARTS … B04-PARTS | humanoid | leg_l, leg_r, cape, torso, arm_l, arm_r, head, eyes, weapon | `assets/heroes/<id>/parts/` |
+| EN-01-PARTS, EN-05-PARTS | floater | cape, torso, arm_l, arm_r, head, eyes, weapon | `assets/enemies/<id>/parts/` |
+| EN-02-PARTS, EN-04-PARTS | golem | leg_l, leg_r, cape, torso, arm_l, arm_r, head, eyes | `assets/enemies/<id>/parts/` |
+| EN-03-PARTS | beast | tail, leg_bl, leg_fl, torso, leg_br, leg_fr, head, eyes | `assets/enemies/shadow_wolf/parts/` |
+| EN-06-PARTS | humanoid | (comme les héros) | `assets/enemies/spectral_warrior/parts/` |
+| BOSS-01-PARTS / -ENRAGED | golem | (comme EN-02), 2 jeux : normal et enragé | `assets/bosses/arch_guardian/parts{,_enraged}/` |
+
+Tous en 🟨 (générés par `tools/gen_battle_placeholders.py`).
 
 ## Sons (hors annexe, à définir)
-IDs appelés par le code, déclarés dans `data/config/audio.json` (à créer) : `ui_tap`, `ui_tab`, `ui_popup_open`. Sans fichier, le jeu reste silencieux (avertissement unique).
+IDs appelés par le code, déclarés dans `data/config/audio.json` (à créer) : `ui_tap`, `ui_tab`, `ui_popup_open`, `ui_ult`, `battle_victory`, `battle_defeat`, plus les `sfx` déclarés dans `presentation` des compétences (`cast_moon`, `hit_blade`, `ult_eclipse`…). Sans fichier, le jeu reste silencieux (avertissement unique).
 
 ## Essais de génération
 - 2026-11-29 · BG-01 via Canva generate-image avec MAHcVL-0rvY en référence → média `MAHcVf7RKWo`, **rejeté** : reprend le sol et l'arche de la référence (consigne « aucun sol » ignorée) et sort en 944×1680. Pistes : générer sans image de référence avec la palette dans le prompt, ou découper le décor de référence en plans (separate-image-layers + remove-background) puis repeindre les raccords.

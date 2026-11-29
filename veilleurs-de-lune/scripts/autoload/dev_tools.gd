@@ -32,6 +32,9 @@ func _process(delta: float) -> void:
 
 
 func _capture() -> void:
+	if _args.has("battle"):
+		await _capture_battle()
+		return
 	# attendre l'écran principal (boot ~1 s)
 	while get_tree().current_scene == null or get_tree().current_scene.name != "Main":
 		await get_tree().process_frame
@@ -53,4 +56,24 @@ func _capture() -> void:
 	var img := get_viewport().get_texture().get_image()
 	img.save_png(_args["capture"])
 	print("capture : ", _args["capture"], " ", img.get_size())
+	get_tree().quit()
+
+
+## Capture en combat : -- --capture=x.png --battle=ch1_s10 --at=6 [--speed=1]
+func _capture_battle() -> void:
+	while get_tree().current_scene == null or get_tree().current_scene.name != "Main":
+		await get_tree().process_frame
+	Session.start_stage(_args["battle"])
+	while get_tree().current_scene == null or get_tree().current_scene.name != "Battle":
+		await get_tree().process_frame
+	var scene := get_tree().current_scene
+	if _args.has("speed"):
+		for i in int(_args["speed"]) - 1:
+			scene._cycle_speed()
+	if _args.has("locale"):
+		Loc.set_locale(_args["locale"])
+	await get_tree().create_timer(float(_args.get("at", "5")), true, false, true).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(_args["capture"])
+	print("capture : ", _args["capture"])
 	get_tree().quit()

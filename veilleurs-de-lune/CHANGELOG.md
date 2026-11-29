@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.2.0] — P1 Moteur de combat — 2026-11-29
+### Ajouté
+- `BattleSimulator` déterministe (pas de 100 ms, RNG seedé, calcul entier) produisant un `BattleLog` horodaté ;
+  ATB, énergie, actives à recharge, ultimes (auto/manuel), 10 sélecteurs de cibles, provocation, précision/esquive/critique,
+  avantage de faction, boucliers, statuts (cumul, rafraîchissement, DoT/HoT, contrôle, dissipation), exécution, invocation,
+  passifs à déclencheurs, boss à phases, plafond de 90 s.
+- Contenu en données : 4 héros (Selène, Orme, Cendre, Aurèle) et leurs 16 compétences, 11 statuts, 6 ennemis + boss
+  (Gardien corrompu de l'arche, 2 phases), chapitre 1 de 10 étapes, équipe de départ, 4 gabarits de squelette.
+- Vue de combat : squelettes 2D animés, barres PV/bouclier/énergie, icônes de statut, chiffres de dégâts (normal, critique,
+  soin, bouclier, DoT, raté, exécution), effets en shaders et particules (projectiles, entailles, ondes, soins, bulles de bouclier,
+  dissolution), hitstop et tremblement d'écran, bannières d'ultime et de phase, x1/x2/x3, pause, AUTO/MANUEL, boutons d'ultime,
+  écran victoire/défaite (première victoire, étape suivante, réessayer, revoir, retour), replay exact.
+- Accueil : panneau Campagne (chemin des 10 étapes, boss, niveau conseillé, Combattre).
+- Outils : `sim_balance.gd` (rapport `balance/report_p1.md`), `tune_stage_levels.gd`, `gen_battle_placeholders.py`.
+- Tests : formules, moteur, statuts, boss et compétences, 10 000 combats aléatoires, fenêtres d'équilibrage.
+
 ## [0.1.0] — P0 Fondations — 2026-11-29
 ### Ajouté
 - Projet Godot 4.7.2, portrait 1080×1920, rendu Mobile, adaptation 16:9 → 21:9, zones sûres (encoches).

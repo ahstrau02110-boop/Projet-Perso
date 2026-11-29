@@ -1,5 +1,9 @@
 {
-  "dirs": ["res://tests/unit", "res://tests/integration"],
+  "dirs": [
+    "res://tests/unit",
+    "res://tests/integration",
+    "res://tests/slow"
+  ],
   "include_subdirs": true,
   "prefix": "test_",
   "suffix": ".gd",

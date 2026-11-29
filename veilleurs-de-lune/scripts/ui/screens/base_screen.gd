@@ -8,6 +8,8 @@ var title_key: String
 var empty_key: String
 var body: VBoxContainer
 var full_backdrop := true
+## colonne principale (titre, panneau) : permet d'ajouter un contenu en bas
+var column: VBoxContainer
 
 
 static func create(id: StringName, title: String, empty: String, backdrop: bool = true) -> BaseScreen:
@@ -44,6 +46,7 @@ func _ready() -> void:
 	v.add_theme_constant_override("separation", 20)
 	v.alignment = BoxContainer.ALIGNMENT_BEGIN if full_backdrop else BoxContainer.ALIGNMENT_END
 	pad.add_child(v)
+	column = v
 	if full_backdrop:
 		var title := Label.new()
 		title.theme_type_variation = &"TitleLabel"

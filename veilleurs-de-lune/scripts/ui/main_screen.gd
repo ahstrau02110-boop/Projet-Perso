@@ -108,6 +108,9 @@ func _on_tab(id: StringName, index: int) -> void:
 	# Accueil : rien par-dessus le décor (l'indication est sur la plateforme)
 	var next := BaseScreen.create(id, tab["title"], "" if index == HOME_TAB else tab["empty"], index != HOME_TAB)
 	_screen_layer.add_child(next)
+	if index == HOME_TAB:
+		var cp := CampaignPanel.new()
+		next.column.add_child(cp)
 	next.modulate.a = 0.0
 	next.position.x = dir * SLIDE_PX
 	var tw := create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)

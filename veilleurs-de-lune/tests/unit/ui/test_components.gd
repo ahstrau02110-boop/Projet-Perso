@@ -65,7 +65,7 @@ func test_ecran_principal_se_construit() -> void:
 	SaveService.boot(GameData.rules()["new_player"])
 	var main: Control = load("res://scenes/main/main.tscn").instantiate()
 	add_child_autofree(main)
-	await wait_frames(3)
+	await wait_process_frames(3)
 	assert_eq(main.nav.tabs.size(), 5)
 	assert_eq(main.decor.layers.size(), 6)
 	main.nav.select(2)

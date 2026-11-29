@@ -6,14 +6,16 @@ extends Control
 signal closed
 
 var title_key: String
+var closable := true
 var content: VBoxContainer
 var _panel: PanelContainer
 var _dim: ColorRect
 
 
-static func create(key: String) -> GamePopup:
+static func create(key: String, can_close: bool = true) -> GamePopup:
 	var p := GamePopup.new()
 	p.title_key = key
+	p.closable = can_close
 	p._build()
 	return p
 
@@ -25,7 +27,7 @@ func _build() -> void:
 	_dim.color = Color(Palette.NIGHT, 0.75)
 	_dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_dim.gui_input.connect(func(e: InputEvent) -> void:
-		if e is InputEventMouseButton and e.pressed or e is InputEventScreenTouch and e.pressed:
+		if closable and (e is InputEventMouseButton and e.pressed or e is InputEventScreenTouch and e.pressed):
 			close())
 	add_child(_dim)
 	var center := CenterContainer.new()
@@ -53,6 +55,8 @@ func _build() -> void:
 	content = VBoxContainer.new()
 	content.add_theme_constant_override("separation", 20)
 	v.add_child(content)
+	if not closable:
+		return
 	var close_btn := GameButton.new()
 	close_btn.theme_type_variation = &"SecondaryButton"
 	close_btn.text = "common.close"
