@@ -21,10 +21,10 @@ func _ready() -> void:
 
 
 ## Appelé par l'écran de démarrage une fois GameData chargé.
-func boot(new_player: Dictionary) -> void:
+func boot(new_player: Dictionary, starters: Dictionary = {}, formation: Array = []) -> void:
 	manager = SaveManager.new(SAVE_PATH, SECRET_SALT + "|" + OS.get_unique_id(), SaveSchema.VERSION, SaveSchema.registry())
 	var now := int(Time.get_unix_time_from_system())
-	var outcome := manager.load_or_create(func() -> Dictionary: return SaveSchema.default_state(new_player, now))
+	var outcome := manager.load_or_create(func() -> Dictionary: return SaveSchema.default_state(new_player, now, starters, formation))
 	if manager.last_error != "":
 		push_warning("SaveService : " + manager.last_error)
 	manager.data["meta"]["sessions"] = int(manager.data["meta"]["sessions"]) + 1
@@ -39,6 +39,18 @@ func is_ready() -> bool:
 
 func state() -> Dictionary:
 	return manager.data if manager else {}
+
+
+## État de jeu typé (héros, inventaire, campagne, AFK) sur les données sauvegardées.
+func game() -> GameState:
+	return GameState.new(manager.data)
+
+
+## À appeler après toute opération de jeu : notifie l'UI et programme l'écriture.
+func commit() -> void:
+	EventBus.currencies_changed.emit(manager.data["currencies"].duplicate())
+	EventBus.game_state_changed.emit()
+	mark_dirty()
 
 
 func get_currency(id: String) -> int:

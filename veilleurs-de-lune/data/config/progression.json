@@ -1,0 +1,84 @@
+{
+  "level": {
+    "cap_by_stars": [
+      20,
+      30,
+      40,
+      60,
+      80,
+      100
+    ],
+    "cost_hero_xp": {
+      "base": 30,
+      "exp": 1.5
+    },
+    "cost_gold": {
+      "base": 25,
+      "exp": 1.4
+    }
+  },
+  "stars": {
+    "max": 6,
+    "start_by_rarity": {
+      "common": 1,
+      "rare": 2,
+      "epic": 3,
+      "legendary": 4
+    },
+    "stat_bonus_per_star": 120,
+    "shards_to_next": [
+      10,
+      20,
+      40,
+      80,
+      120
+    ]
+  },
+  "awaken": {
+    "max": 3,
+    "requires_stars": 5,
+    "stat_bonus": 80,
+    "level_cap_bonus": 10,
+    "costs": [
+      {
+        "star_tear": 10,
+        "gold": 20000
+      },
+      {
+        "star_tear": 20,
+        "gold": 50000
+      },
+      {
+        "star_tear": 40,
+        "gold": 100000
+      }
+    ]
+  },
+  "equipment": {
+    "max_level": {
+      "common": 10,
+      "rare": 15,
+      "epic": 20,
+      "legendary": 25
+    },
+    "cost_gold": {
+      "base": 60,
+      "exp": 1.35
+    },
+    "cost_rune_dust": {
+      "base": 3,
+      "exp": 1.2
+    }
+  },
+  "afk": {
+    "cap_minutes": 720,
+    "quick_claim_minutes": 120,
+    "quick_claims_per_day": 3,
+    "quick_claim_gem_costs": [
+      0,
+      50,
+      100
+    ],
+    "min_claim_minutes": 1
+  }
+}

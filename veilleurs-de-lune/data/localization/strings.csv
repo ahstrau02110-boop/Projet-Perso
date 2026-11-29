@@ -174,3 +174,96 @@ campaign.cleared,Terminée,Cleared
 campaign.recommended,Niveau conseillé %d,Recommended level %d
 campaign.enemies,Ennemis,Enemies
 currency.xp,Expérience,Experience
+item.rune_dust.name,Poussière runique,Rune Dust
+item.rune_dust.desc,Améliore l'équipement.,Upgrades equipment.
+item.star_tear.name,Larme d'étoile,Star Tear
+item.star_tear.desc,Éveille un héros à 5 étoiles.,Awakens a 5-star hero.
+item.shard_selene.name,Fragment de Selène,Selène Shard
+item.shard_selene.desc,Fait monter Selène en étoiles.,Raises Selène's stars.
+item.shard_orme.name,Fragment de Orme,Orme Shard
+item.shard_orme.desc,Fait monter Orme en étoiles.,Raises Orme's stars.
+item.shard_cendre.name,Fragment de Cendre,Cendre Shard
+item.shard_cendre.desc,Fait monter Cendre en étoiles.,Raises Cendre's stars.
+item.shard_aurele.name,Fragment de Aurèle,Aurèle Shard
+item.shard_aurele.desc,Fait monter Aurèle en étoiles.,Raises Aurèle's stars.
+set.veille.bonus2,+8 % d'attaque,+8% attack
+set.veille.bonus4,+25 % de dégâts critiques,+25% critical damage
+set.veille.name,Veille lunaire,Lunar Vigil
+equipment.veille.weapon,Lame de veille,Vigil Blade
+equipment.veille.armor,Manteau de veille,Vigil Mantle
+equipment.veille.helm,Capuche de veille,Vigil Hood
+equipment.veille.accessory,Pendentif lunaire,Lunar Pendant
+set.ecorce.bonus2,+10 % de PV,+10% HP
+set.ecorce.bonus4,-8 % de dégâts subis,-8% damage taken
+set.ecorce.name,Écorce ancienne,Ancient Bark
+equipment.ecorce.weapon,Masse d'écorce,Bark Mace
+equipment.ecorce.armor,Cuirasse d'écorce,Bark Cuirass
+equipment.ecorce.helm,Heaume de racines,Root Helm
+equipment.ecorce.accessory,Anneau de sève,Sap Ring
+skill.gargoyle_matriarch_basic.name,Serres de granit,Granite Talons
+skill.gargoyle_matriarch_basic.desc,Serres de granit,Granite Talons
+skill.gargoyle_matriarch_dive.name,Plongeon pétrifiant,Petrifying Plunge
+skill.gargoyle_matriarch_dive.desc,Plongeon pétrifiant,Petrifying Plunge
+skill.gargoyle_matriarch_brood.name,Couvée de pierre,Stone Brood
+skill.gargoyle_matriarch_brood.desc,Couvée de pierre,Stone Brood
+skill.gargoyle_matriarch_ult.name,Pluie de débris,Debris Rain
+skill.gargoyle_matriarch_ult.desc,Pluie de débris,Debris Rain
+enemy.gargoyle_matriarch.name,Matriarche gargouille,Gargoyle Matriarch
+chapter.ch2.name,Chapitre 2 — Le Lac des Échos,Chapter 2 — Lake of Echoes
+currency.hero_xp,Essence lunaire,Lunar Essence
+heroes.level,Niv. %d,Lv. %d
+heroes.level_up,Niveau +1,Level +1
+heroes.level_up_max,Niveau max,Max level
+heroes.cap,Plafond niv. %d,Level cap %d
+heroes.star_up,Étoile +1,Star +1
+heroes.awaken,Éveil,Awaken
+heroes.awaken_level,Éveil %d/%d,Awakening %d/%d
+heroes.stats,Statistiques,Stats
+heroes.skills,Compétences,Skills
+heroes.equipment,Équipement,Equipment
+heroes.power,Puissance %s,Power %s
+heroes.shards,Fragments %d/%d,Shards %d/%d
+heroes.not_enough,Ressources insuffisantes,Not enough resources
+heroes.maxed,Maximum atteint,Maxed out
+heroes.requires_stars,Requiert %d étoiles,Requires %d stars
+stat.hp,PV,HP
+stat.atk,Attaque,Attack
+stat.def,Défense,Defense
+stat.spd,Vitesse,Speed
+stat.crit_rate,Taux critique,Crit rate
+stat.crit_dmg,Dégâts critiques,Crit damage
+stat.accuracy,Précision,Accuracy
+stat.evasion,Esquive,Evasion
+stat.energy_on_hit,Énergie par coup reçu,Energy on hit
+stat.energy_on_attack,Énergie par attaque,Energy on attack
+stat.dmg_reduction,Réduction de dégâts,Damage reduction
+stat.dmg_bonus,Bonus de dégâts,Damage bonus
+stat.heal_bonus,Bonus de soin,Healing bonus
+slot.weapon,Arme,Weapon
+slot.armor,Armure,Armor
+slot.helm,Casque,Helm
+slot.accessory,Accessoire,Accessory
+equip.equip,Équiper,Equip
+equip.unequip,Retirer,Unequip
+equip.upgrade,Améliorer,Upgrade
+equip.level,+%d,+%d
+equip.none,Aucune pièce disponible,No item available
+equip.choose,Choisir une pièce,Choose an item
+equip.set_bonus,Bonus de set,Set bonus
+equip.equipped_by,Porté par %s,Worn by %s
+afk.title,Coffre de veille,Vigil Chest
+afk.accumulated,%s accumulées,%s accumulated
+afk.claim,Récolter,Collect
+afk.quick,Récolte rapide,Quick collect
+afk.quick_left,%d restantes aujourd'hui,%d left today
+afk.quick_free,Gratuit,Free
+afk.full,Coffre plein,Chest full
+afk.rewards,Butin récolté,Loot collected
+afk.rate,%s / min,%s / min
+afk.empty,Le coffre se remplit…,The chest is filling up…
+campaign.chapter_locked,Terminez le chapitre précédent,Clear the previous chapter
+campaign.prev,‹,‹
+campaign.next_chapter,›,›
+rewards.title,Récompenses,Rewards
+common.cost,Coût,Cost
+heroes.collection,Collection,Collection

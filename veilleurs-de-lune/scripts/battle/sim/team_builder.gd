@@ -43,3 +43,19 @@ static func _spec(kind: String, id: String, faction: String, role: String, level
 		"stats": stats, "skills": skills.duplicate(), "ai": ai.duplicate(), "is_boss": boss,
 		"phases": phases.duplicate(true), "scale": scale,
 	}
+
+
+## Équipe du joueur depuis la sauvegarde : formation, niveaux, étoiles, éveil, équipement.
+static func team_from_state(data: DataLoader, state: GameState) -> Array[Dictionary]:
+	var prog := HeroProgression.new(data)
+	var out: Array[Dictionary] = []
+	for f in state.formation():
+		var hid: String = f["hero"]
+		if not state.has_hero(hid):
+			continue
+		var h: HeroDef = data.heroes[hid]
+		var spec := _spec("hero", h.id, h.faction, h.role, int(state.hero(hid)["level"]), int(f["slot"]),
+			h.base_stats, h.growth, h.skills, h.ai, false, [], 1.0)
+		spec["stats"] = prog.final_stats(state, hid)
+		out.append(spec)
+	return out

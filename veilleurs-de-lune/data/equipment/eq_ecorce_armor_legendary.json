@@ -1,0 +1,27 @@
+{
+  "id": "eq_ecorce_armor_legendary",
+  "name_key": "equipment.ecorce.armor",
+  "slot": "armor",
+  "rarity": "legendary",
+  "set": "ecorce",
+  "icon": "EQ-06",
+  "main": {
+    "stat": "hp",
+    "value": 500,
+    "per_level": 50
+  },
+  "subs": [
+    {
+      "stat": "hp",
+      "value": 160
+    },
+    {
+      "stat": "def",
+      "value": 11
+    },
+    {
+      "stat": "energy_on_hit",
+      "value": 3
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": "ch2_s03",
+  "chapter": "ch2",
+  "index": 3,
+  "is_boss": false,
+  "battle_bg": "BTL-BG-03",
+  "time_limit_ms": 90000,
+  "recommended_level": 13,
+  "formation": [
+    {
+      "unit": "ruin_golem",
+      "slot": 0,
+      "level": 13
+    },
+    {
+      "unit": "spectral_warrior",
+      "slot": 1,
+      "level": 13
+    },
+    {
+      "unit": "phantom_sorcerer",
+      "slot": 2,
+      "level": 13
+    },
+    {
+      "unit": "mist_specter",
+      "slot": 4,
+      "level": 13
+    }
+  ],
+  "rewards": {
+    "first_clear": {
+      "gold": 1300,
+      "hero_xp": 3250,
+      "gems": 25,
+      "items": [
+        {
+          "id": "rune_dust",
+          "qty": 130
+        },
+        {
+          "id": "star_tear",
+          "qty": 2
+        }
+      ],
+      "equipment": [
+        "eq_ecorce_helm_epic"
+      ]
+    }
+  },
+  "afk": {
+    "gold_per_min": 32,
+    "hero_xp_per_min": 31,
+    "drops": [
+      {
+        "item": "rune_dust",
+        "per_hour": 3950
+      },
+      {
+        "item": "star_tear",
+        "per_hour": 105
+      },
+      {
+        "item": "shard_selene",
+        "per_hour": 250
+      },
+      {
+        "item": "shard_orme",
+        "per_hour": 250
+      },
+      {
+        "item": "shard_cendre",
+        "per_hour": 250
+      },
+      {
+        "item": "shard_aurele",
+        "per_hour": 250
+      }
+    ],
+    "equipment": {
+      "per_hour": 890,
+      "rarity_weights": {
+        "common": 21,
+        "rare": 30,
+        "epic": 21,
+        "legendary": 5
+      }
+    }
+  }
+}

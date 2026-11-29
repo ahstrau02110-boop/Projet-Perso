@@ -1,0 +1,27 @@
+{
+  "id": "eq_veille_helm_legendary",
+  "name_key": "equipment.veille.helm",
+  "slot": "helm",
+  "rarity": "legendary",
+  "set": "veille",
+  "icon": "EQ-03",
+  "main": {
+    "stat": "def",
+    "value": 33,
+    "per_level": 3
+  },
+  "subs": [
+    {
+      "stat": "atk",
+      "value": 16
+    },
+    {
+      "stat": "crit_rate",
+      "value": 40
+    },
+    {
+      "stat": "spd",
+      "value": 8
+    }
+  ]
+}

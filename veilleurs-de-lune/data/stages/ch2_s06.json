@@ -1,0 +1,82 @@
+{
+  "id": "ch2_s06",
+  "chapter": "ch2",
+  "index": 6,
+  "is_boss": false,
+  "battle_bg": "BTL-BG-01",
+  "time_limit_ms": 90000,
+  "recommended_level": 16,
+  "formation": [
+    {
+      "unit": "ruin_golem",
+      "slot": 0,
+      "level": 16
+    },
+    {
+      "unit": "cracked_gargoyle",
+      "slot": 1,
+      "level": 16
+    },
+    {
+      "unit": "mist_specter",
+      "slot": 3,
+      "level": 16
+    }
+  ],
+  "rewards": {
+    "first_clear": {
+      "gold": 1600,
+      "hero_xp": 4000,
+      "gems": 25,
+      "items": [
+        {
+          "id": "rune_dust",
+          "qty": 160
+        },
+        {
+          "id": "star_tear",
+          "qty": 2
+        }
+      ]
+    }
+  },
+  "afk": {
+    "gold_per_min": 38,
+    "hero_xp_per_min": 37,
+    "drops": [
+      {
+        "item": "rune_dust",
+        "per_hour": 4400
+      },
+      {
+        "item": "star_tear",
+        "per_hour": 120
+      },
+      {
+        "item": "shard_selene",
+        "per_hour": 280
+      },
+      {
+        "item": "shard_orme",
+        "per_hour": 280
+      },
+      {
+        "item": "shard_cendre",
+        "per_hour": 280
+      },
+      {
+        "item": "shard_aurele",
+        "per_hour": 280
+      }
+    ],
+    "equipment": {
+      "per_hour": 980,
+      "rarity_weights": {
+        "common": 12,
+        "rare": 30,
+        "epic": 24,
+        "legendary": 8
+      }
+    }
+  }
+}

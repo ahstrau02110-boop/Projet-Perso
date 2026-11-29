@@ -20,5 +20,9 @@
     "first_clear": {
       "gold": 100
     }
+  },
+  "afk": {
+    "gold_per_min": 1,
+    "hero_xp_per_min": 1
   }
 }

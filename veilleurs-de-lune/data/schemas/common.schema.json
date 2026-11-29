@@ -281,13 +281,21 @@
             ],
             "properties": {
               "id": {
-                "$ref": "#/$defs/id"
+                "type": "string",
+                "x-ref": "item"
               },
               "qty": {
                 "type": "integer",
                 "minimum": 1
               }
             }
+          }
+        },
+        "equipment": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "x-ref": "equipment"
           }
         }
       }

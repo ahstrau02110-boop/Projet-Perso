@@ -1,0 +1,27 @@
+{
+  "id": "eq_veille_armor_legendary",
+  "name_key": "equipment.veille.armor",
+  "slot": "armor",
+  "rarity": "legendary",
+  "set": "veille",
+  "icon": "EQ-02",
+  "main": {
+    "stat": "hp",
+    "value": 500,
+    "per_level": 50
+  },
+  "subs": [
+    {
+      "stat": "atk",
+      "value": 16
+    },
+    {
+      "stat": "crit_rate",
+      "value": 40
+    },
+    {
+      "stat": "spd",
+      "value": 8
+    }
+  ]
+}

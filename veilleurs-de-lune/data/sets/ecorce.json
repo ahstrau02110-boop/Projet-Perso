@@ -1,0 +1,28 @@
+{
+  "id": "ecorce",
+  "name_key": "set.ecorce.name",
+  "bonuses": [
+    {
+      "pieces": 2,
+      "mods": [
+        {
+          "stat": "hp",
+          "op": "mul",
+          "value": 100
+        }
+      ],
+      "desc_key": "set.ecorce.bonus2"
+    },
+    {
+      "pieces": 4,
+      "mods": [
+        {
+          "stat": "dmg_reduction",
+          "op": "add",
+          "value": 80
+        }
+      ],
+      "desc_key": "set.ecorce.bonus4"
+    }
+  ]
+}

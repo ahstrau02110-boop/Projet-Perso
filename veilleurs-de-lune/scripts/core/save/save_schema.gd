@@ -3,22 +3,34 @@ extends RefCounted
 ## Version courante de la sauvegarde, état par défaut et registre des migrations.
 ## Toute modification de structure : incrémenter VERSION + ajouter migrations/m_000N.gd.
 
-const VERSION := 1
+const VERSION := 2
 
-## Migrations réelles : from_version -> Callable. Vide tant qu'on est en v1.
+## Migrations réelles : from_version -> Callable.
 static func registry() -> Dictionary:
-	return {}
+	return {1: M0001.migrate}
 
 
-static func default_state(new_player: Dictionary, now_unix: int) -> Dictionary:
-	var currencies: Dictionary = new_player.get("currencies", {"gold": 0, "gems": 0, "energy": 0})
+## `starters` : {hero_id: étoiles} ; `formation` : [{hero, slot}] (issus des données).
+static func default_state(new_player: Dictionary, now_unix: int, starters: Dictionary = {}, formation: Array = []) -> Dictionary:
+	var currencies: Dictionary = new_player.get("currencies", {"gold": 0, "gems": 0, "energy": 0}).duplicate()
+	currencies.get_or_add("hero_xp", 0)
+	var heroes := {}
+	for id in starters:
+		heroes[id] = {"level": 1, "stars": int(starters[id]), "awaken": 0,
+			"equipment": {"weapon": 0, "armor": 0, "helm": 0, "accessory": 0}}
 	return {
+		"heroes": heroes,
+		"inventory": {"materials": {}, "equipment": []},
+		"next_uid": 1,
+		"formation": formation.duplicate(true),
+		"campaign": {"cleared": [], "chapter": "ch1"},
+		"afk": {"last_claim": now_unix, "quick_day": "", "quick_used": 0},
 		"profile": {
 			"player_id": _new_player_id(),
 			"created_at": now_unix,
 			"display_name": "",
 		},
-		"currencies": currencies.duplicate(),
+		"currencies": currencies,
 		"settings": {
 			"locale": "",
 			"music_volume": 800,

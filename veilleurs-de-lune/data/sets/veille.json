@@ -1,0 +1,28 @@
+{
+  "id": "veille",
+  "name_key": "set.veille.name",
+  "bonuses": [
+    {
+      "pieces": 2,
+      "mods": [
+        {
+          "stat": "atk",
+          "op": "mul",
+          "value": 80
+        }
+      ],
+      "desc_key": "set.veille.bonus2"
+    },
+    {
+      "pieces": 4,
+      "mods": [
+        {
+          "stat": "crit_dmg",
+          "op": "add",
+          "value": 250
+        }
+      ],
+      "desc_key": "set.veille.bonus4"
+    }
+  ]
+}

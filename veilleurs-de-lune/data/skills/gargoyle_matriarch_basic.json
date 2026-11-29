@@ -1,0 +1,21 @@
+{
+  "id": "gargoyle_matriarch_basic",
+  "name_key": "skill.gargoyle_matriarch_basic.name",
+  "desc_key": "skill.gargoyle_matriarch_basic.desc",
+  "kind": "basic",
+  "targeting": {
+    "side": "enemy",
+    "selector": "nearest"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 1000
+    }
+  ],
+  "presentation": {
+    "anim": "attack",
+    "vfx": "claw",
+    "shake": 0.2
+  }
+}

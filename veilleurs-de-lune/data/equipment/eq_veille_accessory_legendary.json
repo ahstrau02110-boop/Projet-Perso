@@ -1,0 +1,27 @@
+{
+  "id": "eq_veille_accessory_legendary",
+  "name_key": "equipment.veille.accessory",
+  "slot": "accessory",
+  "rarity": "legendary",
+  "set": "veille",
+  "icon": "EQ-04",
+  "main": {
+    "stat": "crit_rate",
+    "value": 65,
+    "per_level": 4
+  },
+  "subs": [
+    {
+      "stat": "atk",
+      "value": 16
+    },
+    {
+      "stat": "crit_rate",
+      "value": 40
+    },
+    {
+      "stat": "spd",
+      "value": 8
+    }
+  ]
+}

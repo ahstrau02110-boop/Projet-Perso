@@ -1,0 +1,14 @@
+{
+  "id": "eq_ecorce_accessory_common",
+  "name_key": "equipment.ecorce.accessory",
+  "slot": "accessory",
+  "rarity": "common",
+  "set": "ecorce",
+  "icon": "EQ-08",
+  "main": {
+    "stat": "crit_rate",
+    "value": 20,
+    "per_level": 1
+  },
+  "subs": []
+}

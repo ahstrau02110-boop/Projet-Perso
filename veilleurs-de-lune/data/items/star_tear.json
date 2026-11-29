@@ -1,0 +1,8 @@
+{
+  "id": "star_tear",
+  "name_key": "item.star_tear.name",
+  "desc_key": "item.star_tear.desc",
+  "kind": "material",
+  "rarity": "epic",
+  "icon": "IT-03"
+}

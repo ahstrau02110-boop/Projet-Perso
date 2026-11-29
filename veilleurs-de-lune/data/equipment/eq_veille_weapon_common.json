@@ -1,0 +1,14 @@
+{
+  "id": "eq_veille_weapon_common",
+  "name_key": "equipment.veille.weapon",
+  "slot": "weapon",
+  "rarity": "common",
+  "set": "veille",
+  "icon": "EQ-01",
+  "main": {
+    "stat": "atk",
+    "value": 12,
+    "per_level": 1
+  },
+  "subs": []
+}

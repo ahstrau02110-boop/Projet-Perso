@@ -1,0 +1,9 @@
+{
+  "id": "shard_cendre",
+  "name_key": "item.shard_cendre.name",
+  "desc_key": "item.shard_cendre.desc",
+  "kind": "shard",
+  "rarity": "epic",
+  "icon": "IT-06",
+  "hero": "cendre"
+}

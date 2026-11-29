@@ -1,0 +1,27 @@
+{
+  "id": "eq_ecorce_weapon_legendary",
+  "name_key": "equipment.ecorce.weapon",
+  "slot": "weapon",
+  "rarity": "legendary",
+  "set": "ecorce",
+  "icon": "EQ-05",
+  "main": {
+    "stat": "atk",
+    "value": 50,
+    "per_level": 5
+  },
+  "subs": [
+    {
+      "stat": "hp",
+      "value": 160
+    },
+    {
+      "stat": "def",
+      "value": 11
+    },
+    {
+      "stat": "energy_on_hit",
+      "value": 3
+    }
+  ]
+}

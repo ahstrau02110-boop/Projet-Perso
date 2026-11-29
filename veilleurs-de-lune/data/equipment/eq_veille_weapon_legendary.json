@@ -1,0 +1,27 @@
+{
+  "id": "eq_veille_weapon_legendary",
+  "name_key": "equipment.veille.weapon",
+  "slot": "weapon",
+  "rarity": "legendary",
+  "set": "veille",
+  "icon": "EQ-01",
+  "main": {
+    "stat": "atk",
+    "value": 50,
+    "per_level": 5
+  },
+  "subs": [
+    {
+      "stat": "atk",
+      "value": 16
+    },
+    {
+      "stat": "crit_rate",
+      "value": 40
+    },
+    {
+      "stat": "spd",
+      "value": 8
+    }
+  ]
+}

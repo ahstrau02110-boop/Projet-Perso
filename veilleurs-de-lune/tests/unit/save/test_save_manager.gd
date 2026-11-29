@@ -43,7 +43,7 @@ func test_creation_puis_relecture() -> void:
 
 func test_etat_par_defaut_coherent() -> void:
 	var d := _defaults()
-	assert_eq(d["currencies"], {"gold": 1000, "gems": 300, "energy": 60})
+	assert_eq(d["currencies"], {"gold": 1000, "gems": 300, "energy": 60, "hero_xp": 0})
 	assert_eq(d["profile"]["player_id"].length(), 24)
 	assert_true(d["settings"].has("gyro"))
 

@@ -1,0 +1,9 @@
+{
+  "id": "shard_selene",
+  "name_key": "item.shard_selene.name",
+  "desc_key": "item.shard_selene.desc",
+  "kind": "shard",
+  "rarity": "epic",
+  "icon": "IT-04",
+  "hero": "selene"
+}

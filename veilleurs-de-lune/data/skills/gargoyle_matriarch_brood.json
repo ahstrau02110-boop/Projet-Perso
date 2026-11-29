@@ -1,0 +1,35 @@
+{
+  "id": "gargoyle_matriarch_brood",
+  "name_key": "skill.gargoyle_matriarch_brood.name",
+  "desc_key": "skill.gargoyle_matriarch_brood.desc",
+  "kind": "active",
+  "targeting": {
+    "side": "self",
+    "selector": "self"
+  },
+  "effects": [
+    {
+      "type": "summon",
+      "unit": "cracked_gargoyle",
+      "count": 2,
+      "slot": "free",
+      "level_offset": -4
+    },
+    {
+      "type": "apply_status",
+      "status": "atk_up",
+      "duration_ms": 8000,
+      "target": {
+        "side": "ally",
+        "selector": "all"
+      }
+    }
+  ],
+  "cooldown_ms": 15000,
+  "initial_cooldown_ms": 5000,
+  "presentation": {
+    "anim": "skill",
+    "vfx": "runes",
+    "shake": 0.5
+  }
+}

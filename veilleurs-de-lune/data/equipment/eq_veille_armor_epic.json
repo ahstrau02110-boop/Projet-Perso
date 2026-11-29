@@ -1,0 +1,23 @@
+{
+  "id": "eq_veille_armor_epic",
+  "name_key": "equipment.veille.armor",
+  "slot": "armor",
+  "rarity": "epic",
+  "set": "veille",
+  "icon": "EQ-02",
+  "main": {
+    "stat": "hp",
+    "value": 320,
+    "per_level": 32
+  },
+  "subs": [
+    {
+      "stat": "atk",
+      "value": 10
+    },
+    {
+      "stat": "crit_rate",
+      "value": 25
+    }
+  ]
+}

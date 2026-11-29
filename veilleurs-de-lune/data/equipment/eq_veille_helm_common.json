@@ -1,0 +1,14 @@
+{
+  "id": "eq_veille_helm_common",
+  "name_key": "equipment.veille.helm",
+  "slot": "helm",
+  "rarity": "common",
+  "set": "veille",
+  "icon": "EQ-03",
+  "main": {
+    "stat": "def",
+    "value": 8,
+    "per_level": 1
+  },
+  "subs": []
+}

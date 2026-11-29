@@ -1,0 +1,41 @@
+{
+  "$comment": "Objet empilable : matériau ou fragment de héros.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name_key",
+    "desc_key",
+    "kind",
+    "rarity",
+    "icon"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "name_key": {
+      "$ref": "common.schema.json#/$defs/loc_key"
+    },
+    "desc_key": {
+      "$ref": "common.schema.json#/$defs/loc_key"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "material",
+        "shard"
+      ]
+    },
+    "rarity": {
+      "$ref": "common.schema.json#/$defs/rarity"
+    },
+    "icon": {
+      "$ref": "common.schema.json#/$defs/asset_id"
+    },
+    "hero": {
+      "type": "string",
+      "x-ref": "hero"
+    }
+  }
+}

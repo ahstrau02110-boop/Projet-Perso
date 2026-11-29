@@ -1,0 +1,19 @@
+{
+  "id": "eq_ecorce_armor_rare",
+  "name_key": "equipment.ecorce.armor",
+  "slot": "armor",
+  "rarity": "rare",
+  "set": "ecorce",
+  "icon": "EQ-06",
+  "main": {
+    "stat": "hp",
+    "value": 200,
+    "per_level": 20
+  },
+  "subs": [
+    {
+      "stat": "hp",
+      "value": 60
+    }
+  ]
+}

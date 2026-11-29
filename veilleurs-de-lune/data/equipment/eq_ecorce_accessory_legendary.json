@@ -1,0 +1,27 @@
+{
+  "id": "eq_ecorce_accessory_legendary",
+  "name_key": "equipment.ecorce.accessory",
+  "slot": "accessory",
+  "rarity": "legendary",
+  "set": "ecorce",
+  "icon": "EQ-08",
+  "main": {
+    "stat": "crit_rate",
+    "value": 65,
+    "per_level": 4
+  },
+  "subs": [
+    {
+      "stat": "hp",
+      "value": 160
+    },
+    {
+      "stat": "def",
+      "value": 11
+    },
+    {
+      "stat": "energy_on_hit",
+      "value": 3
+    }
+  ]
+}

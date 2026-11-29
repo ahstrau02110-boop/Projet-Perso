@@ -2,31 +2,169 @@
   "$comment": "Étape de campagne : formation ennemie (slots 0-1 avant, 2-4 arrière) et récompenses.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "chapter", "index", "battle_bg", "formation", "recommended_level", "rewards"],
+  "required": [
+    "id",
+    "chapter",
+    "index",
+    "battle_bg",
+    "formation",
+    "recommended_level",
+    "rewards",
+    "afk"
+  ],
   "properties": {
-    "id": { "$ref": "common.schema.json#/$defs/id" },
-    "chapter": { "type": "string", "x-ref": "chapter" },
-    "index": { "type": "integer", "minimum": 1 },
-    "is_boss": { "type": "boolean" },
-    "battle_bg": { "$ref": "common.schema.json#/$defs/asset_id" },
-    "time_limit_ms": { "type": "integer", "minimum": 10000, "maximum": 300000 },
-    "recommended_level": { "type": "integer", "minimum": 1, "maximum": 500 },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "chapter": {
+      "type": "string",
+      "x-ref": "chapter"
+    },
+    "index": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "is_boss": {
+      "type": "boolean"
+    },
+    "battle_bg": {
+      "$ref": "common.schema.json#/$defs/asset_id"
+    },
+    "time_limit_ms": {
+      "type": "integer",
+      "minimum": 10000,
+      "maximum": 300000
+    },
+    "recommended_level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+    },
     "formation": {
-      "type": "array", "minItems": 1, "maxItems": 5,
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
       "items": {
-        "type": "object", "additionalProperties": false, "required": ["unit", "slot", "level"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "unit",
+          "slot",
+          "level"
+        ],
         "properties": {
-          "unit": { "type": "string", "x-ref": "enemy" },
-          "slot": { "type": "integer", "minimum": 0, "maximum": 4 },
-          "level": { "type": "integer", "minimum": 1, "maximum": 500 }
+          "unit": {
+            "type": "string",
+            "x-ref": "enemy"
+          },
+          "slot": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
         }
       }
     },
     "rewards": {
-      "type": "object", "additionalProperties": false, "required": ["first_clear"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "first_clear"
+      ],
       "properties": {
-        "first_clear": { "$ref": "common.schema.json#/$defs/rewards" },
-        "repeat": { "$ref": "common.schema.json#/$defs/rewards" }
+        "first_clear": {
+          "$ref": "common.schema.json#/$defs/rewards"
+        },
+        "repeat": {
+          "$ref": "common.schema.json#/$defs/rewards"
+        }
+      }
+    },
+    "afk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gold_per_min",
+        "hero_xp_per_min"
+      ],
+      "properties": {
+        "gold_per_min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hero_xp_per_min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "drops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "item",
+              "per_hour"
+            ],
+            "properties": {
+              "item": {
+                "type": "string",
+                "x-ref": "item"
+              },
+              "per_hour": {
+                "type": "integer",
+                "minimum": 0,
+                "$comment": "espérance par heure en ‰ (1000 = 1/h)"
+              }
+            }
+          }
+        },
+        "equipment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "per_hour",
+            "rarity_weights"
+          ],
+          "properties": {
+            "per_hour": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rarity_weights": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "common",
+                "rare",
+                "epic",
+                "legendary"
+              ],
+              "properties": {
+                "common": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "rare": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "epic": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "legendary": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

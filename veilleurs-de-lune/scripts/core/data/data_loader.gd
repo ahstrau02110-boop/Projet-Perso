@@ -15,6 +15,9 @@ const ENTITY_TYPES := {
 	"chapter": {"dir": "chapters", "schema": "chapter.schema.json"},
 	"stage": {"dir": "stages", "schema": "stage.schema.json"},
 	"rig": {"dir": "rigs", "schema": "rig.schema.json"},
+	"item": {"dir": "items", "schema": "item.schema.json"},
+	"equipment": {"dir": "equipment", "schema": "equipment.schema.json"},
+	"set": {"dir": "sets", "schema": "set.schema.json"},
 }
 
 var root: String
@@ -33,6 +36,10 @@ var stages: Dictionary = {}    # id -> StageDef
 var rigs: Dictionary = {}      # id -> Dictionary (gabarit de squelette)
 var rules: Dictionary = {}
 var starting_team: Dictionary = {}
+var progression: Dictionary = {}
+var items: Dictionary = {}      # id -> Dictionary (matériaux, fragments)
+var equipment: Dictionary = {}  # id -> Dictionary (définitions d'équipement)
+var sets: Dictionary = {}       # id -> Dictionary
 var asset_registry: AssetRegistry
 var loc_keys: Dictionary = {}  # clé -> true
 
@@ -56,6 +63,7 @@ func load_all() -> bool:
 	_load_asset_registry()
 	_load_rules()
 	_load_optional_config("config/starting_team.json", "starting_team.schema.json", "starting_team")
+	_load_optional_config("config/progression.json", "progression.schema.json", "progression")
 	for type in ENTITY_TYPES.keys():
 		_load_type(type)
 	_build_defs()
@@ -173,6 +181,12 @@ func _build_defs() -> void:
 		stages[id] = StageDef.from_dict(raw["stage"][id])
 	for id in raw.get("rig", {}):
 		rigs[id] = raw["rig"][id]
+	for id in raw.get("item", {}):
+		items[id] = raw["item"][id]
+	for id in raw.get("equipment", {}):
+		equipment[id] = raw["equipment"][id]
+	for id in raw.get("set", {}):
+		sets[id] = raw["set"][id]
 
 
 func _check_refs() -> void:

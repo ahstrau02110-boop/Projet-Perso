@@ -1,0 +1,27 @@
+{
+  "id": "eq_ecorce_helm_legendary",
+  "name_key": "equipment.ecorce.helm",
+  "slot": "helm",
+  "rarity": "legendary",
+  "set": "ecorce",
+  "icon": "EQ-07",
+  "main": {
+    "stat": "def",
+    "value": 33,
+    "per_level": 3
+  },
+  "subs": [
+    {
+      "stat": "hp",
+      "value": 160
+    },
+    {
+      "stat": "def",
+      "value": 11
+    },
+    {
+      "stat": "energy_on_hit",
+      "value": 3
+    }
+  ]
+}

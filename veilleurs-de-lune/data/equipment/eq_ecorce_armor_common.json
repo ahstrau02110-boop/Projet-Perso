@@ -1,0 +1,14 @@
+{
+  "id": "eq_ecorce_armor_common",
+  "name_key": "equipment.ecorce.armor",
+  "slot": "armor",
+  "rarity": "common",
+  "set": "ecorce",
+  "icon": "EQ-06",
+  "main": {
+    "stat": "hp",
+    "value": 120,
+    "per_level": 12
+  },
+  "subs": []
+}

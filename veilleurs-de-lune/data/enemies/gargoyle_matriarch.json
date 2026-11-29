@@ -1,0 +1,67 @@
+{
+  "id": "gargoyle_matriarch",
+  "name_key": "enemy.gargoyle_matriarch.name",
+  "faction": "braise",
+  "role": "tank",
+  "row_pref": "front",
+  "base_stats": {
+    "hp": 6000,
+    "atk": 210,
+    "def": 55,
+    "spd": 95,
+    "crit_rate": 80
+  },
+  "growth": {
+    "hp": 280,
+    "atk": 12,
+    "def": 3
+  },
+  "skills": {
+    "basic": "gargoyle_matriarch_basic",
+    "active": "gargoyle_matriarch_dive",
+    "ultimate": "gargoyle_matriarch_ult"
+  },
+  "ai": {
+    "ult_policy": "asap"
+  },
+  "asset": "BOSS-02",
+  "rig": "golem",
+  "parts": "BOSS-02-PARTS",
+  "parts_enraged": "BOSS-02-PARTS-ENRAGED",
+  "is_boss": true,
+  "scale": 1.7,
+  "phases": [
+    {
+      "hp_below": 500,
+      "asset_state": "enraged",
+      "stat_mods": [
+        {
+          "stat": "spd",
+          "op": "mul",
+          "value": 250
+        }
+      ],
+      "remove_skills": [
+        "gargoyle_matriarch_dive"
+      ],
+      "add_skills": [
+        "gargoyle_matriarch_brood"
+      ],
+      "on_enter_effects": [
+        {
+          "type": "cleanse",
+          "count": 5,
+          "category": "any_negative",
+          "target": "self"
+        },
+        {
+          "type": "shield",
+          "mult": 150,
+          "stat": "hp",
+          "duration_ms": 8000,
+          "target": "self"
+        }
+      ]
+    }
+  ]
+}

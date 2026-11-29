@@ -1,0 +1,282 @@
+{
+  "$comment": "Courbes et règles de progression (héros, équipement, AFK).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "level",
+    "stars",
+    "awaken",
+    "equipment",
+    "afk"
+  ],
+  "properties": {
+    "level": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cap_by_stars",
+        "cost_hero_xp",
+        "cost_gold"
+      ],
+      "properties": {
+        "cap_by_stars": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "cost_hero_xp": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "base",
+            "exp"
+          ],
+          "properties": {
+            "base": {
+              "type": "number",
+              "minimum": 0
+            },
+            "exp": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            }
+          }
+        },
+        "cost_gold": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "base",
+            "exp"
+          ],
+          "properties": {
+            "base": {
+              "type": "number",
+              "minimum": 0
+            },
+            "exp": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            }
+          }
+        }
+      }
+    },
+    "stars": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max",
+        "start_by_rarity",
+        "stat_bonus_per_star",
+        "shards_to_next"
+      ],
+      "properties": {
+        "max": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "start_by_rarity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "common",
+            "rare",
+            "epic",
+            "legendary"
+          ],
+          "properties": {
+            "common": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rare": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "epic": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "legendary": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "stat_bonus_per_star": {
+          "$ref": "common.schema.json#/$defs/permille"
+        },
+        "shards_to_next": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "awaken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max",
+        "requires_stars",
+        "stat_bonus",
+        "level_cap_bonus",
+        "costs"
+      ],
+      "properties": {
+        "max": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "requires_stars": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "stat_bonus": {
+          "$ref": "common.schema.json#/$defs/permille"
+        },
+        "level_cap_bonus": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "costs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "equipment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_level",
+        "cost_gold",
+        "cost_rune_dust"
+      ],
+      "properties": {
+        "max_level": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "common",
+            "rare",
+            "epic",
+            "legendary"
+          ],
+          "properties": {
+            "common": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rare": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "epic": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "legendary": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "cost_gold": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "base",
+            "exp"
+          ],
+          "properties": {
+            "base": {
+              "type": "number",
+              "minimum": 0
+            },
+            "exp": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            }
+          }
+        },
+        "cost_rune_dust": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "base",
+            "exp"
+          ],
+          "properties": {
+            "base": {
+              "type": "number",
+              "minimum": 0
+            },
+            "exp": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 4
+            }
+          }
+        }
+      }
+    },
+    "afk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cap_minutes",
+        "quick_claim_minutes",
+        "quick_claims_per_day",
+        "quick_claim_gem_costs",
+        "min_claim_minutes"
+      ],
+      "properties": {
+        "cap_minutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quick_claim_minutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quick_claims_per_day": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min_claim_minutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quick_claim_gem_costs": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

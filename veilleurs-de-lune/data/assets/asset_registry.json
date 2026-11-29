@@ -499,6 +499,118 @@
     "ST-10": {
       "path": "res://assets/icons/status/st_10_marque.png",
       "phase": "P1"
+    },
+    "IT-01": {
+      "path": "res://assets/icons/items/it_01_hero_xp.png",
+      "phase": "P2",
+      "note": "hors annexe"
+    },
+    "IT-02": {
+      "path": "res://assets/icons/items/it_02_rune_dust.png",
+      "phase": "P2",
+      "note": "hors annexe"
+    },
+    "IT-03": {
+      "path": "res://assets/icons/items/it_03_star_tear.png",
+      "phase": "P2",
+      "note": "hors annexe"
+    },
+    "IT-04": {
+      "path": "res://assets/icons/items/it_04_shard_selene.png",
+      "phase": "P2",
+      "note": "hors annexe"
+    },
+    "IT-05": {
+      "path": "res://assets/icons/items/it_05_shard_orme.png",
+      "phase": "P2",
+      "note": "hors annexe"
+    },
+    "IT-06": {
+      "path": "res://assets/icons/items/it_06_shard_cendre.png",
+      "phase": "P2",
+      "note": "hors annexe"
+    },
+    "IT-07": {
+      "path": "res://assets/icons/items/it_07_shard_aurele.png",
+      "phase": "P2",
+      "note": "hors annexe"
+    },
+    "EQ-01": {
+      "path": "res://assets/icons/equipment/eq_01_veille_weapon.png",
+      "phase": "P2",
+      "note": "hors annexe"
+    },
+    "EQ-02": {
+      "path": "res://assets/icons/equipment/eq_02_veille_armor.png",
+      "phase": "P2",
+      "note": "hors annexe"
+    },
+    "EQ-03": {
+      "path": "res://assets/icons/equipment/eq_03_veille_helm.png",
+      "phase": "P2",
+      "note": "hors annexe"
+    },
+    "EQ-04": {
+      "path": "res://assets/icons/equipment/eq_04_veille_accessory.png",
+      "phase": "P2",
+      "note": "hors annexe"
+    },
+    "EQ-05": {
+      "path": "res://assets/icons/equipment/eq_05_ecorce_weapon.png",
+      "phase": "P2",
+      "note": "hors annexe"
+    },
+    "EQ-06": {
+      "path": "res://assets/icons/equipment/eq_06_ecorce_armor.png",
+      "phase": "P2",
+      "note": "hors annexe"
+    },
+    "EQ-07": {
+      "path": "res://assets/icons/equipment/eq_07_ecorce_helm.png",
+      "phase": "P2",
+      "note": "hors annexe"
+    },
+    "EQ-08": {
+      "path": "res://assets/icons/equipment/eq_08_ecorce_accessory.png",
+      "phase": "P2",
+      "note": "hors annexe"
+    },
+    "BOSS-02": {
+      "path": "res://assets/bosses/gargoyle_matriarch/boss_gargoyle_matriarch_{variant}.png",
+      "phase": "P2",
+      "variants": [
+        "normal",
+        "enraged"
+      ],
+      "note": "hors annexe : Matriarche gargouille"
+    },
+    "BOSS-02-PARTS": {
+      "path": "res://assets/bosses/gargoyle_matriarch/parts/{variant}.png",
+      "phase": "P2",
+      "variants": [
+        "leg_l",
+        "leg_r",
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes"
+      ]
+    },
+    "BOSS-02-PARTS-ENRAGED": {
+      "path": "res://assets/bosses/gargoyle_matriarch/parts_enraged/{variant}.png",
+      "phase": "P2",
+      "variants": [
+        "leg_l",
+        "leg_r",
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes"
+      ]
     }
   }
 }

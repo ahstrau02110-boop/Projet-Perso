@@ -1,0 +1,23 @@
+{
+  "id": "eq_veille_weapon_epic",
+  "name_key": "equipment.veille.weapon",
+  "slot": "weapon",
+  "rarity": "epic",
+  "set": "veille",
+  "icon": "EQ-01",
+  "main": {
+    "stat": "atk",
+    "value": 32,
+    "per_level": 3
+  },
+  "subs": [
+    {
+      "stat": "atk",
+      "value": 10
+    },
+    {
+      "stat": "crit_rate",
+      "value": 25
+    }
+  ]
+}

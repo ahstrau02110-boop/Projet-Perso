@@ -1,0 +1,8 @@
+{
+  "id": "rune_dust",
+  "name_key": "item.rune_dust.name",
+  "desc_key": "item.rune_dust.desc",
+  "kind": "material",
+  "rarity": "rare",
+  "icon": "IT-02"
+}

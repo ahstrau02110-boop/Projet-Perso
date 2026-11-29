@@ -1,0 +1,23 @@
+{
+  "id": "eq_ecorce_armor_epic",
+  "name_key": "equipment.ecorce.armor",
+  "slot": "armor",
+  "rarity": "epic",
+  "set": "ecorce",
+  "icon": "EQ-06",
+  "main": {
+    "stat": "hp",
+    "value": 320,
+    "per_level": 32
+  },
+  "subs": [
+    {
+      "stat": "hp",
+      "value": 100
+    },
+    {
+      "stat": "def",
+      "value": 7
+    }
+  ]
+}

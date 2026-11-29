@@ -25,13 +25,50 @@
   ],
   "rewards": {
     "first_clear": {
-      "gold": 320.0,
-      "xp": 120.0,
-      "gems": 20.0
-    },
-    "repeat": {
-      "gold": 80.0,
-      "xp": 40.0
+      "gold": 400.0,
+      "hero_xp": 1000.0,
+      "gems": 20,
+      "items": [
+        {
+          "id": "rune_dust",
+          "qty": 40.0
+        }
+      ]
+    }
+  },
+  "afk": {
+    "gold_per_min": 14.0,
+    "hero_xp_per_min": 13.0,
+    "drops": [
+      {
+        "item": "rune_dust",
+        "per_hour": 2600.0
+      },
+      {
+        "item": "shard_selene",
+        "per_hour": 160.0
+      },
+      {
+        "item": "shard_orme",
+        "per_hour": 160.0
+      },
+      {
+        "item": "shard_cendre",
+        "per_hour": 160.0
+      },
+      {
+        "item": "shard_aurele",
+        "per_hour": 160.0
+      }
+    ],
+    "equipment": {
+      "per_hour": 620.0,
+      "rarity_weights": {
+        "common": 48.0,
+        "rare": 30,
+        "epic": 12.0,
+        "legendary": 0
+      }
     }
   }
 }

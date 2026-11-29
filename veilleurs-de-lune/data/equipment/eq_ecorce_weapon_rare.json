@@ -1,0 +1,19 @@
+{
+  "id": "eq_ecorce_weapon_rare",
+  "name_key": "equipment.ecorce.weapon",
+  "slot": "weapon",
+  "rarity": "rare",
+  "set": "ecorce",
+  "icon": "EQ-05",
+  "main": {
+    "stat": "atk",
+    "value": 20,
+    "per_level": 2
+  },
+  "subs": [
+    {
+      "stat": "hp",
+      "value": 60
+    }
+  ]
+}

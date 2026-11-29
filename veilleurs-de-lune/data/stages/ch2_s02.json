@@ -1,0 +1,82 @@
+{
+  "id": "ch2_s02",
+  "chapter": "ch2",
+  "index": 2,
+  "is_boss": false,
+  "battle_bg": "BTL-BG-03",
+  "time_limit_ms": 90000,
+  "recommended_level": 12,
+  "formation": [
+    {
+      "unit": "shadow_wolf",
+      "slot": 0,
+      "level": 12
+    },
+    {
+      "unit": "shadow_wolf",
+      "slot": 1,
+      "level": 12
+    },
+    {
+      "unit": "phantom_sorcerer",
+      "slot": 3,
+      "level": 12
+    }
+  ],
+  "rewards": {
+    "first_clear": {
+      "gold": 1200,
+      "hero_xp": 3000,
+      "gems": 25,
+      "items": [
+        {
+          "id": "rune_dust",
+          "qty": 120
+        },
+        {
+          "id": "star_tear",
+          "qty": 2
+        }
+      ]
+    }
+  },
+  "afk": {
+    "gold_per_min": 30,
+    "hero_xp_per_min": 29,
+    "drops": [
+      {
+        "item": "rune_dust",
+        "per_hour": 3800
+      },
+      {
+        "item": "star_tear",
+        "per_hour": 100
+      },
+      {
+        "item": "shard_selene",
+        "per_hour": 240
+      },
+      {
+        "item": "shard_orme",
+        "per_hour": 240
+      },
+      {
+        "item": "shard_cendre",
+        "per_hour": 240
+      },
+      {
+        "item": "shard_aurele",
+        "per_hour": 240
+      }
+    ],
+    "equipment": {
+      "per_hour": 860,
+      "rarity_weights": {
+        "common": 24,
+        "rare": 30,
+        "epic": 20,
+        "legendary": 4
+      }
+    }
+  }
+}

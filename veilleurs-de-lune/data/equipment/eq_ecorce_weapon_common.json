@@ -1,0 +1,14 @@
+{
+  "id": "eq_ecorce_weapon_common",
+  "name_key": "equipment.ecorce.weapon",
+  "slot": "weapon",
+  "rarity": "common",
+  "set": "ecorce",
+  "icon": "EQ-05",
+  "main": {
+    "stat": "atk",
+    "value": 12,
+    "per_level": 1
+  },
+  "subs": []
+}

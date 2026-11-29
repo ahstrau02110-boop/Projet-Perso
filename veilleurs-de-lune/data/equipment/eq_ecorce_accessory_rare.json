@@ -1,0 +1,19 @@
+{
+  "id": "eq_ecorce_accessory_rare",
+  "name_key": "equipment.ecorce.accessory",
+  "slot": "accessory",
+  "rarity": "rare",
+  "set": "ecorce",
+  "icon": "EQ-08",
+  "main": {
+    "stat": "crit_rate",
+    "value": 30,
+    "per_level": 2
+  },
+  "subs": [
+    {
+      "stat": "hp",
+      "value": 60
+    }
+  ]
+}

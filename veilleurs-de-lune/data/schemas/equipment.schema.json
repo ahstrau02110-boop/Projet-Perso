@@ -1,0 +1,85 @@
+{
+  "$comment": "Pièce d'équipement : stat principale (croît avec le niveau) + stats secondaires fixes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name_key",
+    "slot",
+    "rarity",
+    "set",
+    "icon",
+    "main",
+    "subs"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "name_key": {
+      "$ref": "common.schema.json#/$defs/loc_key"
+    },
+    "slot": {
+      "type": "string",
+      "enum": [
+        "weapon",
+        "armor",
+        "helm",
+        "accessory"
+      ]
+    },
+    "rarity": {
+      "$ref": "common.schema.json#/$defs/rarity"
+    },
+    "set": {
+      "type": "string",
+      "x-ref": "set"
+    },
+    "icon": {
+      "$ref": "common.schema.json#/$defs/asset_id"
+    },
+    "main": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stat",
+        "value",
+        "per_level"
+      ],
+      "properties": {
+        "stat": {
+          "$ref": "common.schema.json#/$defs/stat_name"
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "per_level": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "subs": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stat",
+          "value"
+        ],
+        "properties": {
+          "stat": {
+            "$ref": "common.schema.json#/$defs/stat_name"
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

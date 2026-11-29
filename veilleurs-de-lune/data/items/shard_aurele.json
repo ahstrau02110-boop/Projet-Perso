@@ -1,0 +1,9 @@
+{
+  "id": "shard_aurele",
+  "name_key": "item.shard_aurele.name",
+  "desc_key": "item.shard_aurele.desc",
+  "kind": "shard",
+  "rarity": "epic",
+  "icon": "IT-07",
+  "hero": "aurele"
+}

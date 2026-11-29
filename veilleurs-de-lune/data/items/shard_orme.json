@@ -1,0 +1,9 @@
+{
+  "id": "shard_orme",
+  "name_key": "item.shard_orme.name",
+  "desc_key": "item.shard_orme.desc",
+  "kind": "shard",
+  "rarity": "epic",
+  "icon": "IT-05",
+  "hero": "orme"
+}
