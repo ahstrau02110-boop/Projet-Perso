@@ -21,6 +21,7 @@ SaveService="*res://scripts/autoload/save_service.gd"
 BackendService="*res://scripts/autoload/backend_service.gd"
 Analytics="*res://scripts/autoload/analytics.gd"
 AudioService="*res://scripts/autoload/audio_service.gd"
+DevTools="*res://scripts/autoload/dev_tools.gd"
 
 [display]
 
