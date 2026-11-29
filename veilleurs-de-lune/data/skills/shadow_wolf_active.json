@@ -1,0 +1,28 @@
+{
+  "id": "shadow_wolf_active",
+  "name_key": "skill.shadow_wolf_active.name",
+  "desc_key": "skill.shadow_wolf_active.desc",
+  "kind": "active",
+  "targeting": {
+    "side": "enemy",
+    "selector": "lowest_hp_pct"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 800
+    },
+    {
+      "type": "apply_status",
+      "status": "poison",
+      "duration_ms": 4000,
+      "stacks": 2
+    }
+  ],
+  "cooldown_ms": 7000,
+  "initial_cooldown_ms": 2500,
+  "presentation": {
+    "anim": "skill",
+    "vfx": "claw"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "ch1_s04",
+  "chapter": "ch1",
+  "index": 4.0,
+  "is_boss": false,
+  "battle_bg": "BTL-BG-02",
+  "time_limit_ms": 90000.0,
+  "recommended_level": 4.0,
+  "formation": [
+    {
+      "unit": "ruin_golem",
+      "slot": 0.0,
+      "level": 20
+    },
+    {
+      "unit": "mist_specter",
+      "slot": 2.0,
+      "level": 20
+    },
+    {
+      "unit": "phantom_sorcerer",
+      "slot": 4.0,
+      "level": 19
+    }
+  ],
+  "rewards": {
+    "first_clear": {
+      "gold": 320.0,
+      "xp": 120.0,
+      "gems": 20.0
+    },
+    "repeat": {
+      "gold": 80.0,
+      "xp": 40.0
+    }
+  }
+}

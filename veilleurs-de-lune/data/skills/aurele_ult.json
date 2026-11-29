@@ -1,0 +1,31 @@
+{
+  "id": "aurele_ult",
+  "name_key": "skill.aurele_ult.name",
+  "desc_key": "skill.aurele_ult.desc",
+  "kind": "ultimate",
+  "icon": "SK-16",
+  "targeting": {
+    "side": "ally",
+    "selector": "all"
+  },
+  "effects": [
+    {
+      "type": "heal",
+      "mult": 1600,
+      "stat": "atk"
+    },
+    {
+      "type": "cleanse",
+      "count": 2,
+      "category": "any_negative"
+    }
+  ],
+  "energy_cost": 100,
+  "presentation": {
+    "anim": "ultimate",
+    "vfx": "dawn",
+    "sfx": "ult_dawn",
+    "shake": 0.3,
+    "hitstop_ms": 80
+  }
+}

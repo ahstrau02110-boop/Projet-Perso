@@ -1,0 +1,15 @@
+{
+  "id": "regen",
+  "name_key": "status.regen",
+  "icon": "ST-06",
+  "category": "buff",
+  "dispellable": true,
+  "stacking": "refresh",
+  "tick": {
+    "interval_ms": 1000,
+    "kind": "heal",
+    "mult": 30,
+    "basis": "target_max_hp"
+  },
+  "vfx": "regen"
+}

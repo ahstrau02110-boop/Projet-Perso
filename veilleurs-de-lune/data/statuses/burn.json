@@ -1,0 +1,16 @@
+{
+  "id": "burn",
+  "name_key": "status.burn",
+  "icon": "ST-01",
+  "category": "debuff",
+  "dispellable": true,
+  "stacking": "stack",
+  "max_stacks": 3,
+  "tick": {
+    "interval_ms": 1000,
+    "kind": "damage",
+    "mult": 120,
+    "basis": "caster_atk"
+  },
+  "vfx": "burn"
+}

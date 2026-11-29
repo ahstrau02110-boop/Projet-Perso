@@ -1,0 +1,26 @@
+{
+  "id": "shadow_wolf",
+  "name_key": "enemy.shadow_wolf.name",
+  "faction": "lune",
+  "role": "assassin",
+  "row_pref": "front",
+  "base_stats": {
+    "hp": 2500,
+    "atk": 420,
+    "def": 70,
+    "spd": 125,
+    "crit_rate": 150
+  },
+  "growth": {
+    "hp": 70,
+    "atk": 13,
+    "def": 2
+  },
+  "skills": {
+    "basic": "shadow_wolf_basic",
+    "active": "shadow_wolf_active"
+  },
+  "asset": "EN-03",
+  "rig": "beast",
+  "parts": "EN-03-PARTS"
+}

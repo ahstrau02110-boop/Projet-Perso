@@ -1,0 +1,35 @@
+{
+  "id": "cendre_ult",
+  "name_key": "skill.cendre_ult.name",
+  "desc_key": "skill.cendre_ult.desc",
+  "kind": "ultimate",
+  "icon": "SK-12",
+  "targeting": {
+    "side": "enemy",
+    "selector": "all"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 1200
+    },
+    {
+      "type": "apply_status",
+      "status": "burn",
+      "duration_ms": 4000,
+      "stacks": 2
+    },
+    {
+      "type": "execute",
+      "threshold": 300
+    }
+  ],
+  "energy_cost": 100,
+  "presentation": {
+    "anim": "ultimate",
+    "vfx": "ember_storm",
+    "sfx": "ult_storm",
+    "shake": 0.6,
+    "hitstop_ms": 100
+  }
+}

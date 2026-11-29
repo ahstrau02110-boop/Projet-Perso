@@ -1,0 +1,31 @@
+{
+  "id": "orme_active",
+  "name_key": "skill.orme_active.name",
+  "desc_key": "skill.orme_active.desc",
+  "kind": "active",
+  "icon": "SK-06",
+  "targeting": {
+    "side": "self",
+    "selector": "self"
+  },
+  "effects": [
+    {
+      "type": "apply_status",
+      "status": "taunt",
+      "duration_ms": 4000
+    },
+    {
+      "type": "shield",
+      "mult": 2500,
+      "stat": "def",
+      "duration_ms": 5000
+    }
+  ],
+  "cooldown_ms": 9000,
+  "initial_cooldown_ms": 1500,
+  "presentation": {
+    "anim": "skill",
+    "vfx": "roots",
+    "sfx": "cast_roots"
+  }
+}

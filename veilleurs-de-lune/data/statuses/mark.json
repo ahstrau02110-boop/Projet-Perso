@@ -1,0 +1,18 @@
+{
+  "id": "mark",
+  "name_key": "status.mark",
+  "icon": "ST-10",
+  "category": "debuff",
+  "dispellable": true,
+  "stacking": "refresh",
+  "modifiers": [
+    {
+      "stat": "dmg_reduction",
+      "op": "add",
+      "value": -300
+    }
+  ],
+  "flags": [
+    "mark"
+  ]
+}

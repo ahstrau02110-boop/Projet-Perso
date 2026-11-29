@@ -1,0 +1,30 @@
+{
+  "id": "ch1",
+  "index": 1,
+  "name_key": "chapter.ch1.name",
+  "battle_bgs": [
+    "BTL-BG-01",
+    "BTL-BG-02",
+    "BTL-BG-03"
+  ],
+  "stages": [
+    "ch1_s01",
+    "ch1_s02",
+    "ch1_s03",
+    "ch1_s04",
+    "ch1_s05",
+    "ch1_s06",
+    "ch1_s07",
+    "ch1_s08",
+    "ch1_s09",
+    "ch1_s10"
+  ],
+  "clear_rewards": {
+    "gems": 300
+  },
+  "afk_profile": {
+    "gold_per_min": 20,
+    "xp_per_min": 10,
+    "hero_xp_per_min": 8
+  }
+}

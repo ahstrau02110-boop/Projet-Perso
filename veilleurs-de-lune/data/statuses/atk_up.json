@@ -1,0 +1,15 @@
+{
+  "id": "atk_up",
+  "name_key": "status.atk_up",
+  "icon": "ST-07",
+  "category": "buff",
+  "dispellable": true,
+  "stacking": "refresh",
+  "modifiers": [
+    {
+      "stat": "atk",
+      "op": "mul",
+      "value": 250
+    }
+  ]
+}

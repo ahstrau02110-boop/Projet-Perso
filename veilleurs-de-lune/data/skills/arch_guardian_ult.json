@@ -1,0 +1,29 @@
+{
+  "id": "arch_guardian_ult",
+  "name_key": "skill.arch_guardian_ult.name",
+  "desc_key": "skill.arch_guardian_ult.desc",
+  "kind": "ultimate",
+  "targeting": {
+    "side": "enemy",
+    "selector": "all"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 800
+    },
+    {
+      "type": "apply_status",
+      "status": "stun",
+      "duration_ms": 1000,
+      "chance": 500
+    }
+  ],
+  "energy_cost": 100,
+  "presentation": {
+    "anim": "ultimate",
+    "vfx": "quake",
+    "shake": 0.9,
+    "hitstop_ms": 140
+  }
+}

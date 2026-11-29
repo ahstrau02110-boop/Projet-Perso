@@ -1,0 +1,168 @@
+{
+  "id": "golem",
+  "hover": 0,
+  "bones": [
+    {
+      "name": "hips",
+      "parent": "",
+      "pos": [
+        0,
+        -100
+      ]
+    },
+    {
+      "name": "torso",
+      "parent": "hips",
+      "pos": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "head",
+      "parent": "torso",
+      "pos": [
+        0,
+        -150
+      ]
+    },
+    {
+      "name": "arm_l",
+      "parent": "torso",
+      "pos": [
+        -98,
+        -135
+      ]
+    },
+    {
+      "name": "arm_r",
+      "parent": "torso",
+      "pos": [
+        98,
+        -135
+      ]
+    },
+    {
+      "name": "leg_l",
+      "parent": "hips",
+      "pos": [
+        -36,
+        0
+      ]
+    },
+    {
+      "name": "leg_r",
+      "parent": "hips",
+      "pos": [
+        36,
+        0
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "cape",
+      "bone": "torso",
+      "size": [
+        280,
+        170
+      ],
+      "pivot": [
+        140,
+        150
+      ],
+      "z": 0
+    },
+    {
+      "name": "leg_l",
+      "bone": "leg_l",
+      "size": [
+        64,
+        110
+      ],
+      "pivot": [
+        32,
+        8
+      ],
+      "z": 1
+    },
+    {
+      "name": "leg_r",
+      "bone": "leg_r",
+      "size": [
+        64,
+        110
+      ],
+      "pivot": [
+        32,
+        8
+      ],
+      "z": 1
+    },
+    {
+      "name": "torso",
+      "bone": "torso",
+      "size": [
+        180,
+        165
+      ],
+      "pivot": [
+        90,
+        160
+      ],
+      "z": 2
+    },
+    {
+      "name": "head",
+      "bone": "head",
+      "size": [
+        96,
+        84
+      ],
+      "pivot": [
+        48,
+        78
+      ],
+      "z": 3
+    },
+    {
+      "name": "eyes",
+      "bone": "head",
+      "size": [
+        56,
+        14
+      ],
+      "pivot": [
+        28,
+        46
+      ],
+      "z": 4
+    },
+    {
+      "name": "arm_l",
+      "bone": "arm_l",
+      "size": [
+        76,
+        175
+      ],
+      "pivot": [
+        38,
+        18
+      ],
+      "z": 5
+    },
+    {
+      "name": "arm_r",
+      "bone": "arm_r",
+      "size": [
+        76,
+        175
+      ],
+      "pivot": [
+        38,
+        18
+      ],
+      "z": 5
+    }
+  ]
+}

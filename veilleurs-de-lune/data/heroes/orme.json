@@ -1,0 +1,41 @@
+{
+  "id": "orme",
+  "name_key": "hero.orme.name",
+  "title_key": "hero.orme.title",
+  "lore_key": "hero.orme.lore",
+  "faction": "sylve",
+  "role": "tank",
+  "rarity": "epic",
+  "row_pref": "front",
+  "base_stats": {
+    "hp": 4680,
+    "atk": 70,
+    "def": 90,
+    "spd": 92,
+    "crit_rate": 50
+  },
+  "growth": {
+    "hp": 325,
+    "atk": 5,
+    "def": 6
+  },
+  "skills": {
+    "basic": "orme_basic",
+    "active": "orme_active",
+    "passive": "orme_passive",
+    "ultimate": "orme_ult"
+  },
+  "assets": {
+    "splash": "HERO-S02",
+    "battle": "HERO-B02",
+    "rig": "humanoid",
+    "parts": "HERO-B02-PARTS"
+  },
+  "ai": {
+    "ult_policy": "ally_hp_below",
+    "ult_param": 650
+  },
+  "tags": [
+    "starter"
+  ]
+}

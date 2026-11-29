@@ -1,0 +1,25 @@
+{
+  "id": "phantom_sorcerer",
+  "name_key": "enemy.phantom_sorcerer.name",
+  "faction": "abysse",
+  "role": "controle",
+  "row_pref": "back",
+  "base_stats": {
+    "hp": 2300,
+    "atk": 371,
+    "def": 65,
+    "spd": 100
+  },
+  "growth": {
+    "hp": 65,
+    "atk": 11,
+    "def": 2
+  },
+  "skills": {
+    "basic": "phantom_sorcerer_basic",
+    "active": "phantom_sorcerer_active"
+  },
+  "asset": "EN-05",
+  "rig": "floater",
+  "parts": "EN-05-PARTS"
+}

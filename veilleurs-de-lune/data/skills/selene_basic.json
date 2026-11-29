@@ -1,0 +1,22 @@
+{
+  "id": "selene_basic",
+  "name_key": "skill.selene_basic.name",
+  "desc_key": "skill.selene_basic.desc",
+  "kind": "basic",
+  "icon": "SK-01",
+  "targeting": {
+    "side": "enemy",
+    "selector": "nearest"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 1000
+    }
+  ],
+  "presentation": {
+    "anim": "attack",
+    "vfx": "orb_cyan",
+    "sfx": "cast_moon"
+  }
+}

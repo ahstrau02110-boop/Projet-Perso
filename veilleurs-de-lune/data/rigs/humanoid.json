@@ -1,0 +1,189 @@
+{
+  "id": "humanoid",
+  "hover": 0,
+  "bones": [
+    {
+      "name": "hips",
+      "parent": "",
+      "pos": [
+        0,
+        -110
+      ]
+    },
+    {
+      "name": "torso",
+      "parent": "hips",
+      "pos": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "head",
+      "parent": "torso",
+      "pos": [
+        0,
+        -120
+      ]
+    },
+    {
+      "name": "arm_l",
+      "parent": "torso",
+      "pos": [
+        -44,
+        -108
+      ]
+    },
+    {
+      "name": "arm_r",
+      "parent": "torso",
+      "pos": [
+        44,
+        -108
+      ]
+    },
+    {
+      "name": "weapon",
+      "parent": "arm_r",
+      "pos": [
+        0,
+        92
+      ]
+    },
+    {
+      "name": "leg_l",
+      "parent": "hips",
+      "pos": [
+        -20,
+        0
+      ]
+    },
+    {
+      "name": "leg_r",
+      "parent": "hips",
+      "pos": [
+        20,
+        0
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "cape",
+      "bone": "torso",
+      "size": [
+        120,
+        190
+      ],
+      "pivot": [
+        60,
+        10
+      ],
+      "z": 0
+    },
+    {
+      "name": "leg_l",
+      "bone": "leg_l",
+      "size": [
+        44,
+        120
+      ],
+      "pivot": [
+        22,
+        8
+      ],
+      "z": 1
+    },
+    {
+      "name": "leg_r",
+      "bone": "leg_r",
+      "size": [
+        44,
+        120
+      ],
+      "pivot": [
+        22,
+        8
+      ],
+      "z": 1
+    },
+    {
+      "name": "torso",
+      "bone": "torso",
+      "size": [
+        96,
+        130
+      ],
+      "pivot": [
+        48,
+        125
+      ],
+      "z": 2
+    },
+    {
+      "name": "arm_l",
+      "bone": "arm_l",
+      "size": [
+        36,
+        110
+      ],
+      "pivot": [
+        18,
+        10
+      ],
+      "z": 3
+    },
+    {
+      "name": "head",
+      "bone": "head",
+      "size": [
+        84,
+        92
+      ],
+      "pivot": [
+        42,
+        84
+      ],
+      "z": 4
+    },
+    {
+      "name": "eyes",
+      "bone": "head",
+      "size": [
+        44,
+        14
+      ],
+      "pivot": [
+        22,
+        52
+      ],
+      "z": 5
+    },
+    {
+      "name": "weapon",
+      "bone": "weapon",
+      "size": [
+        40,
+        170
+      ],
+      "pivot": [
+        20,
+        120
+      ],
+      "z": 6
+    },
+    {
+      "name": "arm_r",
+      "bone": "arm_r",
+      "size": [
+        36,
+        110
+      ],
+      "pivot": [
+        18,
+        10
+      ],
+      "z": 7
+    }
+  ]
+}

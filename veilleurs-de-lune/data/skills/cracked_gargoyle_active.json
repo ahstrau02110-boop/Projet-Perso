@@ -1,0 +1,28 @@
+{
+  "id": "cracked_gargoyle_active",
+  "name_key": "skill.cracked_gargoyle_active.name",
+  "desc_key": "skill.cracked_gargoyle_active.desc",
+  "kind": "active",
+  "targeting": {
+    "side": "enemy",
+    "selector": "nearest"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 1100
+    },
+    {
+      "type": "apply_status",
+      "status": "stun",
+      "duration_ms": 1200
+    }
+  ],
+  "cooldown_ms": 10000,
+  "initial_cooldown_ms": 4000,
+  "presentation": {
+    "anim": "skill",
+    "vfx": "impact_stone",
+    "shake": 0.2
+  }
+}

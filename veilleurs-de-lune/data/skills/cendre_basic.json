@@ -1,0 +1,29 @@
+{
+  "id": "cendre_basic",
+  "name_key": "skill.cendre_basic.name",
+  "desc_key": "skill.cendre_basic.desc",
+  "kind": "basic",
+  "icon": "SK-09",
+  "targeting": {
+    "side": "enemy",
+    "selector": "back_row",
+    "fallback": "nearest"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 1000
+    },
+    {
+      "type": "apply_status",
+      "status": "burn",
+      "duration_ms": 3000,
+      "chance": 300
+    }
+  ],
+  "presentation": {
+    "anim": "attack",
+    "vfx": "slash_ember",
+    "sfx": "hit_blade"
+  }
+}

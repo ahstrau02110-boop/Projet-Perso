@@ -1,0 +1,25 @@
+{
+  "id": "ruin_golem",
+  "name_key": "enemy.ruin_golem.name",
+  "faction": "sylve",
+  "role": "tank",
+  "row_pref": "front",
+  "base_stats": {
+    "hp": 3290,
+    "atk": 308,
+    "def": 110,
+    "spd": 80
+  },
+  "growth": {
+    "hp": 91,
+    "atk": 7,
+    "def": 2
+  },
+  "skills": {
+    "basic": "ruin_golem_basic",
+    "active": "ruin_golem_active"
+  },
+  "asset": "EN-02",
+  "rig": "golem",
+  "parts": "EN-02-PARTS"
+}

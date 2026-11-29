@@ -1,0 +1,147 @@
+{
+  "id": "floater",
+  "hover": 30,
+  "bones": [
+    {
+      "name": "hips",
+      "parent": "",
+      "pos": [
+        0,
+        -120
+      ]
+    },
+    {
+      "name": "torso",
+      "parent": "hips",
+      "pos": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "head",
+      "parent": "torso",
+      "pos": [
+        0,
+        -130
+      ]
+    },
+    {
+      "name": "arm_l",
+      "parent": "torso",
+      "pos": [
+        -50,
+        -118
+      ]
+    },
+    {
+      "name": "arm_r",
+      "parent": "torso",
+      "pos": [
+        50,
+        -118
+      ]
+    },
+    {
+      "name": "weapon",
+      "parent": "arm_r",
+      "pos": [
+        0,
+        90
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "cape",
+      "bone": "torso",
+      "size": [
+        170,
+        210
+      ],
+      "pivot": [
+        85,
+        20
+      ],
+      "z": 0
+    },
+    {
+      "name": "torso",
+      "bone": "torso",
+      "size": [
+        124,
+        180
+      ],
+      "pivot": [
+        62,
+        140
+      ],
+      "z": 2
+    },
+    {
+      "name": "arm_l",
+      "bone": "arm_l",
+      "size": [
+        34,
+        110
+      ],
+      "pivot": [
+        17,
+        10
+      ],
+      "z": 3
+    },
+    {
+      "name": "head",
+      "bone": "head",
+      "size": [
+        88,
+        96
+      ],
+      "pivot": [
+        44,
+        88
+      ],
+      "z": 4
+    },
+    {
+      "name": "eyes",
+      "bone": "head",
+      "size": [
+        46,
+        14
+      ],
+      "pivot": [
+        23,
+        54
+      ],
+      "z": 5
+    },
+    {
+      "name": "weapon",
+      "bone": "weapon",
+      "size": [
+        36,
+        220
+      ],
+      "pivot": [
+        18,
+        140
+      ],
+      "z": 6
+    },
+    {
+      "name": "arm_r",
+      "bone": "arm_r",
+      "size": [
+        34,
+        110
+      ],
+      "pivot": [
+        17,
+        10
+      ],
+      "z": 7
+    }
+  ]
+}

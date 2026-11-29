@@ -1,0 +1,25 @@
+{
+  "id": "spectral_warrior",
+  "name_key": "enemy.spectral_warrior.name",
+  "faction": "aube",
+  "role": "dps",
+  "row_pref": "front",
+  "base_stats": {
+    "hp": 2700,
+    "atk": 378,
+    "def": 75,
+    "spd": 105
+  },
+  "growth": {
+    "hp": 75,
+    "atk": 11,
+    "def": 2
+  },
+  "skills": {
+    "basic": "spectral_warrior_basic",
+    "active": "spectral_warrior_active"
+  },
+  "asset": "EN-06",
+  "rig": "humanoid",
+  "parts": "EN-06-PARTS"
+}

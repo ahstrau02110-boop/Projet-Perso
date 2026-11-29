@@ -1,0 +1,21 @@
+{
+  "id": "phantom_sorcerer_basic",
+  "name_key": "skill.phantom_sorcerer_basic.name",
+  "desc_key": "skill.phantom_sorcerer_basic.desc",
+  "kind": "basic",
+  "targeting": {
+    "side": "enemy",
+    "selector": "back_row",
+    "fallback": "nearest"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 900
+    }
+  ],
+  "presentation": {
+    "anim": "attack",
+    "vfx": "orb_violet"
+  }
+}

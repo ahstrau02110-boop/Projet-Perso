@@ -1,0 +1,12 @@
+{
+  "id": "stun",
+  "name_key": "status.stun",
+  "icon": "ST-03",
+  "category": "control",
+  "dispellable": true,
+  "stacking": "refresh",
+  "flags": [
+    "stun"
+  ],
+  "vfx": "stun"
+}

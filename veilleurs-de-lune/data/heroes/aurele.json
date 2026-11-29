@@ -1,0 +1,41 @@
+{
+  "id": "aurele",
+  "name_key": "hero.aurele.name",
+  "title_key": "hero.aurele.title",
+  "lore_key": "hero.aurele.lore",
+  "faction": "aube",
+  "role": "soutien",
+  "rarity": "epic",
+  "row_pref": "back",
+  "base_stats": {
+    "hp": 2600,
+    "atk": 90,
+    "def": 50,
+    "spd": 100,
+    "crit_rate": 50
+  },
+  "growth": {
+    "hp": 187,
+    "atk": 6,
+    "def": 4
+  },
+  "skills": {
+    "basic": "aurele_basic",
+    "active": "aurele_active",
+    "passive": "aurele_passive",
+    "ultimate": "aurele_ult"
+  },
+  "assets": {
+    "splash": "HERO-S04",
+    "battle": "HERO-B04",
+    "rig": "humanoid",
+    "parts": "HERO-B04-PARTS"
+  },
+  "ai": {
+    "ult_policy": "ally_hp_below",
+    "ult_param": 600
+  },
+  "tags": [
+    "starter"
+  ]
+}

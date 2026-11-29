@@ -1,0 +1,21 @@
+{
+  "id": "arch_guardian_basic",
+  "name_key": "skill.arch_guardian_basic.name",
+  "desc_key": "skill.arch_guardian_basic.desc",
+  "kind": "basic",
+  "targeting": {
+    "side": "enemy",
+    "selector": "nearest"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 1000
+    }
+  ],
+  "presentation": {
+    "anim": "attack",
+    "vfx": "impact_stone",
+    "shake": 0.3
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "mist_specter_active",
+  "name_key": "skill.mist_specter_active.name",
+  "desc_key": "skill.mist_specter_active.desc",
+  "kind": "active",
+  "targeting": {
+    "side": "enemy",
+    "selector": "random",
+    "count": 2
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 500
+    },
+    {
+      "type": "apply_status",
+      "status": "slow",
+      "duration_ms": 3000
+    }
+  ],
+  "cooldown_ms": 8000,
+  "initial_cooldown_ms": 4000,
+  "presentation": {
+    "anim": "skill",
+    "vfx": "mist"
+  }
+}

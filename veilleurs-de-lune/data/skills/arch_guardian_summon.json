@@ -1,0 +1,26 @@
+{
+  "id": "arch_guardian_summon",
+  "name_key": "skill.arch_guardian_summon.name",
+  "desc_key": "skill.arch_guardian_summon.desc",
+  "kind": "active",
+  "targeting": {
+    "side": "self",
+    "selector": "self"
+  },
+  "effects": [
+    {
+      "type": "summon",
+      "unit": "mist_specter",
+      "count": 2,
+      "slot": "free",
+      "level_offset": -3
+    }
+  ],
+  "cooldown_ms": 16000,
+  "initial_cooldown_ms": 6000,
+  "presentation": {
+    "anim": "skill",
+    "vfx": "runes",
+    "shake": 0.5
+  }
+}

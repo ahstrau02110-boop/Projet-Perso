@@ -1,0 +1,25 @@
+{
+  "id": "mist_specter",
+  "name_key": "enemy.mist_specter.name",
+  "faction": "abysse",
+  "role": "dps",
+  "row_pref": "back",
+  "base_stats": {
+    "hp": 2700,
+    "atk": 378,
+    "def": 75,
+    "spd": 105
+  },
+  "growth": {
+    "hp": 75,
+    "atk": 11,
+    "def": 2
+  },
+  "skills": {
+    "basic": "mist_specter_basic",
+    "active": "mist_specter_active"
+  },
+  "asset": "EN-01",
+  "rig": "floater",
+  "parts": "EN-01-PARTS"
+}

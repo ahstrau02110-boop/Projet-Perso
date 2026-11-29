@@ -1,0 +1,42 @@
+{
+  "id": "ch1_s07",
+  "chapter": "ch1",
+  "index": 7.0,
+  "is_boss": false,
+  "battle_bg": "BTL-BG-02",
+  "time_limit_ms": 90000.0,
+  "recommended_level": 7.0,
+  "formation": [
+    {
+      "unit": "cracked_gargoyle",
+      "slot": 0.0,
+      "level": 23
+    },
+    {
+      "unit": "ruin_golem",
+      "slot": 1.0,
+      "level": 22
+    },
+    {
+      "unit": "mist_specter",
+      "slot": 2.0,
+      "level": 22
+    },
+    {
+      "unit": "phantom_sorcerer",
+      "slot": 4.0,
+      "level": 22
+    }
+  ],
+  "rewards": {
+    "first_clear": {
+      "gold": 560.0,
+      "xp": 210.0,
+      "gems": 20.0
+    },
+    "repeat": {
+      "gold": 140.0,
+      "xp": 70.0
+    }
+  }
+}

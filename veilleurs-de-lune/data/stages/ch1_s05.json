@@ -1,0 +1,42 @@
+{
+  "id": "ch1_s05",
+  "chapter": "ch1",
+  "index": 5.0,
+  "is_boss": false,
+  "battle_bg": "BTL-BG-02",
+  "time_limit_ms": 90000.0,
+  "recommended_level": 5.0,
+  "formation": [
+    {
+      "unit": "ruin_golem",
+      "slot": 0.0,
+      "level": 6
+    },
+    {
+      "unit": "shadow_wolf",
+      "slot": 1.0,
+      "level": 6
+    },
+    {
+      "unit": "phantom_sorcerer",
+      "slot": 2.0,
+      "level": 5
+    },
+    {
+      "unit": "mist_specter",
+      "slot": 4.0,
+      "level": 5
+    }
+  ],
+  "rewards": {
+    "first_clear": {
+      "gold": 400.0,
+      "xp": 150.0,
+      "gems": 20.0
+    },
+    "repeat": {
+      "gold": 100.0,
+      "xp": 50.0
+    }
+  }
+}

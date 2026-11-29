@@ -1,0 +1,42 @@
+{
+  "id": "ch1_s08",
+  "chapter": "ch1",
+  "index": 8.0,
+  "is_boss": false,
+  "battle_bg": "BTL-BG-03",
+  "time_limit_ms": 90000.0,
+  "recommended_level": 8.0,
+  "formation": [
+    {
+      "unit": "spectral_warrior",
+      "slot": 0.0,
+      "level": 16
+    },
+    {
+      "unit": "spectral_warrior",
+      "slot": 1.0,
+      "level": 16
+    },
+    {
+      "unit": "phantom_sorcerer",
+      "slot": 2.0,
+      "level": 16
+    },
+    {
+      "unit": "mist_specter",
+      "slot": 4.0,
+      "level": 15
+    }
+  ],
+  "rewards": {
+    "first_clear": {
+      "gold": 640.0,
+      "xp": 240.0,
+      "gems": 20.0
+    },
+    "repeat": {
+      "gold": 160.0,
+      "xp": 80.0
+    }
+  }
+}

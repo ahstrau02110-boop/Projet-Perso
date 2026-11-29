@@ -1,0 +1,37 @@
+{
+  "id": "ch1_s06",
+  "chapter": "ch1",
+  "index": 6.0,
+  "is_boss": false,
+  "battle_bg": "BTL-BG-02",
+  "time_limit_ms": 90000.0,
+  "recommended_level": 6.0,
+  "formation": [
+    {
+      "unit": "cracked_gargoyle",
+      "slot": 0.0,
+      "level": 29
+    },
+    {
+      "unit": "spectral_warrior",
+      "slot": 1.0,
+      "level": 28
+    },
+    {
+      "unit": "phantom_sorcerer",
+      "slot": 3.0,
+      "level": 28
+    }
+  ],
+  "rewards": {
+    "first_clear": {
+      "gold": 480.0,
+      "xp": 180.0,
+      "gems": 20.0
+    },
+    "repeat": {
+      "gold": 120.0,
+      "xp": 60.0
+    }
+  }
+}

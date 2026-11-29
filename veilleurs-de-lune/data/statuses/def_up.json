@@ -1,0 +1,15 @@
+{
+  "id": "def_up",
+  "name_key": "status.def_up",
+  "icon": "ST-08",
+  "category": "buff",
+  "dispellable": true,
+  "stacking": "refresh",
+  "modifiers": [
+    {
+      "stat": "def",
+      "op": "mul",
+      "value": 400
+    }
+  ]
+}

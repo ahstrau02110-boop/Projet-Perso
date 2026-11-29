@@ -1,0 +1,24 @@
+{
+  "id": "ruin_golem_active",
+  "name_key": "skill.ruin_golem_active.name",
+  "desc_key": "skill.ruin_golem_active.desc",
+  "kind": "active",
+  "targeting": {
+    "side": "self",
+    "selector": "self"
+  },
+  "effects": [
+    {
+      "type": "shield",
+      "mult": 1200,
+      "stat": "def",
+      "duration_ms": 5000
+    }
+  ],
+  "cooldown_ms": 10000,
+  "initial_cooldown_ms": 3000,
+  "presentation": {
+    "anim": "skill",
+    "vfx": "runes"
+  }
+}

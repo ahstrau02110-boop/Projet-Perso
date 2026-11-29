@@ -1,0 +1,22 @@
+{
+  "id": "orme_basic",
+  "name_key": "skill.orme_basic.name",
+  "desc_key": "skill.orme_basic.desc",
+  "kind": "basic",
+  "icon": "SK-05",
+  "targeting": {
+    "side": "enemy",
+    "selector": "nearest"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 900
+    }
+  ],
+  "presentation": {
+    "anim": "attack",
+    "vfx": "slash_green",
+    "sfx": "hit_blunt"
+  }
+}

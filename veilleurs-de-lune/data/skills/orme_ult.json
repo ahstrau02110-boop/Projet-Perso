@@ -1,0 +1,33 @@
+{
+  "id": "orme_ult",
+  "name_key": "skill.orme_ult.name",
+  "desc_key": "skill.orme_ult.desc",
+  "kind": "ultimate",
+  "icon": "SK-08",
+  "targeting": {
+    "side": "ally",
+    "selector": "all"
+  },
+  "effects": [
+    {
+      "type": "shield",
+      "mult": 2000,
+      "stat": "def",
+      "duration_ms": 8000
+    },
+    {
+      "type": "apply_status",
+      "status": "taunt",
+      "duration_ms": 5000,
+      "target": "self"
+    }
+  ],
+  "energy_cost": 100,
+  "presentation": {
+    "anim": "ultimate",
+    "vfx": "forest",
+    "sfx": "ult_forest",
+    "shake": 0.4,
+    "hitstop_ms": 80
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "slow",
+  "name_key": "status.slow",
+  "icon": "ST-04",
+  "category": "debuff",
+  "dispellable": true,
+  "stacking": "refresh",
+  "modifiers": [
+    {
+      "stat": "spd",
+      "op": "mul",
+      "value": -300
+    }
+  ],
+  "flags": [
+    "slow"
+  ]
+}

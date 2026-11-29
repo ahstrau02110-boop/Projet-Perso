@@ -1,0 +1,33 @@
+{
+  "id": "arch_guardian_mark",
+  "name_key": "skill.arch_guardian_mark.name",
+  "desc_key": "skill.arch_guardian_mark.desc",
+  "kind": "active",
+  "targeting": {
+    "side": "enemy",
+    "selector": "highest_atk"
+  },
+  "effects": [
+    {
+      "type": "apply_status",
+      "status": "mark",
+      "duration_ms": 6000
+    },
+    {
+      "type": "damage",
+      "mult": 900,
+      "target": {
+        "side": "enemy",
+        "selector": "marked",
+        "fallback": "nearest"
+      }
+    }
+  ],
+  "cooldown_ms": 8000,
+  "initial_cooldown_ms": 3000,
+  "presentation": {
+    "anim": "skill",
+    "vfx": "curse",
+    "shake": 0.3
+  }
+}

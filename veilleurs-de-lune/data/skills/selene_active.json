@@ -1,0 +1,25 @@
+{
+  "id": "selene_active",
+  "name_key": "skill.selene_active.name",
+  "desc_key": "skill.selene_active.desc",
+  "kind": "active",
+  "icon": "SK-02",
+  "targeting": {
+    "side": "enemy",
+    "selector": "all"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 420
+    }
+  ],
+  "cooldown_ms": 8000,
+  "initial_cooldown_ms": 3000,
+  "presentation": {
+    "anim": "skill",
+    "vfx": "wave_silver",
+    "sfx": "cast_wave",
+    "shake": 0.2
+  }
+}

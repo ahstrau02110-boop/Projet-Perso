@@ -1,32 +1,504 @@
 {
   "assets": {
-    "BG-01": { "path": "res://assets/backgrounds/home/bg_01_sky_moon.png", "phase": "P0" },
-    "BG-02": { "path": "res://assets/backgrounds/home/bg_02_mountains.png", "phase": "P0" },
-    "BG-03": { "path": "res://assets/backgrounds/home/bg_03_forest.png", "phase": "P0" },
-    "BG-04": { "path": "res://assets/backgrounds/home/bg_04_ruins_arch.png", "phase": "P0" },
-    "BG-05": { "path": "res://assets/backgrounds/home/bg_05_lake.png", "phase": "P0" },
-    "BG-06": { "path": "res://assets/backgrounds/home/bg_06_foreground.png", "phase": "P0" },
-    "LOGO-01": { "path": "res://assets/logo/logo.png", "phase": "P0" },
-    "UI-01": { "path": "res://assets/ui/frames/ui_frame_gold.png", "phase": "P0", "note": "9-patch marge 48 px" },
-    "UI-02": { "path": "res://assets/ui/buttons/ui_btn_primary_{variant}.png", "phase": "P0", "variants": ["normal", "pressed", "disabled"] },
-    "UI-03": { "path": "res://assets/ui/buttons/ui_btn_secondary_{variant}.png", "phase": "P0", "variants": ["normal", "pressed", "disabled"] },
-    "UI-04": { "path": "res://assets/ui/nav/ui_nav_hero_{variant}.png", "phase": "P0", "variants": ["active", "inactive"] },
-    "UI-05": { "path": "res://assets/ui/nav/ui_nav_campaign_{variant}.png", "phase": "P0", "variants": ["active", "inactive"] },
-    "UI-06": { "path": "res://assets/ui/nav/ui_nav_summon_{variant}.png", "phase": "P0", "variants": ["active", "inactive"] },
-    "UI-07": { "path": "res://assets/ui/nav/ui_nav_guild_{variant}.png", "phase": "P0", "variants": ["active", "inactive"] },
-    "UI-08": { "path": "res://assets/ui/nav/ui_nav_shop_{variant}.png", "phase": "P0", "variants": ["active", "inactive"] },
-    "UI-09": { "path": "res://assets/ui/currency/ui_cur_gold.png", "phase": "P0" },
-    "UI-10": { "path": "res://assets/ui/currency/ui_cur_gems.png", "phase": "P0" },
-    "UI-11": { "path": "res://assets/ui/currency/ui_cur_energy.png", "phase": "P0" },
-    "UI-12-COMMON": { "path": "res://assets/ui/rarity/ui_rarity_common.png", "phase": "P0" },
-    "UI-12-RARE": { "path": "res://assets/ui/rarity/ui_rarity_rare.png", "phase": "P0" },
-    "UI-12-EPIC": { "path": "res://assets/ui/rarity/ui_rarity_epic.png", "phase": "P0" },
-    "UI-12-LEGENDARY": { "path": "res://assets/ui/rarity/ui_rarity_legendary.png", "phase": "P0" },
-    "UI-13": { "path": "res://assets/ui/popup/ui_popup_bg.png", "phase": "P0", "note": "9-patch" },
-    "UI-14": { "path": "res://assets/ui/frames/ui_divider.png", "phase": "P0" },
-    "UI-15": { "path": "res://assets/ui/frames/ui_icon_settings.png", "phase": "P0", "note": "Hors annexe : icône paramètres (engrenage or gravé)" },
-    "FONT-01": { "path": "res://assets/fonts/cinzel_decorative_bold.ttf", "phase": "P0" },
-    "FONT-02": { "path": "res://assets/fonts/nunito_sans_variable.ttf", "phase": "P0" },
-    "FONT-03": { "path": "res://assets/fonts/lilita_one_regular.ttf", "phase": "P1" }
+    "BG-01": {
+      "path": "res://assets/backgrounds/home/bg_01_sky_moon.png",
+      "phase": "P0"
+    },
+    "BG-02": {
+      "path": "res://assets/backgrounds/home/bg_02_mountains.png",
+      "phase": "P0"
+    },
+    "BG-03": {
+      "path": "res://assets/backgrounds/home/bg_03_forest.png",
+      "phase": "P0"
+    },
+    "BG-04": {
+      "path": "res://assets/backgrounds/home/bg_04_ruins_arch.png",
+      "phase": "P0"
+    },
+    "BG-05": {
+      "path": "res://assets/backgrounds/home/bg_05_lake.png",
+      "phase": "P0"
+    },
+    "BG-06": {
+      "path": "res://assets/backgrounds/home/bg_06_foreground.png",
+      "phase": "P0"
+    },
+    "LOGO-01": {
+      "path": "res://assets/logo/logo.png",
+      "phase": "P0"
+    },
+    "UI-01": {
+      "path": "res://assets/ui/frames/ui_frame_gold.png",
+      "phase": "P0",
+      "note": "9-patch marge 48 px"
+    },
+    "UI-02": {
+      "path": "res://assets/ui/buttons/ui_btn_primary_{variant}.png",
+      "phase": "P0",
+      "variants": [
+        "normal",
+        "pressed",
+        "disabled"
+      ]
+    },
+    "UI-03": {
+      "path": "res://assets/ui/buttons/ui_btn_secondary_{variant}.png",
+      "phase": "P0",
+      "variants": [
+        "normal",
+        "pressed",
+        "disabled"
+      ]
+    },
+    "UI-04": {
+      "path": "res://assets/ui/nav/ui_nav_hero_{variant}.png",
+      "phase": "P0",
+      "variants": [
+        "active",
+        "inactive"
+      ]
+    },
+    "UI-05": {
+      "path": "res://assets/ui/nav/ui_nav_campaign_{variant}.png",
+      "phase": "P0",
+      "variants": [
+        "active",
+        "inactive"
+      ]
+    },
+    "UI-06": {
+      "path": "res://assets/ui/nav/ui_nav_summon_{variant}.png",
+      "phase": "P0",
+      "variants": [
+        "active",
+        "inactive"
+      ]
+    },
+    "UI-07": {
+      "path": "res://assets/ui/nav/ui_nav_guild_{variant}.png",
+      "phase": "P0",
+      "variants": [
+        "active",
+        "inactive"
+      ]
+    },
+    "UI-08": {
+      "path": "res://assets/ui/nav/ui_nav_shop_{variant}.png",
+      "phase": "P0",
+      "variants": [
+        "active",
+        "inactive"
+      ]
+    },
+    "UI-09": {
+      "path": "res://assets/ui/currency/ui_cur_gold.png",
+      "phase": "P0"
+    },
+    "UI-10": {
+      "path": "res://assets/ui/currency/ui_cur_gems.png",
+      "phase": "P0"
+    },
+    "UI-11": {
+      "path": "res://assets/ui/currency/ui_cur_energy.png",
+      "phase": "P0"
+    },
+    "UI-12-COMMON": {
+      "path": "res://assets/ui/rarity/ui_rarity_common.png",
+      "phase": "P0"
+    },
+    "UI-12-RARE": {
+      "path": "res://assets/ui/rarity/ui_rarity_rare.png",
+      "phase": "P0"
+    },
+    "UI-12-EPIC": {
+      "path": "res://assets/ui/rarity/ui_rarity_epic.png",
+      "phase": "P0"
+    },
+    "UI-12-LEGENDARY": {
+      "path": "res://assets/ui/rarity/ui_rarity_legendary.png",
+      "phase": "P0"
+    },
+    "UI-13": {
+      "path": "res://assets/ui/popup/ui_popup_bg.png",
+      "phase": "P0",
+      "note": "9-patch"
+    },
+    "UI-14": {
+      "path": "res://assets/ui/frames/ui_divider.png",
+      "phase": "P0"
+    },
+    "UI-15": {
+      "path": "res://assets/ui/frames/ui_icon_settings.png",
+      "phase": "P0",
+      "note": "Hors annexe : icône paramètres (engrenage or gravé)"
+    },
+    "FONT-01": {
+      "path": "res://assets/fonts/cinzel_decorative_bold.ttf",
+      "phase": "P0"
+    },
+    "FONT-02": {
+      "path": "res://assets/fonts/nunito_sans_variable.ttf",
+      "phase": "P0"
+    },
+    "FONT-03": {
+      "path": "res://assets/fonts/lilita_one_regular.ttf",
+      "phase": "P1"
+    },
+    "HERO-S01": {
+      "path": "res://assets/heroes/selene/hero_selene_splash.png",
+      "phase": "P1"
+    },
+    "HERO-B01": {
+      "path": "res://assets/heroes/selene/hero_selene_battle.png",
+      "phase": "P1"
+    },
+    "HERO-B01-PARTS": {
+      "path": "res://assets/heroes/selene/parts/{variant}.png",
+      "phase": "P1",
+      "variants": [
+        "leg_l",
+        "leg_r",
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes",
+        "weapon"
+      ],
+      "note": "pièces du squelette, découpées depuis HERO-B01"
+    },
+    "HERO-S02": {
+      "path": "res://assets/heroes/orme/hero_orme_splash.png",
+      "phase": "P1"
+    },
+    "HERO-B02": {
+      "path": "res://assets/heroes/orme/hero_orme_battle.png",
+      "phase": "P1"
+    },
+    "HERO-B02-PARTS": {
+      "path": "res://assets/heroes/orme/parts/{variant}.png",
+      "phase": "P1",
+      "variants": [
+        "leg_l",
+        "leg_r",
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes",
+        "weapon"
+      ],
+      "note": "pièces du squelette, découpées depuis HERO-B02"
+    },
+    "HERO-S03": {
+      "path": "res://assets/heroes/cendre/hero_cendre_splash.png",
+      "phase": "P1"
+    },
+    "HERO-B03": {
+      "path": "res://assets/heroes/cendre/hero_cendre_battle.png",
+      "phase": "P1"
+    },
+    "HERO-B03-PARTS": {
+      "path": "res://assets/heroes/cendre/parts/{variant}.png",
+      "phase": "P1",
+      "variants": [
+        "leg_l",
+        "leg_r",
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes",
+        "weapon"
+      ],
+      "note": "pièces du squelette, découpées depuis HERO-B03"
+    },
+    "HERO-S04": {
+      "path": "res://assets/heroes/aurele/hero_aurele_splash.png",
+      "phase": "P1"
+    },
+    "HERO-B04": {
+      "path": "res://assets/heroes/aurele/hero_aurele_battle.png",
+      "phase": "P1"
+    },
+    "HERO-B04-PARTS": {
+      "path": "res://assets/heroes/aurele/parts/{variant}.png",
+      "phase": "P1",
+      "variants": [
+        "leg_l",
+        "leg_r",
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes",
+        "weapon"
+      ],
+      "note": "pièces du squelette, découpées depuis HERO-B04"
+    },
+    "EN-01": {
+      "path": "res://assets/enemies/mist_specter/enemy_mist_specter.png",
+      "phase": "P1"
+    },
+    "EN-01-PARTS": {
+      "path": "res://assets/enemies/mist_specter/parts/{variant}.png",
+      "phase": "P1",
+      "variants": [
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes",
+        "weapon"
+      ]
+    },
+    "EN-02": {
+      "path": "res://assets/enemies/ruin_golem/enemy_ruin_golem.png",
+      "phase": "P1"
+    },
+    "EN-02-PARTS": {
+      "path": "res://assets/enemies/ruin_golem/parts/{variant}.png",
+      "phase": "P1",
+      "variants": [
+        "leg_l",
+        "leg_r",
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes"
+      ]
+    },
+    "EN-03": {
+      "path": "res://assets/enemies/shadow_wolf/enemy_shadow_wolf.png",
+      "phase": "P1"
+    },
+    "EN-03-PARTS": {
+      "path": "res://assets/enemies/shadow_wolf/parts/{variant}.png",
+      "phase": "P1",
+      "variants": [
+        "tail",
+        "leg_bl",
+        "leg_fl",
+        "torso",
+        "leg_br",
+        "leg_fr",
+        "head",
+        "eyes"
+      ]
+    },
+    "EN-04": {
+      "path": "res://assets/enemies/cracked_gargoyle/enemy_cracked_gargoyle.png",
+      "phase": "P1"
+    },
+    "EN-04-PARTS": {
+      "path": "res://assets/enemies/cracked_gargoyle/parts/{variant}.png",
+      "phase": "P1",
+      "variants": [
+        "leg_l",
+        "leg_r",
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes"
+      ]
+    },
+    "EN-05": {
+      "path": "res://assets/enemies/phantom_sorcerer/enemy_phantom_sorcerer.png",
+      "phase": "P1"
+    },
+    "EN-05-PARTS": {
+      "path": "res://assets/enemies/phantom_sorcerer/parts/{variant}.png",
+      "phase": "P1",
+      "variants": [
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes",
+        "weapon"
+      ]
+    },
+    "EN-06": {
+      "path": "res://assets/enemies/spectral_warrior/enemy_spectral_warrior.png",
+      "phase": "P1"
+    },
+    "EN-06-PARTS": {
+      "path": "res://assets/enemies/spectral_warrior/parts/{variant}.png",
+      "phase": "P1",
+      "variants": [
+        "leg_l",
+        "leg_r",
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes",
+        "weapon"
+      ]
+    },
+    "BOSS-01": {
+      "path": "res://assets/bosses/arch_guardian/boss_arch_guardian_{variant}.png",
+      "phase": "P1",
+      "variants": [
+        "normal",
+        "enraged"
+      ]
+    },
+    "BOSS-01-PARTS": {
+      "path": "res://assets/bosses/arch_guardian/parts/{variant}.png",
+      "phase": "P1",
+      "variants": [
+        "leg_l",
+        "leg_r",
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes"
+      ]
+    },
+    "BOSS-01-PARTS-ENRAGED": {
+      "path": "res://assets/bosses/arch_guardian/parts_enraged/{variant}.png",
+      "phase": "P1",
+      "variants": [
+        "leg_l",
+        "leg_r",
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes"
+      ]
+    },
+    "BTL-BG-01": {
+      "path": "res://assets/backgrounds/battle/battle_forest_edge.png",
+      "phase": "P1"
+    },
+    "BTL-BG-02": {
+      "path": "res://assets/backgrounds/battle/battle_ruins.png",
+      "phase": "P1"
+    },
+    "BTL-BG-03": {
+      "path": "res://assets/backgrounds/battle/battle_lake_shore.png",
+      "phase": "P1"
+    },
+    "SK-01": {
+      "path": "res://assets/icons/skills/sk_01_eclat_lunaire.png",
+      "phase": "P1"
+    },
+    "SK-02": {
+      "path": "res://assets/icons/skills/sk_02_maree_argent.png",
+      "phase": "P1"
+    },
+    "SK-03": {
+      "path": "res://assets/icons/skills/sk_03_veille_nocturne.png",
+      "phase": "P1"
+    },
+    "SK-04": {
+      "path": "res://assets/icons/skills/sk_04_eclipse.png",
+      "phase": "P1"
+    },
+    "SK-05": {
+      "path": "res://assets/icons/skills/sk_05_coup_ecorce.png",
+      "phase": "P1"
+    },
+    "SK-06": {
+      "path": "res://assets/icons/skills/sk_06_racines_protectrices.png",
+      "phase": "P1"
+    },
+    "SK-07": {
+      "path": "res://assets/icons/skills/sk_07_peau_de_chene.png",
+      "phase": "P1"
+    },
+    "SK-08": {
+      "path": "res://assets/icons/skills/sk_08_foret_eveillee.png",
+      "phase": "P1"
+    },
+    "SK-09": {
+      "path": "res://assets/icons/skills/sk_09_lame_de_braise.png",
+      "phase": "P1"
+    },
+    "SK-10": {
+      "path": "res://assets/icons/skills/sk_10_pas_de_cendre.png",
+      "phase": "P1"
+    },
+    "SK-11": {
+      "path": "res://assets/icons/skills/sk_11_soif_execution.png",
+      "phase": "P1"
+    },
+    "SK-12": {
+      "path": "res://assets/icons/skills/sk_12_tempete_ardente.png",
+      "phase": "P1"
+    },
+    "SK-13": {
+      "path": "res://assets/icons/skills/sk_13_rayon_aube.png",
+      "phase": "P1"
+    },
+    "SK-14": {
+      "path": "res://assets/icons/skills/sk_14_lumiere_guerisseuse.png",
+      "phase": "P1"
+    },
+    "SK-15": {
+      "path": "res://assets/icons/skills/sk_15_grace_solaire.png",
+      "phase": "P1"
+    },
+    "SK-16": {
+      "path": "res://assets/icons/skills/sk_16_aube_radieuse.png",
+      "phase": "P1"
+    },
+    "ST-01": {
+      "path": "res://assets/icons/status/st_01_brulure.png",
+      "phase": "P1"
+    },
+    "ST-02": {
+      "path": "res://assets/icons/status/st_02_poison.png",
+      "phase": "P1"
+    },
+    "ST-03": {
+      "path": "res://assets/icons/status/st_03_etourdi.png",
+      "phase": "P1"
+    },
+    "ST-04": {
+      "path": "res://assets/icons/status/st_04_ralenti.png",
+      "phase": "P1"
+    },
+    "ST-05": {
+      "path": "res://assets/icons/status/st_05_bouclier.png",
+      "phase": "P1"
+    },
+    "ST-06": {
+      "path": "res://assets/icons/status/st_06_regeneration.png",
+      "phase": "P1"
+    },
+    "ST-07": {
+      "path": "res://assets/icons/status/st_07_attaque_plus.png",
+      "phase": "P1"
+    },
+    "ST-08": {
+      "path": "res://assets/icons/status/st_08_defense_plus.png",
+      "phase": "P1"
+    },
+    "ST-09": {
+      "path": "res://assets/icons/status/st_09_provocation.png",
+      "phase": "P1"
+    },
+    "ST-10": {
+      "path": "res://assets/icons/status/st_10_marque.png",
+      "phase": "P1"
+    }
   }
 }

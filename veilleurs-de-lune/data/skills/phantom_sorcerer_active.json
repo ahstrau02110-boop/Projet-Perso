@@ -1,0 +1,27 @@
+{
+  "id": "phantom_sorcerer_active",
+  "name_key": "skill.phantom_sorcerer_active.name",
+  "desc_key": "skill.phantom_sorcerer_active.desc",
+  "kind": "active",
+  "targeting": {
+    "side": "enemy",
+    "selector": "highest_atk"
+  },
+  "effects": [
+    {
+      "type": "apply_status",
+      "status": "mark",
+      "duration_ms": 5000
+    },
+    {
+      "type": "damage",
+      "mult": 700
+    }
+  ],
+  "cooldown_ms": 9000,
+  "initial_cooldown_ms": 3500,
+  "presentation": {
+    "anim": "skill",
+    "vfx": "curse"
+  }
+}

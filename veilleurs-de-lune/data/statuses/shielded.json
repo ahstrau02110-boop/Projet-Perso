@@ -1,0 +1,11 @@
+{
+  "id": "shielded",
+  "name_key": "status.shielded",
+  "icon": "ST-05",
+  "category": "buff",
+  "dispellable": false,
+  "stacking": "ignore",
+  "flags": [
+    "shield"
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "id": "beast",
+  "hover": 0,
+  "bones": [
+    {
+      "name": "hips",
+      "parent": "",
+      "pos": [
+        0,
+        -62
+      ]
+    },
+    {
+      "name": "torso",
+      "parent": "hips",
+      "pos": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "head",
+      "parent": "torso",
+      "pos": [
+        0,
+        -40
+      ]
+    },
+    {
+      "name": "tail",
+      "parent": "torso",
+      "pos": [
+        0,
+        -30
+      ]
+    },
+    {
+      "name": "leg_fl",
+      "parent": "torso",
+      "pos": [
+        -46,
+        10
+      ]
+    },
+    {
+      "name": "leg_fr",
+      "parent": "torso",
+      "pos": [
+        46,
+        10
+      ]
+    },
+    {
+      "name": "leg_bl",
+      "parent": "torso",
+      "pos": [
+        -70,
+        -6
+      ]
+    },
+    {
+      "name": "leg_br",
+      "parent": "torso",
+      "pos": [
+        70,
+        -6
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "tail",
+      "bone": "tail",
+      "size": [
+        160,
+        60
+      ],
+      "pivot": [
+        80,
+        50
+      ],
+      "z": 0
+    },
+    {
+      "name": "leg_bl",
+      "bone": "leg_bl",
+      "size": [
+        30,
+        66
+      ],
+      "pivot": [
+        15,
+        6
+      ],
+      "z": 1
+    },
+    {
+      "name": "leg_br",
+      "bone": "leg_br",
+      "size": [
+        30,
+        66
+      ],
+      "pivot": [
+        15,
+        6
+      ],
+      "z": 1
+    },
+    {
+      "name": "torso",
+      "bone": "torso",
+      "size": [
+        200,
+        96
+      ],
+      "pivot": [
+        100,
+        60
+      ],
+      "z": 2
+    },
+    {
+      "name": "leg_fl",
+      "bone": "leg_fl",
+      "size": [
+        32,
+        64
+      ],
+      "pivot": [
+        16,
+        6
+      ],
+      "z": 3
+    },
+    {
+      "name": "leg_fr",
+      "bone": "leg_fr",
+      "size": [
+        32,
+        64
+      ],
+      "pivot": [
+        16,
+        6
+      ],
+      "z": 3
+    },
+    {
+      "name": "head",
+      "bone": "head",
+      "size": [
+        104,
+        96
+      ],
+      "pivot": [
+        52,
+        80
+      ],
+      "z": 4
+    },
+    {
+      "name": "eyes",
+      "bone": "head",
+      "size": [
+        56,
+        14
+      ],
+      "pivot": [
+        28,
+        52
+      ],
+      "z": 5
+    }
+  ]
+}

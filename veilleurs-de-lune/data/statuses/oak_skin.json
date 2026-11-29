@@ -1,0 +1,15 @@
+{
+  "id": "oak_skin",
+  "name_key": "status.oak_skin",
+  "icon": "ST-08",
+  "category": "buff",
+  "dispellable": false,
+  "stacking": "ignore",
+  "modifiers": [
+    {
+      "stat": "dmg_reduction",
+      "op": "add",
+      "value": 150
+    }
+  ]
+}

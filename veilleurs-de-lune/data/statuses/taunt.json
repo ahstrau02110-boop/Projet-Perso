@@ -1,0 +1,11 @@
+{
+  "id": "taunt",
+  "name_key": "status.taunt",
+  "icon": "ST-09",
+  "category": "buff",
+  "dispellable": false,
+  "stacking": "refresh",
+  "flags": [
+    "taunt"
+  ]
+}

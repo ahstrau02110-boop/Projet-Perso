@@ -1,0 +1,37 @@
+{
+  "id": "ch1_s03",
+  "chapter": "ch1",
+  "index": 3.0,
+  "is_boss": false,
+  "battle_bg": "BTL-BG-01",
+  "time_limit_ms": 90000.0,
+  "recommended_level": 3.0,
+  "formation": [
+    {
+      "unit": "shadow_wolf",
+      "slot": 0.0,
+      "level": 4
+    },
+    {
+      "unit": "mist_specter",
+      "slot": 1.0,
+      "level": 3
+    },
+    {
+      "unit": "mist_specter",
+      "slot": 3.0,
+      "level": 3
+    }
+  ],
+  "rewards": {
+    "first_clear": {
+      "gold": 240.0,
+      "xp": 90.0,
+      "gems": 20.0
+    },
+    "repeat": {
+      "gold": 60.0,
+      "xp": 30.0
+    }
+  }
+}

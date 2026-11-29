@@ -1,0 +1,66 @@
+{
+  "id": "arch_guardian",
+  "name_key": "enemy.arch_guardian.name",
+  "faction": "lune",
+  "role": "tank",
+  "row_pref": "front",
+  "base_stats": {
+    "hp": 5000,
+    "atk": 200,
+    "def": 50,
+    "spd": 85,
+    "crit_rate": 80
+  },
+  "growth": {
+    "hp": 250,
+    "atk": 12,
+    "def": 3
+  },
+  "skills": {
+    "basic": "arch_guardian_basic",
+    "active": "arch_guardian_mark",
+    "ultimate": "arch_guardian_ult"
+  },
+  "asset": "BOSS-01",
+  "rig": "golem",
+  "is_boss": true,
+  "scale": 1.7,
+  "ai": {
+    "ult_policy": "asap"
+  },
+  "phases": [
+    {
+      "hp_below": 500,
+      "asset_state": "enraged",
+      "stat_mods": [
+        {
+          "stat": "atk",
+          "op": "mul",
+          "value": 250
+        },
+        {
+          "stat": "spd",
+          "op": "mul",
+          "value": 150
+        }
+      ],
+      "remove_skills": [
+        "arch_guardian_mark"
+      ],
+      "add_skills": [
+        "arch_guardian_summon"
+      ],
+      "on_enter_effects": [
+        {
+          "type": "shield",
+          "mult": 200,
+          "stat": "hp",
+          "duration_ms": 10000,
+          "target": "self"
+        }
+      ]
+    }
+  ],
+  "parts": "BOSS-01-PARTS",
+  "parts_enraged": "BOSS-01-PARTS-ENRAGED"
+}

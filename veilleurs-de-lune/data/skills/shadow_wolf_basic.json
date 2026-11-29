@@ -1,0 +1,20 @@
+{
+  "id": "shadow_wolf_basic",
+  "name_key": "skill.shadow_wolf_basic.name",
+  "desc_key": "skill.shadow_wolf_basic.desc",
+  "kind": "basic",
+  "targeting": {
+    "side": "enemy",
+    "selector": "nearest"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 1000
+    }
+  ],
+  "presentation": {
+    "anim": "attack",
+    "vfx": "claw"
+  }
+}

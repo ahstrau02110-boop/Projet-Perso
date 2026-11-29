@@ -1,0 +1,22 @@
+{
+  "id": "aurele_passive",
+  "name_key": "skill.aurele_passive.name",
+  "desc_key": "skill.aurele_passive.desc",
+  "kind": "passive",
+  "icon": "SK-15",
+  "targeting": {
+    "side": "ally",
+    "selector": "all"
+  },
+  "effects": [
+    {
+      "type": "apply_status",
+      "status": "regen",
+      "duration_ms": 4000
+    }
+  ],
+  "trigger": {
+    "on": "periodic",
+    "param": 8000
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "heroes": [
+    {
+      "hero": "orme",
+      "slot": 0
+    },
+    {
+      "hero": "cendre",
+      "slot": 1
+    },
+    {
+      "hero": "selene",
+      "slot": 2
+    },
+    {
+      "hero": "aurele",
+      "slot": 4
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "aurele_basic",
+  "name_key": "skill.aurele_basic.name",
+  "desc_key": "skill.aurele_basic.desc",
+  "kind": "basic",
+  "icon": "SK-13",
+  "targeting": {
+    "side": "enemy",
+    "selector": "nearest"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 800
+    }
+  ],
+  "presentation": {
+    "anim": "attack",
+    "vfx": "ray_gold",
+    "sfx": "cast_light"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "ch1_s10",
+  "chapter": "ch1",
+  "index": 10.0,
+  "is_boss": true,
+  "battle_bg": "BTL-BG-02",
+  "time_limit_ms": 90000.0,
+  "recommended_level": 10.0,
+  "formation": [
+    {
+      "unit": "arch_guardian",
+      "slot": 0.0,
+      "level": 22
+    },
+    {
+      "unit": "mist_specter",
+      "slot": 2.0,
+      "level": 22
+    },
+    {
+      "unit": "phantom_sorcerer",
+      "slot": 4.0,
+      "level": 21
+    }
+  ],
+  "rewards": {
+    "first_clear": {
+      "gold": 800.0,
+      "xp": 300.0,
+      "gems": 100.0
+    },
+    "repeat": {
+      "gold": 200.0,
+      "xp": 100.0
+    }
+  }
+}

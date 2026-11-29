@@ -57,13 +57,16 @@
   "battle": {
     "tick_ms": 100,
     "max_ms": 90000,
-    "atb_threshold": 10000,
+    "atb_threshold": 12000,
     "energy_max": 100,
     "defense_constant": 100,
     "min_damage": 1,
     "base_crit_dmg": 1500,
     "base_accuracy": 1000,
-    "max_trigger_depth": 32
+    "max_trigger_depth": 32,
+    "damage_variance": 100,
+    "initial_atb_max": 300,
+    "min_hit_chance": 500
   },
   "new_player": {
     "currencies": {

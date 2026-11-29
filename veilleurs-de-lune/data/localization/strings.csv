@@ -50,3 +50,127 @@ role.assassin,Assassin,Assassin
 role.soutien,Soutien,Support
 role.controle,Contrôle,Control
 save.error,La sauvegarde est corrompue : restauration de la copie de secours.,Save is corrupted: restoring backup.
+status.burn,Brûlure,Burn
+status.poison,Poison,Poison
+status.stun,Étourdi,Stunned
+status.slow,Ralenti,Slowed
+status.shielded,Bouclier,Shield
+status.regen,Régénération,Regeneration
+status.atk_up,Attaque +,Attack +
+status.def_up,Défense +,Defense +
+status.taunt,Provocation,Taunt
+status.mark,Marque,Mark
+status.oak_skin,Peau de chêne,Oak Skin
+skill.selene_basic.name,Éclat lunaire,Lunar Shard
+skill.selene_basic.desc,Projette un éclat de lune sur l'ennemi le plus proche.,Hurls a moon shard at the nearest enemy.
+skill.selene_active.name,Marée d'argent,Silver Tide
+skill.selene_active.desc,Une vague argentée frappe tous les ennemis.,A silver wave strikes all enemies.
+skill.selene_passive.name,Veille nocturne,Night Vigil
+skill.selene_passive.desc,"Toutes les 6 s, rend 10 énergie à chaque allié.","Every 6 s, grants 10 energy to every ally."
+skill.selene_ult.name,Éclipse,Eclipse
+skill.selene_ult.desc,Plonge le champ de bataille dans l'éclipse : lourds dégâts à tous les ennemis et soin partiel des alliés.,Plunges the field into eclipse: heavy damage to all enemies and partial healing for allies.
+hero.selene.name,Selène,Selène
+hero.selene.title,Veilleuse lunaire,Lunar Warden
+hero.selene.lore,Elle garde la lumière quand toutes les autres se sont éteintes.,She keeps the light when every other has gone out.
+skill.orme_basic.name,Coup d'écorce,Bark Strike
+skill.orme_basic.desc,Frappe l'ennemi le plus proche.,Strikes the nearest enemy.
+skill.orme_active.name,Racines protectrices,Guarding Roots
+skill.orme_active.desc,Provoque les ennemis et s'entoure de racines qui absorbent les dégâts.,Taunts enemies and wraps himself in damage-absorbing roots.
+skill.orme_passive.name,Peau de chêne,Oak Skin
+skill.orme_passive.desc,Réduit de 15 % les dégâts subis.,Reduces damage taken by 15%.
+skill.orme_ult.name,Forêt éveillée,Awakened Forest
+skill.orme_ult.desc,La forêt protège l'équipe : bouclier sur tous les alliés et provocation.,The forest shields the team: shield on all allies and taunt.
+hero.orme.name,Orme,Orme
+hero.orme.title,Gardien de la sylve,Sylvan Guardian
+hero.orme.lore,Ses racines plongent sous chaque pierre de l'ancienne forêt.,His roots reach beneath every stone of the old forest.
+skill.cendre_basic.name,Lame de braise,Ember Blade
+skill.cendre_basic.desc,Frappe la ligne arrière ; 30 % de chances d'enflammer.,Strikes the back row; 30% chance to burn.
+skill.cendre_active.name,Pas de cendre,Ash Step
+skill.cendre_active.desc,Surgit derrière la cible la plus faible de la ligne arrière et l'exécute sous 30 % de PV.,Appears behind the weakest back-row target and executes it below 30% HP.
+skill.cendre_passive.name,Soif de l'exécution,Thirst for Execution
+skill.cendre_passive.desc,Après chaque élimination : +30 énergie et Attaque + pendant 5 s.,After each kill: +30 energy and Attack + for 5 s.
+skill.cendre_ult.name,Tempête ardente,Blazing Storm
+skill.cendre_ult.desc,"Tempête de braises sur tous les ennemis, brûlure, exécution sous 30 % de PV.","Ember storm on all enemies, burn, execution below 30% HP."
+hero.cendre.name,Cendre,Cendre
+hero.cendre.title,Assassin des braises,Ember Assassin
+hero.cendre.lore,"Là où elle passe, il ne reste que des cendres tièdes.","Where she passes, only warm ashes remain."
+skill.aurele_basic.name,Rayon d'aube,Dawn Ray
+skill.aurele_basic.desc,Un rayon de lumière frappe l'ennemi le plus proche.,A ray of light strikes the nearest enemy.
+skill.aurele_active.name,Lumière guérisseuse,Healing Light
+skill.aurele_active.desc,Soigne les deux alliés les plus blessés.,Heals the two most injured allies.
+skill.aurele_passive.name,Grâce solaire,Solar Grace
+skill.aurele_passive.desc,"Toutes les 8 s, accorde Régénération à tous les alliés pendant 4 s.","Every 8 s, grants Regeneration to all allies for 4 s."
+skill.aurele_ult.name,Aube radieuse,Radiant Dawn
+skill.aurele_ult.desc,Soigne fortement toute l'équipe et dissipe deux effets négatifs.,Strongly heals the whole team and removes two negative effects.
+hero.aurele.name,Aurèle,Aurèle
+hero.aurele.title,Soigneur de l'aube,Dawn Healer
+hero.aurele.lore,"Chaque matin, il rapporte la lumière aux veilleurs épuisés.","Every morning, he brings the light back to weary wardens."
+skill.mist_specter_basic.name,Toucher glacé,Chilling Touch
+skill.mist_specter_basic.desc,Toucher glacé,Chilling Touch
+skill.mist_specter_active.name,Brume engourdissante,Numbing Mist
+skill.mist_specter_active.desc,Brume engourdissante,Numbing Mist
+enemy.mist_specter.name,Spectre de brume,Mist Specter
+skill.ruin_golem_basic.name,Poing de pierre,Stone Fist
+skill.ruin_golem_basic.desc,Poing de pierre,Stone Fist
+skill.ruin_golem_active.name,Carapace runique,Runic Shell
+skill.ruin_golem_active.desc,Carapace runique,Runic Shell
+enemy.ruin_golem.name,Golem de ruine,Ruin Golem
+skill.shadow_wolf_basic.name,Morsure,Bite
+skill.shadow_wolf_basic.desc,Morsure,Bite
+skill.shadow_wolf_active.name,Crocs empoisonnés,Venom Fangs
+skill.shadow_wolf_active.desc,Crocs empoisonnés,Venom Fangs
+enemy.shadow_wolf.name,Loup d'ombre,Shadow Wolf
+skill.cracked_gargoyle_basic.name,Griffes de pierre,Stone Claws
+skill.cracked_gargoyle_basic.desc,Griffes de pierre,Stone Claws
+skill.cracked_gargoyle_active.name,Piqué pétrifiant,Petrifying Dive
+skill.cracked_gargoyle_active.desc,Piqué pétrifiant,Petrifying Dive
+enemy.cracked_gargoyle.name,Gargouille fêlée,Cracked Gargoyle
+skill.phantom_sorcerer_basic.name,Éclair spectral,Spectral Bolt
+skill.phantom_sorcerer_basic.desc,Éclair spectral,Spectral Bolt
+skill.phantom_sorcerer_active.name,Malédiction,Curse
+skill.phantom_sorcerer_active.desc,Malédiction,Curse
+enemy.phantom_sorcerer.name,Sorcier fantôme,Phantom Sorcerer
+skill.spectral_warrior_basic.name,Taille spectrale,Spectral Cleave
+skill.spectral_warrior_basic.desc,Taille spectrale,Spectral Cleave
+skill.spectral_warrior_active.name,Fente brisée,Shattering Lunge
+skill.spectral_warrior_active.desc,Fente brisée,Shattering Lunge
+enemy.spectral_warrior.name,Guerrier spectral,Spectral Warrior
+skill.arch_guardian_basic.name,Écrasement,Crush
+skill.arch_guardian_basic.desc,Écrasement,Crush
+skill.arch_guardian_mark.name,Marque runique,Runic Mark
+skill.arch_guardian_mark.desc,Marque runique,Runic Mark
+skill.arch_guardian_summon.name,Éveil des gardiens,Wardens Awaken
+skill.arch_guardian_summon.desc,Éveil des gardiens,Wardens Awaken
+skill.arch_guardian_ult.name,Effondrement,Collapse
+skill.arch_guardian_ult.desc,Effondrement,Collapse
+enemy.arch_guardian.name,Gardien corrompu de l'arche,Corrupted Arch Guardian
+chapter.ch1.name,Chapitre 1 — Les Ruines de l'Arche,Chapter 1 — Ruins of the Arch
+battle.speed,x%d,x%d
+battle.auto,AUTO,AUTO
+battle.manual,MANUEL,MANUAL
+battle.pause,Pause,Pause
+battle.resume,Reprendre,Resume
+battle.quit,Abandonner,Give up
+battle.victory,Victoire,Victory
+battle.defeat,Défaite,Defeat
+battle.timeout,Temps écoulé,Time's up
+battle.retry,Réessayer,Retry
+battle.next,Étape suivante,Next stage
+battle.back,Retour,Back
+battle.replay,Revoir,Replay
+battle.rewards,Récompenses,Rewards
+battle.first_clear,Première victoire,First clear
+battle.miss,Raté,Miss
+battle.immune,Immunisé,Immune
+battle.execute,Exécution !,Execution!
+battle.ult_ready,Ultime prêt,Ultimate ready
+battle.phase2,Le gardien s'éveille !,The guardian awakens!
+battle.time,%d s,%d s
+campaign.stage,Étape %d-%d,Stage %d-%d
+campaign.boss,Boss,Boss
+campaign.fight,Combattre,Fight
+campaign.locked,Verrouillée,Locked
+campaign.cleared,Terminée,Cleared
+campaign.recommended,Niveau conseillé %d,Recommended level %d
+campaign.enemies,Ennemis,Enemies
+currency.xp,Expérience,Experience

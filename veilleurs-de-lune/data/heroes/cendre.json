@@ -1,0 +1,42 @@
+{
+  "id": "cendre",
+  "name_key": "hero.cendre.name",
+  "title_key": "hero.cendre.title",
+  "lore_key": "hero.cendre.lore",
+  "faction": "braise",
+  "role": "assassin",
+  "rarity": "epic",
+  "row_pref": "front",
+  "base_stats": {
+    "hp": 2600,
+    "atk": 135,
+    "def": 42,
+    "spd": 120,
+    "crit_rate": 200,
+    "crit_dmg": 1700,
+    "evasion": 80
+  },
+  "growth": {
+    "hp": 172,
+    "atk": 10,
+    "def": 3
+  },
+  "skills": {
+    "basic": "cendre_basic",
+    "active": "cendre_active",
+    "passive": "cendre_passive",
+    "ultimate": "cendre_ult"
+  },
+  "assets": {
+    "splash": "HERO-S03",
+    "battle": "HERO-B03",
+    "rig": "humanoid",
+    "parts": "HERO-B03-PARTS"
+  },
+  "ai": {
+    "ult_policy": "asap"
+  },
+  "tags": [
+    "starter"
+  ]
+}

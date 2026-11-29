@@ -1,0 +1,42 @@
+{
+  "id": "selene",
+  "name_key": "hero.selene.name",
+  "title_key": "hero.selene.title",
+  "lore_key": "hero.selene.lore",
+  "faction": "lune",
+  "role": "dps",
+  "rarity": "legendary",
+  "row_pref": "back",
+  "base_stats": {
+    "hp": 2340,
+    "atk": 118,
+    "def": 38,
+    "spd": 105,
+    "crit_rate": 120,
+    "crit_dmg": 1600
+  },
+  "growth": {
+    "hp": 161,
+    "atk": 9,
+    "def": 3
+  },
+  "skills": {
+    "basic": "selene_basic",
+    "active": "selene_active",
+    "passive": "selene_passive",
+    "ultimate": "selene_ult"
+  },
+  "assets": {
+    "splash": "HERO-S01",
+    "battle": "HERO-B01",
+    "rig": "humanoid",
+    "parts": "HERO-B01-PARTS"
+  },
+  "ai": {
+    "ult_policy": "enemies_ge_n",
+    "ult_param": 2
+  },
+  "tags": [
+    "starter"
+  ]
+}

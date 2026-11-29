@@ -1,0 +1,16 @@
+{
+  "id": "poison",
+  "name_key": "status.poison",
+  "icon": "ST-02",
+  "category": "debuff",
+  "dispellable": true,
+  "stacking": "stack",
+  "max_stacks": 5,
+  "tick": {
+    "interval_ms": 1000,
+    "kind": "damage",
+    "mult": 12,
+    "basis": "target_max_hp"
+  },
+  "vfx": "poison"
+}

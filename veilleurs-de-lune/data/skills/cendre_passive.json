@@ -1,0 +1,25 @@
+{
+  "id": "cendre_passive",
+  "name_key": "skill.cendre_passive.name",
+  "desc_key": "skill.cendre_passive.desc",
+  "kind": "passive",
+  "icon": "SK-11",
+  "targeting": {
+    "side": "self",
+    "selector": "self"
+  },
+  "effects": [
+    {
+      "type": "energy",
+      "amount": 30
+    },
+    {
+      "type": "apply_status",
+      "status": "atk_up",
+      "duration_ms": 5000
+    }
+  ],
+  "trigger": {
+    "on": "on_kill"
+  }
+}
