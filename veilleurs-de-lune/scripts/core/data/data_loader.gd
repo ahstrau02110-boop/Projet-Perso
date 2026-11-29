@@ -14,6 +14,7 @@ const ENTITY_TYPES := {
 	"enemy": {"dir": "enemies", "schema": "enemy.schema.json"},
 	"chapter": {"dir": "chapters", "schema": "chapter.schema.json"},
 	"stage": {"dir": "stages", "schema": "stage.schema.json"},
+	"rig": {"dir": "rigs", "schema": "rig.schema.json"},
 }
 
 var root: String
@@ -29,7 +30,9 @@ var statuses: Dictionary = {}  # id -> StatusDef
 var enemies: Dictionary = {}   # id -> EnemyDef
 var chapters: Dictionary = {}  # id -> ChapterDef
 var stages: Dictionary = {}    # id -> StageDef
+var rigs: Dictionary = {}      # id -> Dictionary (gabarit de squelette)
 var rules: Dictionary = {}
+var starting_team: Dictionary = {}
 var asset_registry: AssetRegistry
 var loc_keys: Dictionary = {}  # clé -> true
 
@@ -52,6 +55,7 @@ func load_all() -> bool:
 	_load_loc_keys()
 	_load_asset_registry()
 	_load_rules()
+	_load_optional_config("config/starting_team.json", "starting_team.schema.json", "starting_team")
 	for type in ENTITY_TYPES.keys():
 		_load_type(type)
 	_build_defs()
@@ -116,6 +120,19 @@ func _load_rules() -> void:
 		rules = JsonUtil.normalize_ints(data)
 
 
+func _load_optional_config(rel: String, schema: String, field: String) -> void:
+	var path := root.path_join(rel)
+	if not FileAccess.file_exists(path):
+		return
+	var data: Variant = JsonUtil.read_json(path, errors)
+	if data == null:
+		return
+	var errs := _validator.validate(data, schema, path)
+	errors.append_array(errs)
+	if errs.is_empty():
+		set(field, JsonUtil.normalize_ints(data))
+
+
 func _load_asset_registry() -> void:
 	asset_registry = AssetRegistry.new()
 	var path := root.path_join("assets/asset_registry.json")
@@ -154,6 +171,8 @@ func _build_defs() -> void:
 		chapters[id] = ChapterDef.from_dict(raw["chapter"][id])
 	for id in raw.get("stage", {}):
 		stages[id] = StageDef.from_dict(raw["stage"][id])
+	for id in raw.get("rig", {}):
+		rigs[id] = raw["rig"][id]
 
 
 func _check_refs() -> void:

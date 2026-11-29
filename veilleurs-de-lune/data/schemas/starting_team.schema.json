@@ -1,0 +1,18 @@
+{
+  "$comment": "Équipe de départ (P1 : avant la collection). Slots 0-1 avant, 2-4 arrière.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["heroes"],
+  "properties": {
+    "heroes": {
+      "type": "array", "minItems": 1, "maxItems": 5,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["hero", "slot"],
+        "properties": {
+          "hero": { "type": "string", "x-ref": "hero" },
+          "slot": { "type": "integer", "minimum": 0, "maximum": 4 }
+        }
+      }
+    }
+  }
+}

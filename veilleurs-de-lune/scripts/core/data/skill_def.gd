@@ -24,7 +24,7 @@ static func from_dict(d: Dictionary) -> SkillDef:
 	s.name_key = d["name_key"]
 	s.desc_key = d["desc_key"]
 	s.kind = d["kind"]
-	s.icon = d["icon"]
+	s.icon = d.get("icon", "")
 	s.cooldown_ms = d.get("cooldown_ms", 0)
 	s.initial_cooldown_ms = d.get("initial_cooldown_ms", 0)
 	s.energy_cost = d.get("energy_cost", 100 if s.kind == "ultimate" else 0)

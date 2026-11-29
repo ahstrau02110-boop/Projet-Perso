@@ -18,5 +18,7 @@
   "skills": {
     "basic": "tst_basic"
   },
-  "asset": "EN-01"
+  "asset": "EN-01",
+  "rig": "tst_rig",
+  "parts": "EN-01"
 }

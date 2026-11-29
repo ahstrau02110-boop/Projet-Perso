@@ -13,6 +13,8 @@ var skills: Dictionary
 var ai: Dictionary
 var asset: String
 var rig: String
+var parts: String
+var parts_enraged: String
 var is_boss: bool
 var scale: float
 var phases: Array[Dictionary] = []
@@ -30,7 +32,9 @@ static func from_dict(d: Dictionary) -> EnemyDef:
 	e.skills = d["skills"]
 	e.ai = d.get("ai", {"ult_policy": "asap"})
 	e.asset = d["asset"]
-	e.rig = d.get("rig", "")
+	e.rig = d["rig"]
+	e.parts = d["parts"]
+	e.parts_enraged = d.get("parts_enraged", "")
 	e.is_boss = d.get("is_boss", false)
 	e.scale = float(d.get("scale", 1.0))
 	for p in d.get("phases", []):

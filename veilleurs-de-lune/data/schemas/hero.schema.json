@@ -2,41 +2,112 @@
   "$comment": "Héros jouable.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "name_key", "faction", "role", "rarity", "row_pref", "base_stats", "growth", "skills", "assets"],
+  "required": [
+    "id",
+    "name_key",
+    "faction",
+    "role",
+    "rarity",
+    "row_pref",
+    "base_stats",
+    "growth",
+    "skills",
+    "assets"
+  ],
   "properties": {
-    "id": { "$ref": "common.schema.json#/$defs/id" },
-    "name_key": { "$ref": "common.schema.json#/$defs/loc_key" },
-    "title_key": { "$ref": "common.schema.json#/$defs/loc_key" },
-    "lore_key": { "$ref": "common.schema.json#/$defs/loc_key" },
-    "faction": { "$ref": "common.schema.json#/$defs/faction" },
-    "role": { "$ref": "common.schema.json#/$defs/role" },
-    "rarity": { "$ref": "common.schema.json#/$defs/rarity" },
-    "row_pref": { "$ref": "common.schema.json#/$defs/row" },
-    "base_stats": { "$ref": "common.schema.json#/$defs/stats" },
-    "growth": { "$ref": "common.schema.json#/$defs/growth" },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "name_key": {
+      "$ref": "common.schema.json#/$defs/loc_key"
+    },
+    "title_key": {
+      "$ref": "common.schema.json#/$defs/loc_key"
+    },
+    "lore_key": {
+      "$ref": "common.schema.json#/$defs/loc_key"
+    },
+    "faction": {
+      "$ref": "common.schema.json#/$defs/faction"
+    },
+    "role": {
+      "$ref": "common.schema.json#/$defs/role"
+    },
+    "rarity": {
+      "$ref": "common.schema.json#/$defs/rarity"
+    },
+    "row_pref": {
+      "$ref": "common.schema.json#/$defs/row"
+    },
+    "base_stats": {
+      "$ref": "common.schema.json#/$defs/stats"
+    },
+    "growth": {
+      "$ref": "common.schema.json#/$defs/growth"
+    },
     "skills": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["basic", "active", "passive", "ultimate"],
+      "required": [
+        "basic",
+        "active",
+        "passive",
+        "ultimate"
+      ],
       "properties": {
-        "basic": { "type": "string", "x-ref": "skill" },
-        "active": { "type": "string", "x-ref": "skill" },
-        "passive": { "type": "string", "x-ref": "skill" },
-        "ultimate": { "type": "string", "x-ref": "skill" }
+        "basic": {
+          "type": "string",
+          "x-ref": "skill"
+        },
+        "active": {
+          "type": "string",
+          "x-ref": "skill"
+        },
+        "passive": {
+          "type": "string",
+          "x-ref": "skill"
+        },
+        "ultimate": {
+          "type": "string",
+          "x-ref": "skill"
+        }
       }
     },
     "assets": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["splash", "battle"],
+      "required": [
+        "splash",
+        "battle"
+      ],
       "properties": {
-        "splash": { "$ref": "common.schema.json#/$defs/asset_id" },
-        "battle": { "$ref": "common.schema.json#/$defs/asset_id" },
-        "rig": { "type": "string", "pattern": "^res://.+\\.tscn$" },
-        "portrait": { "$ref": "common.schema.json#/$defs/asset_id" }
+        "splash": {
+          "$ref": "common.schema.json#/$defs/asset_id"
+        },
+        "battle": {
+          "$ref": "common.schema.json#/$defs/asset_id"
+        },
+        "rig": {
+          "type": "string",
+          "x-ref": "rig"
+        },
+        "portrait": {
+          "$ref": "common.schema.json#/$defs/asset_id"
+        },
+        "parts": {
+          "$ref": "common.schema.json#/$defs/asset_id"
+        }
       }
     },
-    "ai": { "$ref": "common.schema.json#/$defs/ai" },
-    "tags": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" }, "uniqueItems": true }
+    "ai": {
+      "$ref": "common.schema.json#/$defs/ai"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      },
+      "uniqueItems": true
+    }
   }
 }
