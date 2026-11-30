@@ -131,8 +131,28 @@ Descriptions pour la génération (même style que Selène) :
 Prompt type équipement : "[STYLE] icône d'équipement 512x512, <objet> (<set>), cadre doré gravé, fond uni, lisible à 64 px".
 La rareté est portée par le cadre de l'UI (couleurs imposées), pas par l'icône.
 
+## Hors annexe (P4) — à valider
+Placeholders générés par `tools/gen_p4_placeholders.py` (qui inscrit aussi les IDs au registre).
+
+| ID | Fichier / contenu | Chemin | Statut |
+|---|---|---|---|
+| UI-17 | `ui_17_tower.png` : icône Tour (accueil) 256×256 | `assets/ui/icons/` | 🟨 |
+| UI-18 | `ui_18_dungeons.png` : icône Donjons | `assets/ui/icons/` | 🟨 |
+| UI-19 | `ui_19_quests.png` : icône Quêtes | `assets/ui/icons/` | 🟨 |
+| UI-20 | `ui_20_lock.png` : cadenas (fonction verrouillée) | `assets/ui/icons/` | 🟨 |
+| UI-21 | `ui_21_tutorial_hand.png` : main du tutoriel (pointe vers le haut) | `assets/ui/icons/` | 🟨 |
+| UI-22 | `ui_22_activity_chest.png` : coffre d'activité des quêtes | `assets/ui/icons/` | 🟨 |
+| UI-23 | `ui_23_ad_reward.png` : vidéo récompensée | `assets/ui/icons/` | 🟨 |
+| UI-24 | `ui_24_tower_art.png` : illustration de la Tour de la Veille 768×1024, fond transparent | `assets/ui/frames/` | 🟨 |
+| DG-01 … DG-03 | cartes des donjons 768×432 : Caveau de l'Or, Archives du Savoir, Forge des Runes | `assets/ui/modes/` | 🟨 |
+| SHOP-01 … SHOP-04 | packs de gemmes (bourse, coffret, malle, trésor) 256×256 | `assets/icons/shop/` | 🟨 |
+| SHOP-05 / SHOP-06 | pack de bienvenue, offre « Semaine de la Veille » | `assets/icons/shop/` | 🟨 |
+| IT-18 | `it_18_scroll_beginner.png` : parchemin novice | `assets/icons/items/` | 🟨 |
+
+Le guide de l'onboarding utilise le splash de Selène (HERO-S01) ; un portrait dédié en buste serait plus lisible dans la bulle.
+
 ## Sons (hors annexe, à définir)
-IDs appelés par le code, déclarés dans `data/config/audio.json` (à créer) : `ui_tap`, `ui_tab`, `ui_popup_open`, `ui_ult`, `ui_upgrade`, `afk_claim`, `summon_charge`, `summon_burst_<rareté>`, `summon_legendary`, `battle_victory`, `battle_defeat`, plus les `sfx` déclarés dans `presentation` des compétences (`cast_moon`, `hit_blade`, `ult_eclipse`…). Sans fichier, le jeu reste silencieux (avertissement unique).
+IDs appelés par le code, déclarés dans `data/config/audio.json` (à créer) : `ui_tap`, `ui_tab`, `ui_popup_open`, `ui_ult`, `ui_upgrade`, `afk_claim`, `summon_charge`, `summon_burst_<rareté>`, `summon_legendary`, `battle_victory`, `battle_defeat`, `reward_claim`, plus les `sfx` déclarés dans `presentation` des compétences (`cast_moon`, `hit_blade`, `ult_eclipse`…). Sans fichier, le jeu reste silencieux (avertissement unique).
 
 ## Essais de génération
 - 2026-11-29 · BG-01 via Canva generate-image avec MAHcVL-0rvY en référence → média `MAHcVf7RKWo`, **rejeté** : reprend le sol et l'arche de la référence (consigne « aucun sol » ignorée) et sort en 944×1680. Pistes : générer sans image de référence avec la palette dans le prompt, ou découper le décor de référence en plans (separate-image-layers + remove-background) puis repeindre les raccords.

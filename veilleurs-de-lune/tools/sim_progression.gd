@@ -16,11 +16,11 @@ func _init() -> void:
 		quit(1)
 		return
 	var profiles: Array = JSON.parse_string(FileAccess.get_file_as_string("res://balance/profiles.json"))["profiles"]
-	var lines: PackedStringArray = ["# Rapport de progression (P3 : avec invocations)", "",
+	var lines: PackedStringArray = ["# Rapport de progression (P4 : invocations, quêtes, tour, donjons, marché)", "",
 		"Généré par `tools/sim_progression.gd` · %d parties par profil · %d jours max · combats réellement simulés." % [runs, days],
 		"Heures écoulées depuis la première connexion (médiane des parties). « — » = non atteint dans la fenêtre.", "",
-		"| Profil | Fin ch. 1 | Fin ch. 2 | Étapes terminées | Combats (victoires) | Invocations | Héros possédés | Puissance finale |",
-		"|---|---|---|---|---|---|---|---|"]
+		"| Profil | Fin ch. 1 | Fin ch. 2 | Étapes | Combats (victoires) | Invocations | Héros | Étage de tour | Donjons | Gemmes de quêtes | Puissance finale |",
+		"|---|---|---|---|---|---|---|---|---|---|---|"]
 	for p in profiles:
 		var ch1: Array[float] = []
 		var ch2: Array[float] = []
@@ -37,9 +37,10 @@ func _init() -> void:
 						line += "%s@%.1fh " % [String(e["detail"]).replace("ch", "").replace("_s", "-"), e["t_h"]]
 				print(line)
 			print("%s #%d  ch1 %.1f h  ch2 %.1f h  étapes %d  combats %d/%d" % [p["id"], r, ch1.back(), ch2.back(), last["cleared"], last["wins"], last["battles"]])
-		lines.append("| %s | %s | %s | %d | %d (%d) | %d | %d | %s |" % [p["name"], _fmt(_median(ch1)), _fmt(_median(ch2)), last["cleared"],
-			last["battles"], last["wins"], last["summons"], last["heroes"], NumberFormat.group(int(last["power"]))])
+		lines.append("| %s | %s | %s | %d | %d (%d) | %d | %d | %d | %d | %d | %s |" % [p["name"], _fmt(_median(ch1)), _fmt(_median(ch2)), last["cleared"],
+			last["battles"], last["wins"], last["summons"], last["heroes"], last["tower"], last["dungeon_runs"], last["quest_gems"], NumberFormat.group(int(last["power"]))])
 	lines.append("")
+	lines.append("Modes P4 : quêtes et coffres d'activité réclamés à chaque connexion, donjons ouverts du jour (palier suivant, sinon balayage), jusqu'à 3 étages de tour par connexion, achats en or au marché (réserve ×3). Bannière novice tirée dès le départ (récompenses d'onboarding).")
 	lines.append("Invocations : parchemins par 10 dès que possible, gemmes sur la bannière vedette au-delà d'une réserve pour les récoltes rapides ; équipe recomposée automatiquement (5 plus puissants).")
 	lines.append("Hypothèses : connexions aux heures du profil, récolte AFK à chaque connexion, récoltes rapides gratuites (et payantes en gemmes pour les profils payants), dépenses gloutonnes (équipement, étoiles, éveil, niveaux, améliorations), 4 à 6 tentatives par connexion ; la première session enchaîne les combats jusqu'à 3 défaites.")
 	var out: String = args.get("out", "")
