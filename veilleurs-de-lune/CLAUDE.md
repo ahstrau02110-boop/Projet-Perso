@@ -26,6 +26,8 @@ tools/build_android.sh [apk|aab] [debug|release]
 (cd server && npm test)                              # tests du backend (P5)
 (cd server && VDL_GODOT=godot npm start)             # serveur local :8787 ; client : -- --backend=http://127.0.0.1:8787
 godot --headless --path . -s tools/gen_arena_bots.gd # régénère server/data/bots.json après un changement de héros
+python3 tools/gen_audio_placeholders.py              # sons placeholders + data/config/audio.json (P6)
+#   captures P5/P6 : --backend=URL --name=X --guild=X --popup --settings_tab=access|account --text=130
 ```
 
 ## Pièges connus

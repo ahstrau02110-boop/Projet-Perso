@@ -56,10 +56,12 @@ func _capture() -> void:
 			sa.simulate_top_px = int(_args["notch"])
 			sa.simulate_bottom_px = int(_args["notch"]) / 2
 			sa._update()
+	if _args.has("text"):
+		SaveService.set_setting("text_scale", int(_args["text"]))
 	if _args.has("tab"):
 		main.nav.select(int(_args["tab"]))
 	if _args.has("popup"):
-		SettingsPopup.open(main)
+		SettingsPopup.open(main, String(_args.get("settings_tab", "general")))
 	if _args.has("name"):
 		await BackendService.set_display_name(_args["name"])
 	if _args.has("guild"):

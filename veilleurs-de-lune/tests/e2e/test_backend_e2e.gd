@@ -74,3 +74,38 @@ func test_guilde_creation_discussion_presence() -> void:
 	assert_true(ci["ok"])
 	assert_gt(int(ci["rewards"]["gold"]), 0)
 	assert_true((await api.request("POST", "/v1/guilds/%s/leave" % gid))["ok"])
+
+
+func test_invocation_serveur_achat_verifie_et_transfert() -> void:
+	if url == "":
+		pending("VDL_E2E_URL non défini")
+		return
+	await _login("Invoc")
+	# invocation tirée par le serveur, appliquée à une partie locale
+	var gs := StateFixture.fresh()
+	Wallet.new(gs).add({"scroll_beginner": 10})
+	var g := GachaService.new(d)
+	var srv: Dictionary = await api.request("POST", "/v1/gacha/summon", {"banner": "beginner", "count": 10, "paid": g.payment(gs, "beginner", 10), "owned": gs.heroes().keys()})
+	assert_true(srv["ok"], str(srv))
+	var r := g.apply_server(gs, "beginner", 10, srv)
+	assert_eq(r["error"], GachaService.Err.OK)
+	assert_true(gs.has_hero("neree"), "légendaire garanti par le serveur")
+	# achat : reçu simulé vérifié par le serveur (VDL_PURCHASE_MOCK=1), jamais deux fois
+	var tok := "mock-e2e-%d" % Time.get_ticks_usec()
+	var p1: Dictionary = await api.request("POST", "/v1/purchases/verify", {"sku": "vdl.gems.60", "purchase_token": tok})
+	assert_true(p1["ok"] and p1["granted"], str(p1))
+	var p2: Dictionary = await api.request("POST", "/v1/purchases/verify", {"sku": "vdl.gems.60", "purchase_token": tok})
+	assert_false(p2["granted"])
+	# sauvegarde en ligne puis transfert vers un « autre appareil »
+	assert_true((await api.request("PUT", "/v1/save", {"data": gs.data, "version": SaveSchema.VERSION}))["ok"])
+	var code: Dictionary = await api.request("POST", "/v1/transfer/code")
+	var dev := "e2e_new_%d" % Time.get_ticks_usec()
+	var host2 := Node.new()
+	get_tree().root.add_child(host2)
+	autofree(host2)
+	var api2 := HttpBackend.new(host2, url)
+	assert_true((await api2.request("POST", "/v1/transfer/redeem", {"code": code["code"], "device_id": dev, "secret": "secret-" + dev}))["ok"])
+	assert_true((await api2.authenticate(dev, "secret-" + dev))["ok"])
+	var s: Dictionary = await api2.request("GET", "/v1/save")
+	assert_true(s["ok"])
+	assert_true((s["data"]["heroes"] as Dictionary).has("neree"), "la partie suit le joueur")

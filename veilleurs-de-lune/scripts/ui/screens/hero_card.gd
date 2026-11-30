@@ -35,6 +35,8 @@ func _ready() -> void:
 	var lvl := UiKit.label("", &"CurrencyLabel", false)
 	lvl.text = tr("heroes.level") % int(h["level"]) if owned else tr("heroes.not_owned")
 	lvl.position = Vector2(26, 22)
+	lvl.size = Vector2(220, 40)
+	lvl.clip_text = true
 	lvl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(lvl)
 	# rareté aussi en toutes lettres (pas seulement par la couleur du cadre)

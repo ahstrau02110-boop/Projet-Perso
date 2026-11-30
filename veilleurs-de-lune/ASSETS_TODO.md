@@ -157,8 +157,17 @@ Le guide de l'onboarding utilise le splash de Selène (HERO-S01) ; un portrait d
 | UI-25 | `ui_25_arena.png` : icône Arène (bouclier, épées) 256×256 | `assets/ui/icons/` | 🟨 |
 | UI-26 | `ui_26_guild_crest.png` : blason de guilde (en-tête Guilde) 256×256 | `assets/ui/icons/` | 🟨 |
 
-## Sons (hors annexe, à définir)
-IDs appelés par le code, déclarés dans `data/config/audio.json` (à créer) : `ui_tap`, `ui_tab`, `ui_popup_open`, `ui_ult`, `ui_upgrade`, `afk_claim`, `summon_charge`, `summon_burst_<rareté>`, `summon_legendary`, `battle_victory`, `battle_defeat`, `reward_claim`, plus les `sfx` déclarés dans `presentation` des compétences (`cast_moon`, `hit_blade`, `ult_eclipse`…). Sans fichier, le jeu reste silencieux (avertissement unique).
+## Sons (P6) — placeholders synthétisés, à remplacer
+Table : `data/config/audio.json` (ID → fichier final). Placeholders : `tools/gen_audio_placeholders.py` (`PLACEHOLDER_<id>.wav|ogg`).
+Livrer chaque son final au chemin indiqué dans la table (WAV 44,1 kHz mono pour les effets, OGG stéréo bouclable pour les musiques).
+
+| Groupe | ID | Statut |
+|---|---|---|
+| Interface | `ui_tap`, `ui_tab`, `ui_popup_open`, `ui_ult`, `ui_upgrade`, `reward_claim`, `afk_claim` | 🟨 |
+| Invocation | `summon_charge`, `summon_burst_{common,rare,epic,legendary}`, `summon_legendary` | 🟨 |
+| Combat | `battle_victory`, `battle_defeat`, `hit_blade`, `hit_blunt` | 🟨 |
+| Compétences | `cast_moon`, `cast_heal`, `cast_light`, `cast_roots`, `cast_wave`, `cast_dash`, `ult_eclipse`, `ult_dawn`, `ult_forest`, `ult_storm` | 🟨 |
+| Musiques | `music_home` (accueil, nocturne et calme), `music_battle` (combat, rythmée) | 🟨 |
 
 ## Essais de génération
 - 2026-11-29 · BG-01 via Canva generate-image avec MAHcVL-0rvY en référence → média `MAHcVf7RKWo`, **rejeté** : reprend le sol et l'arche de la référence (consigne « aucun sol » ignorée) et sort en 944×1680. Pistes : générer sans image de référence avec la palette dans le prompt, ou découper le décor de référence en plans (separate-image-layers + remove-background) puis repeindre les raccords.

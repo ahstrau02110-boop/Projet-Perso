@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.7.0] — P6 Polish et bêta fermée — 2026-11-30
+### Ajouté
+- Anti-triche : invocations tirées par le serveur, reçus d'achat Google Play vérifiés (registre idempotent), signalement des dépenses de gemmes invraisemblables.
+- Sauvegarde en ligne automatique, code de transfert vers un autre appareil.
+- Sons : 27 effets et 2 musiques (placeholders synthétisés), table audio validée.
+- Accessibilité : taille du texte, réduction des animations, rareté écrite sur les cartes ; mode économie d'énergie (30 fps).
+- Paramètres en onglets (Général, Accessibilité, Compte), signalement de bug en jeu, texte de confidentialité, version affichée.
+- Tests : FR/EN complets, zones tactiles, sons, budget de performance, serveur (gacha 200 000 tirages, achats, transfert), bout en bout étendu.
+- Bêta : guide de mise en ligne, politique de confidentialité, version 0.7.0.
+
 ## [0.6.0] — P5 Social (backend, arène, guilde) — 2026-11-30
 ### Ajouté
 - Backend `server/` (Node 22 sans dépendance, SQLite) : comptes anonymes par appareil, arène asynchrone, guildes, classements, Dockerfile.
