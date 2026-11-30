@@ -4,6 +4,8 @@ extends PanelContainer
 ## L'onglet sélectionné grossit avec un rebond et un halo glisse sous lui.
 
 signal tab_selected(id: StringName, index: int)
+## Appui sur un onglet verrouillé (fonction pas encore débloquée).
+signal locked_pressed(index: int)
 
 ## [{id, label_key, icon}] — fourni par l'écran principal.
 var tabs: Array[Dictionary] = []
@@ -14,6 +16,8 @@ var _icons: Array[TextureRect] = []
 var _labels: Array[Label] = []
 var _glow: Control
 var _row: HBoxContainer
+var _locked: Dictionary = {}   # index -> true
+var _locks: Dictionary = {}    # index -> TextureRect
 
 
 func setup(tab_defs: Array[Dictionary], initial: int) -> void:
@@ -35,7 +39,12 @@ func setup(tab_defs: Array[Dictionary], initial: int) -> void:
 		b.theme_type_variation = &"FlatButton"
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.focus_mode = Control.FOCUS_NONE
-		b.pressed.connect(select.bind(i))
+		b.pressed.connect(func() -> void:
+			if _locked.has(i):
+				locked_pressed.emit(i)
+			else:
+				select(i))
+		TutorialAnchor.mark(b, "nav:" + String(tabs[i]["id"]))
 		_row.add_child(b)
 		var box := VBoxContainer.new()
 		box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -60,6 +69,28 @@ func setup(tab_defs: Array[Dictionary], initial: int) -> void:
 		_labels.append(lbl)
 	resized.connect(func() -> void: _move_glow(false))
 	select(initial, false)
+
+
+## Verrouille / déverrouille un onglet (cadenas sur l'icône, icône assombrie).
+func set_locked(index: int, locked: bool) -> void:
+	if locked:
+		_locked[index] = true
+	else:
+		_locked.erase(index)
+	if _locks.has(index):
+		_locks[index].queue_free()
+		_locks.erase(index)
+	_icons[index].modulate = Color(0.4, 0.4, 0.5) if locked else Color.WHITE
+	if locked:
+		var lock := UiKit.icon(Assets.texture("UI-20"), 56)
+		lock.anchor_left = 0.5
+		lock.anchor_right = 0.5
+		lock.offset_left = 20
+		lock.offset_right = 76
+		lock.offset_top = 18
+		lock.offset_bottom = 74
+		_buttons[index].add_child(lock)
+		_locks[index] = lock
 
 
 func select(index: int, animate: bool = true) -> void:

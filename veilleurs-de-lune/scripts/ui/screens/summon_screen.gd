@@ -5,6 +5,7 @@ extends BaseScreen
 
 var banner_id := "featured_neree"
 var _content: VBoxContainer
+var _tabs: HBoxContainer
 
 
 static func make() -> SummonScreen:
@@ -18,19 +19,11 @@ static func make() -> SummonScreen:
 
 func _ready() -> void:
 	super._ready()
-	var tabs := HBoxContainer.new()
-	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
-	tabs.add_theme_constant_override("separation", 16)
-	column.add_child(tabs)
-	var ids: Array = GameData.loader.banners.keys()
-	ids.sort_custom(func(a: String, b: String) -> bool:
-		return GameData.loader.banners[a]["kind"] == "featured" and GameData.loader.banners[b]["kind"] != "featured")
-	for id in ids:
-		var b := UiKit.button(GameData.loader.banners[id]["name_key"], func() -> void:
-			banner_id = id
-			_refresh(), id == banner_id, Vector2(380, 100))
-		b.set_meta("banner", id)
-		tabs.add_child(b)
+	_tabs = HBoxContainer.new()
+	_tabs.alignment = BoxContainer.ALIGNMENT_CENTER
+	_tabs.add_theme_constant_override("separation", 16)
+	column.add_child(_tabs)
+	_rebuild_tabs(true)
 	_content = VBoxContainer.new()
 	_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content.add_theme_constant_override("separation", 14)
@@ -39,10 +32,31 @@ func _ready() -> void:
 	_refresh()
 
 
+## Onglets des bannières disponibles (la bannière novice disparaît une fois épuisée).
+## `prefer_first` : sélectionne la première (novice en priorité).
+func _rebuild_tabs(prefer_first: bool = false) -> void:
+	for c in _tabs.get_children():
+		c.queue_free()
+	var ids := GachaService.new(GameData.loader).available_banners(SaveService.game())
+	if prefer_first or not (banner_id in ids):
+		banner_id = ids[0]
+	for id in ids:
+		var b := UiKit.button(GameData.loader.banners[id]["name_key"], func() -> void:
+			banner_id = id
+			_refresh(), id == banner_id, Vector2(0, 100))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		if ids.size() > 2:
+			b.add_theme_font_size_override("font_size", 28)
+		b.set_meta("banner", id)
+		_tabs.add_child(b)
+	if not prefer_first:
+		_refresh()
+
+
 func _refresh() -> void:
 	if not is_inside_tree():
 		return
-	for tab in column.get_child(column.get_child_count() - 2).get_children():
+	for tab in _tabs.get_children():
 		(tab as GameButton).theme_type_variation = &"Button" if tab.get_meta("banner") == banner_id else &"SecondaryButton"
 	for c in _content.get_children():
 		c.queue_free()
@@ -99,12 +113,20 @@ func _refresh() -> void:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 24)
-	for n in [1, 10]:
+	for n in svc.allowed_counts(banner_id):
 		var col := VBoxContainer.new()
 		col.add_child(UiKit.cost_row(svc.cost(gs, banner_id, n), gs))
 		var key := "summon.single" if n == 1 else "summon.multi"
-		col.add_child(UiKit.button(key, func() -> void: _summon(n), n == 10, Vector2(400, 140)))
+		var btn := UiKit.button(key, func() -> void: _summon(n), n == 10, Vector2(400, 140))
+		if n == 10:
+			TutorialAnchor.mark(btn, "summon:multi")
+		col.add_child(btn)
 		row.add_child(col)
+	if svc.pulls_left(gs, banner_id) > 0:
+		var left := UiKit.label("", &"HintLabel", false)
+		left.text = tr("summon.pulls_left") % svc.pulls_left(gs, banner_id)
+		left.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_content.add_child(left)
 	_content.add_child(row)
 
 
@@ -118,11 +140,17 @@ func _summon(n: int) -> void:
 	var now := int(BackendService.impl.server_time()["unix"])
 	var r := GachaService.new(GameData.loader).summon(SaveService.game(), banner_id, n, now)
 	if r["error"] != GachaService.Err.OK:
-		UiKit.toast(self, "summon.not_enough")
+		UiKit.toast(self, "summon.not_enough" if r["error"] == GachaService.Err.NOT_ENOUGH else "summon.limit")
 		return
 	SaveService.commit()
 	SaveService.save_now()
 	Analytics.log_event("summon", {"banner": banner_id, "count": n})
 	var anim := SummonAnimation.new()
 	anim.results = r["results"]
+	Onboarding.suspend(true)
+	anim.tree_exited.connect(func() -> void:
+		Onboarding.suspend(false)
+		EventBus.tutorial_event.emit("summon_done")
+		if is_inside_tree():
+			_rebuild_tabs())
 	get_tree().current_scene.add_child(anim)

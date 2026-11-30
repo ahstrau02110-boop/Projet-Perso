@@ -133,7 +133,11 @@ func _level_block(gs: GameState, h: Dictionary) -> Control:
 		return panel
 	v.add_child(UiKit.cost_row(_prog.level_cost(int(h["level"])), gs))
 	var row := HBoxContainer.new()
-	row.add_child(UiKit.button("heroes.level_up", func() -> void: _act(_prog.level_up(SaveService.game(), hero_id) == HeroProgression.Err.OK), true, Vector2(250, 100)))
+	row.add_child(TutorialAnchor.mark(UiKit.button("heroes.level_up", func() -> void:
+		var ok := _prog.level_up(SaveService.game(), hero_id) == HeroProgression.Err.OK
+		_act(ok)
+		if ok:
+			EventBus.tutorial_event.emit("hero_leveled"), true, Vector2(250, 100)), "hero:level_up"))
 	row.add_child(UiKit.button("heroes.level_up_max", func() -> void: _act(_prog.level_up_max(SaveService.game(), hero_id) > 0), false, Vector2(230, 100)))
 	v.add_child(row)
 	return panel

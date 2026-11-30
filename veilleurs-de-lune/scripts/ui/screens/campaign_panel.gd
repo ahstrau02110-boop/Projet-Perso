@@ -43,6 +43,7 @@ func _ready() -> void:
 	_fight.custom_minimum_size = Vector2(460, 140)
 	_fight.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_fight.pressed.connect(func() -> void: Session.start_stage(selected))
+	TutorialAnchor.mark(_fight, "campaign:fight")
 	v.add_child(_fight)
 	EventBus.locale_changed.connect(func(_l: String) -> void: _refresh())
 	if SaveService.is_ready():

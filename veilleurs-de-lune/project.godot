@@ -22,6 +22,8 @@ BackendService="*res://scripts/autoload/backend_service.gd"
 Analytics="*res://scripts/autoload/analytics.gd"
 AudioService="*res://scripts/autoload/audio_service.gd"
 Session="*res://scripts/autoload/session.gd"
+PurchaseService="*res://scripts/autoload/purchase_service.gd"
+Onboarding="*res://scripts/autoload/onboarding.gd"
 DevTools="*res://scripts/autoload/dev_tools.gd"
 
 [display]

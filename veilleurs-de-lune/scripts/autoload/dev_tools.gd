@@ -18,6 +18,11 @@ func _ready() -> void:
 		var kv := a.trim_prefix("--").split("=", true, 1)
 		_args[kv[0]] = kv[1] if kv.size() > 1 else "1"
 	set_process(_args.has("fps"))
+	if _args.has("fresh"):
+		# sauvegarde jetable : nouveau joueur (onboarding) sans toucher la sauvegarde de dev
+		SaveService.save_path = "user://save/capture_fresh.vdls"
+		for ext in ["", ".bak", ".tmp"]:
+			DirAccess.remove_absolute(SaveService.save_path + ext)
 	if _args.has("capture"):
 		_capture()
 
@@ -34,6 +39,8 @@ func _process(delta: float) -> void:
 func _capture() -> void:
 	if _args.has("give"):
 		_give_after_boot()
+	if _args.has("progress") or _args.has("step"):
+		await _progress_after_boot()
 	if _args.has("battle"):
 		await _capture_battle()
 		return
@@ -53,6 +60,8 @@ func _capture() -> void:
 		main.nav.select(int(_args["tab"]))
 	if _args.has("popup"):
 		SettingsPopup.open(main)
+	if _args.has("mode"):
+		main.open_mode(_args["mode"])
 	if _args.has("summon") or _args.has("rates") or _args.has("team"):
 		await get_tree().create_timer(0.4).timeout
 		var scr: Node = main.find_children("*", "SummonScreen", true, false)[0] if not main.find_children("*", "SummonScreen", true, false).is_empty() else null
@@ -111,4 +120,26 @@ func _give_after_boot() -> void:
 	eq.equip(gs, "orme", int(gs.equipment_list()[1]["uid"]))
 	eq.equip(gs, "orme", int(gs.equipment_list()[3]["uid"]))
 	gs.hero("orme")["level"] = 12
+	SaveService.commit()
+
+
+## Démo : `--progress=N` marque les N premières étapes terminées (sans récompense) et
+## clôt l'onboarding ; `--step=K` place l'onboarding à l'étape K.
+func _progress_after_boot() -> void:
+	while not SaveService.is_ready():
+		await get_tree().process_frame
+	var gs := SaveService.game()
+	var camp := CampaignProgress.new(GameData.loader)
+	var all := camp.all_stages()
+	for i in mini(int(_args.get("progress", "0")), all.size()):
+		if not (all[i] in gs.cleared()):
+			gs.cleared().append(all[i])
+	var o := OnboardingFlow.ostate(gs)
+	if _args.has("step"):
+		o["step"] = int(_args["step"])
+		o["done"] = false
+	elif _args.has("progress"):
+		o["done"] = true
+	if _args.has("floor"):
+		TowerService.tstate(gs)["floor"] = int(_args["floor"])
 	SaveService.commit()

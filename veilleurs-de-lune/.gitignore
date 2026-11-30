@@ -12,3 +12,4 @@ export_credentials.cfg
 # Divers
 .DS_Store
 balance/sims/*.csv
+__pycache__/

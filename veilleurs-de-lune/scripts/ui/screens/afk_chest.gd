@@ -12,6 +12,7 @@ var _t := 0.0
 
 func _ready() -> void:
 	super._ready()
+	TutorialAnchor.mark(self, "home:afk")
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	add_child(v)

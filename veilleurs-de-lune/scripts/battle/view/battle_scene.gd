@@ -60,8 +60,7 @@ func _build_setup() -> void:
 		setup = BattleSetup.from_dict(JsonUtil.normalize_ints(Session.replay_setup.duplicate(true)))
 		replay = true
 	else:
-		var sid := Session.current_stage if Session.current_stage != "" else "ch1_s01"
-		setup = Session.build_setup(sid)
+		setup = Session.build_current_setup()
 	stage = data.stages[setup.stage_id] if setup.stage_id != "" else null
 
 
@@ -71,7 +70,7 @@ func _build_world() -> void:
 	_world = Node2D.new()
 	add_child(_world)
 	var bg := Sprite2D.new()
-	bg.texture = Assets.texture(stage.battle_bg if stage else "BTL-BG-01")
+	bg.texture = Assets.texture(Session.battle_bg(setup))
 	bg.centered = false
 	bg.name = "Bg"
 	_world.add_child(bg)
@@ -116,7 +115,7 @@ func _build_ui() -> void:
 	var stage_lbl := Label.new()
 	stage_lbl.theme_type_variation = &"CurrencyLabel"
 	stage_lbl.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	stage_lbl.text = (tr("campaign.stage") % [data.chapters[stage.chapter].index, stage.index]) if stage else ""
+	stage_lbl.text = Session.battle_title(setup)
 	if replay:
 		stage_lbl.text += "  ·  " + tr("battle.replay")
 	info.add_child(stage_lbl)
@@ -219,7 +218,7 @@ func _process(delta: float) -> void:
 	while _ev < evs.size() and float(evs[_ev]["t"]) <= cursor_ms:
 		_dispatch(evs[_ev])
 		_ev += 1
-	if stage:
+	if true:
 		var left := maxi(0, int(ceil((setup.max_ms - minf(cursor_ms, sim.t_ms)) / 1000.0)))
 		_timer_label.text = tr("battle.time") % left
 	_update_shake(delta)
@@ -492,7 +491,7 @@ func _on_end(d: Dictionary) -> void:
 	var won := int(d["winner"]) == BattleSimulator.TEAM_A
 	var res := {"won": won, "first_clear": false}
 	if not replay:
-		res = Session.report_result(setup.stage_id, won, sim.log.setup)
+		res = Session.report_result(setup, won)
 	await get_tree().create_timer(1.1, false).timeout
 	Engine.time_scale = 1.0
 	_show_result(won, d.get("reason", ""), res)
@@ -507,18 +506,30 @@ func _show_result(won: bool, reason: String, res: Dictionary) -> void:
 		lt.text = "battle.timeout"
 		lt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		p.content.add_child(lt)
-	if won and stage and res.get("first_clear", false):
+	var granted: Dictionary = res.get("granted", {})
+	if won and not granted.is_empty():
 		var lr := Label.new()
 		lr.theme_type_variation = &"HeaderLabel"
-		lr.text = "battle.first_clear"
+		lr.text = "battle.first_clear" if setup.mode == "campaign" else "battle.rewards"
 		lr.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		p.content.add_child(lr)
-		p.content.add_child(RewardStrip.create(res.get("granted", {})))
-	var next := _next_stage()
-	if won and next != "" and not replay:
-		_result_button(p, "battle.next", &"Button", func() -> void: Session.start_stage(next))
-	if not replay:
-		_result_button(p, "battle.retry", &"Button" if not won else &"SecondaryButton", func() -> void: Session.start_stage(setup.stage_id))
+		p.content.add_child(RewardStrip.create(granted))
+	for f in res.get("unlocked", PackedStringArray()):
+		var lu := Label.new()
+		lu.theme_type_variation = &"BodyLabel"
+		lu.text = tr("unlock.new") % tr("feature." + f)
+		lu.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		lu.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lu.add_theme_color_override("font_color", Palette.CYAN)
+		p.content.add_child(lu)
+	var next := Session.next_battle(setup) if won and not replay else {}
+	# pendant l'onboarding : retour à l'accueil (le guide reprend la main)
+	if Onboarding.is_active():
+		next = {}
+	if not next.is_empty():
+		_result_button(p, "battle.next", &"Button", func() -> void: Session.start_battle(next["mode"], next["id"]))
+	if not replay and (not won or setup.mode == "campaign"):
+		_result_button(p, "battle.retry", &"Button" if not won else &"SecondaryButton", func() -> void: Session.start_battle(setup.mode, setup.context_id))
 	_result_button(p, "battle.replay", &"SecondaryButton", Session.start_replay)
 	_result_button(p, "battle.back", &"SecondaryButton", Session.back_to_main)
 	_ui.get_child(0).add_child(p)
@@ -532,10 +543,3 @@ func _result_button(p: GamePopup, key: String, variation: StringName, cb: Callab
 	b.custom_minimum_size = Vector2(0, 120)
 	b.pressed.connect(cb)
 	p.content.add_child(b)
-
-
-func _next_stage() -> String:
-	if stage == null:
-		return ""
-	var list := Session.chapter_stages(stage.chapter)
-	return list[stage.index] if stage.index < list.size() else ""

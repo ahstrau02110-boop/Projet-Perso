@@ -20,6 +20,10 @@ var _screen_layer: Control
 var _current: BaseScreen
 var _current_index := -1
 var _logo: TextureRect
+var _overlay_layer: Control
+var _mode_screen: ModeScreen
+## onglet -> fonction à débloquer
+const TAB_FEATURES := {2: "summon", 4: "shop"}
 
 
 func _ready() -> void:
@@ -31,6 +35,10 @@ func _ready() -> void:
 	_screen_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_screen_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_screen_layer)
+	_overlay_layer = Control.new()
+	_overlay_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_overlay_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_overlay_layer)
 	_build_logo()
 	_build_top_bar()
 	_build_nav()
@@ -38,7 +46,56 @@ func _ready() -> void:
 		for i in TABS.size():
 			if TABS[i]["id"] == id:
 				nav.select(i))
+	nav.locked_pressed.connect(_on_locked_tab)
+	EventBus.game_state_changed.connect(_apply_locks)
+	_daily_refresh()
+	_apply_locks()
 	Analytics.log_event("home_shown")
+	if Session.return_overlay != "" and _current_index == HOME_TAB:
+		open_mode(Session.return_overlay)
+	Session.return_overlay = ""
+	Onboarding.attach(self)
+
+
+## Nouvelle journée : quêtes réinitialisées (connexion comptée), offres datées suivies.
+func _daily_refresh() -> void:
+	if not SaveService.is_ready():
+		return
+	var gs := SaveService.game()
+	var now := int(BackendService.impl.server_time()["unix"])
+	QuestService.new(GameData.loader).refresh(gs, now)
+	ShopService.new(GameData.loader).track_unlocks(gs, now)
+	SaveService.commit()
+
+
+func _apply_locks() -> void:
+	if not SaveService.is_ready() or nav == null:
+		return
+	var u := Unlocks.new(GameData.loader)
+	for i in TAB_FEATURES:
+		nav.set_locked(i, not u.is_unlocked(SaveService.game(), TAB_FEATURES[i]))
+
+
+func _on_locked_tab(index: int) -> void:
+	var u := Unlocks.new(GameData.loader)
+	var st: StageDef = GameData.stage(u.required_stage(TAB_FEATURES[index]))
+	UiKit.toast(self, "unlock.requires", [GameData.chapter(st.chapter).index, st.index])
+
+
+## Tour, Donjons (écrans par-dessus l'accueil) ou Quêtes (popup).
+func open_mode(id: String) -> void:
+	if id == "quests":
+		QuestsPopup.open(self)
+		return
+	if _mode_screen and is_instance_valid(_mode_screen):
+		_mode_screen.queue_free()
+	_mode_screen = TowerScreen.make() if id == "tower" else DungeonScreen.make()
+	_overlay_layer.add_child(_mode_screen)
+	create_tween().tween_property(_logo, "modulate:a", 0.0, 0.2)
+	_mode_screen.closed_screen.connect(func() -> void:
+		if _current_index == HOME_TAB:
+			create_tween().tween_property(_logo, "modulate:a", 1.0, 0.2))
+	EventBus.tutorial_event.emit("mode:" + id)
 
 
 func _build_logo() -> void:
@@ -111,10 +168,17 @@ func _on_tab(id: StringName, index: int) -> void:
 		next = HeroesScreen.make()
 	elif id == &"summon":
 		next = SummonScreen.make()
+	elif id == &"shop":
+		next = ShopScreen.make()
 	else:
 		next = BaseScreen.create(id, tab["title"], "" if index == HOME_TAB else tab["empty"], index != HOME_TAB)
 	_screen_layer.add_child(next)
+	if _mode_screen and is_instance_valid(_mode_screen):
+		_mode_screen.close_screen()
 	if index == HOME_TAB:
+		var modes := ModesBar.new()
+		modes.mode_pressed.connect(open_mode)
+		next.column.add_child(modes)
 		next.column.add_child(AfkChest.new())
 		next.column.add_child(CampaignPanel.new())
 	next.modulate.a = 0.0

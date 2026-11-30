@@ -12,3 +12,5 @@ signal locale_changed(locale: String)
 signal settings_changed(settings: Dictionary)
 signal game_state_changed()
 signal rewards_granted(summary: Dictionary)
+## Événement d'onboarding (« screen:summon », « summon_done », « stage_cleared:ch1_s01 »…).
+signal tutorial_event(id: String)

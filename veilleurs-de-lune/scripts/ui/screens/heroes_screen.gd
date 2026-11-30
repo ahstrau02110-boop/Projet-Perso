@@ -23,7 +23,7 @@ func _ready() -> void:
 	_power = UiKit.label("", &"CurrencyLabel", false)
 	_power.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(_power)
-	top.add_child(UiKit.button("heroes.team", func() -> void: FormationEditor.open(self), true, Vector2(220, 96)))
+	top.add_child(TutorialAnchor.mark(UiKit.button("heroes.team", func() -> void: FormationEditor.open(self), true, Vector2(220, 96)), "heroes:team"))
 	column.add_child(top)
 	var filters := HBoxContainer.new()
 	filters.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -80,6 +80,8 @@ func _refresh() -> void:
 		card.hero_id = id
 		if gs.has_hero(id):
 			card.pressed.connect(_open.bind(id))
+		if _grid.get_child_count() == 0:
+			TutorialAnchor.mark(card, "heroes:first_card")
 		_grid.add_child(card)
 	_power.text = tr("heroes.power") % NumberFormat.compact(prog.team_power(gs))
 
@@ -88,3 +90,4 @@ func _open(hero_id: String) -> void:
 	var d := HeroDetail.new()
 	d.hero_id = hero_id
 	add_child(d)
+	EventBus.tutorial_event.emit("hero_opened")

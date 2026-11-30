@@ -63,12 +63,13 @@ static func open(host: Node) -> GamePopup:
 	p.content.add_child(scroll)
 	var actions := HBoxContainer.new()
 	actions.alignment = BoxContainer.ALIGNMENT_CENTER
-	actions.add_child(UiKit.button("team.auto", func() -> void:
+	actions.add_child(TutorialAnchor.mark(UiKit.button("team.auto", func() -> void:
 		ctx["slots"].clear()
 		for e in Formation.auto(GameData.loader, SaveService.game()):
 			ctx["slots"][int(e["slot"])] = e["hero"]
-		redraw.call(), false, Vector2(240, 100)))
-	actions.add_child(UiKit.button("team.save", func() -> void:
+		redraw.call()
+		EventBus.tutorial_event.emit("formation_auto"), false, Vector2(240, 100)), "formation:auto"))
+	actions.add_child(TutorialAnchor.mark(UiKit.button("team.save", func() -> void:
 		var entries: Array = []
 		for s in ctx["slots"]:
 			entries.append({"hero": ctx["slots"][s], "slot": s})
@@ -77,9 +78,11 @@ static func open(host: Node) -> GamePopup:
 			UiKit.toast(p, "team.need_one")
 			return
 		SaveService.commit()
-		p.close(), true, Vector2(280, 100)))
+		p.close()
+		EventBus.tutorial_event.emit("formation_saved"), true, Vector2(280, 100)), "formation:save"))
 	p.content.add_child(actions)
 	host.add_child(p)
+	EventBus.tutorial_event.emit("formation_open")
 	return p
 
 
