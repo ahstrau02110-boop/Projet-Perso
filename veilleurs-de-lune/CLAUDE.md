@@ -19,6 +19,9 @@ godot --headless --path . -s tools/validate_data.gd [-- --strict]
 godot --headless --path . -s tools/build_theme.gd   # après tout changement d'asset UI
 python3 tools/gen_placeholders.py  # régénère les PLACEHOLDER_ de P0
 tools/capture.sh out.png 540x960 [--tab=N --popup --locale=en --notch=90]
+#   P4 : --fresh (nouveau joueur, save jetable) --progress=N --step=K --mode=tower|dungeons|quests --floor=N
+godot --headless --path . -s tools/tune_modes.gd -- [--dungeons|--tower] [--dry]   # calibrage P4
+python3 tools/gen_p4_placeholders.py   # placeholders + IDs P4 (depuis tools/)
 tools/build_android.sh [apk|aab] [debug|release]
 ```
 
@@ -26,4 +29,5 @@ tools/build_android.sh [apk|aab] [debug|release]
 - Nœuds créés en code : `set_anchors_and_offsets_preset`, pas `set_anchors_preset` (garde une taille nulle).
 - Inférence `:=` impossible sur un élément de tableau/dictionnaire non typé : typer explicitement.
 - Ne pas faire d'assertion GUT sur un objet libéré (crash) : passer par un drapeau.
+- Ancres de tutoriel : `TutorialAnchor.mark(node, "zone:element")` (deux-points, jamais une forme de clé de loc).
 - Le thème `.tres` référence les chemins résolus : relancer `build_theme.gd` quand un asset final arrive (un test le vérifie).

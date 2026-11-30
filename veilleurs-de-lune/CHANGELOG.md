@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.5.0] — P4 Tour, donjons, quêtes, boutique, onboarding — 2026-11-30
+### Ajouté
+- Quêtes quotidiennes, hebdomadaires et succès en chaîne, points d'activité et coffres, pastille sur l'accueil.
+- Tour de la Veille : 200 étages déterministes, boss tous les 10, récompenses par étage et paliers.
+- Donjons quotidiens (Or, Savoir, Forge) : jours d'ouverture, 6 paliers, 2 entrées/jour, balayage.
+- Boutique : marché du jour renouvelable, packs (premier achat doublé, bienvenue, offre limitée), vidéo récompensée facultative ;
+  magasin simulé en debug, achats désactivés en release jusqu'à la validation serveur.
+- Onboarding guidé (~3 min) avec invocation légendaire garantie (bannière novice), déblocage progressif des fonctions.
+- Sauvegarde v3 + migration v2 → v3 ; combat multi-modes (campagne, tour, donjon) avec replay.
+- Outils : `tools/tune_modes.gd` (calibrage), simulateur de progression étendu (`balance/report_p4.md`), `tools/gen_p4_placeholders.py`.
+- Tests : quêtes, tour, donjons, boutique, onboarding, bannière novice (2 000 joueurs), sauvegarde v3, overlay du tutoriel.
+
 ## [0.4.0] — P3 Gacha et collection — 2026-11-30
 ### Ajouté
 - Gacha : bannière standard + bannière vedette (Nérée), pity doux et dur, épique garanti tous les 10, 50/50 avec garantie,
