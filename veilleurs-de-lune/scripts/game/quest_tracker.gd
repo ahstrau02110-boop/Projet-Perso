@@ -9,7 +9,7 @@ extends RefCounted
 const EVENTS := [
 	"login", "battle_win", "campaign_clear", "summon", "afk_claim", "afk_quick",
 	"hero_level", "hero_star", "equip_upgrade", "tower_win", "dungeon_run",
-	"shop_buy", "ad_watch", "gems_spent",
+	"shop_buy", "ad_watch", "gems_spent", "arena_fight", "guild_checkin",
 ]
 
 

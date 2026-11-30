@@ -490,7 +490,9 @@ func _on_end(d: Dictionary) -> void:
 	_ended = true
 	var won := int(d["winner"]) == BattleSimulator.TEAM_A
 	var res := {"won": won, "first_clear": false}
-	if not replay:
+	if not replay and setup.mode == "arena":
+		res = await Session.report_arena(BattleSetup.from_dict(sim.log.setup), won, sim.log.digest())
+	elif not replay:
 		res = Session.report_result(setup, won)
 	await get_tree().create_timer(1.1, false).timeout
 	Engine.time_scale = 1.0
@@ -506,6 +508,20 @@ func _show_result(won: bool, reason: String, res: Dictionary) -> void:
 		lt.text = "battle.timeout"
 		lt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		p.content.add_child(lt)
+	if res.has("delta"):
+		var dl := Label.new()
+		dl.theme_type_variation = &"HeaderLabel"
+		dl.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		dl.text = tr("arena.rating_change") % [int(res["rating"]), ("+%d" % res["delta"]) if int(res["delta"]) >= 0 else str(res["delta"])]
+		dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		p.content.add_child(dl)
+	if String(res.get("error", "")) != "":
+		var el := Label.new()
+		el.theme_type_variation = &"BodyLabel"
+		el.text = "arena.result_error"
+		el.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		el.add_theme_color_override("font_color", Palette.PINK)
+		p.content.add_child(el)
 	var granted: Dictionary = res.get("granted", {})
 	if won and not granted.is_empty():
 		var lr := Label.new()
@@ -528,7 +544,7 @@ func _show_result(won: bool, reason: String, res: Dictionary) -> void:
 		next = {}
 	if not next.is_empty():
 		_result_button(p, "battle.next", &"Button", func() -> void: Session.start_battle(next["mode"], next["id"]))
-	if not replay and (not won or setup.mode == "campaign"):
+	if not replay and setup.mode != "arena" and (not won or setup.mode == "campaign"):
 		_result_button(p, "battle.retry", &"Button" if not won else &"SecondaryButton", func() -> void: Session.start_battle(setup.mode, setup.context_id))
 	_result_button(p, "battle.replay", &"SecondaryButton", Session.start_replay)
 	_result_button(p, "battle.back", &"SecondaryButton", Session.back_to_main)

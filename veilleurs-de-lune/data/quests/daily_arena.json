@@ -1,0 +1,14 @@
+{
+  "id": "daily_arena",
+  "kind": "daily",
+  "name_key": "quest.daily_arena.name",
+  "source": "stat",
+  "key": "arena_fight",
+  "count": 1,
+  "order": 10,
+  "rewards": {
+    "gold": 1000
+  },
+  "points": 10,
+  "feature": "arena"
+}

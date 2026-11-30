@@ -3,7 +3,7 @@ extends RefCounted
 ## Déblocage progressif : une fonction s'ouvre quand l'étape de campagne indiquée
 ## dans config/onboarding.json › unlocks est terminée (absente = toujours ouverte).
 
-const FEATURES := ["summon", "quests", "shop", "tower", "dungeons"]
+const FEATURES := ["summon", "quests", "shop", "tower", "dungeons", "guild", "arena"]
 
 var data: DataLoader
 

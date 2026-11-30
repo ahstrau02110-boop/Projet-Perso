@@ -161,6 +161,38 @@ corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oap50"]
+content_margin_left = 24.0
+content_margin_top = 14.0
+content_margin_right = 24.0
+content_margin_bottom = 14.0
+bg_color = Color(0.05490196, 0.0627451, 0.1254902, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.18039216, 0.9019608, 0.8392157, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6gcxv"]
+content_margin_left = 24.0
+content_margin_top = 14.0
+content_margin_right = 24.0
+content_margin_bottom = 14.0
+bg_color = Color(0.05490196, 0.0627451, 0.1254902, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5882353, 0.40784314, 0.16470589, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_afkq0"]
 content_margin_top = 10.0
 bg_color = Color(0.05490196, 0.0627451, 0.1254902, 0.94)
 border_width_top = 4
@@ -168,7 +200,7 @@ border_color = Color(1, 0.827451, 0.41960785, 1)
 shadow_color = Color(0.4862745, 0.36078432, 1, 0.35)
 shadow_size = 24
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6gcxv"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0vb8g"]
 content_margin_left = 40.0
 content_margin_top = 24.0
 content_margin_right = 40.0
@@ -179,7 +211,7 @@ texture_margin_top = 64.0
 texture_margin_right = 64.0
 texture_margin_bottom = 64.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_afkq0"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6okym"]
 content_margin_left = 16.0
 content_margin_top = 6.0
 content_margin_right = 12.0
@@ -197,7 +229,7 @@ corner_radius_bottom_left = 40
 shadow_color = Color(0, 0, 0, 0.4)
 shadow_size = 8
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0vb8g"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8rdiy"]
 content_margin_left = 64.0
 content_margin_top = 38.4
 content_margin_right = 64.0
@@ -208,7 +240,7 @@ texture_margin_top = 96.0
 texture_margin_right = 96.0
 texture_margin_bottom = 96.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6okym"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yvmdr"]
 content_margin_left = 40.0
 content_margin_top = 24.0
 content_margin_right = 40.0
@@ -219,9 +251,9 @@ texture_margin_top = 48.0
 texture_margin_right = 48.0
 texture_margin_bottom = 48.0
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8rdiy"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_280b1"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yvmdr"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_geggh"]
 content_margin_left = 40.0
 content_margin_top = 24.0
 content_margin_right = 40.0
@@ -232,7 +264,7 @@ texture_margin_top = 48.0
 texture_margin_right = 48.0
 texture_margin_bottom = 48.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_280b1"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aqgaa"]
 content_margin_left = 40.0
 content_margin_top = 24.0
 content_margin_right = 40.0
@@ -310,6 +342,14 @@ Label/colors/font_outline_color = Color(0.02, 0.02, 0.06, 0.85)
 Label/colors/font_shadow_color = Color(0, 0, 0, 0.45)
 Label/constants/outline_size = 6
 Label/constants/shadow_offset_y = 3
+LineEdit/colors/caret_color = Color(0.18039216, 0.9019608, 0.8392157, 1)
+LineEdit/colors/font_color = Color(0.9098039, 0.9254902, 1, 1)
+LineEdit/colors/font_placeholder_color = Color(0.9098039, 0.9254902, 1, 0.45)
+LineEdit/colors/selection_color = Color(0.4862745, 0.36078432, 1, 0.6)
+LineEdit/font_sizes/font_size = 34
+LineEdit/styles/focus = SubResource("StyleBoxFlat_oap50")
+LineEdit/styles/normal = SubResource("StyleBoxFlat_6gcxv")
+LineEdit/styles/read_only = SubResource("StyleBoxFlat_6gcxv")
 NavLabel/base_type = &"Label"
 NavLabel/colors/font_color = Color(0.9098039, 0.9254902, 1, 1)
 NavLabel/colors/font_outline_color = Color(0.02, 0.02, 0.06, 0.85)
@@ -317,12 +357,12 @@ NavLabel/constants/outline_size = 6
 NavLabel/font_sizes/font_size = 26
 NavLabel/fonts/font = SubResource("FontVariation_tr8ek")
 NavPanel/base_type = &"PanelContainer"
-NavPanel/styles/panel = SubResource("StyleBoxFlat_oap50")
-PanelContainer/styles/panel = SubResource("StyleBoxTexture_6gcxv")
+NavPanel/styles/panel = SubResource("StyleBoxFlat_afkq0")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_0vb8g")
 PillPanel/base_type = &"PanelContainer"
-PillPanel/styles/panel = SubResource("StyleBoxFlat_afkq0")
+PillPanel/styles/panel = SubResource("StyleBoxFlat_6okym")
 PopupFrame/base_type = &"PanelContainer"
-PopupFrame/styles/panel = SubResource("StyleBoxTexture_0vb8g")
+PopupFrame/styles/panel = SubResource("StyleBoxTexture_8rdiy")
 ProgressBar/styles/background = SubResource("StyleBoxFlat_r7qsh")
 ProgressBar/styles/fill = SubResource("StyleBoxFlat_whrng")
 SecondaryButton/base_type = &"Button"
@@ -333,12 +373,12 @@ SecondaryButton/colors/font_outline_color = Color(0.02, 0.02, 0.06, 0.85)
 SecondaryButton/colors/font_pressed_color = Color(0.85, 0.7033334, 0.35666668, 1)
 SecondaryButton/constants/outline_size = 8
 SecondaryButton/font_sizes/font_size = 38
-SecondaryButton/styles/disabled = SubResource("StyleBoxTexture_6okym")
-SecondaryButton/styles/focus = SubResource("StyleBoxEmpty_8rdiy")
-SecondaryButton/styles/hover = SubResource("StyleBoxTexture_yvmdr")
-SecondaryButton/styles/hover_pressed = SubResource("StyleBoxTexture_280b1")
-SecondaryButton/styles/normal = SubResource("StyleBoxTexture_yvmdr")
-SecondaryButton/styles/pressed = SubResource("StyleBoxTexture_280b1")
+SecondaryButton/styles/disabled = SubResource("StyleBoxTexture_yvmdr")
+SecondaryButton/styles/focus = SubResource("StyleBoxEmpty_280b1")
+SecondaryButton/styles/hover = SubResource("StyleBoxTexture_geggh")
+SecondaryButton/styles/hover_pressed = SubResource("StyleBoxTexture_aqgaa")
+SecondaryButton/styles/normal = SubResource("StyleBoxTexture_geggh")
+SecondaryButton/styles/pressed = SubResource("StyleBoxTexture_aqgaa")
 TitleLabel/base_type = &"Label"
 TitleLabel/colors/font_color = Color(1, 0.827451, 0.41960785, 1)
 TitleLabel/colors/font_outline_color = Color(0.02, 0.02, 0.06, 0.85)

@@ -71,6 +71,10 @@ func _build_content() -> void:
 		ml.text = tr("tower.next_milestone") % m
 		ml.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		rp.add_child(ml)
-	var climb := UiKit.button("tower.climb", Session.start_tower, true, Vector2(480, 140))
-	climb.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	content.add_child(climb)
+	var row2 := HBoxContainer.new()
+	row2.alignment = BoxContainer.ALIGNMENT_CENTER
+	row2.add_theme_constant_override("separation", 20)
+	content.add_child(row2)
+	row2.add_child(UiKit.button("tower.climb", Session.start_tower, true, Vector2(420, 140)))
+	if BackendService.is_configured():
+		row2.add_child(UiKit.button("arena.leaderboard", func() -> void: LeaderboardPopup.open(self, "tower"), false, Vector2(300, 140)))

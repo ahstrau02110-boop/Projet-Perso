@@ -1,0 +1,122 @@
+{
+  "comment": "Vecteurs Elo communs au serveur (server/src/elo.js) et au client (ArenaRules).",
+  "config": {
+    "k_attack": 32,
+    "k_defense": 16,
+    "min_rating": 0
+  },
+  "cases": [
+    {
+      "ra": 1000,
+      "rd": 1000,
+      "won": true,
+      "da": 16,
+      "dd": -8
+    },
+    {
+      "ra": 1000,
+      "rd": 1000,
+      "won": false,
+      "da": -16,
+      "dd": 8
+    },
+    {
+      "ra": 1000,
+      "rd": 1200,
+      "won": true,
+      "da": 24,
+      "dd": -12
+    },
+    {
+      "ra": 1000,
+      "rd": 1200,
+      "won": false,
+      "da": -8,
+      "dd": 4
+    },
+    {
+      "ra": 1200,
+      "rd": 1000,
+      "won": true,
+      "da": 8,
+      "dd": -4
+    },
+    {
+      "ra": 1200,
+      "rd": 1000,
+      "won": false,
+      "da": -24,
+      "dd": 12
+    },
+    {
+      "ra": 1500,
+      "rd": 700,
+      "won": true,
+      "da": 0,
+      "dd": 0
+    },
+    {
+      "ra": 1500,
+      "rd": 700,
+      "won": false,
+      "da": -32,
+      "dd": 16
+    },
+    {
+      "ra": 700,
+      "rd": 1500,
+      "won": true,
+      "da": 32,
+      "dd": -16
+    },
+    {
+      "ra": 700,
+      "rd": 1500,
+      "won": false,
+      "da": 0,
+      "dd": 0
+    },
+    {
+      "ra": 10,
+      "rd": 1400,
+      "won": true,
+      "da": 32,
+      "dd": -16
+    },
+    {
+      "ra": 10,
+      "rd": 1400,
+      "won": false,
+      "da": 0,
+      "dd": 0
+    },
+    {
+      "ra": 1000,
+      "rd": 1025,
+      "won": true,
+      "da": 17,
+      "dd": -9
+    },
+    {
+      "ra": 1000,
+      "rd": 1025,
+      "won": false,
+      "da": -15,
+      "dd": 7
+    },
+    {
+      "ra": 1333,
+      "rd": 1317,
+      "won": true,
+      "da": 15,
+      "dd": -8
+    },
+    {
+      "ra": 1333,
+      "rd": 1317,
+      "won": false,
+      "da": -17,
+      "dd": 8
+    }
+  ]
+}

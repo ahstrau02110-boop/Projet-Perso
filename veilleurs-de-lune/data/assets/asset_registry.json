@@ -1116,6 +1116,16 @@
       "path": "res://assets/icons/items/it_18_scroll_beginner.png",
       "phase": "P4",
       "note": "hors annexe : parchemin novice"
+    },
+    "UI-25": {
+      "path": "res://assets/ui/icons/ui_25_arena.png",
+      "phase": "P5",
+      "note": "hors annexe : icône Arène (épées croisées sur bouclier)"
+    },
+    "UI-26": {
+      "path": "res://assets/ui/icons/ui_26_guild_crest.png",
+      "phase": "P5",
+      "note": "hors annexe : blason de guilde (en-tête de l'écran Guilde)"
     }
   }
 }

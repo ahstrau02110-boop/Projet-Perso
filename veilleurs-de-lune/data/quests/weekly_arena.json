@@ -1,0 +1,14 @@
+{
+  "id": "weekly_arena",
+  "kind": "weekly",
+  "name_key": "quest.weekly_arena.name",
+  "source": "stat",
+  "key": "arena_fight",
+  "count": 15,
+  "order": 7,
+  "rewards": {
+    "gems": 40
+  },
+  "points": 20,
+  "feature": "arena"
+}

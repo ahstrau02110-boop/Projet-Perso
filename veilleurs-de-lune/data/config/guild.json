@@ -1,0 +1,62 @@
+{
+  "name_min": 3,
+  "name_max": 20,
+  "desc_max": 120,
+  "create_cost": {
+    "gems": 300
+  },
+  "checkin_xp": 10,
+  "chat_max_len": 200,
+  "chat_history": 50,
+  "chat_cooldown_s": 2,
+  "max_requests": 30,
+  "levels": [
+    {
+      "xp": 0,
+      "max_members": 15,
+      "checkin_rewards": {
+        "gold": 1000
+      }
+    },
+    {
+      "xp": 300,
+      "max_members": 18,
+      "checkin_rewards": {
+        "gold": 1500,
+        "gems": 5
+      }
+    },
+    {
+      "xp": 1000,
+      "max_members": 21,
+      "checkin_rewards": {
+        "gold": 2000,
+        "gems": 10
+      }
+    },
+    {
+      "xp": 2500,
+      "max_members": 24,
+      "checkin_rewards": {
+        "gold": 3000,
+        "gems": 15
+      }
+    },
+    {
+      "xp": 5000,
+      "max_members": 27,
+      "checkin_rewards": {
+        "gold": 4000,
+        "gems": 20
+      }
+    },
+    {
+      "xp": 9000,
+      "max_members": 30,
+      "checkin_rewards": {
+        "gold": 5000,
+        "gems": 30
+      }
+    }
+  ]
+}

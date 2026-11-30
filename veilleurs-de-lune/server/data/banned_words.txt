@@ -1,0 +1,4 @@
+# Mots refusés dans les pseudos, noms de guilde et discussions (un par ligne, minuscules).
+# Liste minimale à compléter avant la bêta.
+admin
+moderateur

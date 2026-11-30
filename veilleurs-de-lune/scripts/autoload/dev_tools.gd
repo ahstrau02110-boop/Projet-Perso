@@ -60,6 +60,14 @@ func _capture() -> void:
 		main.nav.select(int(_args["tab"]))
 	if _args.has("popup"):
 		SettingsPopup.open(main)
+	if _args.has("name"):
+		await BackendService.set_display_name(_args["name"])
+	if _args.has("guild"):
+		await BackendService.call_api("POST", "/v1/guilds", {"name": _args["guild"], "description": "Veilleurs du Vermandois"})
+		await BackendService.call_api("POST", "/v1/guilds/%s/chat" % (await BackendService.call_api("GET", "/v1/guilds/mine"))["guild"]["id"], {"text": "Bonsoir la veille !"})
+	if _args.has("name") or _args.has("guild"):
+		for gsc in main.find_children("*", "GuildScreen", true, false):
+			gsc.reload()
 	if _args.has("mode"):
 		main.open_mode(_args["mode"])
 	if _args.has("summon") or _args.has("rates") or _args.has("team"):

@@ -102,6 +102,27 @@ func build() -> Theme:
 	t.set_color("font_color", "CheckButton", Palette.ICE)
 	for st in ["normal", "pressed", "hover", "focus", "hover_pressed"]:
 		t.set_stylebox(st, "CheckButton", StyleBoxEmpty.new())
+
+	# --- Champs de saisie (pseudo, guilde, discussion) ---
+	var field := StyleBoxFlat.new()
+	field.bg_color = Color(Palette.NIGHT, 0.9)
+	field.border_color = Palette.GOLD_DARK
+	field.set_border_width_all(3)
+	field.set_corner_radius_all(14)
+	field.content_margin_left = 24
+	field.content_margin_right = 24
+	field.content_margin_top = 14
+	field.content_margin_bottom = 14
+	var field_focus := field.duplicate() as StyleBoxFlat
+	field_focus.border_color = Palette.CYAN
+	t.set_stylebox("normal", "LineEdit", field)
+	t.set_stylebox("focus", "LineEdit", field_focus)
+	t.set_stylebox("read_only", "LineEdit", field)
+	t.set_color("font_color", "LineEdit", Palette.ICE)
+	t.set_color("font_placeholder_color", "LineEdit", Color(Palette.ICE, 0.45))
+	t.set_color("caret_color", "LineEdit", Palette.CYAN)
+	t.set_color("selection_color", "LineEdit", Color(Palette.VIOLET, 0.6))
+	t.set_font_size("font_size", "LineEdit", 34)
 	return t
 
 

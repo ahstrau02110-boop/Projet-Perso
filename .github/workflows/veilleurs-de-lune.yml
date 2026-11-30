@@ -24,6 +24,17 @@ jobs:
           godot --headless --path . -s tools/validate_data.gd -- --strict
       - name: Tests GUT
         run: tools/run_tests.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Tests du serveur
+        working-directory: veilleurs-de-lune/server
+        run: npm test
+      - name: Bout en bout (serveur réel + vérificateur Godot)
+        run: |
+          (cd server && VDL_PORT=8799 VDL_DB=/tmp/e2e.sqlite VDL_GODOT=godot VDL_VERIFY=required VDL_SECRET=ci node --no-warnings src/main.js &)
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8799/v1/time && break; sleep 1; done
+          VDL_E2E_URL=http://127.0.0.1:8799 godot --headless --path . -s addons/gut/gut_cmdln.gd -gconfig=.gutconfig.json -gdir=res://tests/e2e
 
   android:
     needs: tests

@@ -1,0 +1,64 @@
+{
+  "start_rating": 1000,
+  "k_attack": 32,
+  "k_defense": 16,
+  "min_rating": 0,
+  "daily_tickets": 5,
+  "opponents": 3,
+  "windows": [
+    100,
+    250,
+    500,
+    2000
+  ],
+  "refresh_cooldown_s": 5,
+  "ticket_ttl_s": 900,
+  "time_limit_ms": 90000,
+  "name_min": 3,
+  "name_max": 16,
+  "win_rewards": {
+    "gold": 2000,
+    "hero_xp": 800
+  },
+  "loss_rewards": {
+    "gold": 500
+  },
+  "daily_rewards": [
+    {
+      "max_rank": 1,
+      "rewards": {
+        "gems": 200,
+        "gold": 20000
+      }
+    },
+    {
+      "max_rank": 10,
+      "rewards": {
+        "gems": 120,
+        "gold": 15000
+      }
+    },
+    {
+      "max_rank": 100,
+      "rewards": {
+        "gems": 60,
+        "gold": 10000
+      }
+    },
+    {
+      "max_rank": 1000000,
+      "rewards": {
+        "gems": 30,
+        "gold": 5000
+      }
+    }
+  ],
+  "bots": {
+    "count": 40,
+    "level_min": 4,
+    "level_max": 70,
+    "rating_min": 700,
+    "rating_max": 1500
+  },
+  "battle_bg": "BTL-BG-03"
+}

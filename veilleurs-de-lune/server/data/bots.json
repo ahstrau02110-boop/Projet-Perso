@@ -1,0 +1,6495 @@
+{
+  "bots": [
+    {
+      "id": "bot_00",
+      "name": "Selya",
+      "power": 5469,
+      "rating": 700,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "brann",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 4,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "brann_active",
+            "basic": "brann_basic",
+            "passive": "brann_passive",
+            "ultimate": "brann_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 75,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 96,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 5004,
+            "spd": 90
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "abysse",
+          "id": "neree",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 4,
+          "phases": [],
+          "role": "controle",
+          "scale": 1.0,
+          "skills": {
+            "active": "neree_active",
+            "basic": "neree_basic",
+            "passive": "neree_passive",
+            "ultimate": "neree_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 148,
+            "crit_dmg": 1500,
+            "crit_rate": 80,
+            "def": 53,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 3168,
+            "spd": 102
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "tilde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 4,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "tilde_active",
+            "basic": "tilde_basic",
+            "passive": "tilde_passive",
+            "ultimate": "tilde_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 87,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 49,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 2530,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "garo",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 4,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "garo_active",
+            "basic": "garo_basic",
+            "passive": "garo_passive",
+            "ultimate": "garo_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 121,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 38,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 2328,
+            "spd": 105
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_01",
+      "name": "Ormir",
+      "power": 6043,
+      "rating": 720,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "aube",
+          "id": "lys",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 5,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "lys_active",
+            "basic": "lys_basic",
+            "passive": "lys_passive",
+            "ultimate": "lys_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 144,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 48,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 2772,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "aube",
+          "id": "aurele",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 5,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "aurele_active",
+            "basic": "aurele_basic",
+            "passive": "aurele_passive",
+            "ultimate": "aurele_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 114,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 66,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 3348,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "abysse",
+          "id": "neree",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 5,
+          "phases": [],
+          "role": "controle",
+          "scale": 1.0,
+          "skills": {
+            "active": "neree_active",
+            "basic": "neree_basic",
+            "passive": "neree_passive",
+            "ultimate": "neree_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 157,
+            "crit_dmg": 1500,
+            "crit_rate": 80,
+            "def": 56,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 3344,
+            "spd": 102
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "lune",
+          "id": "corvin",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 5,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "corvin_active",
+            "basic": "corvin_basic",
+            "passive": "corvin_passive",
+            "ultimate": "corvin_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 158,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 50,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 2956,
+            "spd": 120
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_02",
+      "name": "Thdraeth",
+      "power": 6449,
+      "rating": 741,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "aube",
+          "id": "lys",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 7,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "lys_active",
+            "basic": "lys_basic",
+            "passive": "lys_passive",
+            "ultimate": "lys_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 160,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 54,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 3078,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "lune",
+          "id": "corvin",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 7,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "corvin_active",
+            "basic": "corvin_basic",
+            "passive": "corvin_passive",
+            "ultimate": "corvin_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 176,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 56,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 3264,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "abysse",
+          "id": "ysolde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 7,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "ysolde_active",
+            "basic": "ysolde_basic",
+            "passive": "ysolde_passive",
+            "ultimate": "ysolde_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 126,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 74,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 3722,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "aube",
+          "id": "aurele",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 7,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "aurele_active",
+            "basic": "aurele_basic",
+            "passive": "aurele_passive",
+            "ultimate": "aurele_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 126,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 74,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 3722,
+            "spd": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_03",
+      "name": "Thel",
+      "power": 6852,
+      "rating": 761,
+      "team": [
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "abysse",
+          "id": "ysolde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 9,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "ysolde_active",
+            "basic": "ysolde_basic",
+            "passive": "ysolde_passive",
+            "ultimate": "ysolde_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 138,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 82,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 4096,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "sylve",
+          "id": "sorbe",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 9,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "sorbe_active",
+            "basic": "sorbe_basic",
+            "passive": "sorbe_passive",
+            "ultimate": "sorbe_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 197,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 64,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 3760,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "tilde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 9,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "tilde_active",
+            "basic": "tilde_basic",
+            "passive": "tilde_passive",
+            "ultimate": "tilde_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 112,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 64,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 3280,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "abysse",
+          "id": "neree",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 9,
+          "phases": [],
+          "role": "controle",
+          "scale": 1.0,
+          "skills": {
+            "active": "neree_active",
+            "basic": "neree_basic",
+            "passive": "neree_passive",
+            "ultimate": "neree_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 193,
+            "crit_dmg": 1500,
+            "crit_rate": 80,
+            "def": 68,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 4048,
+            "spd": 102
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_04",
+      "name": "Ashethor",
+      "power": 7397,
+      "rating": 782,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "garo",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 10,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "garo_active",
+            "basic": "garo_basic",
+            "passive": "garo_passive",
+            "ultimate": "garo_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 163,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 50,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 3144,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "brann",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 10,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "brann_active",
+            "basic": "brann_basic",
+            "passive": "brann_passive",
+            "ultimate": "brann_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 99,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 126,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 6732,
+            "spd": 90
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "abysse",
+          "id": "ysolde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 10,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "ysolde_active",
+            "basic": "ysolde_basic",
+            "passive": "ysolde_passive",
+            "ultimate": "ysolde_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 144,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 86,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 4283,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "sylve",
+          "id": "sorbe",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 10,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "sorbe_active",
+            "basic": "sorbe_basic",
+            "passive": "sorbe_passive",
+            "ultimate": "sorbe_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 206,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 67,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 3930,
+            "spd": 105
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_05",
+      "name": "Isis",
+      "power": 8096,
+      "rating": 802,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "lune",
+          "id": "corvin",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 12,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "corvin_active",
+            "basic": "corvin_basic",
+            "passive": "corvin_passive",
+            "ultimate": "corvin_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 221,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 71,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 4034,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "cendre",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 12,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "cendre_active",
+            "basic": "cendre_basic",
+            "passive": "cendre_passive",
+            "ultimate": "cendre_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 245,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 75,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 4492,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "garo",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 12,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "garo_active",
+            "basic": "garo_basic",
+            "passive": "garo_passive",
+            "ultimate": "garo_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 177,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 54,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 3416,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "aube",
+          "id": "lys",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 12,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "lys_active",
+            "basic": "lys_basic",
+            "passive": "lys_passive",
+            "ultimate": "lys_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 200,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 69,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 3843,
+            "spd": 105
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_06",
+      "name": "Ashkath",
+      "power": 8597,
+      "rating": 823,
+      "team": [
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "tilde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 14,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "tilde_active",
+            "basic": "tilde_basic",
+            "passive": "tilde_passive",
+            "ultimate": "tilde_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 137,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 79,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 4030,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "cendre",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 14,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "cendre_active",
+            "basic": "cendre_basic",
+            "passive": "cendre_passive",
+            "ultimate": "cendre_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 265,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 81,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 4836,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "brann",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 14,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "brann_active",
+            "basic": "brann_basic",
+            "passive": "brann_passive",
+            "ultimate": "brann_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 115,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 146,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 7884,
+            "spd": 90
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "aube",
+          "id": "aurele",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 14,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "aurele_active",
+            "basic": "aurele_basic",
+            "passive": "aurele_passive",
+            "ultimate": "aurele_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 168,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 102,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 5031,
+            "spd": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_07",
+      "name": "Yathnor",
+      "power": 9034,
+      "rating": 843,
+      "team": [
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "aube",
+          "id": "aurele",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 15,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "aurele_active",
+            "basic": "aurele_basic",
+            "passive": "aurele_passive",
+            "ultimate": "aurele_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 174,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 106,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 5218,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "brann",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 15,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "brann_active",
+            "basic": "brann_basic",
+            "passive": "brann_passive",
+            "ultimate": "brann_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 119,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 151,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 8172,
+            "spd": 90
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "lune",
+          "id": "corvin",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 15,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "corvin_active",
+            "basic": "corvin_basic",
+            "passive": "corvin_passive",
+            "ultimate": "corvin_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 248,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 80,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 4496,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "abysse",
+          "id": "ysolde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 15,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "ysolde_active",
+            "basic": "ysolde_basic",
+            "passive": "ysolde_passive",
+            "ultimate": "ysolde_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 174,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 106,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 5218,
+            "spd": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_08",
+      "name": "Draseldra",
+      "power": 9262,
+      "rating": 864,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "garo",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 17,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "garo_active",
+            "basic": "garo_basic",
+            "passive": "garo_passive",
+            "ultimate": "garo_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 212,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 64,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 4096,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "aube",
+          "id": "lys",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 17,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "lys_active",
+            "basic": "lys_basic",
+            "passive": "lys_passive",
+            "ultimate": "lys_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 240,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 84,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 4608,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "aube",
+          "id": "aurele",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 17,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "aurele_active",
+            "basic": "aurele_basic",
+            "passive": "aurele_passive",
+            "ultimate": "aurele_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 186,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 114,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 5592,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "cendre",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 17,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "cendre_active",
+            "basic": "cendre_basic",
+            "passive": "cendre_passive",
+            "ultimate": "cendre_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 295,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 90,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 5352,
+            "spd": 120
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_09",
+      "name": "Aeeth",
+      "power": 10126,
+      "rating": 884,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "garo",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 19,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "garo_active",
+            "basic": "garo_basic",
+            "passive": "garo_passive",
+            "ultimate": "garo_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 226,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 68,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 4368,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "abysse",
+          "id": "neree",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 19,
+          "phases": [],
+          "role": "controle",
+          "scale": 1.0,
+          "skills": {
+            "active": "neree_active",
+            "basic": "neree_basic",
+            "passive": "neree_passive",
+            "ultimate": "neree_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 283,
+            "crit_dmg": 1500,
+            "crit_rate": 80,
+            "def": 98,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 5808,
+            "spd": 102
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "lune",
+          "id": "selene",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 19,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "selene_active",
+            "basic": "selene_basic",
+            "passive": "selene_passive",
+            "ultimate": "selene_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 280,
+            "crit_dmg": 1600,
+            "crit_rate": 120,
+            "def": 92,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 5238,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "brann",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 19,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "brann_active",
+            "basic": "brann_basic",
+            "passive": "brann_passive",
+            "ultimate": "brann_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 135,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 171,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 9324,
+            "spd": 90
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_10",
+      "name": "Ribelsel",
+      "power": 13808,
+      "rating": 905,
+      "team": [
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "abysse",
+          "id": "neree",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 20,
+          "phases": [],
+          "role": "controle",
+          "scale": 1.0,
+          "skills": {
+            "active": "neree_active",
+            "basic": "neree_basic",
+            "passive": "neree_passive",
+            "ultimate": "neree_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 292,
+            "crit_dmg": 1500,
+            "crit_rate": 80,
+            "def": 101,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 5984,
+            "spd": 102
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "brann",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 20,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "brann_active",
+            "basic": "brann_basic",
+            "passive": "brann_passive",
+            "ultimate": "brann_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 139,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 176,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 9612,
+            "spd": 90
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "lune",
+          "id": "corvin",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 20,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "corvin_active",
+            "basic": "corvin_basic",
+            "passive": "corvin_passive",
+            "ultimate": "corvin_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 293,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 95,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 5266,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "cendre",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 20,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "cendre_active",
+            "basic": "cendre_basic",
+            "passive": "cendre_passive",
+            "ultimate": "cendre_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 325,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 99,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 5868,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "aube",
+          "id": "lys",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 20,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "lys_active",
+            "basic": "lys_basic",
+            "passive": "lys_passive",
+            "ultimate": "lys_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 264,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 93,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 5067,
+            "spd": 105
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_11",
+      "name": "Ethvoreth",
+      "power": 13972,
+      "rating": 925,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "lune",
+          "id": "corvin",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 22,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "corvin_active",
+            "basic": "corvin_basic",
+            "passive": "corvin_passive",
+            "ultimate": "corvin_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 311,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 101,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 5574,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "lune",
+          "id": "selene",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 22,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "selene_active",
+            "basic": "selene_basic",
+            "passive": "selene_passive",
+            "ultimate": "selene_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 307,
+            "crit_dmg": 1600,
+            "crit_rate": 120,
+            "def": 101,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 5721,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "tilde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 22,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "tilde_active",
+            "basic": "tilde_basic",
+            "passive": "tilde_passive",
+            "ultimate": "tilde_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 177,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 103,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 5230,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "brann",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 22,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "brann_active",
+            "basic": "brann_basic",
+            "passive": "brann_passive",
+            "ultimate": "brann_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 147,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 186,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 10188,
+            "spd": 90
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "cendre",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 22,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "cendre_active",
+            "basic": "cendre_basic",
+            "passive": "cendre_passive",
+            "ultimate": "cendre_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 345,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 105,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 6212,
+            "spd": 120
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_12",
+      "name": "Ashethor",
+      "power": 14187,
+      "rating": 946,
+      "team": [
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "tilde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 24,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "tilde_active",
+            "basic": "tilde_basic",
+            "passive": "tilde_passive",
+            "ultimate": "tilde_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 187,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 109,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 5530,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "aube",
+          "id": "aurele",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 24,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "aurele_active",
+            "basic": "aurele_basic",
+            "passive": "aurele_passive",
+            "ultimate": "aurele_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 228,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 142,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 6901,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "lune",
+          "id": "corvin",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 24,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "corvin_active",
+            "basic": "corvin_basic",
+            "passive": "corvin_passive",
+            "ultimate": "corvin_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 329,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 107,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 5882,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "brann",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 24,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "brann_active",
+            "basic": "brann_basic",
+            "passive": "brann_passive",
+            "ultimate": "brann_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 155,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 196,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 10764,
+            "spd": 90
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "sylve",
+          "id": "sorbe",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 24,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "sorbe_active",
+            "basic": "sorbe_basic",
+            "passive": "sorbe_passive",
+            "ultimate": "sorbe_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 332,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 109,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 6310,
+            "spd": 105
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_13",
+      "name": "Aeeth",
+      "power": 14923,
+      "rating": 966,
+      "team": [
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "tilde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 26,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "tilde_active",
+            "basic": "tilde_basic",
+            "passive": "tilde_passive",
+            "ultimate": "tilde_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 197,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 115,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 5830,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "sylve",
+          "id": "sorbe",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 26,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "sorbe_active",
+            "basic": "sorbe_basic",
+            "passive": "sorbe_passive",
+            "ultimate": "sorbe_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 350,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 115,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 6650,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "abysse",
+          "id": "ysolde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 26,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "ysolde_active",
+            "basic": "ysolde_basic",
+            "passive": "ysolde_passive",
+            "ultimate": "ysolde_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 240,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 150,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 7275,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "lune",
+          "id": "selene",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 26,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "selene_active",
+            "basic": "selene_basic",
+            "passive": "selene_passive",
+            "ultimate": "selene_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 343,
+            "crit_dmg": 1600,
+            "crit_rate": 120,
+            "def": 113,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 6365,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "cendre",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 26,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "cendre_active",
+            "basic": "cendre_basic",
+            "passive": "cendre_passive",
+            "ultimate": "cendre_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 385,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 117,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 6900,
+            "spd": 120
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_14",
+      "name": "Ornorel",
+      "power": 15322,
+      "rating": 987,
+      "team": [
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "abysse",
+          "id": "ysolde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 27,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "ysolde_active",
+            "basic": "ysolde_basic",
+            "passive": "ysolde_passive",
+            "ultimate": "ysolde_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 246,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 154,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 7462,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "lune",
+          "id": "corvin",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 27,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "corvin_active",
+            "basic": "corvin_basic",
+            "passive": "corvin_passive",
+            "ultimate": "corvin_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 356,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 116,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 6344,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "cendre",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 27,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "cendre_active",
+            "basic": "cendre_basic",
+            "passive": "cendre_passive",
+            "ultimate": "cendre_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 395,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 120,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 7072,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "garo",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 27,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "garo_active",
+            "basic": "garo_basic",
+            "passive": "garo_passive",
+            "ultimate": "garo_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 282,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 84,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 5456,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "aube",
+          "id": "lys",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 27,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "lys_active",
+            "basic": "lys_basic",
+            "passive": "lys_passive",
+            "ultimate": "lys_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 320,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 114,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 6138,
+            "spd": 105
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_15",
+      "name": "Thselri",
+      "power": 15939,
+      "rating": 1007,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "sylve",
+          "id": "sorbe",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 29,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "sorbe_active",
+            "basic": "sorbe_basic",
+            "passive": "sorbe_passive",
+            "ultimate": "sorbe_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 377,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 124,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 7160,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "aube",
+          "id": "aurele",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 29,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "aurele_active",
+            "basic": "aurele_basic",
+            "passive": "aurele_passive",
+            "ultimate": "aurele_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 258,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 162,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 7836,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "tilde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 29,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "tilde_active",
+            "basic": "tilde_basic",
+            "passive": "tilde_passive",
+            "ultimate": "tilde_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 212,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 124,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 6280,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "abysse",
+          "id": "neree",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 29,
+          "phases": [],
+          "role": "controle",
+          "scale": 1.0,
+          "skills": {
+            "active": "neree_active",
+            "basic": "neree_basic",
+            "passive": "neree_passive",
+            "ultimate": "neree_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 373,
+            "crit_dmg": 1500,
+            "crit_rate": 80,
+            "def": 128,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 7568,
+            "spd": 102
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "brann",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 29,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "brann_active",
+            "basic": "brann_basic",
+            "passive": "brann_passive",
+            "ultimate": "brann_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 175,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 221,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 12204,
+            "spd": 90
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_16",
+      "name": "Lunor",
+      "power": 17496,
+      "rating": 1028,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "garo",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 31,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "garo_active",
+            "basic": "garo_basic",
+            "passive": "garo_passive",
+            "ultimate": "garo_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 310,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 92,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 6000,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "lune",
+          "id": "corvin",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 31,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "corvin_active",
+            "basic": "corvin_basic",
+            "passive": "corvin_passive",
+            "ultimate": "corvin_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 392,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 128,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 6960,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "abysse",
+          "id": "neree",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 31,
+          "phases": [],
+          "role": "controle",
+          "scale": 1.0,
+          "skills": {
+            "active": "neree_active",
+            "basic": "neree_basic",
+            "passive": "neree_passive",
+            "ultimate": "neree_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 391,
+            "crit_dmg": 1500,
+            "crit_rate": 80,
+            "def": 134,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 7920,
+            "spd": 102
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 650,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "orme",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 31,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "orme_active",
+            "basic": "orme_basic",
+            "passive": "orme_passive",
+            "ultimate": "orme_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 220,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 270,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 14430,
+            "spd": 92
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "aube",
+          "id": "lys",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 31,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "lys_active",
+            "basic": "lys_basic",
+            "passive": "lys_passive",
+            "ultimate": "lys_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 352,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 126,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 6750,
+            "spd": 105
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_17",
+      "name": "Ridra",
+      "power": 16706,
+      "rating": 1048,
+      "team": [
+        {
+          "ai": {
+            "ult_param": 650,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "orme",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 32,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "orme_active",
+            "basic": "orme_basic",
+            "passive": "orme_passive",
+            "ultimate": "orme_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 225,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 276,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 14755,
+            "spd": 92
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "tilde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 32,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "tilde_active",
+            "basic": "tilde_basic",
+            "passive": "tilde_passive",
+            "ultimate": "tilde_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 227,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 133,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 6730,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "aube",
+          "id": "aurele",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 32,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "aurele_active",
+            "basic": "aurele_basic",
+            "passive": "aurele_passive",
+            "ultimate": "aurele_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 276,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 174,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 8397,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "lune",
+          "id": "selene",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 32,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "selene_active",
+            "basic": "selene_basic",
+            "passive": "selene_passive",
+            "ultimate": "selene_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 397,
+            "crit_dmg": 1600,
+            "crit_rate": 120,
+            "def": 131,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 7331,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "garo",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 32,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "garo_active",
+            "basic": "garo_basic",
+            "passive": "garo_passive",
+            "ultimate": "garo_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 317,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 94,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 6136,
+            "spd": 105
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_18",
+      "name": "Ashya",
+      "power": 19072,
+      "rating": 1069,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "aube",
+          "id": "lys",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 34,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "lys_active",
+            "basic": "lys_basic",
+            "passive": "lys_passive",
+            "ultimate": "lys_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 376,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 135,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 7209,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "cendre",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 34,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "cendre_active",
+            "basic": "cendre_basic",
+            "passive": "cendre_passive",
+            "ultimate": "cendre_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 465,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 141,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 8276,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "lune",
+          "id": "selene",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 34,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "selene_active",
+            "basic": "selene_basic",
+            "passive": "selene_passive",
+            "ultimate": "selene_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 415,
+            "crit_dmg": 1600,
+            "crit_rate": 120,
+            "def": 137,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 7653,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "brann",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 34,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "brann_active",
+            "basic": "brann_basic",
+            "passive": "brann_passive",
+            "ultimate": "brann_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 195,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 246,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 13644,
+            "spd": 90
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "sylve",
+          "id": "sorbe",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 34,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "sorbe_active",
+            "basic": "sorbe_basic",
+            "passive": "sorbe_passive",
+            "ultimate": "sorbe_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 422,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 139,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 8010,
+            "spd": 105
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_19",
+      "name": "Ethdra",
+      "power": 18313,
+      "rating": 1089,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "brann",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 36,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "brann_active",
+            "basic": "brann_basic",
+            "passive": "brann_passive",
+            "ultimate": "brann_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 203,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 256,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 14220,
+            "spd": 90
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "lune",
+          "id": "corvin",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 36,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "corvin_active",
+            "basic": "corvin_basic",
+            "passive": "corvin_passive",
+            "ultimate": "corvin_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 437,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 143,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 7730,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "abysse",
+          "id": "ysolde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 36,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "ysolde_active",
+            "basic": "ysolde_basic",
+            "passive": "ysolde_passive",
+            "ultimate": "ysolde_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 300,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 190,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 9145,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "lune",
+          "id": "selene",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 36,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "selene_active",
+            "basic": "selene_basic",
+            "passive": "selene_passive",
+            "ultimate": "selene_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 433,
+            "crit_dmg": 1600,
+            "crit_rate": 120,
+            "def": 143,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 7975,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "tilde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 36,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "tilde_active",
+            "basic": "tilde_basic",
+            "passive": "tilde_passive",
+            "ultimate": "tilde_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 247,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 145,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 7330,
+            "spd": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_20",
+      "name": "Vinelis",
+      "power": 19600,
+      "rating": 1110,
+      "team": [
+        {
+          "ai": {
+            "ult_param": 650,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "orme",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 37,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "orme_active",
+            "basic": "orme_basic",
+            "passive": "orme_passive",
+            "ultimate": "orme_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 250,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 306,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 16380,
+            "spd": 92
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "tilde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 37,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "tilde_active",
+            "basic": "tilde_basic",
+            "passive": "tilde_passive",
+            "ultimate": "tilde_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 252,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 148,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 7480,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "abysse",
+          "id": "neree",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 37,
+          "phases": [],
+          "role": "controle",
+          "scale": 1.0,
+          "skills": {
+            "active": "neree_active",
+            "basic": "neree_basic",
+            "passive": "neree_passive",
+            "ultimate": "neree_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 445,
+            "crit_dmg": 1500,
+            "crit_rate": 80,
+            "def": 152,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 8976,
+            "spd": 102
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "brann",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 37,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "brann_active",
+            "basic": "brann_basic",
+            "passive": "brann_passive",
+            "ultimate": "brann_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 207,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 261,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 14508,
+            "spd": 90
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "aube",
+          "id": "aurele",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 37,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "aurele_active",
+            "basic": "aurele_basic",
+            "passive": "aurele_passive",
+            "ultimate": "aurele_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 306,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 194,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 9332,
+            "spd": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_21",
+      "name": "Ridra",
+      "power": 18034,
+      "rating": 1130,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "lune",
+          "id": "corvin",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 39,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "corvin_active",
+            "basic": "corvin_basic",
+            "passive": "corvin_passive",
+            "ultimate": "corvin_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 464,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 152,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 8192,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "tilde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 39,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "tilde_active",
+            "basic": "tilde_basic",
+            "passive": "tilde_passive",
+            "ultimate": "tilde_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 262,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 154,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 7780,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "garo",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 39,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "garo_active",
+            "basic": "garo_basic",
+            "passive": "garo_passive",
+            "ultimate": "garo_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 366,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 108,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 7088,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "aube",
+          "id": "aurele",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 39,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "aurele_active",
+            "basic": "aurele_basic",
+            "passive": "aurele_passive",
+            "ultimate": "aurele_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 318,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 202,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 9706,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "aube",
+          "id": "lys",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 39,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "lys_active",
+            "basic": "lys_basic",
+            "passive": "lys_passive",
+            "ultimate": "lys_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 416,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 150,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 7974,
+            "spd": 105
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_22",
+      "name": "Mirmir",
+      "power": 21077,
+      "rating": 1151,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "brann",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 41,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "brann_active",
+            "basic": "brann_basic",
+            "passive": "brann_passive",
+            "ultimate": "brann_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 223,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 281,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 15660,
+            "spd": 90
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "cendre",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 41,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "cendre_active",
+            "basic": "cendre_basic",
+            "passive": "cendre_passive",
+            "ultimate": "cendre_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 535,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 162,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 9480,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 650,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "orme",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 41,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "orme_active",
+            "basic": "orme_basic",
+            "passive": "orme_passive",
+            "ultimate": "orme_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 270,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 330,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 17680,
+            "spd": 92
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "garo",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 41,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "garo_active",
+            "basic": "garo_basic",
+            "passive": "garo_passive",
+            "ultimate": "garo_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 380,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 112,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 7360,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "tilde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 41,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "tilde_active",
+            "basic": "tilde_basic",
+            "passive": "tilde_passive",
+            "ultimate": "tilde_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 272,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 160,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 8080,
+            "spd": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_23",
+      "name": "Lundraeth",
+      "power": 20136,
+      "rating": 1171,
+      "team": [
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "tilde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 42,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "tilde_active",
+            "basic": "tilde_basic",
+            "passive": "tilde_passive",
+            "ultimate": "tilde_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 277,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 163,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 8230,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "abysse",
+          "id": "neree",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 42,
+          "phases": [],
+          "role": "controle",
+          "scale": 1.0,
+          "skills": {
+            "active": "neree_active",
+            "basic": "neree_basic",
+            "passive": "neree_passive",
+            "ultimate": "neree_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 490,
+            "crit_dmg": 1500,
+            "crit_rate": 80,
+            "def": 167,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 9856,
+            "spd": 102
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "aube",
+          "id": "aurele",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 42,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "aurele_active",
+            "basic": "aurele_basic",
+            "passive": "aurele_passive",
+            "ultimate": "aurele_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 336,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 214,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 10267,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "aube",
+          "id": "lys",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 42,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "lys_active",
+            "basic": "lys_basic",
+            "passive": "lys_passive",
+            "ultimate": "lys_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 440,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 159,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 8433,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "brann",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 42,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "brann_active",
+            "basic": "brann_basic",
+            "passive": "brann_passive",
+            "ultimate": "brann_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 227,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 286,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 15948,
+            "spd": 90
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_24",
+      "name": "Nornorlun",
+      "power": 21946,
+      "rating": 1192,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "garo",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 44,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "garo_active",
+            "basic": "garo_basic",
+            "passive": "garo_passive",
+            "ultimate": "garo_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 401,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 118,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 7768,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "abysse",
+          "id": "neree",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 44,
+          "phases": [],
+          "role": "controle",
+          "scale": 1.0,
+          "skills": {
+            "active": "neree_active",
+            "basic": "neree_basic",
+            "passive": "neree_passive",
+            "ultimate": "neree_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 508,
+            "crit_dmg": 1500,
+            "crit_rate": 80,
+            "def": 173,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 10208,
+            "spd": 102
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "tilde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 44,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "tilde_active",
+            "basic": "tilde_basic",
+            "passive": "tilde_passive",
+            "ultimate": "tilde_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 287,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 169,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 8530,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "cendre",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 44,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "cendre_active",
+            "basic": "cendre_basic",
+            "passive": "cendre_passive",
+            "ultimate": "cendre_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 565,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 171,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 9996,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 650,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "orme",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 44,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "orme_active",
+            "basic": "orme_basic",
+            "passive": "orme_passive",
+            "ultimate": "orme_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 285,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 348,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 18655,
+            "spd": 92
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_25",
+      "name": "Lunri",
+      "power": 23432,
+      "rating": 1212,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "aube",
+          "id": "lys",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 46,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "lys_active",
+            "basic": "lys_basic",
+            "passive": "lys_passive",
+            "ultimate": "lys_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 472,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 171,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 9045,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "cendre",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 46,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "cendre_active",
+            "basic": "cendre_basic",
+            "passive": "cendre_passive",
+            "ultimate": "cendre_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 585,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 177,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 10340,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "lune",
+          "id": "corvin",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 46,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "corvin_active",
+            "basic": "corvin_basic",
+            "passive": "corvin_passive",
+            "ultimate": "corvin_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 527,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 173,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 9270,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "sylve",
+          "id": "sorbe",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 46,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "sorbe_active",
+            "basic": "sorbe_basic",
+            "passive": "sorbe_passive",
+            "ultimate": "sorbe_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 530,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 175,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 10050,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "lune",
+          "id": "selene",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 46,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "selene_active",
+            "basic": "selene_basic",
+            "passive": "selene_passive",
+            "ultimate": "selene_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 523,
+            "crit_dmg": 1600,
+            "crit_rate": 120,
+            "def": 173,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 9585,
+            "spd": 105
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_26",
+      "name": "Isselvor",
+      "power": 23120,
+      "rating": 1233,
+      "team": [
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "abysse",
+          "id": "ysolde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 48,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "ysolde_active",
+            "basic": "ysolde_basic",
+            "passive": "ysolde_passive",
+            "ultimate": "ysolde_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 372,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 238,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 11389,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "tilde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 48,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "tilde_active",
+            "basic": "tilde_basic",
+            "passive": "tilde_passive",
+            "ultimate": "tilde_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 307,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 181,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 9130,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "brann",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 48,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "brann_active",
+            "basic": "brann_basic",
+            "passive": "brann_passive",
+            "ultimate": "brann_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 251,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 316,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 17676,
+            "spd": 90
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "abysse",
+          "id": "neree",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 48,
+          "phases": [],
+          "role": "controle",
+          "scale": 1.0,
+          "skills": {
+            "active": "neree_active",
+            "basic": "neree_basic",
+            "passive": "neree_passive",
+            "ultimate": "neree_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 544,
+            "crit_dmg": 1500,
+            "crit_rate": 80,
+            "def": 185,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 10912,
+            "spd": 102
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "cendre",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 48,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "cendre_active",
+            "basic": "cendre_basic",
+            "passive": "cendre_passive",
+            "ultimate": "cendre_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 605,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 183,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 10684,
+            "spd": 120
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_27",
+      "name": "This",
+      "power": 22769,
+      "rating": 1253,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "cendre",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 49,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "cendre_active",
+            "basic": "cendre_basic",
+            "passive": "cendre_passive",
+            "ultimate": "cendre_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 615,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 186,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 10856,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "garo",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 49,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "garo_active",
+            "basic": "garo_basic",
+            "passive": "garo_passive",
+            "ultimate": "garo_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 436,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 128,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 8448,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "sylve",
+          "id": "sorbe",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 49,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "sorbe_active",
+            "basic": "sorbe_basic",
+            "passive": "sorbe_passive",
+            "ultimate": "sorbe_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 557,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 184,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 10560,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "tilde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 49,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "tilde_active",
+            "basic": "tilde_basic",
+            "passive": "tilde_passive",
+            "ultimate": "tilde_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 312,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 184,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 9280,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "lune",
+          "id": "corvin",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 49,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "corvin_active",
+            "basic": "corvin_basic",
+            "passive": "corvin_passive",
+            "ultimate": "corvin_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 554,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 182,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 9732,
+            "spd": 120
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_28",
+      "name": "Orvinor",
+      "power": 25348,
+      "rating": 1274,
+      "team": [
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "aube",
+          "id": "aurele",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 51,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "aurele_active",
+            "basic": "aurele_basic",
+            "passive": "aurele_passive",
+            "ultimate": "aurele_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 390,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 250,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 11950,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "lune",
+          "id": "selene",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 51,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "selene_active",
+            "basic": "selene_basic",
+            "passive": "selene_passive",
+            "ultimate": "selene_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 568,
+            "crit_dmg": 1600,
+            "crit_rate": 120,
+            "def": 188,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 10390,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "aube",
+          "id": "lys",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 51,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "lys_active",
+            "basic": "lys_basic",
+            "passive": "lys_passive",
+            "ultimate": "lys_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 512,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 186,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 9810,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 650,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "orme",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 51,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "orme_active",
+            "basic": "orme_basic",
+            "passive": "orme_passive",
+            "ultimate": "orme_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 320,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 390,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 20930,
+            "spd": 92
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "lune",
+          "id": "corvin",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 51,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "corvin_active",
+            "basic": "corvin_basic",
+            "passive": "corvin_passive",
+            "ultimate": "corvin_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 572,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 188,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 10040,
+            "spd": 120
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_29",
+      "name": "Vorsel",
+      "power": 26077,
+      "rating": 1294,
+      "team": [
+        {
+          "ai": {
+            "ult_param": 650,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "orme",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 53,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "orme_active",
+            "basic": "orme_basic",
+            "passive": "orme_passive",
+            "ultimate": "orme_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 330,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 402,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 21580,
+            "spd": 92
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "aube",
+          "id": "lys",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 53,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "lys_active",
+            "basic": "lys_basic",
+            "passive": "lys_passive",
+            "ultimate": "lys_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 528,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 192,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 10116,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "cendre",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 53,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "cendre_active",
+            "basic": "cendre_basic",
+            "passive": "cendre_passive",
+            "ultimate": "cendre_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 655,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 198,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 11544,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "lune",
+          "id": "selene",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 53,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "selene_active",
+            "basic": "selene_basic",
+            "passive": "selene_passive",
+            "ultimate": "selene_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 586,
+            "crit_dmg": 1600,
+            "crit_rate": 120,
+            "def": 194,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 10712,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "garo",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 53,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "garo_active",
+            "basic": "garo_basic",
+            "passive": "garo_passive",
+            "ultimate": "garo_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 464,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 136,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 8992,
+            "spd": 105
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_30",
+      "name": "Vinya",
+      "power": 25905,
+      "rating": 1315,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "sylve",
+          "id": "sorbe",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 54,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "sorbe_active",
+            "basic": "sorbe_basic",
+            "passive": "sorbe_passive",
+            "ultimate": "sorbe_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 602,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 199,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 11410,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "aube",
+          "id": "aurele",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 54,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "aurele_active",
+            "basic": "aurele_basic",
+            "passive": "aurele_passive",
+            "ultimate": "aurele_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 408,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 262,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 12511,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "lune",
+          "id": "selene",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 54,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "selene_active",
+            "basic": "selene_basic",
+            "passive": "selene_passive",
+            "ultimate": "selene_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 595,
+            "crit_dmg": 1600,
+            "crit_rate": 120,
+            "def": 197,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 10873,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "aube",
+          "id": "lys",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 54,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "lys_active",
+            "basic": "lys_basic",
+            "passive": "lys_passive",
+            "ultimate": "lys_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 536,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 195,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 10269,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "cendre",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 54,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "cendre_active",
+            "basic": "cendre_basic",
+            "passive": "cendre_passive",
+            "ultimate": "cendre_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 665,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 201,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 11716,
+            "spd": 120
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_31",
+      "name": "Isorash",
+      "power": 24053,
+      "rating": 1335,
+      "team": [
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "abysse",
+          "id": "neree",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 56,
+          "phases": [],
+          "role": "controle",
+          "scale": 1.0,
+          "skills": {
+            "active": "neree_active",
+            "basic": "neree_basic",
+            "passive": "neree_passive",
+            "ultimate": "neree_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 616,
+            "crit_dmg": 1500,
+            "crit_rate": 80,
+            "def": 209,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 12320,
+            "spd": 102
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "lune",
+          "id": "corvin",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 56,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "corvin_active",
+            "basic": "corvin_basic",
+            "passive": "corvin_passive",
+            "ultimate": "corvin_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 617,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 203,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 10810,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "tilde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 56,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "tilde_active",
+            "basic": "tilde_basic",
+            "passive": "tilde_passive",
+            "ultimate": "tilde_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 347,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 205,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 10330,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "garo",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 56,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "garo_active",
+            "basic": "garo_basic",
+            "passive": "garo_passive",
+            "ultimate": "garo_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 485,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 142,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 9400,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "abysse",
+          "id": "ysolde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 56,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "ysolde_active",
+            "basic": "ysolde_basic",
+            "passive": "ysolde_passive",
+            "ultimate": "ysolde_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 420,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 270,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 12885,
+            "spd": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_32",
+      "name": "Thlunvin",
+      "power": 27602,
+      "rating": 1356,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "sylve",
+          "id": "sorbe",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 58,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "sorbe_active",
+            "basic": "sorbe_basic",
+            "passive": "sorbe_passive",
+            "ultimate": "sorbe_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 638,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 211,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 12090,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "abysse",
+          "id": "ysolde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 58,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "ysolde_active",
+            "basic": "ysolde_basic",
+            "passive": "ysolde_passive",
+            "ultimate": "ysolde_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 432,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 278,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 13259,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "brann",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 58,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "brann_active",
+            "basic": "brann_basic",
+            "passive": "brann_passive",
+            "ultimate": "brann_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 291,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 366,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 20556,
+            "spd": 90
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "lune",
+          "id": "selene",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 58,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "selene_active",
+            "basic": "selene_basic",
+            "passive": "selene_passive",
+            "ultimate": "selene_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 631,
+            "crit_dmg": 1600,
+            "crit_rate": 120,
+            "def": 209,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 11517,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "abysse",
+          "id": "neree",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 58,
+          "phases": [],
+          "role": "controle",
+          "scale": 1.0,
+          "skills": {
+            "active": "neree_active",
+            "basic": "neree_basic",
+            "passive": "neree_passive",
+            "ultimate": "neree_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 634,
+            "crit_dmg": 1500,
+            "crit_rate": 80,
+            "def": 215,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 12672,
+            "spd": 102
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_33",
+      "name": "Noris",
+      "power": 26250,
+      "rating": 1376,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "lune",
+          "id": "corvin",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 59,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "corvin_active",
+            "basic": "corvin_basic",
+            "passive": "corvin_passive",
+            "ultimate": "corvin_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 644,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 212,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 11272,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "tilde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 59,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "tilde_active",
+            "basic": "tilde_basic",
+            "passive": "tilde_passive",
+            "ultimate": "tilde_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 362,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 214,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 10780,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "lune",
+          "id": "selene",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 59,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "selene_active",
+            "basic": "selene_basic",
+            "passive": "selene_passive",
+            "ultimate": "selene_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 640,
+            "crit_dmg": 1600,
+            "crit_rate": 120,
+            "def": 212,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 11678,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "sylve",
+          "id": "sorbe",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 59,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "sorbe_active",
+            "basic": "sorbe_basic",
+            "passive": "sorbe_passive",
+            "ultimate": "sorbe_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 647,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 214,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 12260,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "aube",
+          "id": "lys",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 59,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "lys_active",
+            "basic": "lys_basic",
+            "passive": "lys_passive",
+            "ultimate": "lys_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 576,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 210,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 11034,
+            "spd": 105
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_34",
+      "name": "Ashae",
+      "power": 28571,
+      "rating": 1397,
+      "team": [
+        {
+          "ai": {
+            "ult_param": 650,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "orme",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 61,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "orme_active",
+            "basic": "orme_basic",
+            "passive": "orme_passive",
+            "ultimate": "orme_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 370,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 450,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 24180,
+            "spd": 92
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "abysse",
+          "id": "neree",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 61,
+          "phases": [],
+          "role": "controle",
+          "scale": 1.0,
+          "skills": {
+            "active": "neree_active",
+            "basic": "neree_basic",
+            "passive": "neree_passive",
+            "ultimate": "neree_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 661,
+            "crit_dmg": 1500,
+            "crit_rate": 80,
+            "def": 224,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 13200,
+            "spd": 102
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "lune",
+          "id": "corvin",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 61,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "corvin_active",
+            "basic": "corvin_basic",
+            "passive": "corvin_passive",
+            "ultimate": "corvin_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 662,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 218,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 11580,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "abysse",
+          "id": "ysolde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 61,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "ysolde_active",
+            "basic": "ysolde_basic",
+            "passive": "ysolde_passive",
+            "ultimate": "ysolde_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 450,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 290,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 13820,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "garo",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 61,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "garo_active",
+            "basic": "garo_basic",
+            "passive": "garo_passive",
+            "ultimate": "garo_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 520,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 152,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 10080,
+            "spd": 105
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_35",
+      "name": "Ormir",
+      "power": 27123,
+      "rating": 1417,
+      "team": [
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "abysse",
+          "id": "neree",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 63,
+          "phases": [],
+          "role": "controle",
+          "scale": 1.0,
+          "skills": {
+            "active": "neree_active",
+            "basic": "neree_basic",
+            "passive": "neree_passive",
+            "ultimate": "neree_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 679,
+            "crit_dmg": 1500,
+            "crit_rate": 80,
+            "def": 230,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 13552,
+            "spd": 102
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "lune",
+          "id": "corvin",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 63,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "corvin_active",
+            "basic": "corvin_basic",
+            "passive": "corvin_passive",
+            "ultimate": "corvin_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 680,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 224,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 11888,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "tilde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 63,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "tilde_active",
+            "basic": "tilde_basic",
+            "passive": "tilde_passive",
+            "ultimate": "tilde_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 382,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 226,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 11380,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "aube",
+          "id": "lys",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 63,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "lys_active",
+            "basic": "lys_basic",
+            "passive": "lys_passive",
+            "ultimate": "lys_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 608,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 222,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 11646,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "abysse",
+          "id": "ysolde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 63,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "ysolde_active",
+            "basic": "ysolde_basic",
+            "passive": "ysolde_passive",
+            "ultimate": "ysolde_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 462,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 298,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 14194,
+            "spd": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_36",
+      "name": "Isor",
+      "power": 29129,
+      "rating": 1438,
+      "team": [
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "aube",
+          "id": "lys",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 64,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "lys_active",
+            "basic": "lys_basic",
+            "passive": "lys_passive",
+            "ultimate": "lys_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 616,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 225,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 11799,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "abysse",
+          "id": "ysolde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 64,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "ysolde_active",
+            "basic": "ysolde_basic",
+            "passive": "ysolde_passive",
+            "ultimate": "ysolde_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 468,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 302,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 14381,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "sylve",
+          "id": "sorbe",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 64,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "sorbe_active",
+            "basic": "sorbe_basic",
+            "passive": "sorbe_passive",
+            "ultimate": "sorbe_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 692,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 229,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 13110,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "cendre",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 64,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "cendre_active",
+            "basic": "cendre_basic",
+            "passive": "cendre_passive",
+            "ultimate": "cendre_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 765,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 231,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 13436,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "aube",
+          "id": "aurele",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 64,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "aurele_active",
+            "basic": "aurele_basic",
+            "passive": "aurele_passive",
+            "ultimate": "aurele_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 468,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 302,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 14381,
+            "spd": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_37",
+      "name": "Lunvinmir",
+      "power": 30503,
+      "rating": 1458,
+      "team": [
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "abysse",
+          "id": "ysolde",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 66,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "ysolde_active",
+            "basic": "ysolde_basic",
+            "passive": "ysolde_passive",
+            "ultimate": "ysolde_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 480,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 310,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 14755,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "abysse",
+          "id": "neree",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 66,
+          "phases": [],
+          "role": "controle",
+          "scale": 1.0,
+          "skills": {
+            "active": "neree_active",
+            "basic": "neree_basic",
+            "passive": "neree_passive",
+            "ultimate": "neree_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 706,
+            "crit_dmg": 1500,
+            "crit_rate": 80,
+            "def": 239,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 14080,
+            "spd": 102
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "sylve",
+          "id": "sorbe",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 66,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "sorbe_active",
+            "basic": "sorbe_basic",
+            "passive": "sorbe_passive",
+            "ultimate": "sorbe_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 710,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 235,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 13450,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "cendre",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 66,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "cendre_active",
+            "basic": "cendre_basic",
+            "passive": "cendre_passive",
+            "ultimate": "cendre_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 785,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 237,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 13780,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "aube",
+          "id": "lys",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 66,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "lys_active",
+            "basic": "lys_basic",
+            "passive": "lys_passive",
+            "ultimate": "lys_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 632,
+            "crit_dmg": 1600,
+            "crit_rate": 150,
+            "def": 231,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 12105,
+            "spd": 105
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_38",
+      "name": "Kaeth",
+      "power": 32983,
+      "rating": 1479,
+      "team": [
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "aube",
+          "id": "aurele",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 68,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "aurele_active",
+            "basic": "aurele_basic",
+            "passive": "aurele_passive",
+            "ultimate": "aurele_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 492,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 318,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 15129,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "braise",
+          "id": "cendre",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 68,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "cendre_active",
+            "basic": "cendre_basic",
+            "passive": "cendre_passive",
+            "ultimate": "cendre_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 805,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 243,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 14124,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "lune",
+          "id": "corvin",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 68,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "corvin_active",
+            "basic": "corvin_basic",
+            "passive": "corvin_passive",
+            "ultimate": "corvin_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 725,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 239,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 12658,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "lune",
+          "id": "selene",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 68,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "selene_active",
+            "basic": "selene_basic",
+            "passive": "selene_passive",
+            "ultimate": "selene_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 721,
+            "crit_dmg": 1600,
+            "crit_rate": 120,
+            "def": 239,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 13127,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 650,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "orme",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 68,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "orme_active",
+            "basic": "orme_basic",
+            "passive": "orme_passive",
+            "ultimate": "orme_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 405,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 492,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 26455,
+            "spd": 92
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot_39",
+      "name": "Orrimir",
+      "power": 33121,
+      "rating": 1500,
+      "team": [
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "abysse",
+          "id": "neree",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 70,
+          "phases": [],
+          "role": "controle",
+          "scale": 1.0,
+          "skills": {
+            "active": "neree_active",
+            "basic": "neree_basic",
+            "passive": "neree_passive",
+            "ultimate": "neree_ult"
+          },
+          "slot": 0,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 742,
+            "crit_dmg": 1500,
+            "crit_rate": 80,
+            "def": 251,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 14784,
+            "spd": 102
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 600,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "aube",
+          "id": "aurele",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 70,
+          "phases": [],
+          "role": "soutien",
+          "scale": 1.0,
+          "skills": {
+            "active": "aurele_active",
+            "basic": "aurele_basic",
+            "passive": "aurele_passive",
+            "ultimate": "aurele_ult"
+          },
+          "slot": 1,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 504,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 326,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 15503,
+            "spd": 100
+          }
+        },
+        {
+          "ai": {
+            "ult_policy": "asap"
+          },
+          "faction": "lune",
+          "id": "corvin",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 70,
+          "phases": [],
+          "role": "assassin",
+          "scale": 1.0,
+          "skills": {
+            "active": "corvin_active",
+            "basic": "corvin_basic",
+            "passive": "corvin_passive",
+            "ultimate": "corvin_ult"
+          },
+          "slot": 2,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 743,
+            "crit_dmg": 1700,
+            "crit_rate": 200,
+            "def": 245,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 80,
+            "hp": 12966,
+            "spd": 120
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 2,
+            "ult_policy": "enemies_ge_n"
+          },
+          "faction": "lune",
+          "id": "selene",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 70,
+          "phases": [],
+          "role": "dps",
+          "scale": 1.0,
+          "skills": {
+            "active": "selene_active",
+            "basic": "selene_basic",
+            "passive": "selene_passive",
+            "ultimate": "selene_ult"
+          },
+          "slot": 3,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 739,
+            "crit_dmg": 1600,
+            "crit_rate": 120,
+            "def": 245,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 13449,
+            "spd": 105
+          }
+        },
+        {
+          "ai": {
+            "ult_param": 650,
+            "ult_policy": "ally_hp_below"
+          },
+          "faction": "sylve",
+          "id": "orme",
+          "is_boss": false,
+          "kind": "hero",
+          "level": 70,
+          "phases": [],
+          "role": "tank",
+          "scale": 1.0,
+          "skills": {
+            "active": "orme_active",
+            "basic": "orme_basic",
+            "passive": "orme_passive",
+            "ultimate": "orme_ult"
+          },
+          "slot": 4,
+          "stats": {
+            "accuracy": 1000,
+            "atk": 415,
+            "crit_dmg": 1500,
+            "crit_rate": 50,
+            "def": 504,
+            "energy_on_attack": 10,
+            "energy_on_hit": 5,
+            "evasion": 0,
+            "hp": 27105,
+            "spd": 92
+          }
+        }
+      ]
+    }
+  ],
+  "generated_by": "tools/gen_arena_bots.gd"
+}

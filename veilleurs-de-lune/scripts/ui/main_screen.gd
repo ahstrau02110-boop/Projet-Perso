@@ -23,7 +23,7 @@ var _logo: TextureRect
 var _overlay_layer: Control
 var _mode_screen: ModeScreen
 ## onglet -> fonction à débloquer
-const TAB_FEATURES := {2: "summon", 4: "shop"}
+const TAB_FEATURES := {2: "summon", 3: "guild", 4: "shop"}
 
 
 func _ready() -> void:
@@ -89,10 +89,19 @@ func open_mode(id: String) -> void:
 		return
 	if _mode_screen and is_instance_valid(_mode_screen):
 		_mode_screen.queue_free()
-	_mode_screen = TowerScreen.make() if id == "tower" else DungeonScreen.make()
+	match id:
+		"tower": _mode_screen = TowerScreen.make()
+		"arena": _mode_screen = ArenaScreen.make()
+		_: _mode_screen = DungeonScreen.make()
 	_overlay_layer.add_child(_mode_screen)
 	create_tween().tween_property(_logo, "modulate:a", 0.0, 0.2)
+	# l'écran d'accueil est masqué dessous (lisibilité), le décor reste visible
+	var under := _current
+	if under:
+		under.visible = false
 	_mode_screen.closed_screen.connect(func() -> void:
+		if is_instance_valid(under):
+			under.visible = true
 		if _current_index == HOME_TAB:
 			create_tween().tween_property(_logo, "modulate:a", 1.0, 0.2))
 	EventBus.tutorial_event.emit("mode:" + id)
@@ -170,6 +179,8 @@ func _on_tab(id: StringName, index: int) -> void:
 		next = SummonScreen.make()
 	elif id == &"shop":
 		next = ShopScreen.make()
+	elif id == &"guild":
+		next = GuildScreen.make()
 	else:
 		next = BaseScreen.create(id, tab["title"], "" if index == HOME_TAB else tab["empty"], index != HOME_TAB)
 	_screen_layer.add_child(next)

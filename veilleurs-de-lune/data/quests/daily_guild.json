@@ -1,0 +1,14 @@
+{
+  "id": "daily_guild",
+  "kind": "daily",
+  "name_key": "quest.daily_guild.name",
+  "source": "stat",
+  "key": "guild_checkin",
+  "count": 1,
+  "order": 11,
+  "rewards": {
+    "gold": 800
+  },
+  "points": 10,
+  "feature": "guild"
+}

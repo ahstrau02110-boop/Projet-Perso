@@ -6,6 +6,7 @@ extends HBoxContainer
 const MODES := [
 	{"id": "tower", "icon": "UI-17", "label": "feature.tower"},
 	{"id": "dungeons", "icon": "UI-18", "label": "feature.dungeons"},
+	{"id": "arena", "icon": "UI-25", "label": "feature.arena"},
 	{"id": "quests", "icon": "UI-19", "label": "feature.quests"},
 ]
 
@@ -14,7 +15,7 @@ signal mode_pressed(id: String)
 
 func _ready() -> void:
 	alignment = BoxContainer.ALIGNMENT_CENTER
-	add_theme_constant_override("separation", 26)
+	add_theme_constant_override("separation", 16)
 	EventBus.game_state_changed.connect(_rebuild)
 	_rebuild()
 
@@ -32,7 +33,7 @@ func _rebuild() -> void:
 		var b := Button.new()
 		b.theme_type_variation = &"FlatButton"
 		b.focus_mode = Control.FOCUS_NONE
-		b.custom_minimum_size = Vector2(200, 190)
+		b.custom_minimum_size = Vector2(190, 190)
 		b.pressed.connect(func() -> void:
 			if unlocked:
 				mode_pressed.emit(id)
@@ -54,10 +55,10 @@ func _rebuild() -> void:
 		v.add_child(l)
 		if not unlocked:
 			var lock := UiKit.icon(Assets.texture("UI-20"), 64)
-			lock.position = Vector2(130, 4)
+			lock.position = Vector2(124, 4)
 			b.add_child(lock)
 		elif id == "quests":
 			var n := QuestService.new(GameData.loader).claimable_count(gs, u.checker(gs))
 			if n > 0:
-				b.add_child(Badge.create(n, Vector2(140, 6)))
+				b.add_child(Badge.create(n, Vector2(132, 6)))
 		add_child(b)

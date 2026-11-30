@@ -13,7 +13,7 @@ func _ready() -> void:
 	full_backdrop = true
 	super._ready()
 	# voile plus opaque : l'accueil ne doit pas transparaître
-	(get_child(0) as ColorRect).color = Color(Palette.NIGHT, 0.97)
+	(get_child(0) as ColorRect).color = Color(Palette.NIGHT, 0.88)
 	var head := HBoxContainer.new()
 	head.add_child(UiKit.button("battle.back", close_screen, false, Vector2(170, 90)))
 	column.add_child(head)

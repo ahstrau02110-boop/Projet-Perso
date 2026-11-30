@@ -1,28 +1,22 @@
 class_name IBackend
 extends RefCounted
-## Interface du backend (authentification, temps serveur, config distante,
-## puis arène/guilde/achats en P5). Toutes les méthodes sont « awaitables » :
-## l'appelant écrit `var r := await BackendService.impl.xxx()`.
-## Réponse standard : {ok: bool, error: String, ...}
+## Interface du backend. Les appels réseau sont « awaitables » :
+##   var r: Dictionary = await BackendService.impl.request("GET", "/v1/arena")
+## Réponse standard : {ok: bool, error: String, ...}. Hors-ligne : {ok: false, error: "offline"}.
 
 
-func authenticate(_player_id: String) -> Dictionary:
-	return _not_implemented("authenticate")
+func authenticate(_device_id: String, _secret: String) -> Dictionary:
+	return {"ok": false, "error": "offline"}
 
 
-## Heure serveur (secondes Unix) : référence des gains AFK et anti-triche.
+## Heure serveur (secondes Unix), synchrone : heure locale corrigée du décalage mesuré.
 func server_time() -> Dictionary:
-	return _not_implemented("server_time")
+	return {"ok": true, "error": "", "unix": int(Time.get_unix_time_from_system()), "trusted": false}
 
 
-func remote_config() -> Dictionary:
-	return _not_implemented("remote_config")
+func request(_method: String, _path: String, _body: Dictionary = {}) -> Dictionary:
+	return {"ok": false, "error": "offline"}
 
 
 func is_online() -> bool:
 	return false
-
-
-func _not_implemented(method: String) -> Dictionary:
-	push_error("IBackend.%s non implémenté" % method)
-	return {"ok": false, "error": "not_implemented"}

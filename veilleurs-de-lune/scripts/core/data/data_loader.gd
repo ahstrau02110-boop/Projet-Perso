@@ -50,6 +50,8 @@ var quests_config: Dictionary = {}
 var tower: Dictionary = {}
 var shop: Dictionary = {}
 var onboarding: Dictionary = {}
+var arena: Dictionary = {}
+var guild: Dictionary = {}
 var asset_registry: AssetRegistry
 var loc_keys: Dictionary = {}  # clé -> true
 
@@ -78,6 +80,8 @@ func load_all() -> bool:
 	_load_optional_config("config/tower.json", "tower.schema.json", "tower")
 	_load_optional_config("config/shop.json", "shop.schema.json", "shop")
 	_load_optional_config("config/onboarding.json", "onboarding.schema.json", "onboarding")
+	_load_optional_config("config/arena.json", "arena.schema.json", "arena")
+	_load_optional_config("config/guild.json", "guild.schema.json", "guild")
 	for type in ENTITY_TYPES.keys():
 		_load_type(type)
 	_build_defs()
@@ -360,6 +364,18 @@ func _check_p4_semantics() -> void:
 				errors.append("shop : pack '%s' (sku '%s') dupliqué" % [p["id"], p["sku"]])
 			skus[p["sku"]] = true
 			ids[p["id"]] = true
+	if not guild.is_empty():
+		var last_xp := -1
+		for l in guild["levels"]:
+			if int(l["xp"]) <= last_xp:
+				errors.append("guild : niveaux non triés par XP croissante")
+			last_xp = int(l["xp"])
+	if not arena.is_empty():
+		var last_rank := 0
+		for r in arena["daily_rewards"]:
+			if int(r["max_rank"]) <= last_rank:
+				errors.append("arena : paliers de récompense non triés par rang")
+			last_rank = int(r["max_rank"])
 	for st in onboarding.get("steps", []):
 		if st["advance"] == "event" and not st.has("event"):
 			errors.append("onboarding : l'étape '%s' attend un événement" % st["id"])

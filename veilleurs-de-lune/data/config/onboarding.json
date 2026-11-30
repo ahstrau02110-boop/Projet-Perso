@@ -4,7 +4,9 @@
     "quests": "ch1_s02",
     "shop": "ch1_s03",
     "tower": "ch1_s05",
-    "dungeons": "ch1_s07"
+    "dungeons": "ch1_s07",
+    "arena": "ch1_s10",
+    "guild": "ch1_s06"
   },
   "steps": [
     {

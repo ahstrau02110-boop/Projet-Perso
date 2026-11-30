@@ -13,6 +13,8 @@ var last_setup: Dictionary = {}
 var last_result: Dictionary = {}
 var return_tab := 1                 # onglet à rouvrir au retour sur l'écran principal
 const HOME_TAB := 1
+var arena_fight: Dictionary = {}    # réponse du serveur au défi (billet, graine, défense)
+var arena_team: Array = []          # équipe du joueur figée au moment du défi
 var return_overlay := ""            # écran de mode à rouvrir au retour (tower | dungeons)
 
 
@@ -58,9 +60,16 @@ func start_battle(mode: String, context_id: String) -> void:
 	current_stage = context_id if mode == "campaign" else ""
 	replay_setup = {}
 	return_tab = HOME_TAB
-	return_overlay = {"tower": "tower", "dungeon": "dungeons"}.get(mode, "")
+	return_overlay = {"tower": "tower", "dungeon": "dungeons", "arena": "arena"}.get(mode, "")
 	Analytics.log_event("battle_start", {"mode": mode, "id": context_id})
 	get_tree().change_scene_to_file(BATTLE_SCENE)
+
+
+## Défi d'arène accepté par le serveur.
+func start_arena(fight: Dictionary, team_a: Array) -> void:
+	arena_fight = fight
+	arena_team = team_a
+	start_battle("arena", String(fight["ticket"]))
 
 
 func start_replay() -> void:
@@ -84,6 +93,8 @@ func _seed() -> int:
 ## Setup du combat courant (équipe du joueur telle que sauvegardée).
 func build_current_setup() -> BattleSetup:
 	match current_mode:
+		"arena":
+			return ArenaRules.battle_setup(arena_fight, arena_team)
 		"tower":
 			return TowerService.new(GameData.loader).setup(SaveService.game(), int(current_context), _seed())
 		"dungeon":
@@ -114,6 +125,8 @@ func build_setup(stage_id: String) -> BattleSetup:
 func battle_title(setup: BattleSetup) -> String:
 	var data := GameData.loader
 	match setup.mode:
+		"arena":
+			return tr("arena.versus") % String(arena_fight.get("opponent", {}).get("name", "?"))
 		"tower":
 			return tr("tower.floor") % int(setup.context_id)
 		"dungeon":
@@ -128,6 +141,8 @@ func battle_title(setup: BattleSetup) -> String:
 func battle_bg(setup: BattleSetup) -> String:
 	var data := GameData.loader
 	match setup.mode:
+		"arena":
+			return String(data.arena.get("battle_bg", "BTL-BG-03"))
 		"tower":
 			return TowerService.new(data).background(int(setup.context_id))
 		"dungeon":
@@ -143,7 +158,7 @@ func next_battle(setup: BattleSetup) -> Dictionary:
 		"tower":
 			var f := TowerService.new(GameData.loader).current_floor(SaveService.game())
 			return {"mode": "tower", "id": str(f)} if f > 0 else {}
-		"dungeon":
+		"dungeon", "arena":
 			return {}
 	var st: StageDef = GameData.loader.stages.get(setup.stage_id)
 	if st == null:
@@ -162,6 +177,9 @@ func report_result(setup: BattleSetup, won: bool) -> Dictionary:
 		match setup.mode:
 			"tower":
 				res = TowerService.new(GameData.loader).complete(gs, int(setup.context_id), won)
+				if won and BackendService.is_configured():
+					# record de tour au classement (sans attendre, hors-ligne toléré)
+					BackendService.call_api("POST", "/v1/leaderboard/tower", {"floor": TowerService.new(GameData.loader).cleared_floor(gs)})
 			"dungeon":
 				var parts := setup.context_id.split(":")
 				res = DungeonService.new(GameData.loader).complete(gs, parts[0], int(parts[1]), won, _now())
@@ -176,4 +194,27 @@ func report_result(setup: BattleSetup, won: bool) -> Dictionary:
 	Analytics.log_event("battle_end", {"mode": setup.mode, "id": setup.context_id, "won": won, "first_clear": res.get("first_clear", false)})
 	if won and setup.mode == "campaign":
 		EventBus.tutorial_event.emit("stage_cleared:" + setup.stage_id)
+	return res
+
+
+## Résultat d'arène : envoyé au serveur (rejoué par son vérificateur), puis gains versés.
+func report_arena(setup: BattleSetup, won: bool, digest: String) -> Dictionary:
+	last_setup = setup.to_dict()
+	var r: Dictionary = await BackendService.call_api("POST", "/v1/arena/result",
+		{"ticket": setup.context_id, "won": won, "digest": digest, "inputs": setup.to_dict()["inputs"]})
+	var res := {"mode": "arena", "won": won, "first_clear": false, "granted": {}, "error": "" if r["ok"] else String(r["error"])}
+	if r["ok"]:
+		var gs := SaveService.game()
+		res["won"] = bool(r["won"])
+		res["delta"] = int(r["delta"])
+		res["rating"] = int(r["rating"])
+		res["verified"] = bool(r.get("verified", false))
+		res["granted"] = Rewards.grant(GameData.loader, gs, r["rewards"], "arena")
+		QuestTracker.record(gs, "arena_fight")
+		if res["won"]:
+			QuestTracker.record(gs, "battle_win")
+		SaveService.commit()
+		SaveService.save_now()
+	last_result = res
+	Analytics.log_event("arena_result", {"won": won, "ok": r["ok"]})
 	return res

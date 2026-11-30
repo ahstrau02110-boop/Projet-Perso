@@ -549,3 +549,100 @@ tutorial.skip,Passer,Skip
 tutorial.skip_title,Passer le tutoriel ?,Skip the tutorial?
 tutorial.skip_body,Vous recevrez quand même les 10 parchemins novices. L'invocation garantie reste disponible dans l'onglet Invocation.,You will still receive the 10 novice scrolls. The guaranteed summon remains available in the Summon tab.
 tutorial.tap_hint,Touchez pour continuer,Tap to continue
+quest.daily_arena.name,Livrer %d combat d'arène,Fight %d arena battle
+quest.daily_guild.name,Pointer %d fois à la guilde,Check in at your guild %d time
+quest.weekly_arena.name,Livrer %d combats d'arène,Fight %d arena battles
+feature.arena,Arène,Arena
+feature.guild,Guilde,Guild
+arena.title,Arène des Veilleurs,Wardens' Arena
+arena.rating,Cote %d,Rating %d
+arena.rank,Rang n° %d,Rank #%d
+arena.unranked,Non classé,Unranked
+arena.record,%d victoires · %d défaites · billets %d/%d,%d wins · %d losses · tickets %d/%d
+arena.defense_auto,"Votre défense est votre équipe actuelle, mise à jour à chaque visite.","Your defense is your current team, updated on every visit."
+arena.leaderboard,Classement,Leaderboard
+arena.log,Journal,Battle log
+arena.log_empty,Aucun combat pour l'instant.,No battles yet.
+arena.log_attack_won,Victoire contre %s (%s),Won against %s (%s)
+arena.log_attack_lost,Défaite contre %s (%s),Lost to %s (%s)
+arena.log_defense_won,Défense réussie contre %s (%s),Defended against %s (%s)
+arena.log_defense_lost,Défense perdue contre %s (%s),Defense lost to %s (%s)
+arena.claim,Récompense du jour,Daily reward
+arena.opponents,Adversaires,Opponents
+arena.no_opponent,Aucun adversaire disponible.,No opponent available.
+arena.challenge,Défier,Challenge
+arena.versus,Arène · contre %s,Arena · vs %s
+arena.rating_change,Cote %d (%s),Rating %d (%s)
+arena.result_error,Le serveur n'a pas pu valider ce combat : aucune cote n'a été modifiée.,The server could not validate this battle: no rating was changed.
+leaderboard.arena,Classement de l'arène,Arena leaderboard
+leaderboard.tower,Classement de la Tour,Tower leaderboard
+leaderboard.me,Votre rang : %d,Your rank: %d
+social.loading,Connexion aux veilleurs…,Connecting to the wardens…
+social.not_configured,Les fonctions en ligne ne sont pas disponibles sur cette version.,Online features are not available in this version.
+social.offline,Serveur injoignable. Vérifiez votre connexion.,Server unreachable. Check your connection.
+social.retry,Réessayer,Retry
+social.name_title,Choisissez votre nom de veilleur,Choose your warden name
+social.name_hint,"Visible par les autres joueurs dans l'arène, les guildes et les classements.","Visible to other players in the arena, guilds and leaderboards."
+social.name_placeholder,Nom de veilleur,Warden name
+social.error_title,Action impossible,Action failed
+social.error.generic,Une erreur est survenue. Réessayez plus tard.,Something went wrong. Please try again later.
+social.error.name_length,Le nom doit compter entre 3 et 16 caractères.,The name must be 3 to 16 characters long.
+social.error.name_chars,"Lettres, chiffres, espaces, - _ ' uniquement.","Letters, digits, spaces, - _ ' only."
+social.error.name_invalid,Nom invalide.,Invalid name.
+social.error.name_banned,Ce nom n'est pas autorisé.,This name is not allowed.
+social.error.name_taken,Ce nom de guilde est déjà pris.,This guild name is already taken.
+social.error.name_required,Choisissez d'abord un nom de veilleur.,Choose a warden name first.
+social.error.desc_banned,La description contient un mot interdit.,The description contains a forbidden word.
+social.error.offline,Serveur injoignable.,Server unreachable.
+social.error.network,Serveur injoignable.,Server unreachable.
+social.error.no_tickets,Plus de billet d'arène aujourd'hui.,No arena tickets left today.
+social.error.refresh_cooldown,Patientez quelques secondes avant de renouveler.,Wait a few seconds before refreshing.
+social.error.already_claimed,Récompense déjà récupérée aujourd'hui.,Reward already claimed today.
+social.error.no_defense,Enregistrez d'abord votre défense.,Set your defense first.
+social.error.opponent_not_offered,Cet adversaire n'est plus disponible.,This opponent is no longer available.
+social.error.opponent_unknown,Cet adversaire n'est plus disponible.,This opponent is no longer available.
+social.error.already_in_guild,Vous faites déjà partie d'une guilde.,You are already in a guild.
+social.error.guild_full,Cette guilde est complète.,This guild is full.
+social.error.power_too_low,Puissance insuffisante pour cette guilde.,Your power is too low for this guild.
+social.error.too_many_requests,Cette guilde a trop de demandes en attente.,This guild has too many pending requests.
+social.error.forbidden,Votre rôle ne le permet pas.,Your role does not allow this.
+social.error.not_member,Vous n'êtes pas membre de cette guilde.,You are not a member of this guild.
+social.error.chat_cooldown,Doucement : un message toutes les 2 secondes.,Slow down: one message every 2 seconds.
+social.error.already_checked_in,Présence déjà enregistrée aujourd'hui.,Already checked in today.
+social.error.rate_limited,"Trop de requêtes, patientez un instant.","Too many requests, please wait a moment."
+guild.create,Fonder une guilde,Found a guild
+guild.name_placeholder,Nom de la guilde,Guild name
+guild.desc_placeholder,Description (facultatif),Description (optional)
+guild.open,Adhésion libre,Open membership
+guild.create_button,Fonder,Found
+guild.search,Rejoindre une guilde,Join a guild
+guild.search_placeholder,Rechercher par nom,Search by name
+guild.search_button,Chercher,Search
+guild.none_found,Aucune guilde trouvée.,No guild found.
+guild.summary,Niveau %d · %d / %d membres,Level %d · %d / %d members
+guild.join,Rejoindre,Join
+guild.request,Demander,Request
+guild.request_sent,Demande envoyée,Request sent
+guild.xp,XP de guilde : %d / %d,Guild XP: %d / %d
+guild.checkin,Pointer,Check in
+guild.checkin_done,Présence notée,Checked in
+guild.leave,Quitter,Leave
+guild.leave_title,Quitter la guilde ?,Leave the guild?
+guild.leave_body,"Si vous êtes chef, la direction passe à un officier (ou au plus ancien membre).","If you are the leader, leadership passes to an officer (or the longest-standing member)."
+guild.members,Membres,Members
+guild.role.leader,Chef,Leader
+guild.role.officer,Officier,Officer
+guild.role.member,Membre,Member
+guild.promote,Nommer officier,Promote
+guild.demote,Rétrograder,Demote
+guild.kick,Exclure,Kick
+guild.requests,Demandes d'adhésion,Join requests
+guild.accept,Accepter,Accept
+guild.reject,Refuser,Decline
+guild.chat,Discussion,Chat
+guild.chat_placeholder,Votre message,Your message
+guild.send,Envoyer,Send
+guild.event.join,%s a rejoint la guilde.,%s joined the guild.
+guild.event.leave,%s a quitté la guilde.,%s left the guild.
+guild.event.kick,%s a été exclu.,%s was removed.
+guild.event.leader,%s dirige désormais la guilde.,%s now leads the guild.

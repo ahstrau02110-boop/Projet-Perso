@@ -1,0 +1,12 @@
+{
+  "name": "veilleurs-de-lune-server",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend social de Veilleurs de Lune : comptes, arène asynchrone, guildes, classements.",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --no-warnings src/main.js",
+    "test": "node --no-warnings --test test/*.test.js"
+  }
+}
