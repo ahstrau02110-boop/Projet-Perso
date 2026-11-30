@@ -32,6 +32,8 @@ func _process(delta: float) -> void:
 
 
 func _capture() -> void:
+	if _args.has("give"):
+		_give_after_boot()
 	if _args.has("battle"):
 		await _capture_battle()
 		return
@@ -51,6 +53,14 @@ func _capture() -> void:
 		main.nav.select(int(_args["tab"]))
 	if _args.has("popup"):
 		SettingsPopup.open(main)
+	if _args.has("hero"):
+		await get_tree().create_timer(0.4).timeout
+		var d := HeroDetail.new()
+		d.hero_id = _args["hero"]
+		main.add_child(d)
+		if _args.has("equip"):
+			await get_tree().create_timer(0.4).timeout
+			EquipPopup.open(d, _args["hero"], _args["equip"])
 	await get_tree().create_timer(float(_args.get("wait", "1.5"))).timeout
 	await RenderingServer.frame_post_draw
 	var img := get_viewport().get_texture().get_image()
@@ -77,3 +87,18 @@ func _capture_battle() -> void:
 	get_viewport().get_texture().get_image().save_png(_args["capture"])
 	print("capture : ", _args["capture"])
 	get_tree().quit()
+
+
+## Démo : ressources + quelques pièces pour illustrer les écrans (build debug uniquement).
+func _give_after_boot() -> void:
+	while not SaveService.is_ready():
+		await get_tree().process_frame
+	var gs := SaveService.game()
+	Wallet.new(gs).add({"gold": 50000, "hero_xp": 50000, "rune_dust": 500, "shard_orme": 25, "star_tear": 12})
+	var eq := EquipmentSystem.new(GameData.loader)
+	for id in ["eq_ecorce_weapon_rare", "eq_ecorce_armor_epic", "eq_veille_weapon_legendary", "eq_ecorce_helm_common", "eq_ecorce_armor_rare"]:
+		eq.create(gs, id, 3)
+	eq.equip(gs, "orme", int(gs.equipment_list()[1]["uid"]))
+	eq.equip(gs, "orme", int(gs.equipment_list()[3]["uid"]))
+	gs.hero("orme")["level"] = 12
+	SaveService.commit()

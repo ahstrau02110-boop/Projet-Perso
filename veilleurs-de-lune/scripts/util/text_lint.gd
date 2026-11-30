@@ -34,7 +34,8 @@ static func scan_scripts(dir: String) -> PackedStringArray:
 				# préfixe de clé concaténé ("currency." + id) accepté
 				var prefix_ok := value.ends_with(".") and key.search(value.trim_suffix(".") + ".x") != null
 				# symboles seuls (« + », « · ») : pas de texte à traduire
-				var has_letters := RegEx.create_from_string("[A-Za-zÀ-ÿ]").search(value) != null
+				var bare := RegEx.create_from_string("%[0-9.]*[sdf]").sub(value, "", true)
+				var has_letters := RegEx.create_from_string("[A-Za-zÀ-ÿ]").search(bare) != null
 				if value != "" and has_letters and key.search(value) == null and not prefix_ok:
 					out.append("%s:%d : %s = \"%s\"" % [path, n, m.get_string(1), value])
 	return out

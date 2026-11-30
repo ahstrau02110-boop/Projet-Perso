@@ -70,6 +70,8 @@ LOOKS = {
  "arch_guardian": dict(main=(84, 78, 120), sec=(50, 46, 80), accent=CYAN, extra="rubble", cracks=VIOLET),
  "arch_guardian_enraged": dict(main=(96, 60, 120), sec=(60, 30, 80), accent=PINK, extra="rubble", cracks=PINK),
  "shadow_wolf": dict(main=(40, 40, 80), sec=(22, 22, 50), accent=CYAN),
+ "gargoyle_matriarch": dict(main=(96, 80, 96), sec=(60, 48, 64), accent=(255, 122, 61), extra="wings", cracks=(255, 122, 61)),
+ "gargoyle_matriarch_enraged": dict(main=(120, 60, 60), sec=(70, 30, 34), accent=(255, 80, 40), extra="wings", cracks=(255, 200, 80)),
 }
 
 def part_image(name, size, look, rig_id):
@@ -290,6 +292,16 @@ def sym(kind, size, color):
     elif kind == "sword_up": d.polygon([(c, s * .12), (s * .58, s * .62), (s * .42, s * .62)], fill=255); d.rectangle([s * .3, s * .62, s * .7, s * .68], fill=255); d.polygon([(s * .7, s * .3), (s * .85, s * .45), (s * .55, s * .45)], fill=255)
     elif kind == "shield_up": d.polygon([(s * .45, s * .2), (s * .75, s * .3), (s * .7, s * .62), (s * .45, s * .8), (s * .2, s * .62), (s * .15, s * .3)], fill=255); d.polygon([(s * .78, s * .15), (s * .9, s * .32), (s * .66, s * .32)], fill=255)
     elif kind == "taunt": d.polygon([(s * .2, s * .3), (s * .8, s * .3), (s * .7, s * .7), (s * .3, s * .7)], fill=255); d.line([s * .5, s * .15, s * .5, s * .3], fill=255, width=6)
+    elif kind == "flask": d.ellipse([s * .25, s * .35, s * .75, s * .85], fill=255); d.rectangle([s * .42, s * .15, s * .58, s * .4], fill=255)
+    elif kind == "dust":
+        for k in range(9): a = k * 0.7; d.regular_polygon((c + math.cos(a) * s * (.08 + k * .03), c + math.sin(a) * s * (.08 + k * .03), s * .06), 4, fill=255)
+    elif kind == "star_drop": d.polygon([(c, s * .12), (s * .7, s * .6), (c, s * .88), (s * .3, s * .6)], fill=255); d.regular_polygon((c, s * .6, s * .12), 5, fill=0)
+    elif kind == "crystal": d.polygon([(c, s * .1), (s * .75, s * .4), (s * .62, s * .88), (s * .38, s * .88), (s * .25, s * .4)], fill=255); d.line([c, s * .1, c, s * .88], fill=0, width=3)
+    elif kind == "mace": d.rectangle([s * .45, s * .35, s * .55, s * .9], fill=255); d.ellipse([s * .3, s * .1, s * .7, s * .45], fill=255)
+    elif kind == "armor": d.polygon([(s * .25, s * .2), (s * .75, s * .2), (s * .85, s * .35), (s * .72, s * .85), (s * .28, s * .85), (s * .15, s * .35)], fill=255); d.ellipse([s * .4, s * .12, s * .6, s * .28], fill=0)
+    elif kind == "helm": d.chord([s * .2, s * .15, s * .8, s * .75], 180, 360, fill=255); d.rectangle([s * .2, s * .45, s * .8, s * .78], fill=255); d.rectangle([s * .3, s * .5, s * .7, s * .58], fill=0)
+    elif kind == "pendant": d.arc([s * .25, s * .1, s * .75, s * .55], 200, 340, fill=255, width=int(s * .04)); d.polygon([(c, s * .45), (s * .65, s * .65), (c, s * .9), (s * .35, s * .65)], fill=255)
+    elif kind == "ring": d.ellipse([s * .22, s * .3, s * .78, s * .86], outline=255, width=int(s * .1)); d.regular_polygon((c, s * .28, s * .12), 6, fill=255)
     elif kind == "target":
         for r in (.32, .2): d.ellipse([c - s * r, c - s * r, c + s * r, c + s * r], outline=255, width=int(s * .05))
         d.ellipse([c - s * .06, c - s * .06, c + s * .06, c + s * .06], fill=255)
@@ -337,4 +349,14 @@ if __name__ == "__main__":
         ic = icon_frame(256); ic.alpha_composite(sym(k, 256, c)); save(ic, f"assets/icons/skills/sk_{i:02d}_{n}.png")
     for i, ((k, c), n) in enumerate(zip(ST, STN), 1):
         ic = icon_frame(128, True); ic.alpha_composite(sym(k, 128, c)); save(ic, f"assets/icons/status/st_{i:02d}_{n}.png")
+    # objets (hors annexe)
+    ITEMS = [(1, "hero_xp", "flask", (180, 160, 255)), (2, "rune_dust", "dust", CYAN), (3, "star_tear", "star_drop", (255, 220, 140)),
+             (4, "shard_selene", "crystal", CYAN), (5, "shard_orme", "crystal", (120, 230, 120)), (6, "shard_cendre", "crystal", (255, 122, 61)), (7, "shard_aurele", "crystal", GOLD)]
+    for i, n, k, c in ITEMS:
+        ic = icon_frame(256, True); ic.alpha_composite(sym(k, 256, c)); save(ic, f"assets/icons/items/it_{i:02d}_{n}.png")
+    EQ = [(1, "veille", "weapon", "blade"), (2, "veille", "armor", "armor"), (3, "veille", "helm", "helm"), (4, "veille", "accessory", "pendant"),
+          (5, "ecorce", "weapon", "mace"), (6, "ecorce", "armor", "armor"), (7, "ecorce", "helm", "helm"), (8, "ecorce", "accessory", "ring")]
+    for i, st, slot, k in EQ:
+        c = (150, 170, 255) if st == "veille" else (150, 210, 120)
+        ic = icon_frame(256); ic.alpha_composite(sym(k, 256, c)); save(ic, f"assets/icons/equipment/eq_{i:02d}_{st}_{slot}.png")
     print("Placeholders de combat générés.")

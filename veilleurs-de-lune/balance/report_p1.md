@@ -1,6 +1,6 @@
-# Rapport d'équilibrage P1 — chapitre 1
+# Rapport d'équilibrage — ch1
 
-Généré par `tools/sim_balance.gd` · 1000 combats par étape · équipe de départ (Orme, Cendre, Selène, Aurèle) au niveau conseillé de l'étape · ultimes en automatique.
+Généré par `tools/sim_balance.gd` · 1000 combats par étape · équipe de départ (Orme, Cendre, Selène, Aurèle) au niveau conseillé de l'étape, sans équipement ni étoile supplémentaire · ultimes en automatique.
 Cibles : étapes 1-9 entre 70 et 95 % de victoire, boss entre 40 et 60 %.
 
 | Étape | Niveau | Victoire | Cible | Durée moy. | Durée moy. victoire | Survivants moy. | Temps écoulé | OK |
@@ -37,6 +37,6 @@ Cibles : étapes 1-9 entre 70 et 95 % de victoire, boss entre 40 et 60 %.
 - Les niveaux ennemis sont calés par `tools/tune_stage_levels.gd` ; ils compensent la composition de chaque formation et seront rééchelonnés en P2 avec la courbe de progression des héros.
 - Seeds : 1000003 × (i + 1), i = 0..n-1 (reproductible).
 
-Temps de calcul : 251.7 s (25.17 ms par combat).
+Temps de calcul : 274.5 s (27.45 ms par combat).
 
 **Résultat : toutes les étapes dans la cible**

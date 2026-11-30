@@ -14,8 +14,8 @@ func test_combat_complet_dans_la_vue() -> void:
 	get_tree().root.add_child(scene)
 	autofree(scene)
 	await wait_seconds(0.3)
-	assert_eq(scene.units.size(), 6, "4 héros + 2 ennemis")
-	assert_eq(scene.ult_buttons.size(), 4)
+	assert_eq(scene.units.size(), scene.setup.team_a.size() + scene.setup.team_b.size(), "toutes les unités apparaissent")
+	assert_eq(scene.ult_buttons.size(), scene.setup.team_a.size())
 	# accélère : le temps de vue suit Engine.time_scale
 	Engine.time_scale = 30.0
 	var t0 := Time.get_ticks_msec()

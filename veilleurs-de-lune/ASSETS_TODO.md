@@ -100,8 +100,22 @@ Les placeholders respectent ces tailles ; un asset final doit garder le même ca
 
 Tous en 🟨 (générés par `tools/gen_battle_placeholders.py`).
 
+## Hors annexe (P2) — à valider
+| ID | Fichier | Chemin | Statut |
+|---|---|---|---|
+| IT-01 | `it_01_hero_xp.png` (essence lunaire) | `assets/icons/items/` | 🟨 |
+| IT-02 | `it_02_rune_dust.png` (poussière runique) | `assets/icons/items/` | 🟨 |
+| IT-03 | `it_03_star_tear.png` (larme d'étoile) | `assets/icons/items/` | 🟨 |
+| IT-04 … IT-07 | `it_0N_shard_<héros>.png` (fragments) | `assets/icons/items/` | 🟨 |
+| EQ-01 … EQ-04 | set Veille lunaire : arme, armure, casque, accessoire | `assets/icons/equipment/` | 🟨 |
+| EQ-05 … EQ-08 | set Écorce ancienne : arme, armure, casque, accessoire | `assets/icons/equipment/` | 🟨 |
+| BOSS-02 | `boss_gargoyle_matriarch_{normal,enraged}.png` + `parts/`, `parts_enraged/` (gabarit golem, ailes) | `assets/bosses/gargoyle_matriarch/` | 🟨 |
+
+Prompt type équipement : "[STYLE] icône d'équipement 512x512, <objet> (<set>), cadre doré gravé, fond uni, lisible à 64 px".
+La rareté est portée par le cadre de l'UI (couleurs imposées), pas par l'icône.
+
 ## Sons (hors annexe, à définir)
-IDs appelés par le code, déclarés dans `data/config/audio.json` (à créer) : `ui_tap`, `ui_tab`, `ui_popup_open`, `ui_ult`, `battle_victory`, `battle_defeat`, plus les `sfx` déclarés dans `presentation` des compétences (`cast_moon`, `hit_blade`, `ult_eclipse`…). Sans fichier, le jeu reste silencieux (avertissement unique).
+IDs appelés par le code, déclarés dans `data/config/audio.json` (à créer) : `ui_tap`, `ui_tab`, `ui_popup_open`, `ui_ult`, `ui_upgrade`, `afk_claim`, `battle_victory`, `battle_defeat`, plus les `sfx` déclarés dans `presentation` des compétences (`cast_moon`, `hit_blade`, `ult_eclipse`…). Sans fichier, le jeu reste silencieux (avertissement unique).
 
 ## Essais de génération
 - 2026-11-29 · BG-01 via Canva generate-image avec MAHcVL-0rvY en référence → média `MAHcVf7RKWo`, **rejeté** : reprend le sol et l'arche de la référence (consigne « aucun sol » ignorée) et sort en 944×1680. Pistes : générer sans image de référence avec la palette dans le prompt, ou découper le décor de référence en plans (separate-image-layers + remove-background) puis repeindre les raccords.

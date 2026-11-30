@@ -29,7 +29,7 @@ func _init() -> void:
 		var n := st.formation.size()
 		var target := TARGET_BOSS if st.is_boss else TARGET_STAGE
 		var lo := n
-		var hi := n * 30
+		var hi := n * int(args.get("max_level", "45"))
 		var best_p := lo
 		var best_err := 9.0
 		var best_wr := 0.0
@@ -38,6 +38,8 @@ func _init() -> void:
 			_apply(st, p)
 			var res := BalanceRunner.run_stage(data, sid, seeds, 77)
 			var wr: float = res["win_rate"]
+			if args.has("verbose"):
+				print("   p=%d  victoire %.1f%%  durée %.1f s  temps écoulé %d" % [p, wr * 100, res["avg_s"], res["timeouts"]])
 			var err := absf(wr - target)
 			if err < best_err:
 				best_err = err

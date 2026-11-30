@@ -132,3 +132,18 @@ func test_execution_sous_le_seuil() -> void:
 	sim._apply_effect(sim.unit(1), sk, {"type": "execute", "threshold": 300}, t)
 	assert_false(t.alive)
 	assert_eq(F.events_of(sim.log, BattleLog.EXECUTE).size(), 1)
+
+
+func test_purification_pendant_un_tick_sans_erreur() -> void:
+	# un DoT fait passer le boss sous 50 % : sa phase 2 purifie ses statuts en plein parcours
+	var d := F.data()
+	var boss := TeamBuilder.enemy_spec(d, "gargoyle_matriarch", 10, 0)
+	var sim := F.sim([F.unit(0, {"atk": 1}, {"basic": "t_noop"})], [boss])
+	sim.step(1)
+	var b := sim.unit(2)
+	b.hp = b.max_hp / 2 + 5
+	sim._apply_status(sim.unit(1), b, "poison", 5000, 5, 1000)
+	sim._apply_status(sim.unit(1), b, "slow", 5000, 1, 1000)
+	sim.step(15)
+	assert_eq(b.phase_index, 1, "phase 2 déclenchée par le DoT")
+	assert_null(b.find_status("poison"), "purifié")

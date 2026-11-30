@@ -10,7 +10,7 @@
     ],
     "cost_hero_xp": {
       "base": 30,
-      "exp": 1.5
+      "exp": 1.6
     },
     "cost_gold": {
       "base": 25,

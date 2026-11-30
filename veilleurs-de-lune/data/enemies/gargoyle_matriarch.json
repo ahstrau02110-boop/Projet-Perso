@@ -5,15 +5,15 @@
   "role": "tank",
   "row_pref": "front",
   "base_stats": {
-    "hp": 6000,
-    "atk": 210,
+    "hp": 2500,
+    "atk": 280,
     "def": 55,
     "spd": 95,
     "crit_rate": 80
   },
   "growth": {
-    "hp": 280,
-    "atk": 12,
+    "hp": 120,
+    "atk": 16,
     "def": 3
   },
   "skills": {

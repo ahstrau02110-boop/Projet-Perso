@@ -3,6 +3,8 @@ extends Node
 ## Sauvegarde forcée à la mise en pause de l'app (Android) et à la fermeture.
 
 const SAVE_PATH := "user://save/profile.vdls"
+## Chemin effectif (les tests le redirigent pour ne jamais toucher la vraie sauvegarde).
+var save_path := SAVE_PATH
 const AUTOSAVE_DELAY_S := 2.0
 ## Sel embarqué ; combiné à l'identifiant de l'appareil (clé propre à l'appareil).
 const SECRET_SALT := "VdL|nuit#0E1020|veille"
@@ -22,15 +24,28 @@ func _ready() -> void:
 
 ## Appelé par l'écran de démarrage une fois GameData chargé.
 func boot(new_player: Dictionary, starters: Dictionary = {}, formation: Array = []) -> void:
-	manager = SaveManager.new(SAVE_PATH, SECRET_SALT + "|" + OS.get_unique_id(), SaveSchema.VERSION, SaveSchema.registry())
+	manager = SaveManager.new(save_path, SECRET_SALT + "|" + OS.get_unique_id(), SaveSchema.VERSION, SaveSchema.registry())
 	var now := int(Time.get_unix_time_from_system())
 	var outcome := manager.load_or_create(func() -> Dictionary: return SaveSchema.default_state(new_player, now, starters, formation))
 	if manager.last_error != "":
 		push_warning("SaveService : " + manager.last_error)
 	manager.data["meta"]["sessions"] = int(manager.data["meta"]["sessions"]) + 1
+	_repair(starters, formation)
 	Analytics.log_event("save_loaded", {"outcome": SaveManager.LoadOutcome.keys()[outcome]})
 	EventBus.save_loaded.emit(SaveSchema.VERSION)
 	mark_dirty()
+
+
+## Réparations d'intégrité : héros de départ manquants, formation vide ou invalide.
+func _repair(starters: Dictionary, formation: Array) -> void:
+	var gs := GameState.new(manager.data)
+	for id in starters:
+		if not gs.has_hero(id):
+			gs.add_hero(id, int(starters[id]))
+	var valid := gs.formation().filter(func(f: Dictionary) -> bool: return gs.has_hero(f.get("hero", "")))
+	if valid.is_empty():
+		gs.formation().clear()
+		gs.formation().append_array(formation.duplicate(true))
 
 
 func is_ready() -> bool:

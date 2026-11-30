@@ -510,13 +510,17 @@ func _remove_statuses(t: BattleUnit, count: int, category: String, by: String) -
 
 func _update_statuses(u: BattleUnit) -> void:
 	var dt: int = rules["tick_ms"]
-	var i := 0
-	while i < u.statuses.size() and u.alive:
-		var st := u.statuses[i]
+	# Itération sur une copie : un tick peut tuer l'unité ou déclencher un effet
+	# (phase de boss, purification) qui modifie la liste des statuts.
+	for st in u.statuses.duplicate():
+		if not u.alive:
+			return
+		if not (st in u.statuses):
+			continue
 		if not st.def.tick.is_empty():
 			st.tick_acc_ms += dt
 			var interval: int = int(st.def.tick["interval_ms"])
-			while st.tick_acc_ms >= interval and u.alive:
+			while st.tick_acc_ms >= interval and u.alive and st in u.statuses:
 				st.tick_acc_ms -= interval
 				var basis: int = st.source_atk if st.def.tick["basis"] == "caster_atk" else u.max_hp
 				var amount: int = maxi(1, basis * int(st.def.tick["mult"]) / 1000 * st.stacks * st.potency / 1000)
@@ -528,12 +532,12 @@ func _update_statuses(u: BattleUnit) -> void:
 					_heal(src, u, amount)
 		if not u.alive:
 			return
+		if not (st in u.statuses):
+			continue
 		st.remaining_ms -= dt
 		if st.remaining_ms <= 0:
-			u.statuses.remove_at(i)
+			u.statuses.erase(st)
 			_log(BattleLog.STATUS_EXPIRE, -1, u.uid, {"status": st.def.id})
-		else:
-			i += 1
 	var before := u.shield_total()
 	for sh in u.shields:
 		sh["remaining_ms"] = int(sh["remaining_ms"]) - dt

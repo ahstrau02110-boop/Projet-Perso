@@ -1,81 +1,81 @@
 {
   "id": "ch2_s01",
   "chapter": "ch2",
-  "index": 1,
+  "index": 1.0,
   "is_boss": false,
   "battle_bg": "BTL-BG-03",
-  "time_limit_ms": 90000,
-  "recommended_level": 11,
+  "time_limit_ms": 90000.0,
+  "recommended_level": 12.0,
   "formation": [
     {
       "unit": "spectral_warrior",
-      "slot": 0,
-      "level": 11
+      "slot": 0.0,
+      "level": 40
     },
     {
       "unit": "mist_specter",
-      "slot": 1,
-      "level": 11
+      "slot": 1.0,
+      "level": 40
     },
     {
       "unit": "mist_specter",
-      "slot": 3,
-      "level": 11
+      "slot": 3.0,
+      "level": 40
     }
   ],
   "rewards": {
     "first_clear": {
-      "gold": 1100,
-      "hero_xp": 2750,
-      "gems": 25,
+      "gold": 880.0,
+      "hero_xp": 660.0,
+      "gems": 25.0,
       "items": [
         {
           "id": "rune_dust",
-          "qty": 110
+          "qty": 110.0
         },
         {
           "id": "star_tear",
-          "qty": 2
+          "qty": 2.0
         }
       ]
     }
   },
   "afk": {
-    "gold_per_min": 28,
-    "hero_xp_per_min": 27,
+    "gold_per_min": 20.0,
+    "hero_xp_per_min": 12.0,
     "drops": [
       {
         "item": "rune_dust",
-        "per_hour": 3650
+        "per_hour": 3650.0
       },
       {
         "item": "star_tear",
-        "per_hour": 95
+        "per_hour": 95.0
       },
       {
         "item": "shard_selene",
-        "per_hour": 230
+        "per_hour": 230.0
       },
       {
         "item": "shard_orme",
-        "per_hour": 230
+        "per_hour": 230.0
       },
       {
         "item": "shard_cendre",
-        "per_hour": 230
+        "per_hour": 230.0
       },
       {
         "item": "shard_aurele",
-        "per_hour": 230
+        "per_hour": 230.0
       }
     ],
     "equipment": {
-      "per_hour": 830,
+      "per_hour": 830.0,
       "rarity_weights": {
-        "common": 27,
-        "rare": 30,
-        "epic": 19,
-        "legendary": 3
+        "common": 27.0,
+        "rare": 30.0,
+        "epic": 19.0,
+        "legendary": 3.0
       }
     }
   }

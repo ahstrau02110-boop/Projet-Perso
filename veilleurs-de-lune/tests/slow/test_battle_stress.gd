@@ -37,8 +37,8 @@ func test_10000_combats_aleatoires() -> void:
 
 func test_equilibrage_fenetres_chapitre_1() -> void:
 	var d := F.data()
-	var ch: ChapterDef = d.chapters["ch1"]
-	for sid in ch.stages:
+	var stages: PackedStringArray = d.chapters["ch1"].stages + d.chapters["ch2"].stages
+	for sid in stages:
 		var st: StageDef = d.stages[sid]
 		var r := BalanceRunner.run_stage(d, sid, 200, 5)
 		# marge de ±5 points pour l'échantillon de 200 combats

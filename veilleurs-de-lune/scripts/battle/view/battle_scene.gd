@@ -116,7 +116,7 @@ func _build_ui() -> void:
 	var stage_lbl := Label.new()
 	stage_lbl.theme_type_variation = &"CurrencyLabel"
 	stage_lbl.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	stage_lbl.text = (tr("campaign.stage") % [1, stage.index]) if stage else ""
+	stage_lbl.text = (tr("campaign.stage") % [data.chapters[stage.chapter].index, stage.index]) if stage else ""
 	if replay:
 		stage_lbl.text += "  ·  " + tr("battle.replay")
 	info.add_child(stage_lbl)
@@ -513,30 +513,7 @@ func _show_result(won: bool, reason: String, res: Dictionary) -> void:
 		lr.text = "battle.first_clear"
 		lr.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		p.content.add_child(lr)
-		var row := HBoxContainer.new()
-		row.alignment = BoxContainer.ALIGNMENT_CENTER
-		row.add_theme_constant_override("separation", 30)
-		for cur in ["gold", "gems"]:
-			var amount := int(stage.first_clear_rewards.get(cur, 0))
-			if amount <= 0:
-				continue
-			var pill := PanelContainer.new()
-			pill.theme_type_variation = &"PillPanel"
-			var hb := HBoxContainer.new()
-			pill.add_child(hb)
-			var ic := TextureRect.new()
-			ic.texture = Assets.texture(CurrencyPill.ICONS[cur])
-			ic.custom_minimum_size = Vector2(60, 60)
-			ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			hb.add_child(ic)
-			var l := Label.new()
-			l.theme_type_variation = &"CurrencyLabel"
-			l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-			l.text = "+" + NumberFormat.compact(amount)
-			hb.add_child(l)
-			row.add_child(pill)
-		p.content.add_child(row)
+		p.content.add_child(RewardStrip.create(res.get("granted", {})))
 	var next := _next_stage()
 	if won and next != "" and not replay:
 		_result_button(p, "battle.next", &"Button", func() -> void: Session.start_stage(next))

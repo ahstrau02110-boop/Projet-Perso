@@ -19,7 +19,11 @@ func _ready() -> void:
 		_status.text = "boot.data_error"
 		_status.add_theme_color_override("font_color", Palette.PINK)
 		return
-	SaveService.boot(GameData.rules()["new_player"])
+	var prog := HeroProgression.new(GameData.loader)
+	var starters := {}
+	for e in GameData.loader.starting_team.get("heroes", []):
+		starters[e["hero"]] = prog.start_stars(e["hero"])
+	SaveService.boot(GameData.rules()["new_player"], starters, GameData.loader.starting_team.get("heroes", []))
 	var locale: String = SaveService.get_setting("locale")
 	if locale != "":
 		Loc.set_locale(locale)

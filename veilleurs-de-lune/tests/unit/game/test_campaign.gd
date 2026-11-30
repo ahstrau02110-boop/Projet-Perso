@@ -24,7 +24,7 @@ func test_premiere_victoire_unique() -> void:
 	var r1 := c.complete(s, "ch1_s01", true)
 	assert_true(r1["first_clear"])
 	var gold := s.balance("gold")
-	assert_eq(gold, 100)
+	assert_eq(gold, int(d.stages["ch1_s01"].first_clear_rewards["gold"]))
 	var r2 := c.complete(s, "ch1_s01", true)
 	assert_false(r2["first_clear"])
 	assert_eq(s.balance("gold"), gold, "pas de double récompense")

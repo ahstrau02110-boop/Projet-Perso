@@ -62,7 +62,8 @@ func test_popup_ouverture_fermeture() -> void:
 
 
 func test_ecran_principal_se_construit() -> void:
-	SaveService.boot(GameData.rules()["new_player"])
+	SaveService.save_path = "user://test_ui/profile.vdls"
+	SaveService.boot(GameData.rules()["new_player"], {"orme": 3}, [{"hero": "orme", "slot": 0}])
 	var main: Control = load("res://scenes/main/main.tscn").instantiate()
 	add_child_autofree(main)
 	await wait_process_frames(3)

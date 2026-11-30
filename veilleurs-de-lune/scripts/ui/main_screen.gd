@@ -70,7 +70,7 @@ func _build_top_bar() -> void:
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 14)
 	m.add_child(row)
-	for cur in ["gold", "gems", "energy"]:
+	for cur in ["gold", "gems", "hero_xp"]:
 		var pill := CurrencyPill.new()
 		pill.currency_id = cur
 		row.add_child(pill)
@@ -97,7 +97,7 @@ func _build_nav() -> void:
 	nav = NavBar.new()
 	nav.tab_selected.connect(_on_tab)
 	safe.add_child(nav)
-	nav.setup(TABS, HOME_TAB)
+	nav.setup(TABS, Session.return_tab)
 
 
 func _on_tab(id: StringName, index: int) -> void:
@@ -106,11 +106,15 @@ func _on_tab(id: StringName, index: int) -> void:
 	var dir := signf(index - _current_index) if _current_index >= 0 else 0.0
 	var tab: Dictionary = TABS[index]
 	# Accueil : rien par-dessus le décor (l'indication est sur la plateforme)
-	var next := BaseScreen.create(id, tab["title"], "" if index == HOME_TAB else tab["empty"], index != HOME_TAB)
+	var next: BaseScreen
+	if id == &"heroes":
+		next = HeroesScreen.make()
+	else:
+		next = BaseScreen.create(id, tab["title"], "" if index == HOME_TAB else tab["empty"], index != HOME_TAB)
 	_screen_layer.add_child(next)
 	if index == HOME_TAB:
-		var cp := CampaignPanel.new()
-		next.column.add_child(cp)
+		next.column.add_child(AfkChest.new())
+		next.column.add_child(CampaignPanel.new())
 	next.modulate.a = 0.0
 	next.position.x = dir * SLIDE_PX
 	var tw := create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)

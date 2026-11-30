@@ -1,86 +1,86 @@
 {
   "id": "ch2_s05",
   "chapter": "ch2",
-  "index": 5,
+  "index": 5.0,
   "is_boss": false,
   "battle_bg": "BTL-BG-03",
-  "time_limit_ms": 90000,
-  "recommended_level": 15,
+  "time_limit_ms": 90000.0,
+  "recommended_level": 20.0,
   "formation": [
     {
       "unit": "spectral_warrior",
-      "slot": 0,
-      "level": 15
+      "slot": 0.0,
+      "level": 62
     },
     {
       "unit": "spectral_warrior",
-      "slot": 1,
-      "level": 15
+      "slot": 1.0,
+      "level": 62
     },
     {
       "unit": "phantom_sorcerer",
-      "slot": 2,
-      "level": 15
+      "slot": 2.0,
+      "level": 62
     },
     {
       "unit": "phantom_sorcerer",
-      "slot": 4,
-      "level": 15
+      "slot": 4.0,
+      "level": 61
     }
   ],
   "rewards": {
     "first_clear": {
-      "gold": 1500,
-      "hero_xp": 3750,
-      "gems": 25,
+      "gold": 1200.0,
+      "hero_xp": 900.0,
+      "gems": 25.0,
       "items": [
         {
           "id": "rune_dust",
-          "qty": 150
+          "qty": 150.0
         },
         {
           "id": "star_tear",
-          "qty": 2
+          "qty": 2.0
         }
       ]
     }
   },
   "afk": {
-    "gold_per_min": 36,
-    "hero_xp_per_min": 35,
+    "gold_per_min": 26.0,
+    "hero_xp_per_min": 16.0,
     "drops": [
       {
         "item": "rune_dust",
-        "per_hour": 4250
+        "per_hour": 4250.0
       },
       {
         "item": "star_tear",
-        "per_hour": 115
+        "per_hour": 115.0
       },
       {
         "item": "shard_selene",
-        "per_hour": 270
+        "per_hour": 270.0
       },
       {
         "item": "shard_orme",
-        "per_hour": 270
+        "per_hour": 270.0
       },
       {
         "item": "shard_cendre",
-        "per_hour": 270
+        "per_hour": 270.0
       },
       {
         "item": "shard_aurele",
-        "per_hour": 270
+        "per_hour": 270.0
       }
     ],
     "equipment": {
-      "per_hour": 950,
+      "per_hour": 950.0,
       "rarity_weights": {
-        "common": 15,
-        "rare": 30,
-        "epic": 23,
-        "legendary": 7
+        "common": 15.0,
+        "rare": 30.0,
+        "epic": 23.0,
+        "legendary": 7.0
       }
     }
   }

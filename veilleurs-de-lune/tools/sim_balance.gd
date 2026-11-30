@@ -17,11 +17,11 @@ func _init() -> void:
 		printerr(data.errors)
 		quit(1)
 		return
-	var ch: ChapterDef = data.chapters["ch1"]
+	var ch: ChapterDef = data.chapters[args.get("chapter", "ch1")]
 	var lines: PackedStringArray = []
-	lines.append("# Rapport d'équilibrage P1 — chapitre 1")
+	lines.append("# Rapport d'équilibrage — %s" % ch.id)
 	lines.append("")
-	lines.append("Généré par `tools/sim_balance.gd` · %d combats par étape · équipe de départ (Orme, Cendre, Selène, Aurèle) au niveau conseillé de l'étape · ultimes en automatique." % seeds)
+	lines.append("Généré par `tools/sim_balance.gd` · %d combats par étape · équipe de départ (Orme, Cendre, Selène, Aurèle) au niveau conseillé de l'étape, sans équipement ni étoile supplémentaire · ultimes en automatique." % seeds)
 	lines.append("Cibles : étapes 1-9 entre %.0f et %.0f %% de victoire, boss entre %.0f et %.0f %%." % [TARGET_STAGE.x * 100, TARGET_STAGE.y * 100, TARGET_BOSS.x * 100, TARGET_BOSS.y * 100])
 	lines.append("")
 	lines.append("| Étape | Niveau | Victoire | Cible | Durée moy. | Durée moy. victoire | Survivants moy. | Temps écoulé | OK |")

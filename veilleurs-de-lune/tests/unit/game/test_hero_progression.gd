@@ -11,9 +11,9 @@ func before_all() -> void:
 
 
 func test_courbe_de_cout() -> void:
-	# hero_xp = round(30 × L^1,5), or = round(25 × L^1,4)
+	# hero_xp = round(30 × L^1,6), or = round(25 × L^1,4)
 	assert_eq(p.level_cost(1), {"hero_xp": 30, "gold": 25})
-	assert_eq(p.level_cost(4), {"hero_xp": 240, "gold": 174})
+	assert_eq(p.level_cost(4), {"hero_xp": 276, "gold": 174})
 	assert_gt(p.level_cost(20)["hero_xp"], p.level_cost(19)["hero_xp"], "croissante")
 
 

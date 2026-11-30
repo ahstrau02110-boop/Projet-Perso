@@ -1,0 +1,8 @@
+{
+  "$comment": "Profils joueurs du simulateur de progression (tools/sim_progression.gd). Heures de connexion locales, gemmes achetées par jour.",
+  "profiles": [
+    {"id": "f2p", "name": "Non payant", "session_hours": [8, 12.5, 19, 22.5], "gems_per_day": 0, "attempts_per_session": 4, "pay_quick_claims": false},
+    {"id": "small", "name": "Petit payant (pass mensuel)", "session_hours": [8, 12.5, 19, 22.5], "gems_per_day": 100, "attempts_per_session": 4, "pay_quick_claims": true},
+    {"id": "whale", "name": "Gros payant", "session_hours": [7, 10, 13, 16, 19, 22], "gems_per_day": 1000, "attempts_per_session": 6, "pay_quick_claims": true}
+  ]
+}

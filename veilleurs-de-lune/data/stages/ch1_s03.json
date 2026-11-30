@@ -25,8 +25,8 @@
   ],
   "rewards": {
     "first_clear": {
-      "gold": 300.0,
-      "hero_xp": 750.0,
+      "gold": 240,
+      "hero_xp": 180,
       "gems": 20,
       "items": [
         {
@@ -40,8 +40,8 @@
     }
   },
   "afk": {
-    "gold_per_min": 12.0,
-    "hero_xp_per_min": 11.0,
+    "gold_per_min": 8,
+    "hero_xp_per_min": 4,
     "drops": [
       {
         "item": "rune_dust",

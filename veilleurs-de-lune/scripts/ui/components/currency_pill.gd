@@ -2,7 +2,7 @@ class_name CurrencyPill
 extends PanelContainer
 ## Pastille de monnaie : icône + montant animé (compte progressif à chaque gain).
 
-const ICONS := {"gold": "UI-09", "gems": "UI-10", "energy": "UI-11"}
+const ICONS := {"gold": "UI-09", "gems": "UI-10", "energy": "UI-11", "hero_xp": "IT-01"}
 
 @export var currency_id: String = "gold"
 

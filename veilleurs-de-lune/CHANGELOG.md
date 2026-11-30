@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.0] — P2 Progression, équipement, campagne, AFK — 2026-11-29
+### Ajouté
+- Progression des héros : niveaux (essence + or), étoiles (fragments), éveil, statistiques finales, puissance.
+- Équipement : 4 emplacements, 32 pièces (2 sets × 4 emplacements × 4 raretés), amélioration, bonus de sets 2/4 pièces.
+- Campagne persistante sur 2 chapitres (nouveau boss : Matriarche gargouille), premières victoires et bonus de chapitre versés.
+- Coffre AFK : gains à la minute, plafond 12 h, butin seedé, récolte rapide limitée par jour.
+- Sauvegarde v2 (héros, inventaire, formation, campagne, AFK) + migration v1 → v2.
+- UI : écran Héros (cartes à cadre de rareté), fiche héros (niveau, étoiles, éveil, stats, équipement, compétences),
+  sélecteur d'équipement, coffre AFK et choix du chapitre sur l'accueil, récompenses affichées en fin de combat.
+- Équilibrage : `tools/sim_progression.gd` (3 profils) et `balance/report_p2.md`, rapport d'étapes du chapitre 2.
+- Tests : portefeuille, progression, équipement, AFK, campagne, sauvegarde v2, profils de progression.
+
 ## [0.2.0] — P1 Moteur de combat — 2026-11-29
 ### Ajouté
 - `BattleSimulator` déterministe (pas de 100 ms, RNG seedé, calcul entier) produisant un `BattleLog` horodaté ;

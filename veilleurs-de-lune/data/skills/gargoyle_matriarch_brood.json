@@ -11,9 +11,9 @@
     {
       "type": "summon",
       "unit": "cracked_gargoyle",
-      "count": 2,
+      "count": 1,
       "slot": "free",
-      "level_offset": -4
+      "level_offset": -10
     },
     {
       "type": "apply_status",

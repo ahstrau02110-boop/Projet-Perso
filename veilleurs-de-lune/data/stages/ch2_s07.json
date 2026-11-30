@@ -1,51 +1,51 @@
 {
   "id": "ch2_s07",
   "chapter": "ch2",
-  "index": 7,
+  "index": 7.0,
   "is_boss": false,
   "battle_bg": "BTL-BG-01",
-  "time_limit_ms": 90000,
-  "recommended_level": 17,
+  "time_limit_ms": 90000.0,
+  "recommended_level": 24.0,
   "formation": [
     {
       "unit": "shadow_wolf",
-      "slot": 0,
-      "level": 17
+      "slot": 0.0,
+      "level": 39
     },
     {
       "unit": "spectral_warrior",
-      "slot": 1,
-      "level": 17
+      "slot": 1.0,
+      "level": 39
     },
     {
       "unit": "mist_specter",
-      "slot": 2,
-      "level": 17
+      "slot": 2.0,
+      "level": 39
     },
     {
       "unit": "phantom_sorcerer",
-      "slot": 3,
-      "level": 17
+      "slot": 3.0,
+      "level": 39
     },
     {
       "unit": "mist_specter",
-      "slot": 4,
-      "level": 17
+      "slot": 4.0,
+      "level": 39
     }
   ],
   "rewards": {
     "first_clear": {
-      "gold": 1700,
-      "hero_xp": 4250,
-      "gems": 25,
+      "gold": 1360.0,
+      "hero_xp": 1020.0,
+      "gems": 25.0,
       "items": [
         {
           "id": "rune_dust",
-          "qty": 170
+          "qty": 170.0
         },
         {
           "id": "star_tear",
-          "qty": 2
+          "qty": 2.0
         }
       ],
       "equipment": [
@@ -54,41 +54,41 @@
     }
   },
   "afk": {
-    "gold_per_min": 40,
-    "hero_xp_per_min": 39,
+    "gold_per_min": 29.0,
+    "hero_xp_per_min": 18.0,
     "drops": [
       {
         "item": "rune_dust",
-        "per_hour": 4550
+        "per_hour": 4550.0
       },
       {
         "item": "star_tear",
-        "per_hour": 125
+        "per_hour": 125.0
       },
       {
         "item": "shard_selene",
-        "per_hour": 290
+        "per_hour": 290.0
       },
       {
         "item": "shard_orme",
-        "per_hour": 290
+        "per_hour": 290.0
       },
       {
         "item": "shard_cendre",
-        "per_hour": 290
+        "per_hour": 290.0
       },
       {
         "item": "shard_aurele",
-        "per_hour": 290
+        "per_hour": 290.0
       }
     ],
     "equipment": {
-      "per_hour": 1010,
+      "per_hour": 1010.0,
       "rarity_weights": {
-        "common": 10,
-        "rare": 30,
-        "epic": 25,
-        "legendary": 9
+        "common": 10.0,
+        "rare": 30.0,
+        "epic": 25.0,
+        "legendary": 9.0
       }
     }
   }
