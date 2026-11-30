@@ -1,0 +1,14 @@
+{
+  "id": "ach_tower_4",
+  "kind": "achievement",
+  "name_key": "quest.ach_tower_4.name",
+  "source": "best",
+  "key": "tower",
+  "count": 100,
+  "order": 4,
+  "rewards": {
+    "gems": 250
+  },
+  "feature": "tower",
+  "after": "ach_tower_3"
+}

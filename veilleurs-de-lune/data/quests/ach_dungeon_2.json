@@ -1,0 +1,14 @@
+{
+  "id": "ach_dungeon_2",
+  "kind": "achievement",
+  "name_key": "quest.ach_dungeon_2.name",
+  "source": "stat",
+  "key": "dungeon_run",
+  "count": 50,
+  "order": 2,
+  "rewards": {
+    "gems": 100
+  },
+  "feature": "dungeons",
+  "after": "ach_dungeon_1"
+}

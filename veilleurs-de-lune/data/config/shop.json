@@ -1,0 +1,362 @@
+{
+  "market": {
+    "slots": 6,
+    "refreshes_per_day": 3,
+    "refresh_costs": [
+      20,
+      40,
+      60
+    ],
+    "offers": [
+      {
+        "id": "m_hero_xp_s",
+        "grant": {
+          "hero_xp": 3000
+        },
+        "price": {
+          "gold": 6000
+        },
+        "weight": 30
+      },
+      {
+        "id": "m_hero_xp_l",
+        "grant": {
+          "hero_xp": 12000
+        },
+        "price": {
+          "gems": 80
+        },
+        "weight": 10
+      },
+      {
+        "id": "m_rune_dust_s",
+        "grant": {
+          "items": [
+            {
+              "id": "rune_dust",
+              "qty": 60
+            }
+          ]
+        },
+        "price": {
+          "gold": 5000
+        },
+        "weight": 30
+      },
+      {
+        "id": "m_rune_dust_l",
+        "grant": {
+          "items": [
+            {
+              "id": "rune_dust",
+              "qty": 240
+            }
+          ]
+        },
+        "price": {
+          "gems": 90
+        },
+        "weight": 10
+      },
+      {
+        "id": "m_star_tear",
+        "grant": {
+          "items": [
+            {
+              "id": "star_tear",
+              "qty": 5
+            }
+          ]
+        },
+        "price": {
+          "gems": 100
+        },
+        "weight": 12
+      },
+      {
+        "id": "m_scroll",
+        "grant": {
+          "items": [
+            {
+              "id": "scroll_standard",
+              "qty": 1
+            }
+          ]
+        },
+        "price": {
+          "gems": 240
+        },
+        "weight": 6,
+        "discount": 20
+      },
+      {
+        "id": "m_eq_rare",
+        "grant": {
+          "equipment": [
+            "eq_veille_weapon_rare"
+          ]
+        },
+        "price": {
+          "gold": 15000
+        },
+        "weight": 8
+      },
+      {
+        "id": "m_eq_rare_b",
+        "grant": {
+          "equipment": [
+            "eq_ecorce_armor_rare"
+          ]
+        },
+        "price": {
+          "gold": 15000
+        },
+        "weight": 8
+      },
+      {
+        "id": "m_eq_epic",
+        "grant": {
+          "equipment": [
+            "eq_veille_accessory_epic"
+          ]
+        },
+        "price": {
+          "gems": 200
+        },
+        "weight": 4
+      },
+      {
+        "id": "m_eq_epic_b",
+        "grant": {
+          "equipment": [
+            "eq_ecorce_helm_epic"
+          ]
+        },
+        "price": {
+          "gems": 200
+        },
+        "weight": 4
+      },
+      {
+        "id": "m_shard_selene",
+        "grant": {
+          "items": [
+            {
+              "id": "shard_selene",
+              "qty": 5
+            }
+          ]
+        },
+        "price": {
+          "gold": 20000
+        },
+        "weight": 3
+      },
+      {
+        "id": "m_shard_orme",
+        "grant": {
+          "items": [
+            {
+              "id": "shard_orme",
+              "qty": 5
+            }
+          ]
+        },
+        "price": {
+          "gold": 20000
+        },
+        "weight": 3
+      },
+      {
+        "id": "m_shard_cendre",
+        "grant": {
+          "items": [
+            {
+              "id": "shard_cendre",
+              "qty": 5
+            }
+          ]
+        },
+        "price": {
+          "gold": 20000
+        },
+        "weight": 3
+      },
+      {
+        "id": "m_shard_aurele",
+        "grant": {
+          "items": [
+            {
+              "id": "shard_aurele",
+              "qty": 5
+            }
+          ]
+        },
+        "price": {
+          "gold": 20000
+        },
+        "weight": 3
+      },
+      {
+        "id": "m_shard_neree",
+        "grant": {
+          "items": [
+            {
+              "id": "shard_neree",
+              "qty": 5
+            }
+          ]
+        },
+        "price": {
+          "gold": 20000
+        },
+        "weight": 3
+      },
+      {
+        "id": "m_shard_sorbe",
+        "grant": {
+          "items": [
+            {
+              "id": "shard_sorbe",
+              "qty": 5
+            }
+          ]
+        },
+        "price": {
+          "gold": 20000
+        },
+        "weight": 3
+      },
+      {
+        "id": "m_shard_ysolde",
+        "grant": {
+          "items": [
+            {
+              "id": "shard_ysolde",
+              "qty": 5
+            }
+          ]
+        },
+        "price": {
+          "gold": 20000
+        },
+        "weight": 3
+      }
+    ]
+  },
+  "packs": [
+    {
+      "id": "gems_s",
+      "name_key": "pack.gems_s.name",
+      "icon": "SHOP-01",
+      "kind": "gems",
+      "sku": "vdl.gems.60",
+      "price_cents": 99,
+      "grant": {
+        "gems": 60
+      },
+      "first_bonus": {
+        "gems": 60
+      }
+    },
+    {
+      "id": "gems_m",
+      "name_key": "pack.gems_m.name",
+      "icon": "SHOP-02",
+      "kind": "gems",
+      "sku": "vdl.gems.330",
+      "price_cents": 499,
+      "grant": {
+        "gems": 330
+      },
+      "first_bonus": {
+        "gems": 330
+      }
+    },
+    {
+      "id": "gems_l",
+      "name_key": "pack.gems_l.name",
+      "icon": "SHOP-03",
+      "kind": "gems",
+      "sku": "vdl.gems.1090",
+      "price_cents": 1499,
+      "grant": {
+        "gems": 1090
+      },
+      "first_bonus": {
+        "gems": 1090
+      }
+    },
+    {
+      "id": "gems_xl",
+      "name_key": "pack.gems_xl.name",
+      "icon": "SHOP-04",
+      "kind": "gems",
+      "sku": "vdl.gems.3880",
+      "price_cents": 4999,
+      "grant": {
+        "gems": 3880
+      },
+      "first_bonus": {
+        "gems": 3880
+      }
+    },
+    {
+      "id": "starter",
+      "name_key": "pack.starter.name",
+      "desc_key": "pack.starter.desc",
+      "icon": "SHOP-05",
+      "kind": "starter",
+      "sku": "vdl.pack.starter",
+      "price_cents": 199,
+      "grant": {
+        "gems": 300,
+        "gold": 20000,
+        "items": [
+          {
+            "id": "scroll_featured",
+            "qty": 2
+          },
+          {
+            "id": "shard_selene",
+            "qty": 20
+          }
+        ]
+      },
+      "limit": 1,
+      "requires_stage": "ch1_s03"
+    },
+    {
+      "id": "vigil_week",
+      "name_key": "pack.vigil_week.name",
+      "desc_key": "pack.vigil_week.desc",
+      "icon": "SHOP-06",
+      "kind": "limited",
+      "sku": "vdl.pack.vigil_week",
+      "price_cents": 999,
+      "grant": {
+        "gems": 800,
+        "items": [
+          {
+            "id": "scroll_featured",
+            "qty": 5
+          },
+          {
+            "id": "star_tear",
+            "qty": 20
+          }
+        ]
+      },
+      "limit": 1,
+      "duration_h": 72,
+      "requires_stage": "ch1_s10"
+    }
+  ],
+  "ads": {
+    "daily_limit": 5,
+    "rewards": {
+      "gems": 10,
+      "gold": 1500
+    }
+  }
+}

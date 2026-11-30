@@ -1,0 +1,127 @@
+{
+  "unlocks": {
+    "summon": "ch1_s01",
+    "quests": "ch1_s02",
+    "shop": "ch1_s03",
+    "tower": "ch1_s05",
+    "dungeons": "ch1_s07"
+  },
+  "steps": [
+    {
+      "id": "welcome",
+      "text_key": "tutorial.welcome",
+      "advance": "tap",
+      "speaker": "HERO-S01"
+    },
+    {
+      "id": "first_fight",
+      "text_key": "tutorial.first_fight",
+      "advance": "event",
+      "anchor": "campaign:fight",
+      "event": "stage_cleared:ch1_s01"
+    },
+    {
+      "id": "summon_gift",
+      "text_key": "tutorial.summon_gift",
+      "advance": "tap",
+      "speaker": "HERO-S01",
+      "grant": {
+        "items": [
+          {
+            "id": "scroll_beginner",
+            "qty": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "open_summon",
+      "text_key": "tutorial.open_summon",
+      "advance": "event",
+      "anchor": "nav:summon",
+      "event": "screen:summon"
+    },
+    {
+      "id": "summon_ten",
+      "text_key": "tutorial.summon_ten",
+      "advance": "event",
+      "anchor": "summon:multi",
+      "event": "summon_done"
+    },
+    {
+      "id": "summon_after",
+      "text_key": "tutorial.summon_after",
+      "advance": "tap",
+      "speaker": "HERO-S01"
+    },
+    {
+      "id": "open_heroes",
+      "text_key": "tutorial.open_heroes",
+      "advance": "event",
+      "anchor": "nav:heroes",
+      "event": "screen:heroes"
+    },
+    {
+      "id": "open_team",
+      "text_key": "tutorial.open_team",
+      "advance": "event",
+      "anchor": "heroes:team",
+      "event": "formation_open"
+    },
+    {
+      "id": "team_auto",
+      "text_key": "tutorial.team_auto",
+      "advance": "event",
+      "anchor": "formation:auto",
+      "event": "formation:auto"
+    },
+    {
+      "id": "team_save",
+      "text_key": "tutorial.team_save",
+      "advance": "event",
+      "anchor": "formation:save",
+      "event": "formation_saved"
+    },
+    {
+      "id": "open_hero",
+      "text_key": "tutorial.open_hero",
+      "advance": "event",
+      "anchor": "heroes:first_card",
+      "event": "hero_opened"
+    },
+    {
+      "id": "level_up",
+      "text_key": "tutorial.level_up",
+      "advance": "event",
+      "anchor": "hero:level_up",
+      "event": "hero_leveled"
+    },
+    {
+      "id": "back_home",
+      "text_key": "tutorial.back_home",
+      "advance": "event",
+      "anchor": "nav:campaign",
+      "event": "screen:campaign"
+    },
+    {
+      "id": "second_fight",
+      "text_key": "tutorial.second_fight",
+      "advance": "event",
+      "anchor": "campaign:fight",
+      "event": "stage_cleared:ch1_s02"
+    },
+    {
+      "id": "afk_chest",
+      "text_key": "tutorial.afk_chest",
+      "advance": "tap",
+      "anchor": "home:afk",
+      "speaker": "HERO-S01"
+    },
+    {
+      "id": "finale",
+      "text_key": "tutorial.finale",
+      "advance": "tap",
+      "speaker": "HERO-S01"
+    }
+  ]
+}

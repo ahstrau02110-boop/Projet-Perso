@@ -1,0 +1,14 @@
+{
+  "id": "daily_tower",
+  "kind": "daily",
+  "name_key": "quest.daily_tower.name",
+  "source": "stat",
+  "key": "tower_win",
+  "count": 1,
+  "order": 7,
+  "rewards": {
+    "hero_xp": 600
+  },
+  "points": 10,
+  "feature": "tower"
+}

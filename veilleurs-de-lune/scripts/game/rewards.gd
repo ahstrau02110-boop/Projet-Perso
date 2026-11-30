@@ -39,3 +39,21 @@ static func merge(a: Dictionary, b: Dictionary) -> Dictionary:
 			arr.append_array(b[k])
 			out[k] = arr
 	return out
+
+
+## Définition de récompenses → résumé à plat {monnaie|objet: qté, equipment: [...]}
+## (même forme que le résumé de grant, pour l'aperçu à l'écran).
+static func flatten(rewards: Dictionary) -> Dictionary:
+	var out := {}
+	for k in GameState.CURRENCIES:
+		if int(rewards.get(k, 0)) > 0:
+			out[k] = int(rewards[k])
+	var items: Variant = rewards.get("items", [])
+	if items is Array:
+		for it in items:
+			out[it["id"]] = int(out.get(it["id"], 0)) + int(it["qty"])
+	elif items is Dictionary:
+		for id in items:
+			out[id] = int(out.get(id, 0)) + int(items[id])
+	out["equipment"] = rewards.get("equipment", []).duplicate()
+	return out

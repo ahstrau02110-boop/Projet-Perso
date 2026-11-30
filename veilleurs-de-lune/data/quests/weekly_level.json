@@ -1,0 +1,13 @@
+{
+  "id": "weekly_level",
+  "kind": "weekly",
+  "name_key": "quest.weekly_level.name",
+  "source": "stat",
+  "key": "hero_level",
+  "count": 20,
+  "order": 6,
+  "rewards": {
+    "hero_xp": 4000
+  },
+  "points": 20
+}

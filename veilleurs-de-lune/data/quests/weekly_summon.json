@@ -1,0 +1,14 @@
+{
+  "id": "weekly_summon",
+  "kind": "weekly",
+  "name_key": "quest.weekly_summon.name",
+  "source": "stat",
+  "key": "summon",
+  "count": 10,
+  "order": 3,
+  "rewards": {
+    "gold": 5000
+  },
+  "points": 20,
+  "feature": "summon"
+}

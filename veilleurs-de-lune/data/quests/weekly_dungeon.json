@@ -1,0 +1,19 @@
+{
+  "id": "weekly_dungeon",
+  "kind": "weekly",
+  "name_key": "quest.weekly_dungeon.name",
+  "source": "stat",
+  "key": "dungeon_run",
+  "count": 10,
+  "order": 4,
+  "rewards": {
+    "items": [
+      {
+        "id": "rune_dust",
+        "qty": 100
+      }
+    ]
+  },
+  "points": 20,
+  "feature": "dungeons"
+}

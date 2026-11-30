@@ -1,0 +1,22 @@
+{
+  "$comment": "Quête quotidienne, hebdomadaire ou succès. Progression = compteur d'activité (QuestTracker).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "name_key", "source", "key", "count", "order", "rewards"],
+  "properties": {
+    "id": {"$ref": "common.schema.json#/$defs/id"},
+    "kind": {"type": "string", "enum": ["daily", "weekly", "achievement"]},
+    "name_key": {"$ref": "common.schema.json#/$defs/loc_key"},
+    "source": {"type": "string", "enum": ["stat", "best"]},
+    "key": {"type": "string", "enum": [
+      "login", "battle_win", "campaign_clear", "summon", "afk_claim", "afk_quick", "hero_level", "hero_star",
+      "equip_upgrade", "tower_win", "dungeon_run", "shop_buy", "ad_watch", "gems_spent",
+      "campaign", "tower", "heroes"]},
+    "count": {"type": "integer", "minimum": 1},
+    "points": {"type": "integer", "minimum": 0, "maximum": 100},
+    "order": {"type": "integer", "minimum": 0},
+    "feature": {"type": "string", "enum": ["tower", "dungeons", "shop", "summon", "quests"]},
+    "after": {"type": "string", "x-ref": "quest"},
+    "rewards": {"$ref": "common.schema.json#/$defs/rewards"}
+  }
+}

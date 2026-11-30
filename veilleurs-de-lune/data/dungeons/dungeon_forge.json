@@ -1,0 +1,242 @@
+{
+  "id": "dungeon_forge",
+  "name_key": "dungeon.forge.name",
+  "desc_key": "dungeon.forge.desc",
+  "icon": "DG-03",
+  "battle_bg": "BTL-BG-01",
+  "days": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0
+  ],
+  "runs_per_day": 2.0,
+  "time_limit_ms": 60000.0,
+  "tiers": [
+    {
+      "recommended_level": 5.0,
+      "formation": [
+        {
+          "unit": "ruin_golem",
+          "slot": 0.0,
+          "level": 1
+        },
+        {
+          "unit": "shadow_wolf",
+          "slot": 1.0,
+          "level": 1
+        },
+        {
+          "unit": "shadow_wolf",
+          "slot": 2.0,
+          "level": 1
+        },
+        {
+          "unit": "mist_specter",
+          "slot": 4.0,
+          "level": 1
+        }
+      ],
+      "rewards": {
+        "items": [
+          {
+            "id": "rune_dust",
+            "qty": 60.0
+          },
+          {
+            "id": "star_tear",
+            "qty": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "recommended_level": 12.0,
+      "formation": [
+        {
+          "unit": "ruin_golem",
+          "slot": 0.0,
+          "level": 13
+        },
+        {
+          "unit": "shadow_wolf",
+          "slot": 1.0,
+          "level": 13
+        },
+        {
+          "unit": "shadow_wolf",
+          "slot": 2.0,
+          "level": 13
+        },
+        {
+          "unit": "mist_specter",
+          "slot": 4.0,
+          "level": 13
+        }
+      ],
+      "rewards": {
+        "items": [
+          {
+            "id": "rune_dust",
+            "qty": 120.0
+          },
+          {
+            "id": "star_tear",
+            "qty": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "recommended_level": 20.0,
+      "formation": [
+        {
+          "unit": "ruin_golem",
+          "slot": 0.0,
+          "level": 30
+        },
+        {
+          "unit": "shadow_wolf",
+          "slot": 1.0,
+          "level": 30
+        },
+        {
+          "unit": "shadow_wolf",
+          "slot": 2.0,
+          "level": 30
+        },
+        {
+          "unit": "mist_specter",
+          "slot": 4.0,
+          "level": 30
+        }
+      ],
+      "rewards": {
+        "items": [
+          {
+            "id": "rune_dust",
+            "qty": 200.0
+          },
+          {
+            "id": "star_tear",
+            "qty": 3.0
+          }
+        ]
+      }
+    },
+    {
+      "recommended_level": 30.0,
+      "formation": [
+        {
+          "unit": "ruin_golem",
+          "slot": 0.0,
+          "level": 50
+        },
+        {
+          "unit": "shadow_wolf",
+          "slot": 1.0,
+          "level": 50
+        },
+        {
+          "unit": "shadow_wolf",
+          "slot": 2.0,
+          "level": 50
+        },
+        {
+          "unit": "mist_specter",
+          "slot": 4.0,
+          "level": 50
+        }
+      ],
+      "rewards": {
+        "items": [
+          {
+            "id": "rune_dust",
+            "qty": 300.0
+          },
+          {
+            "id": "star_tear",
+            "qty": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "recommended_level": 40.0,
+      "formation": [
+        {
+          "unit": "ruin_golem",
+          "slot": 0.0,
+          "level": 76
+        },
+        {
+          "unit": "shadow_wolf",
+          "slot": 1.0,
+          "level": 76
+        },
+        {
+          "unit": "shadow_wolf",
+          "slot": 2.0,
+          "level": 76
+        },
+        {
+          "unit": "mist_specter",
+          "slot": 4.0,
+          "level": 76
+        }
+      ],
+      "rewards": {
+        "items": [
+          {
+            "id": "rune_dust",
+            "qty": 420.0
+          },
+          {
+            "id": "star_tear",
+            "qty": 7.0
+          }
+        ]
+      }
+    },
+    {
+      "recommended_level": 55.0,
+      "formation": [
+        {
+          "unit": "ruin_golem",
+          "slot": 0.0,
+          "level": 112
+        },
+        {
+          "unit": "shadow_wolf",
+          "slot": 1.0,
+          "level": 112
+        },
+        {
+          "unit": "shadow_wolf",
+          "slot": 2.0,
+          "level": 112
+        },
+        {
+          "unit": "mist_specter",
+          "slot": 4.0,
+          "level": 112
+        }
+      ],
+      "rewards": {
+        "items": [
+          {
+            "id": "rune_dust",
+            "qty": 600.0
+          },
+          {
+            "id": "star_tear",
+            "qty": 10.0
+          }
+        ]
+      }
+    }
+  ]
+}

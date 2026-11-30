@@ -1,0 +1,13 @@
+{
+  "id": "weekly_battles",
+  "kind": "weekly",
+  "name_key": "quest.weekly_battles.name",
+  "source": "stat",
+  "key": "battle_win",
+  "count": 25,
+  "order": 2,
+  "rewards": {
+    "hero_xp": 4000
+  },
+  "points": 20
+}

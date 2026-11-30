@@ -1,0 +1,13 @@
+{
+  "id": "ach_level_3",
+  "kind": "achievement",
+  "name_key": "quest.ach_level_3.name",
+  "source": "stat",
+  "key": "hero_level",
+  "count": 500,
+  "order": 3,
+  "rewards": {
+    "gems": 150
+  },
+  "after": "ach_level_2"
+}

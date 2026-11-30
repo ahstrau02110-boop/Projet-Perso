@@ -39,6 +39,7 @@ func spend(costs: Dictionary, reason: String = "") -> bool:
 		return false
 	for id in costs:
 		state._set_balance(id, state.balance(id) - int(costs[id]))
+	QuestTracker.record(state, "gems_spent", int(costs.get("gems", 0)))
 	journal.append({"op": "spend", "deltas": costs.duplicate(), "reason": reason})
 	return true
 

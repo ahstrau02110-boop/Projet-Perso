@@ -1,0 +1,166 @@
+{
+  "$comment": "Tour infinie : étages générés de façon déterministe à partir du numéro d'étage.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "max_floor",
+    "time_limit_ms",
+    "level_base",
+    "level_per_floor",
+    "boss_every",
+    "backgrounds",
+    "compositions",
+    "boss_compositions",
+    "floor_rewards",
+    "milestones"
+  ],
+  "properties": {
+    "max_floor": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 1000
+    },
+    "time_limit_ms": {
+      "type": "integer",
+      "minimum": 10000,
+      "maximum": 300000
+    },
+    "level_base": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+    },
+    "level_per_floor": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "boss_every": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "boss_level_bonus": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "backgrounds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/asset_id"
+      }
+    },
+    "compositions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/composition"
+      }
+    },
+    "boss_compositions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/composition"
+      }
+    },
+    "floor_rewards": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gold",
+        "hero_xp"
+      ],
+      "properties": {
+        "gold": {
+          "$ref": "#/$defs/linear"
+        },
+        "hero_xp": {
+          "$ref": "#/$defs/linear"
+        },
+        "rune_dust": {
+          "$ref": "#/$defs/linear"
+        }
+      }
+    },
+    "milestones": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "every",
+          "rewards"
+        ],
+        "properties": {
+          "every": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "rewards": {
+            "$ref": "common.schema.json#/$defs/rewards"
+          }
+        }
+      }
+    },
+    "recommended_base": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "recommended_per_floor": {
+      "type": "number",
+      "minimum": 0
+    }
+  },
+  "$defs": {
+    "linear": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base",
+        "per_floor"
+      ],
+      "properties": {
+        "base": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "per_floor": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "composition": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "unit",
+          "slot"
+        ],
+        "properties": {
+          "unit": {
+            "type": "string",
+            "x-ref": "enemy"
+          },
+          "slot": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "level_delta": {
+            "type": "integer",
+            "minimum": -50,
+            "maximum": 50
+          }
+        }
+      }
+    }
+  }
+}

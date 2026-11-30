@@ -12,11 +12,14 @@ var max_ms: int = 90000
 var inputs: Array[Dictionary] = []
 var record_events := true          # false : calcul instantané (AFK, simulation de masse)
 var stage_id: String = ""
+var mode: String = "campaign"      # campaign | tower | dungeon
+var context_id: String = ""        # étage de tour, "donjon:palier"…
 
 
 func to_dict() -> Dictionary:
 	return {"seed": seed, "team_a": team_a, "team_b": team_b, "ult_mode_a": ult_mode_a,
-		"max_ms": max_ms, "inputs": inputs, "stage_id": stage_id}
+		"max_ms": max_ms, "inputs": inputs, "stage_id": stage_id,
+		"mode": mode, "context_id": context_id}
 
 
 static func from_dict(d: Dictionary) -> BattleSetup:
@@ -31,6 +34,8 @@ static func from_dict(d: Dictionary) -> BattleSetup:
 	for i in d.get("inputs", []):
 		s.inputs.append(i)
 	s.stage_id = d.get("stage_id", "")
+	s.mode = d.get("mode", "campaign")
+	s.context_id = d.get("context_id", "")
 	return s
 
 

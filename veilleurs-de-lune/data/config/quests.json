@@ -1,0 +1,82 @@
+{
+  "daily_chests": [
+    {
+      "points": 20,
+      "rewards": {
+        "gold": 2000
+      }
+    },
+    {
+      "points": 40,
+      "rewards": {
+        "gems": 30,
+        "hero_xp": 1000
+      }
+    },
+    {
+      "points": 60,
+      "rewards": {
+        "gold": 3000,
+        "items": [
+          {
+            "id": "rune_dust",
+            "qty": 50
+          }
+        ]
+      }
+    },
+    {
+      "points": 80,
+      "rewards": {
+        "gems": 40
+      }
+    },
+    {
+      "points": 100,
+      "rewards": {
+        "gems": 30,
+        "items": [
+          {
+            "id": "scroll_standard",
+            "qty": 1
+          }
+        ]
+      }
+    }
+  ],
+  "weekly_chests": [
+    {
+      "points": 40,
+      "rewards": {
+        "gems": 100
+      }
+    },
+    {
+      "points": 80,
+      "rewards": {
+        "items": [
+          {
+            "id": "scroll_featured",
+            "qty": 1
+          },
+          {
+            "id": "star_tear",
+            "qty": 5
+          }
+        ]
+      }
+    },
+    {
+      "points": 120,
+      "rewards": {
+        "gems": 150,
+        "items": [
+          {
+            "id": "scroll_standard",
+            "qty": 2
+          }
+        ]
+      }
+    }
+  ]
+}

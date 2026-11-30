@@ -106,6 +106,7 @@ func claim(state: GameState, now_unix: int) -> Dictionary:
 	var loot := compute(stage, minutes, seed_for(state.player_id(), last, now_unix))
 	state.afk()["last_claim"] = now_unix
 	var granted := Rewards.grant(data, state, _as_rewards(loot), "afk_claim")
+	QuestTracker.record(state, "afk_claim")
 	return {"error": Err.OK, "loot": loot, "granted": granted}
 
 
@@ -137,6 +138,7 @@ func quick_claim(state: GameState, now_unix: int, day_key: String) -> Dictionary
 	afk["quick_used"] = n + 1
 	var loot := compute(stage, int(cfg["quick_claim_minutes"]), seed_for(state.player_id(), now_unix, 1000 + n))
 	var granted := Rewards.grant(data, state, _as_rewards(loot), "afk_quick")
+	QuestTracker.record(state, "afk_quick")
 	return {"error": Err.OK, "loot": loot, "granted": granted, "cost": cost}
 
 

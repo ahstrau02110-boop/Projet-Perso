@@ -1,0 +1,19 @@
+{
+  "id": "ach_summon_3",
+  "kind": "achievement",
+  "name_key": "quest.ach_summon_3.name",
+  "source": "stat",
+  "key": "summon",
+  "count": 150,
+  "order": 3,
+  "rewards": {
+    "items": [
+      {
+        "id": "scroll_standard",
+        "qty": 5
+      }
+    ]
+  },
+  "feature": "summon",
+  "after": "ach_summon_2"
+}

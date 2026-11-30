@@ -19,6 +19,8 @@ const ENTITY_TYPES := {
 	"equipment": {"dir": "equipment", "schema": "equipment.schema.json"},
 	"set": {"dir": "sets", "schema": "set.schema.json"},
 	"banner": {"dir": "banners", "schema": "banner.schema.json"},
+	"quest": {"dir": "quests", "schema": "quest.schema.json"},
+	"dungeon": {"dir": "dungeons", "schema": "dungeon.schema.json"},
 }
 
 var root: String
@@ -42,6 +44,12 @@ var items: Dictionary = {}      # id -> Dictionary (matériaux, fragments)
 var equipment: Dictionary = {}  # id -> Dictionary (définitions d'équipement)
 var sets: Dictionary = {}       # id -> Dictionary
 var banners: Dictionary = {}    # id -> Dictionary
+var quests: Dictionary = {}     # id -> Dictionary
+var dungeons: Dictionary = {}   # id -> Dictionary
+var quests_config: Dictionary = {}
+var tower: Dictionary = {}
+var shop: Dictionary = {}
+var onboarding: Dictionary = {}
 var asset_registry: AssetRegistry
 var loc_keys: Dictionary = {}  # clé -> true
 
@@ -66,6 +74,10 @@ func load_all() -> bool:
 	_load_rules()
 	_load_optional_config("config/starting_team.json", "starting_team.schema.json", "starting_team")
 	_load_optional_config("config/progression.json", "progression.schema.json", "progression")
+	_load_optional_config("config/quests.json", "quests_config.schema.json", "quests_config")
+	_load_optional_config("config/tower.json", "tower.schema.json", "tower")
+	_load_optional_config("config/shop.json", "shop.schema.json", "shop")
+	_load_optional_config("config/onboarding.json", "onboarding.schema.json", "onboarding")
 	for type in ENTITY_TYPES.keys():
 		_load_type(type)
 	_build_defs()
@@ -191,6 +203,10 @@ func _build_defs() -> void:
 		sets[id] = raw["set"][id]
 	for id in raw.get("banner", {}):
 		banners[id] = raw["banner"][id]
+	for id in raw.get("quest", {}):
+		quests[id] = raw["quest"][id]
+	for id in raw.get("dungeon", {}):
+		dungeons[id] = raw["dungeon"][id]
 
 
 func _check_refs() -> void:
@@ -276,9 +292,12 @@ func _check_semantics() -> void:
 			for hid in b["pool"][r]:
 				if heroes.has(hid) and heroes[hid].rarity != r:
 					errors.append("banner '%s' : %s est %s, pas %s" % [bid, hid, heroes[hid].rarity, r])
+		if b["kind"] == "beginner" and int(b.get("max_pulls", 0)) < int(b["hard_pity"]):
+			errors.append("banner '%s' : novice sans garantie (max_pulls < hard_pity)" % bid)
 		if b["kind"] == "featured":
 			if not b.has("featured") or not (b["featured"] in b["pool"]["legendary"]):
 				errors.append("banner '%s' : la vedette doit être un légendaire du pool" % bid)
+	_check_p4_semantics()
 	# Règles : le cycle de factions couvre les 5 factions
 	if not rules.is_empty():
 		var cycle: Array = rules["faction_cycle"]
@@ -289,3 +308,68 @@ func _check_semantics() -> void:
 			var frame: String = rules["rarities"][r]["frame"]
 			if asset_registry and not asset_registry.has(frame):
 				errors.append("game_rules : cadre de rareté '%s' absent du registre" % frame)
+
+
+## Cohérence des contenus P4 (quêtes, tour, donjons, boutique, onboarding).
+func _check_p4_semantics() -> void:
+	for qid in quests:
+		var q: Dictionary = quests[qid]
+		var is_best: bool = q["key"] in ["campaign", "tower", "heroes"]
+		if is_best != (q["source"] == "best"):
+			errors.append("quest '%s' : source '%s' incompatible avec la clé '%s'" % [qid, q["source"], q["key"]])
+		if q["kind"] != "achievement" and q["source"] == "best":
+			errors.append("quest '%s' : un record ne peut être qu'un succès" % qid)
+		if q["kind"] != "achievement" and not q.has("points"):
+			errors.append("quest '%s' : points d'activité requis" % qid)
+		if q.has("after") and quests.has(q["after"]):
+			var prev: Dictionary = quests[q["after"]]
+			if prev["key"] != q["key"] or int(prev["count"]) >= int(q["count"]):
+				errors.append("quest '%s' : la précédente '%s' doit porter sur la même clé avec un objectif inférieur" % [qid, q["after"]])
+	for kind in ["daily_chests", "weekly_chests"]:
+		var last := 0
+		for c in quests_config.get(kind, []):
+			if int(c["points"]) <= last:
+				errors.append("quests_config : %s non triés par points croissants" % kind)
+			last = int(c["points"])
+	if not tower.is_empty():
+		for comp in tower["compositions"] + tower["boss_compositions"]:
+			_check_slots("tower", comp)
+		for comp in tower["boss_compositions"]:
+			if not enemies.has(comp[0]["unit"]) or not enemies[comp[0]["unit"]].is_boss:
+				errors.append("tower : une composition de boss doit commencer par un boss")
+	for did in dungeons:
+		var last_rec := 0
+		for t in dungeons[did]["tiers"]:
+			_check_slots("dungeon '%s'" % did, t["formation"])
+			if int(t["recommended_level"]) <= last_rec:
+				errors.append("dungeon '%s' : paliers non triés par niveau conseillé" % did)
+			last_rec = int(t["recommended_level"])
+	if not shop.is_empty():
+		var ids := {}
+		for o in shop["market"]["offers"]:
+			if ids.has(o["id"]):
+				errors.append("shop : offre '%s' dupliquée" % o["id"])
+			ids[o["id"]] = true
+			if (o["price"] as Dictionary).size() != 1:
+				errors.append("shop : l'offre '%s' doit avoir un seul prix" % o["id"])
+		if int(shop["market"]["slots"]) > ids.size():
+			errors.append("shop : plus d'emplacements que d'offres au marché")
+		var skus := {}
+		for p in shop["packs"]:
+			if skus.has(p["sku"]) or ids.has(p["id"]):
+				errors.append("shop : pack '%s' (sku '%s') dupliqué" % [p["id"], p["sku"]])
+			skus[p["sku"]] = true
+			ids[p["id"]] = true
+	for st in onboarding.get("steps", []):
+		if st["advance"] == "event" and not st.has("event"):
+			errors.append("onboarding : l'étape '%s' attend un événement" % st["id"])
+		if st["advance"] == "event" and not st.has("anchor"):
+			warnings.append("onboarding : l'étape '%s' n'indique aucun élément" % st["id"])
+
+
+func _check_slots(where: String, comp: Array) -> void:
+	var used: Array[int] = []
+	for f in comp:
+		if int(f["slot"]) in used:
+			errors.append("%s : slot %d occupé deux fois" % [where, f["slot"]])
+		used.append(int(f["slot"]))

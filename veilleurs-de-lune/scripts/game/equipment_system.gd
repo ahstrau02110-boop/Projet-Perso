@@ -44,6 +44,7 @@ func upgrade(state: GameState, uid: int) -> Err:
 	if not Wallet.new(state).spend(upgrade_cost(inst), "equip_upgrade"):
 		return Err.NOT_ENOUGH
 	inst["level"] = int(inst["level"]) + 1
+	QuestTracker.record(state, "equip_upgrade")
 	return Err.OK
 
 

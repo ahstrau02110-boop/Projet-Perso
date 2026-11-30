@@ -1,0 +1,13 @@
+{
+  "id": "ach_campaign_2",
+  "kind": "achievement",
+  "name_key": "quest.ach_campaign_2.name",
+  "source": "best",
+  "key": "campaign",
+  "count": 10,
+  "order": 2,
+  "rewards": {
+    "gems": 100
+  },
+  "after": "ach_campaign_1"
+}

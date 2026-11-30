@@ -40,6 +40,7 @@ func level_up(state: GameState, hero_id: String) -> Err:
 	if not Wallet.new(state).spend(level_cost(int(h["level"])), "level_up:" + hero_id):
 		return Err.NOT_ENOUGH
 	h["level"] = int(h["level"]) + 1
+	QuestTracker.record(state, "hero_level")
 	return Err.OK
 
 
@@ -71,6 +72,7 @@ func star_up(state: GameState, hero_id: String) -> Err:
 	if not Wallet.new(state).spend({shard_id(hero_id): star_cost(int(h["stars"]))}, "star_up:" + hero_id):
 		return Err.NOT_ENOUGH
 	h["stars"] = int(h["stars"]) + 1
+	QuestTracker.record(state, "hero_star")
 	return Err.OK
 
 

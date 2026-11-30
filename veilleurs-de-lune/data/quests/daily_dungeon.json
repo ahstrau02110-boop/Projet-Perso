@@ -1,0 +1,14 @@
+{
+  "id": "daily_dungeon",
+  "kind": "daily",
+  "name_key": "quest.daily_dungeon.name",
+  "source": "stat",
+  "key": "dungeon_run",
+  "count": 2,
+  "order": 8,
+  "rewards": {
+    "gold": 1200
+  },
+  "points": 20,
+  "feature": "dungeons"
+}

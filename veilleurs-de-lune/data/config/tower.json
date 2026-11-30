@@ -1,0 +1,198 @@
+{
+  "max_floor": 200,
+  "time_limit_ms": 90000,
+  "level_base": 10,
+  "level_per_floor": 1.5,
+  "boss_every": 10,
+  "boss_level_bonus": 3,
+  "backgrounds": [
+    "BTL-BG-02",
+    "BTL-BG-03",
+    "BTL-BG-01"
+  ],
+  "compositions": [
+    [
+      {
+        "unit": "ruin_golem",
+        "slot": 0
+      },
+      {
+        "unit": "shadow_wolf",
+        "slot": 1
+      },
+      {
+        "unit": "mist_specter",
+        "slot": 2
+      },
+      {
+        "unit": "phantom_sorcerer",
+        "slot": 4
+      }
+    ],
+    [
+      {
+        "unit": "cracked_gargoyle",
+        "slot": 0
+      },
+      {
+        "unit": "spectral_warrior",
+        "slot": 1
+      },
+      {
+        "unit": "mist_specter",
+        "slot": 3
+      }
+    ],
+    [
+      {
+        "unit": "shadow_wolf",
+        "slot": 0
+      },
+      {
+        "unit": "shadow_wolf",
+        "slot": 1
+      },
+      {
+        "unit": "phantom_sorcerer",
+        "slot": 2
+      },
+      {
+        "unit": "mist_specter",
+        "slot": 4
+      }
+    ],
+    [
+      {
+        "unit": "ruin_golem",
+        "slot": 0
+      },
+      {
+        "unit": "cracked_gargoyle",
+        "slot": 1
+      },
+      {
+        "unit": "spectral_warrior",
+        "slot": 2
+      },
+      {
+        "unit": "phantom_sorcerer",
+        "slot": 3
+      }
+    ],
+    [
+      {
+        "unit": "spectral_warrior",
+        "slot": 0
+      },
+      {
+        "unit": "shadow_wolf",
+        "slot": 1
+      },
+      {
+        "unit": "mist_specter",
+        "slot": 2
+      },
+      {
+        "unit": "mist_specter",
+        "slot": 4
+      }
+    ],
+    [
+      {
+        "unit": "cracked_gargoyle",
+        "slot": 0
+      },
+      {
+        "unit": "ruin_golem",
+        "slot": 1
+      },
+      {
+        "unit": "phantom_sorcerer",
+        "slot": 2
+      },
+      {
+        "unit": "spectral_warrior",
+        "slot": 3
+      },
+      {
+        "unit": "mist_specter",
+        "slot": 4,
+        "level_delta": -2
+      }
+    ]
+  ],
+  "boss_compositions": [
+    [
+      {
+        "unit": "arch_guardian",
+        "slot": 0
+      },
+      {
+        "unit": "spectral_warrior",
+        "slot": 2,
+        "level_delta": -2
+      },
+      {
+        "unit": "phantom_sorcerer",
+        "slot": 4,
+        "level_delta": -2
+      }
+    ],
+    [
+      {
+        "unit": "gargoyle_matriarch",
+        "slot": 0
+      },
+      {
+        "unit": "mist_specter",
+        "slot": 2,
+        "level_delta": -2
+      },
+      {
+        "unit": "shadow_wolf",
+        "slot": 4,
+        "level_delta": -2
+      }
+    ]
+  ],
+  "floor_rewards": {
+    "gold": {
+      "base": 300,
+      "per_floor": 40
+    },
+    "hero_xp": {
+      "base": 200,
+      "per_floor": 25
+    },
+    "rune_dust": {
+      "base": 8,
+      "per_floor": 1
+    }
+  },
+  "milestones": [
+    {
+      "every": 5,
+      "rewards": {
+        "gems": 30
+      }
+    },
+    {
+      "every": 10,
+      "rewards": {
+        "gems": 70,
+        "items": [
+          {
+            "id": "scroll_standard",
+            "qty": 1
+          },
+          {
+            "id": "star_tear",
+            "qty": 3
+          }
+        ]
+      }
+    }
+  ],
+  "recommended_base": 1,
+  "recommended_per_floor": 0.5
+}

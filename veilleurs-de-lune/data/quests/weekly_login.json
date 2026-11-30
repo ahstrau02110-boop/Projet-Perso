@@ -1,0 +1,13 @@
+{
+  "id": "weekly_login",
+  "kind": "weekly",
+  "name_key": "quest.weekly_login.name",
+  "source": "stat",
+  "key": "login",
+  "count": 5,
+  "order": 1,
+  "rewards": {
+    "gems": 50
+  },
+  "points": 20
+}

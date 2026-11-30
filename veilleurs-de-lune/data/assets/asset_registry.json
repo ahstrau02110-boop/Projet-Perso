@@ -1026,6 +1026,96 @@
       "path": "res://assets/ui/frames/ui_summon_crystal.png",
       "phase": "P3",
       "note": "hors annexe : cristal d'invocation (écran Invocation)"
+    },
+    "UI-17": {
+      "path": "res://assets/ui/icons/ui_17_tower.png",
+      "phase": "P4",
+      "note": "hors annexe : icône Tour infinie"
+    },
+    "UI-18": {
+      "path": "res://assets/ui/icons/ui_18_dungeons.png",
+      "phase": "P4",
+      "note": "hors annexe : icône Donjons"
+    },
+    "UI-19": {
+      "path": "res://assets/ui/icons/ui_19_quests.png",
+      "phase": "P4",
+      "note": "hors annexe : icône Quêtes"
+    },
+    "UI-20": {
+      "path": "res://assets/ui/icons/ui_20_lock.png",
+      "phase": "P4",
+      "note": "hors annexe : cadenas (fonction verrouillée)"
+    },
+    "UI-21": {
+      "path": "res://assets/ui/icons/ui_21_tutorial_hand.png",
+      "phase": "P4",
+      "note": "hors annexe : main du tutoriel"
+    },
+    "UI-22": {
+      "path": "res://assets/ui/icons/ui_22_activity_chest.png",
+      "phase": "P4",
+      "note": "hors annexe : coffre d'activité"
+    },
+    "UI-23": {
+      "path": "res://assets/ui/icons/ui_23_ad_reward.png",
+      "phase": "P4",
+      "note": "hors annexe : pub récompensée"
+    },
+    "UI-24": {
+      "path": "res://assets/ui/frames/ui_24_tower_art.png",
+      "phase": "P4",
+      "note": "hors annexe : illustration de la Tour (écran Tour)"
+    },
+    "DG-01": {
+      "path": "res://assets/ui/modes/dg_01_gold_vault.png",
+      "phase": "P4",
+      "note": "hors annexe : carte du donjon de l'or"
+    },
+    "DG-02": {
+      "path": "res://assets/ui/modes/dg_02_lore_archive.png",
+      "phase": "P4",
+      "note": "hors annexe : carte du donjon du savoir"
+    },
+    "DG-03": {
+      "path": "res://assets/ui/modes/dg_03_rune_forge.png",
+      "phase": "P4",
+      "note": "hors annexe : carte du donjon de la forge"
+    },
+    "SHOP-01": {
+      "path": "res://assets/icons/shop/shop_01_gems_s.png",
+      "phase": "P4",
+      "note": "hors annexe : pack de gemmes S"
+    },
+    "SHOP-02": {
+      "path": "res://assets/icons/shop/shop_02_gems_m.png",
+      "phase": "P4",
+      "note": "hors annexe : pack de gemmes M"
+    },
+    "SHOP-03": {
+      "path": "res://assets/icons/shop/shop_03_gems_l.png",
+      "phase": "P4",
+      "note": "hors annexe : pack de gemmes L"
+    },
+    "SHOP-04": {
+      "path": "res://assets/icons/shop/shop_04_gems_xl.png",
+      "phase": "P4",
+      "note": "hors annexe : pack de gemmes XL"
+    },
+    "SHOP-05": {
+      "path": "res://assets/icons/shop/shop_05_starter.png",
+      "phase": "P4",
+      "note": "hors annexe : pack de bienvenue"
+    },
+    "SHOP-06": {
+      "path": "res://assets/icons/shop/shop_06_vigil_week.png",
+      "phase": "P4",
+      "note": "hors annexe : offre limitée"
+    },
+    "IT-18": {
+      "path": "res://assets/icons/items/it_18_scroll_beginner.png",
+      "phase": "P4",
+      "note": "hors annexe : parchemin novice"
     }
   }
 }

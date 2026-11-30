@@ -1,0 +1,13 @@
+{
+  "id": "ach_heroes_3",
+  "kind": "achievement",
+  "name_key": "quest.ach_heroes_3.name",
+  "source": "best",
+  "key": "heroes",
+  "count": 12,
+  "order": 3,
+  "rewards": {
+    "gems": 200
+  },
+  "after": "ach_heroes_2"
+}

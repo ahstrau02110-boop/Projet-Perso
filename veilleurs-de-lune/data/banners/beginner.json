@@ -1,0 +1,52 @@
+{
+  "id": "beginner",
+  "name_key": "banner.beginner.name",
+  "desc_key": "banner.beginner.desc",
+  "kind": "beginner",
+  "art": "HERO-S05",
+  "pity_group": "beginner",
+  "scroll": "scroll_beginner",
+  "pool": {
+    "legendary": [
+      "selene",
+      "neree"
+    ],
+    "epic": [
+      "orme",
+      "cendre",
+      "aurele",
+      "sorbe",
+      "ysolde"
+    ],
+    "rare": [
+      "brann",
+      "lys",
+      "corvin"
+    ],
+    "common": [
+      "tilde",
+      "garo"
+    ]
+  },
+  "rates": {
+    "common": 500,
+    "rare": 400,
+    "epic": 80,
+    "legendary": 20
+  },
+  "soft_pity": {
+    "start": 9,
+    "step": 0
+  },
+  "hard_pity": 10,
+  "epic_guarantee": 10,
+  "max_pulls": 10,
+  "multi_only": true,
+  "new_legendary_first": true,
+  "cost_single": {
+    "gems": 300
+  },
+  "cost_multi": {
+    "gems": 1350
+  }
+}

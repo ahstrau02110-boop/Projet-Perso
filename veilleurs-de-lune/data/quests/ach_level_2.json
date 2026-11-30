@@ -1,0 +1,13 @@
+{
+  "id": "ach_level_2",
+  "kind": "achievement",
+  "name_key": "quest.ach_level_2.name",
+  "source": "stat",
+  "key": "hero_level",
+  "count": 200,
+  "order": 2,
+  "rewards": {
+    "gold": 20000
+  },
+  "after": "ach_level_1"
+}

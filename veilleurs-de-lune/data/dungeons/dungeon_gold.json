@@ -1,0 +1,155 @@
+{
+  "id": "dungeon_gold",
+  "name_key": "dungeon.gold.name",
+  "desc_key": "dungeon.gold.desc",
+  "icon": "DG-01",
+  "battle_bg": "BTL-BG-02",
+  "days": [
+    0,
+    1,
+    3,
+    5
+  ],
+  "runs_per_day": 2,
+  "time_limit_ms": 60000,
+  "tiers": [
+    {
+      "recommended_level": 5,
+      "formation": [
+        {
+          "unit": "cracked_gargoyle",
+          "slot": 0,
+          "level": 15
+        },
+        {
+          "unit": "ruin_golem",
+          "slot": 1,
+          "level": 15
+        },
+        {
+          "unit": "spectral_warrior",
+          "slot": 3,
+          "level": 15
+        }
+      ],
+      "rewards": {
+        "gold": 6000
+      }
+    },
+    {
+      "recommended_level": 12,
+      "formation": [
+        {
+          "unit": "cracked_gargoyle",
+          "slot": 0,
+          "level": 22
+        },
+        {
+          "unit": "ruin_golem",
+          "slot": 1,
+          "level": 22
+        },
+        {
+          "unit": "spectral_warrior",
+          "slot": 3,
+          "level": 22
+        }
+      ],
+      "rewards": {
+        "gold": 12000
+      }
+    },
+    {
+      "recommended_level": 20,
+      "formation": [
+        {
+          "unit": "cracked_gargoyle",
+          "slot": 0,
+          "level": 30
+        },
+        {
+          "unit": "ruin_golem",
+          "slot": 1,
+          "level": 30
+        },
+        {
+          "unit": "spectral_warrior",
+          "slot": 3,
+          "level": 30
+        }
+      ],
+      "rewards": {
+        "gold": 20000
+      }
+    },
+    {
+      "recommended_level": 30,
+      "formation": [
+        {
+          "unit": "cracked_gargoyle",
+          "slot": 0,
+          "level": 40
+        },
+        {
+          "unit": "ruin_golem",
+          "slot": 1,
+          "level": 40
+        },
+        {
+          "unit": "spectral_warrior",
+          "slot": 3,
+          "level": 40
+        }
+      ],
+      "rewards": {
+        "gold": 32000
+      }
+    },
+    {
+      "recommended_level": 40,
+      "formation": [
+        {
+          "unit": "cracked_gargoyle",
+          "slot": 0,
+          "level": 50
+        },
+        {
+          "unit": "ruin_golem",
+          "slot": 1,
+          "level": 50
+        },
+        {
+          "unit": "spectral_warrior",
+          "slot": 3,
+          "level": 50
+        }
+      ],
+      "rewards": {
+        "gold": 48000
+      }
+    },
+    {
+      "recommended_level": 55,
+      "formation": [
+        {
+          "unit": "cracked_gargoyle",
+          "slot": 0,
+          "level": 65
+        },
+        {
+          "unit": "ruin_golem",
+          "slot": 1,
+          "level": 65
+        },
+        {
+          "unit": "spectral_warrior",
+          "slot": 3,
+          "level": 65
+        }
+      ],
+      "rewards": {
+        "gold": 70000
+      }
+    }
+  ]
+}

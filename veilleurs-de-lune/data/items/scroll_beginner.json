@@ -1,0 +1,8 @@
+{
+  "id": "scroll_beginner",
+  "name_key": "item.scroll_beginner.name",
+  "desc_key": "item.scroll_beginner.desc",
+  "kind": "material",
+  "rarity": "legendary",
+  "icon": "IT-18"
+}

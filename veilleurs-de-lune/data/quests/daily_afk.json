@@ -1,0 +1,13 @@
+{
+  "id": "daily_afk",
+  "kind": "daily",
+  "name_key": "quest.daily_afk.name",
+  "source": "stat",
+  "key": "afk_claim",
+  "count": 2,
+  "order": 3,
+  "rewards": {
+    "gold": 800
+  },
+  "points": 10
+}

@@ -1,0 +1,72 @@
+{
+  "$comment": "Boutique : marché à rotation quotidienne, packs (achats intégrés), publicités récompensées optionnelles.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["market", "packs", "ads"],
+  "properties": {
+    "market": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slots", "refreshes_per_day", "refresh_costs", "offers"],
+      "properties": {
+        "slots": {"type": "integer", "minimum": 1, "maximum": 12},
+        "refreshes_per_day": {"type": "integer", "minimum": 0, "maximum": 10},
+        "refresh_costs": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "offers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "grant", "price", "weight"],
+            "properties": {
+              "id": {"$ref": "common.schema.json#/$defs/id"},
+              "grant": {"$ref": "common.schema.json#/$defs/rewards"},
+              "price": {"$ref": "#/$defs/price"},
+              "weight": {"type": "integer", "minimum": 1},
+              "discount": {"type": "integer", "minimum": 0, "maximum": 90}
+            }
+          }
+        }
+      }
+    },
+    "packs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name_key", "icon", "kind", "sku", "price_cents", "grant"],
+        "properties": {
+          "id": {"$ref": "common.schema.json#/$defs/id"},
+          "name_key": {"$ref": "common.schema.json#/$defs/loc_key"},
+          "desc_key": {"$ref": "common.schema.json#/$defs/loc_key"},
+          "icon": {"$ref": "common.schema.json#/$defs/asset_id"},
+          "kind": {"type": "string", "enum": ["gems", "starter", "limited"]},
+          "sku": {"type": "string", "pattern": "^[a-z][a-z0-9_.]*$"},
+          "price_cents": {"type": "integer", "minimum": 1},
+          "grant": {"$ref": "common.schema.json#/$defs/rewards"},
+          "first_bonus": {"$ref": "common.schema.json#/$defs/rewards"},
+          "limit": {"type": "integer", "minimum": 0},
+          "duration_h": {"type": "integer", "minimum": 0},
+          "requires_stage": {"type": "string", "x-ref": "stage"}
+        }
+      }
+    },
+    "ads": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["daily_limit", "rewards"],
+      "properties": {
+        "daily_limit": {"type": "integer", "minimum": 0, "maximum": 20},
+        "rewards": {"$ref": "common.schema.json#/$defs/rewards"}
+      }
+    }
+  },
+  "$defs": {
+    "price": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"gold": {"type": "integer", "minimum": 1}, "gems": {"type": "integer", "minimum": 1}}
+    }
+  }
+}

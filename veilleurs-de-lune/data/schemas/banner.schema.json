@@ -32,7 +32,8 @@
       "type": "string",
       "enum": [
         "standard",
-        "featured"
+        "featured",
+        "beginner"
       ]
     },
     "art": {
@@ -160,6 +161,16 @@
         "minimum": 0
       },
       "minProperties": 1
+    },
+    "max_pulls": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "multi_only": {
+      "type": "boolean"
+    },
+    "new_legendary_first": {
+      "type": "boolean"
     }
   }
 }

@@ -84,10 +84,13 @@ func complete(state: GameState, stage_id: String, won: bool) -> Dictionary:
 	var res := {"stage": stage_id, "won": won, "first_clear": false, "granted": {}}
 	if not won:
 		return res
+	QuestTracker.record(state, "battle_win")
 	if is_cleared(state, stage_id):
 		return res
 	state.cleared().append(stage_id)
 	res["first_clear"] = true
+	QuestTracker.record(state, "campaign_clear")
+	QuestTracker.record_best(state, "campaign", state.cleared().size())
 	var st: StageDef = data.stages[stage_id]
 	res["granted"] = Rewards.grant(data, state, st.first_clear_rewards, "first_clear:" + stage_id)
 	# fin de chapitre : bonus de chapitre

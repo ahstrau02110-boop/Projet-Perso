@@ -1,0 +1,13 @@
+{
+  "id": "daily_login",
+  "kind": "daily",
+  "name_key": "quest.daily_login.name",
+  "source": "stat",
+  "key": "login",
+  "count": 1,
+  "order": 1,
+  "rewards": {
+    "gold": 500
+  },
+  "points": 20
+}

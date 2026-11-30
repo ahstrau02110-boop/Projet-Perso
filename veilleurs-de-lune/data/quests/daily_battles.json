@@ -1,0 +1,13 @@
+{
+  "id": "daily_battles",
+  "kind": "daily",
+  "name_key": "quest.daily_battles.name",
+  "source": "stat",
+  "key": "battle_win",
+  "count": 3,
+  "order": 2,
+  "rewards": {
+    "hero_xp": 600
+  },
+  "points": 20
+}

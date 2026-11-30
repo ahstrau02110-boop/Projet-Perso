@@ -412,3 +412,140 @@ rarity.short.common,C,C
 rarity.short.rare,R,R
 rarity.short.epic,É,E
 rarity.short.legendary,L,L
+quest.daily_login.name,Se connecter,Log in
+quest.daily_battles.name,Remporter %d combats,Win %d battles
+quest.daily_afk.name,Récolter le coffre de veille %d fois,Collect the vigil chest %d times
+quest.daily_summon.name,Invoquer %d héros,Summon %d hero
+quest.daily_level.name,Monter %d niveaux de héros,Gain %d hero levels
+quest.daily_equip.name,Améliorer %d fois un équipement,Upgrade gear %d times
+quest.daily_tower.name,Gravir %d étage de la Tour,Climb %d Tower floor
+quest.daily_dungeon.name,Terminer %d donjons,Complete %d dungeons
+quest.daily_shop.name,Acheter %d article au marché,Buy %d market item
+quest.weekly_login.name,Se connecter %d jours,Log in on %d days
+quest.weekly_battles.name,Remporter %d combats,Win %d battles
+quest.weekly_summon.name,Invoquer %d héros,Summon %d heroes
+quest.weekly_dungeon.name,Terminer %d donjons,Complete %d dungeons
+quest.weekly_tower.name,Gravir %d étages de la Tour,Climb %d Tower floors
+quest.weekly_level.name,Monter %d niveaux de héros,Gain %d hero levels
+quest.ach_campaign_1.name,Terminer %d étapes de campagne,Clear %d campaign stages
+quest.ach_campaign_2.name,Terminer %d étapes de campagne,Clear %d campaign stages
+quest.ach_campaign_3.name,Terminer %d étapes de campagne,Clear %d campaign stages
+quest.ach_tower_1.name,Atteindre l'étage %d de la Tour,Reach Tower floor %d
+quest.ach_tower_2.name,Atteindre l'étage %d de la Tour,Reach Tower floor %d
+quest.ach_tower_3.name,Atteindre l'étage %d de la Tour,Reach Tower floor %d
+quest.ach_tower_4.name,Atteindre l'étage %d de la Tour,Reach Tower floor %d
+quest.ach_summon_1.name,Invoquer %d héros,Summon %d heroes
+quest.ach_summon_2.name,Invoquer %d héros,Summon %d heroes
+quest.ach_summon_3.name,Invoquer %d héros,Summon %d heroes
+quest.ach_heroes_1.name,Réunir %d héros,Collect %d heroes
+quest.ach_heroes_2.name,Réunir %d héros,Collect %d heroes
+quest.ach_heroes_3.name,Réunir %d héros,Collect %d heroes
+quest.ach_level_1.name,Monter %d niveaux de héros,Gain %d hero levels
+quest.ach_level_2.name,Monter %d niveaux de héros,Gain %d hero levels
+quest.ach_level_3.name,Monter %d niveaux de héros,Gain %d hero levels
+quest.ach_dungeon_1.name,Terminer %d donjons,Complete %d dungeons
+quest.ach_dungeon_2.name,Terminer %d donjons,Complete %d dungeons
+dungeon.gold.name,Caveau de l'Or,Gold Vault
+dungeon.gold.desc,Les gargouilles gardent les trésors des anciens veilleurs.,Gargoyles guard the old wardens' treasure.
+dungeon.lore.name,Archives du Savoir,Archive of Lore
+dungeon.lore.desc,Les spectres y murmurent l'expérience des héros disparus.,Specters whisper the experience of fallen heroes.
+dungeon.forge.name,Forge des Runes,Rune Forge
+dungeon.forge.desc,Poussière de rune et larmes d'étoile pour l'équipement et l'éveil.,Rune dust and star tears for gear and awakening.
+pack.gems_s.name,Bourse de gemmes,Pouch of Gems
+pack.gems_m.name,Coffret de gemmes,Box of Gems
+pack.gems_l.name,Malle de gemmes,Chest of Gems
+pack.gems_xl.name,Trésor de gemmes,Hoard of Gems
+pack.starter.name,Pack de bienvenue,Welcome Pack
+pack.starter.desc,"Une fois par compte : gemmes, or, 2 parchemins vedette et fragments de Selène.","Once per account: gems, gold, 2 featured scrolls and Selène shards."
+pack.vigil_week.name,Semaine de la Veille,Vigil Week
+pack.vigil_week.desc,"Offre de 72 h après le chapitre 1 : gemmes, 5 parchemins vedette, larmes d'étoile.","72 h offer after chapter 1: gems, 5 featured scrolls, star tears."
+item.scroll_beginner.name,Parchemin novice,Novice Scroll
+item.scroll_beginner.desc,Une invocation sur la bannière novice.,One summon on the novice banner.
+banner.beginner.name,Premier Éveil,First Awakening
+banner.beginner.desc,10 invocations uniques à prix réduit. Héros légendaire garanti.,10 one-time summons at a reduced price. Legendary hero guaranteed.
+tutorial.welcome,"Veilleur, enfin ! La Lune faiblit et les ombres montent des ruines. Suis-moi, je vais te montrer comment les repousser.","Warden, at last! The Moon is fading and shadows rise from the ruins. Follow me, I'll show you how to push them back."
+tutorial.first_fight,Ton équipe est prête. Lance le premier combat.,Your team is ready. Start the first battle.
+tutorial.summon_gift,Bien joué ! Les étoiles t'offrent 10 parchemins novices. Un héros légendaire t'attend.,Well done! The stars grant you 10 novice scrolls. A legendary hero awaits.
+tutorial.open_summon,Ouvre l'autel d'invocation.,Open the summoning altar.
+tutorial.summon_ten,Invoque 10 héros d'un coup.,Summon 10 heroes at once.
+tutorial.summon_after,Un légendaire rejoint la veille ! Plaçons-le dans l'équipe.,A legendary joins the vigil! Let's add them to the team.
+tutorial.open_heroes,Ouvre la liste des héros.,Open the hero list.
+tutorial.open_team,Ouvre l'éditeur d'équipe.,Open the team editor.
+tutorial.team_auto,« Auto » place les 5 héros les plus puissants.,“Auto” places your 5 strongest heroes.
+tutorial.team_save,Valide l'équipe.,Confirm the team.
+tutorial.open_hero,Ouvre la fiche d'un héros.,Open a hero's page.
+tutorial.level_up,L'essence lunaire et l'or font monter les niveaux. Monte un niveau.,Moon essence and gold raise levels. Level up once.
+tutorial.back_home,Retournons à la campagne.,Let's head back to the campaign.
+tutorial.second_fight,"Avec ce renfort, l'étape suivante est à ta portée.","With this reinforcement, the next stage is within reach."
+tutorial.afk_chest,"Même absent, tes héros veillent : ce coffre se remplit jusqu'à 12 h. Pense à le récolter.","Even while you're away, your heroes keep watch: this chest fills for up to 12 h. Remember to collect it."
+tutorial.finale,"La veille est à toi. Les quêtes, la boutique, la Tour et les donjons s'ouvriront au fil de la campagne.","The vigil is yours. Quests, the shop, the Tower and dungeons will open as you progress."
+common.level_short,niv. %d,lv. %d
+day.sun,dim.,Sun
+day.mon,lun.,Mon
+day.tue,mar.,Tue
+day.wed,mer.,Wed
+day.thu,jeu.,Thu
+day.fri,ven.,Fri
+day.sat,sam.,Sat
+dungeon.title,Donjons,Dungeons
+dungeon.hint,Chaque donjon ouvre certains jours. Une défaite ne coûte aucune entrée.,Each dungeon opens on certain days. A defeat costs no entry.
+dungeon.closed,Fermé aujourd'hui · ouvert : %s,Closed today · open: %s
+dungeon.runs,Entrées : %d / %d,Entries: %d / %d
+dungeon.tier,Palier %d,Tier %d
+dungeon.recommended,niv. conseillé %d,recommended lv. %d
+dungeon.locked_tier,Vainquez le palier précédent pour débloquer celui-ci.,Beat the previous tier to unlock this one.
+dungeon.sweep,Balayer,Sweep
+dungeon.sweep_done,Balayage terminé,Sweep complete
+dungeon.no_runs,Plus d'entrée aujourd'hui,No entries left today
+tower.title,Tour de la Veille,Vigil Tower
+tower.floor,Étage %d,Floor %d
+tower.best,Record : étage %d,Best: floor %d
+tower.boss_floor,Étage du gardien,Guardian floor
+tower.recommended,Niveau conseillé : %d,Recommended level: %d
+tower.enemies,Ennemis,Enemies
+tower.rewards,Récompenses de l'étage,Floor rewards
+tower.next_milestone,Récompense spéciale à l'étage %d,Special reward on floor %d
+tower.climb,Gravir,Climb
+tower.complete,Vous avez atteint le sommet de la Tour !,You have reached the top of the Tower!
+feature.summon,Invocation,Summoning
+feature.quests,Quêtes,Quests
+feature.shop,Boutique,Shop
+feature.tower,Tour,Tower
+feature.dungeons,Donjons,Dungeons
+unlock.new,Nouveau : %s débloqué !,New: %s unlocked!
+unlock.requires,Se débloque après l'étape %d-%d,Unlocks after stage %d-%d
+quests.title,Quêtes,Quests
+quests.tab.daily,Jour,Daily
+quests.tab.weekly,Semaine,Weekly
+quests.tab.achievement,Succès,Achievements
+quests.activity,Activité : %d / %d,Activity: %d / %d
+quests.points,+%d activité,+%d activity
+quests.claim,Réclamer,Claim
+quests.claimed,Réclamée,Claimed
+quests.chest_claimed,Coffre d'activité,Activity chest
+quests.chest_preview,Contenu du coffre,Chest contents
+shop.market,Marché du jour,Daily market
+shop.refresh,Renouveler,Refresh
+shop.refreshes,Renouvellements : %d,Refreshes: %d
+shop.buy,Acheter,Buy
+shop.sold_out,Vendu,Sold out
+shop.discount,-%d %%,-%d%%
+shop.offers,Offres,Offers
+shop.gems,Gemmes,Gems
+shop.price,%s €,€%s
+shop.first_bonus,+%s offertes au premier achat,+%s free on first purchase
+shop.time_left,Encore %d h,%d h left
+shop.store_unavailable,Achats indisponibles sur cette version. Tout le contenu reste accessible en jouant.,Purchases are unavailable in this version. All content can be earned by playing.
+shop.thanks,Merci pour votre soutien !,Thank you for your support!
+shop.purchase_failed,L'achat n'a pas abouti,The purchase did not go through
+shop.ad,Vidéo récompensée,Rewarded video
+shop.ad_watch,Regarder (%d/%d),Watch (%d/%d)
+shop.ad_note,"Facultatif : une courte vidéo contre une petite récompense, 5 fois par jour.","Optional: a short video for a small reward, 5 times a day."
+shop.ad_thanks,Récompense de la vidéo,Video reward
+summon.beginner_guarantee,Légendaire garanti en 10 invocations,Legendary guaranteed within 10 summons
+summon.limit,Invocation indisponible sur cette bannière,Summon unavailable on this banner
+summon.pulls_left,Invocations restantes : %d,Summons left: %d
+tutorial.skip,Passer,Skip
+tutorial.skip_title,Passer le tutoriel ?,Skip the tutorial?
+tutorial.skip_body,Vous recevrez quand même les 10 parchemins novices. L'invocation garantie reste disponible dans l'onglet Invocation.,You will still receive the 10 novice scrolls. The guaranteed summon remains available in the Summon tab.
+tutorial.tap_hint,Touchez pour continuer,Tap to continue

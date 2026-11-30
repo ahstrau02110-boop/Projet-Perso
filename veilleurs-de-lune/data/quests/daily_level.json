@@ -1,0 +1,13 @@
+{
+  "id": "daily_level",
+  "kind": "daily",
+  "name_key": "quest.daily_level.name",
+  "source": "stat",
+  "key": "hero_level",
+  "count": 3,
+  "order": 5,
+  "rewards": {
+    "gold": 1000
+  },
+  "points": 10
+}

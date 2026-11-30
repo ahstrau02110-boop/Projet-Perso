@@ -19,6 +19,14 @@ var events: Array[Dictionary] = []   # {t_h, type, detail}
 var battles := 0
 var wins := 0
 var _seed := 1
+var quests: QuestService
+var tower: TowerService
+var dungeons: DungeonService
+var shop: ShopService
+var unlocks: Unlocks
+var tower_wins := 0
+var dungeon_runs := 0
+var quest_gems := 0
 
 
 func _init(data_loader: DataLoader, profile_def: Dictionary, seed_value: int = 1) -> void:
@@ -29,12 +37,19 @@ func _init(data_loader: DataLoader, profile_def: Dictionary, seed_value: int = 1
 	eq = EquipmentSystem.new(data)
 	camp = CampaignProgress.new(data)
 	afk = AfkCalculator.new(data)
+	quests = QuestService.new(data)
+	tower = TowerService.new(data)
+	dungeons = DungeonService.new(data)
+	shop = ShopService.new(data)
+	unlocks = Unlocks.new(data)
 	var starters := {}
 	for e in data.starting_team["heroes"]:
 		starters[e["hero"]] = prog.start_stars(e["hero"])
 	var raw := SaveSchema.default_state(data.rules["new_player"], T0, starters, data.starting_team["heroes"])
 	raw["profile"]["player_id"] = "sim-%s-%d" % [profile["id"], seed_value]
 	state = GameState.new(raw)
+	# onboarding : le simulateur ne suit pas le guidage mais reçoit ses récompenses
+	OnboardingFlow.new(data).skip(state)
 
 
 ## Retourne {chapter_id: heure de fin} et les stats finales.
@@ -57,6 +72,7 @@ func run(days: int) -> Dictionary:
 
 func _session(now: int, tutorial: bool) -> void:
 	var day := AfkCalculator.day_key(now)
+	quests.refresh(state, now)
 	if int(profile.get("gems_per_day", 0)) > 0 and state.data.get("_sim_gem_day", "") != day:
 		state.data["_sim_gem_day"] = day
 		Wallet.new(state).add({"gems": int(profile["gems_per_day"])})
@@ -73,7 +89,7 @@ func _session(now: int, tutorial: bool) -> void:
 	while attempts > 0:
 		var stage := camp.frontier(state)
 		if stage == "":
-			return
+			break
 		attempts -= 1
 		if _fight(stage, now):
 			losses = 0
@@ -81,7 +97,73 @@ func _session(now: int, tutorial: bool) -> void:
 		else:
 			losses += 1
 			if tutorial and losses >= 3:
-				return
+				break
+	_modes(now)
+	_claim_quests()
+	_spend()
+	_claim_quests()
+
+
+## Modes P4 : donjons (meilleur palier, balayage), tour (tant que l'on gagne, borné), marché.
+func _modes(now: int) -> void:
+	if unlocks.is_unlocked(state, "dungeons"):
+		for id in dungeons.ids():
+			while dungeons.is_open(id, now) and dungeons.runs_left(state, id, now) > 0:
+				var best := dungeons.best_tier(state, id)
+				var tier := mini(best + 1, dungeons.tiers(id).size())
+				if tier > best and _fight_setup(dungeons.setup(state, id, tier, _next_seed(now))):
+					dungeons.complete(state, id, tier, true, now)
+				elif best > 0:
+					dungeons.sweep(state, id, best, now)
+				else:
+					break
+				dungeon_runs += 1
+	if unlocks.is_unlocked(state, "tower"):
+		var tries := int(profile.get("tower_attempts", 3))
+		while tries > 0 and tower.current_floor(state) > 0:
+			tries -= 1
+			var f := tower.current_floor(state)
+			if _fight_setup(tower.setup(state, f, _next_seed(now))):
+				tower.complete(state, f, true)
+				tower_wins += 1
+				_spend()
+			else:
+				break
+	if unlocks.is_unlocked(state, "shop"):
+		var offers := shop.market(state, now)
+		for i in offers.size():
+			var price: Dictionary = offers[i]["price"]
+			# achats en or seulement, en gardant une réserve pour les niveaux
+			if price.has("gold") and state.balance("gold") >= 3 * int(price["gold"]) and not shop.is_bought(state, i, now):
+				shop.buy_market(state, i, now)
+
+
+func _claim_quests() -> void:
+	var u := unlocks.checker(state)
+	var gems := state.balance("gems")
+	for kind in ["daily", "weekly", "achievement"]:
+		for q in quests.list(state, kind):
+			quests.claim(state, q["id"], u)
+	for period in ["daily", "weekly"]:
+		for i in quests.chests(period).size():
+			quests.claim_chest(state, period, i)
+	quest_gems += maxi(0, state.balance("gems") - gems)
+
+
+func _next_seed(now: int) -> int:
+	_seed += 1
+	return _seed * 7919 + now
+
+
+func _fight_setup(s: BattleSetup) -> bool:
+	s.record_events = false
+	var sim := BattleSimulator.new(data, s)
+	sim.run_to_end()
+	battles += 1
+	var won := sim.winner == BattleSimulator.TEAM_A
+	if won:
+		wins += 1
+	return won
 
 
 func _fight(stage_id: String, now: int) -> bool:
@@ -148,9 +230,9 @@ var summons := 0
 func _summon() -> void:
 	var g := GachaService.new(data)
 	var changed := false
-	for bid in ["standard", "featured_neree"]:
+	for bid in ["beginner", "standard", "featured_neree"]:
 		var scroll: String = data.banners[bid]["scroll"]
-		while state.balance(scroll) >= 10:
+		while state.balance(scroll) >= 10 and g.pulls_left(state, bid) != 0:
 			g.summon(state, bid, 10)
 			summons += 10
 			changed = true
@@ -194,4 +276,5 @@ func _result(chapter_done: Dictionary, now: int) -> Dictionary:
 		"frontier": camp.frontier(state), "cleared": state.cleared().size(), "battles": battles, "wins": wins,
 		"levels": levels, "power": prog.team_power(state), "gold": state.balance("gold"), "gems": state.balance("gems"),
 		"equipment": state.equipment_list().size(), "summons": summons, "heroes": state.heroes().size(),
+		"tower": tower.cleared_floor(state), "tower_wins": tower_wins, "dungeon_runs": dungeon_runs, "quest_gems": quest_gems,
 	}

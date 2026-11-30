@@ -1,0 +1,12 @@
+{
+  "id": "ach_level_1",
+  "kind": "achievement",
+  "name_key": "quest.ach_level_1.name",
+  "source": "stat",
+  "key": "hero_level",
+  "count": 50,
+  "order": 1,
+  "rewards": {
+    "gold": 5000
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "id": "dungeon_lore",
+  "name_key": "dungeon.lore.name",
+  "desc_key": "dungeon.lore.desc",
+  "icon": "DG-02",
+  "battle_bg": "BTL-BG-03",
+  "days": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "runs_per_day": 2,
+  "time_limit_ms": 60000,
+  "tiers": [
+    {
+      "recommended_level": 5,
+      "formation": [
+        {
+          "unit": "mist_specter",
+          "slot": 0,
+          "level": 15
+        },
+        {
+          "unit": "phantom_sorcerer",
+          "slot": 2,
+          "level": 15
+        },
+        {
+          "unit": "phantom_sorcerer",
+          "slot": 4,
+          "level": 15
+        }
+      ],
+      "rewards": {
+        "hero_xp": 3000
+      }
+    },
+    {
+      "recommended_level": 12,
+      "formation": [
+        {
+          "unit": "mist_specter",
+          "slot": 0,
+          "level": 22
+        },
+        {
+          "unit": "phantom_sorcerer",
+          "slot": 2,
+          "level": 22
+        },
+        {
+          "unit": "phantom_sorcerer",
+          "slot": 4,
+          "level": 22
+        }
+      ],
+      "rewards": {
+        "hero_xp": 6000
+      }
+    },
+    {
+      "recommended_level": 20,
+      "formation": [
+        {
+          "unit": "mist_specter",
+          "slot": 0,
+          "level": 30
+        },
+        {
+          "unit": "phantom_sorcerer",
+          "slot": 2,
+          "level": 30
+        },
+        {
+          "unit": "phantom_sorcerer",
+          "slot": 4,
+          "level": 30
+        }
+      ],
+      "rewards": {
+        "hero_xp": 10000
+      }
+    },
+    {
+      "recommended_level": 30,
+      "formation": [
+        {
+          "unit": "mist_specter",
+          "slot": 0,
+          "level": 40
+        },
+        {
+          "unit": "phantom_sorcerer",
+          "slot": 2,
+          "level": 40
+        },
+        {
+          "unit": "phantom_sorcerer",
+          "slot": 4,
+          "level": 40
+        }
+      ],
+      "rewards": {
+        "hero_xp": 16000
+      }
+    },
+    {
+      "recommended_level": 40,
+      "formation": [
+        {
+          "unit": "mist_specter",
+          "slot": 0,
+          "level": 50
+        },
+        {
+          "unit": "phantom_sorcerer",
+          "slot": 2,
+          "level": 50
+        },
+        {
+          "unit": "phantom_sorcerer",
+          "slot": 4,
+          "level": 50
+        }
+      ],
+      "rewards": {
+        "hero_xp": 24000
+      }
+    },
+    {
+      "recommended_level": 55,
+      "formation": [
+        {
+          "unit": "mist_specter",
+          "slot": 0,
+          "level": 65
+        },
+        {
+          "unit": "phantom_sorcerer",
+          "slot": 2,
+          "level": 65
+        },
+        {
+          "unit": "phantom_sorcerer",
+          "slot": 4,
+          "level": 65
+        }
+      ],
+      "rewards": {
+        "hero_xp": 35000
+      }
+    }
+  ]
+}

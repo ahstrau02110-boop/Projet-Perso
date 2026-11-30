@@ -1,0 +1,14 @@
+{
+  "id": "daily_summon",
+  "kind": "daily",
+  "name_key": "quest.daily_summon.name",
+  "source": "stat",
+  "key": "summon",
+  "count": 1,
+  "order": 4,
+  "rewards": {
+    "gold": 800
+  },
+  "points": 20,
+  "feature": "summon"
+}
