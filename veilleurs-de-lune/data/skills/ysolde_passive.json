@@ -1,0 +1,22 @@
+{
+  "id": "ysolde_passive",
+  "name_key": "skill.ysolde_passive.name",
+  "desc_key": "skill.ysolde_passive.desc",
+  "kind": "passive",
+  "icon": "SK-27",
+  "targeting": {
+    "side": "ally",
+    "selector": "all"
+  },
+  "effects": [
+    {
+      "type": "cleanse",
+      "count": 1,
+      "category": "any_negative"
+    }
+  ],
+  "trigger": {
+    "on": "periodic",
+    "param": 7000
+  }
+}

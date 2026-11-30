@@ -1,0 +1,41 @@
+{
+  "id": "sorbe",
+  "name_key": "hero.sorbe.name",
+  "title_key": "hero.sorbe.title",
+  "lore_key": "hero.sorbe.lore",
+  "faction": "sylve",
+  "role": "dps",
+  "rarity": "epic",
+  "row_pref": "back",
+  "base_stats": {
+    "hp": 2400,
+    "atk": 125,
+    "def": 40,
+    "spd": 105,
+    "crit_rate": 150,
+    "crit_dmg": 1600
+  },
+  "growth": {
+    "hp": 170,
+    "atk": 9,
+    "def": 3
+  },
+  "skills": {
+    "basic": "sorbe_basic",
+    "active": "sorbe_active",
+    "passive": "sorbe_passive",
+    "ultimate": "sorbe_ult"
+  },
+  "assets": {
+    "splash": "HERO-S06",
+    "battle": "HERO-B06",
+    "rig": "humanoid",
+    "parts": "HERO-B06-PARTS"
+  },
+  "ai": {
+    "ult_policy": "asap"
+  },
+  "tags": [
+    "summon"
+  ]
+}

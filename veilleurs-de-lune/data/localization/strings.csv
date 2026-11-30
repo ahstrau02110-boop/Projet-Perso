@@ -267,3 +267,148 @@ campaign.next_chapter,›,›
 rewards.title,Récompenses,Rewards
 common.cost,Coût,Cost
 heroes.collection,Collection,Collection
+skill.neree_basic.name,Vague sourde,Muffled Wave
+skill.neree_basic.desc,Frappe l'ennemi le plus proche.,Strikes the nearest enemy.
+skill.neree_active.name,Courant glacé,Frozen Current
+skill.neree_active.desc,Frappe tous les ennemis et les ralentit.,Strikes all enemies and slows them.
+skill.neree_passive.name,Marée montante,Rising Tide
+skill.neree_passive.desc,"Au début du combat, +20 énergie à tous les alliés.","At battle start, +20 energy to all allies."
+skill.neree_ult.name,Abysse béante,Gaping Abyss
+skill.neree_ult.desc,Engloutit tous les ennemis : lourds dégâts et 60 % de chances d'étourdir.,Engulfs all enemies: heavy damage and 60% chance to stun.
+hero.neree.name,Nérée,Nérée
+hero.neree.title,Reine des abysses,Queen of the Abyss
+hero.neree.lore,"Elle a appris le silence au fond du lac, là où la lune ne descend jamais.","She learned silence at the bottom of the lake, where the moon never reaches."
+skill.sorbe_basic.name,Flèche d'épine,Thorn Arrow
+skill.sorbe_basic.desc,Vise l'ennemi le plus affaibli.,Aims at the weakest enemy.
+skill.sorbe_active.name,Pluie de ronces,Bramble Rain
+skill.sorbe_active.desc,Trois flèches empoisonnées au hasard.,Three poisoned arrows at random.
+skill.sorbe_passive.name,Instinct de chasse,Hunting Instinct
+skill.sorbe_passive.desc,Après une élimination : Attaque + pendant 6 s.,After a kill: Attack + for 6 s.
+skill.sorbe_ult.name,Tir du chêne-cœur,Heartoak Shot
+skill.sorbe_ult.desc,Un tir perçant sur l'ennemi le plus menaçant (ignore 30 % de défense).,A piercing shot on the most threatening enemy (ignores 30% defense).
+hero.sorbe.name,Sorbe,Sorbe
+hero.sorbe.title,Archère des ronces,Bramble Archer
+hero.sorbe.lore,Ses flèches poussent comme des branches : on ne les voit qu'une fois plantées.,Her arrows grow like branches: you only see them once they've struck.
+skill.ysolde_basic.name,Note perlée,Pearled Note
+skill.ysolde_basic.desc,Frappe l'ennemi le plus proche.,Strikes the nearest enemy.
+skill.ysolde_active.name,Bulle protectrice,Protective Bubble
+skill.ysolde_active.desc,Bouclier sur les deux alliés les plus blessés.,Shields the two most injured allies.
+skill.ysolde_passive.name,Écho purifiant,Purifying Echo
+skill.ysolde_passive.desc,"Toutes les 7 s, retire un effet négatif à chaque allié.","Every 7 s, removes one negative effect from each ally."
+skill.ysolde_ult.name,Berceuse des marées,Tidal Lullaby
+skill.ysolde_ult.desc,Soigne toute l'équipe et lui rend 20 énergie.,Heals the whole team and restores 20 energy.
+hero.ysolde.name,Ysolde,Ysolde
+hero.ysolde.title,Chanteuse des profondeurs,Singer of the Deep
+hero.ysolde.lore,Son chant porte sous l'eau bien plus loin que dans l'air.,Her song carries much farther underwater than in the air.
+skill.brann_basic.name,Coup d'enclume,Anvil Blow
+skill.brann_basic.desc,Frappe l'ennemi le plus proche.,Strikes the nearest enemy.
+skill.brann_active.name,Rempart ardent,Burning Bulwark
+skill.brann_active.desc,Provoque et augmente sa défense.,Taunts and raises his defense.
+skill.brann_passive.name,Cœur de forge,Forge Heart
+skill.brann_passive.desc,"Sous 40 % de PV, se protège d'un bouclier (une fois).","Below 40% HP, gains a shield (once)."
+skill.brann_ult.name,Éruption,Eruption
+skill.brann_ult.desc,Frappe tous les ennemis et les enflamme.,Strikes all enemies and burns them.
+hero.brann.name,Brann,Brann
+hero.brann.title,Forgeron des cendres,Ashsmith
+hero.brann.lore,Il a forgé son bouclier dans la coulée qui a englouti son village.,He forged his shield in the flow that swallowed his village.
+skill.lys_basic.name,Taille dorée,Golden Cut
+skill.lys_basic.desc,Frappe l'ennemi le plus proche.,Strikes the nearest enemy.
+skill.lys_active.name,Fente solaire,Solar Lunge
+skill.lys_active.desc,Fond sur l'ennemi le plus affaibli.,Lunges at the weakest enemy.
+skill.lys_passive.name,Premier rayon,First Ray
+skill.lys_passive.desc,Commence le combat avec Attaque +.,Starts the battle with Attack +.
+skill.lys_ult.name,Zénith,Zenith
+skill.lys_ult.desc,Frappe tous les ennemis.,Strikes all enemies.
+hero.lys.name,Lys,Lys
+hero.lys.title,Lame de l'aurore,Dawn Blade
+hero.lys.lore,"Elle se lève avant le soleil, et lui ouvre le chemin.","She rises before the sun, and clears its path."
+skill.corvin_basic.name,Bec d'ombre,Shadow Beak
+skill.corvin_basic.desc,Frappe la ligne arrière.,Strikes the back row.
+skill.corvin_active.name,Plume marquée,Marked Feather
+skill.corvin_active.desc,Marque une cible de la ligne arrière et la frappe.,Marks a back-row target and strikes it.
+skill.corvin_passive.name,Festin du corbeau,Raven's Feast
+skill.corvin_passive.desc,Après une élimination : +25 énergie.,After a kill: +25 energy.
+skill.corvin_ult.name,Nuée nocturne,Night Swarm
+skill.corvin_ult.desc,"Deux frappes sur la ligne arrière, exécution sous 25 % de PV.","Two strikes on the back row, execution below 25% HP."
+hero.corvin.name,Corvin,Corvin
+hero.corvin.title,Corbeau de minuit,Midnight Raven
+hero.corvin.lore,Il ne laisse derrière lui qu'une plume noire et une cible marquée.,He leaves only a black feather and a marked target behind.
+skill.tilde_basic.name,Gland lancé,Thrown Acorn
+skill.tilde_basic.desc,Frappe l'ennemi le plus proche.,Strikes the nearest enemy.
+skill.tilde_active.name,Cataplasme,Poultice
+skill.tilde_active.desc,Soigne l'allié le plus blessé.,Heals the most injured ally.
+skill.tilde_passive.name,Mousse apaisante,Soothing Moss
+skill.tilde_passive.desc,"Toutes les 9 s, Régénération sur l'allié le plus blessé.","Every 9 s, Regeneration on the most injured ally."
+skill.tilde_ult.name,Bouquet de clairière,Glade Bouquet
+skill.tilde_ult.desc,Soigne toute l'équipe.,Heals the whole team.
+hero.tilde.name,Tilde,Tilde
+hero.tilde.title,Cueilleuse de mousse,Moss Gatherer
+hero.tilde.lore,"Elle connaît une herbe pour chaque blessure, et une chanson pour chaque herbe.","She knows an herb for every wound, and a song for every herb."
+skill.garo_basic.name,Hachette brûlante,Burning Hatchet
+skill.garo_basic.desc,Frappe l'ennemi le plus proche ; 20 % de chances d'enflammer.,Strikes the nearest enemy; 20% chance to burn.
+skill.garo_active.name,Coup de tête,Headbutt
+skill.garo_active.desc,Frappe lourdement l'ennemi le plus proche.,Heavily strikes the nearest enemy.
+skill.garo_passive.name,Dos au mur,Back to the Wall
+skill.garo_passive.desc,Sous 30 % de PV : Attaque + (une fois).,Below 30% HP: Attack + (once).
+skill.garo_ult.name,Charge des braises,Ember Charge
+skill.garo_ult.desc,Frappe tous les ennemis.,Strikes all enemies.
+hero.garo.name,Garo,Garo
+hero.garo.title,Soldat des braises,Ember Trooper
+hero.garo.lore,"Il chante faux, mais il ne recule jamais.","He sings off-key, but he never retreats."
+item.scroll_standard.name,Parchemin d'invocation,Summon Scroll
+item.scroll_standard.desc,Une invocation sur la bannière standard.,One summon on the standard banner.
+item.scroll_featured.name,Parchemin lunaire,Lunar Scroll
+item.scroll_featured.desc,Une invocation sur une bannière vedette.,One summon on a featured banner.
+item.shard_neree.name,Fragment de Nérée,Nérée Shard
+item.shard_neree.desc,Fait monter Nérée en étoiles.,Raises Nérée's stars.
+item.shard_sorbe.name,Fragment de Sorbe,Sorbe Shard
+item.shard_sorbe.desc,Fait monter Sorbe en étoiles.,Raises Sorbe's stars.
+item.shard_ysolde.name,Fragment de Ysolde,Ysolde Shard
+item.shard_ysolde.desc,Fait monter Ysolde en étoiles.,Raises Ysolde's stars.
+item.shard_brann.name,Fragment de Brann,Brann Shard
+item.shard_brann.desc,Fait monter Brann en étoiles.,Raises Brann's stars.
+item.shard_lys.name,Fragment de Lys,Lys Shard
+item.shard_lys.desc,Fait monter Lys en étoiles.,Raises Lys's stars.
+item.shard_corvin.name,Fragment de Corvin,Corvin Shard
+item.shard_corvin.desc,Fait monter Corvin en étoiles.,Raises Corvin's stars.
+item.shard_tilde.name,Fragment de Tilde,Tilde Shard
+item.shard_tilde.desc,Fait monter Tilde en étoiles.,Raises Tilde's stars.
+item.shard_garo.name,Fragment de Garo,Garo Shard
+item.shard_garo.desc,Fait monter Garo en étoiles.,Raises Garo's stars.
+banner.standard.name,Veilleurs éternels,Eternal Wardens
+banner.standard.desc,Tous les héros de la collection.,Every hero in the collection.
+banner.featured_neree.name,Marée d'Abysse,Abyssal Tide
+banner.featured_neree.desc,"Nérée, reine des abysses, a de meilleures chances d'apparaître.","Nérée, Queen of the Abyss, has a boosted rate."
+summon.single,Invoquer x1,Summon x1
+summon.multi,Invoquer x10,Summon x10
+summon.pity,Légendaire garanti dans %d invocations,Legendary guaranteed in %d summons
+summon.guaranteed,Prochain légendaire : vedette garantie,Next legendary: featured guaranteed
+summon.rates,Taux,Rates
+summon.history,Historique,History
+summon.rates_base,Taux de base,Base rate
+summon.rates_consolidated,Taux réel (avec pity),Effective rate (with pity)
+summon.rates_rules,"Le taux légendaire augmente de %s à chaque invocation à partir de la %de sans légendaire ; légendaire garanti à la %de. Un épique ou mieux tous les %d. Bannière vedette : 50 %% de chances que le légendaire soit la vedette ; sinon, le suivant l'est.",The legendary rate rises by %s per summon from the %dth without one; legendary guaranteed on the %dth. An epic or better every %d. Featured banner: 50%% chance the legendary is the featured hero; otherwise the next one is.
+summon.per_hero,%s : %s,%s: %s
+summon.new,Nouveau !,New!
+summon.duplicate,+%d fragments,+%d shards
+summon.continue,Continuer,Continue
+summon.skip,Passer,Skip
+summon.empty_history,Aucune invocation pour l'instant.,No summons yet.
+summon.featured,Vedette,Featured
+summon.cost_or,ou,or
+summon.not_enough,Gemmes ou parchemins insuffisants,Not enough gems or scrolls
+summon.pool,Héros invocables,Summonable heroes
+heroes.not_owned,Non obtenu,Not owned
+heroes.all,Toutes,All
+heroes.team,Équipe,Team
+team.title,Composer l'équipe,Build your team
+team.front,Ligne avant,Front row
+team.back,Ligne arrière,Back row
+team.auto,Auto,Auto
+team.save,Valider,Confirm
+team.empty_slot,Vide,Empty
+team.need_one,Au moins un héros,At least one hero
+rarity.short.common,C,C
+rarity.short.rare,R,R
+rarity.short.epic,É,E
+rarity.short.legendary,L,L

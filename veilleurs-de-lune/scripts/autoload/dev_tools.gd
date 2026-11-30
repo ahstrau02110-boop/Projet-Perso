@@ -53,6 +53,16 @@ func _capture() -> void:
 		main.nav.select(int(_args["tab"]))
 	if _args.has("popup"):
 		SettingsPopup.open(main)
+	if _args.has("summon") or _args.has("rates") or _args.has("team"):
+		await get_tree().create_timer(0.4).timeout
+		var scr: Node = main.find_children("*", "SummonScreen", true, false)[0] if not main.find_children("*", "SummonScreen", true, false).is_empty() else null
+		if _args.has("summon") and scr:
+			Wallet.new(SaveService.game()).add({"gems": 30000})
+			scr._summon(int(_args["summon"]))
+		if _args.has("rates") and scr:
+			RatesPopup.open(scr, scr.banner_id)
+		if _args.has("team"):
+			FormationEditor.open(main)
 	if _args.has("hero"):
 		await get_tree().create_timer(0.4).timeout
 		var d := HeroDetail.new()

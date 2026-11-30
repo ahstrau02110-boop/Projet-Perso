@@ -1,0 +1,9 @@
+{
+  "id": "shard_ysolde",
+  "name_key": "item.shard_ysolde.name",
+  "desc_key": "item.shard_ysolde.desc",
+  "kind": "shard",
+  "rarity": "epic",
+  "icon": "IT-12",
+  "hero": "ysolde"
+}

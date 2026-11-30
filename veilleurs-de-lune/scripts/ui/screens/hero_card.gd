@@ -10,7 +10,8 @@ func _ready() -> void:
 	focus_mode = Control.FOCUS_NONE
 	custom_minimum_size = Vector2(300, 430)
 	var hd: HeroDef = GameData.hero(hero_id)
-	var h: Dictionary = SaveService.game().hero(hero_id)
+	var owned := SaveService.game().has_hero(hero_id)
+	var h: Dictionary = SaveService.game().hero(hero_id) if owned else {"level": 0, "stars": HeroProgression.new(GameData.loader).start_stars(hero_id)}
 	var portrait := TextureRect.new()
 	portrait.texture = _portrait(Assets.texture(hd.assets["splash"]))
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -32,7 +33,7 @@ func _ready() -> void:
 	name_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(name_l)
 	var lvl := UiKit.label("", &"CurrencyLabel", false)
-	lvl.text = tr("heroes.level") % int(h["level"])
+	lvl.text = tr("heroes.level") % int(h["level"]) if owned else tr("heroes.not_owned")
 	lvl.position = Vector2(26, 22)
 	lvl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(lvl)
@@ -46,6 +47,9 @@ func _ready() -> void:
 	dot.size = Vector2(24, 24)
 	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dot)
+	if not owned:
+		portrait.modulate = Color(0.12, 0.12, 0.2)
+		modulate = Color(0.75, 0.75, 0.85)
 	pivot_offset = custom_minimum_size / 2
 	button_down.connect(func() -> void: create_tween().tween_property(self, "scale", Vector2(0.96, 0.96), 0.06))
 	button_up.connect(func() -> void: create_tween().tween_property(self, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK))

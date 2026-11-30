@@ -1,0 +1,21 @@
+{
+  "id": "brann_basic",
+  "name_key": "skill.brann_basic.name",
+  "desc_key": "skill.brann_basic.desc",
+  "kind": "basic",
+  "icon": "SK-29",
+  "targeting": {
+    "side": "enemy",
+    "selector": "nearest"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 900
+    }
+  ],
+  "presentation": {
+    "anim": "attack",
+    "vfx": "impact_stone"
+  }
+}

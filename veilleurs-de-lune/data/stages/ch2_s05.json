@@ -41,6 +41,10 @@
         {
           "id": "star_tear",
           "qty": 2.0
+        },
+        {
+          "id": "scroll_standard",
+          "qty": 3
         }
       ]
     }
@@ -72,6 +76,10 @@
       {
         "item": "shard_aurele",
         "per_hour": 270.0
+      },
+      {
+        "item": "scroll_standard",
+        "per_hour": 75.0
       }
     ],
     "equipment": {

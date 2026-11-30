@@ -1,0 +1,27 @@
+{
+  "id": "garo_basic",
+  "name_key": "skill.garo_basic.name",
+  "desc_key": "skill.garo_basic.desc",
+  "kind": "basic",
+  "icon": "SK-45",
+  "targeting": {
+    "side": "enemy",
+    "selector": "nearest"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 1000
+    },
+    {
+      "type": "apply_status",
+      "status": "burn",
+      "duration_ms": 3000,
+      "chance": 200
+    }
+  ],
+  "presentation": {
+    "anim": "attack",
+    "vfx": "slash_ember"
+  }
+}

@@ -277,6 +277,49 @@
           }
         }
       }
+    },
+    "gacha": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "duplicate_shards",
+        "history_size"
+      ],
+      "properties": {
+        "duplicate_shards": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "common",
+            "rare",
+            "epic",
+            "legendary"
+          ],
+          "properties": {
+            "common": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rare": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "epic": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "legendary": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "history_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      }
     }
   }
 }

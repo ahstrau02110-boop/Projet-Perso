@@ -611,6 +611,421 @@
         "head",
         "eyes"
       ]
+    },
+    "HERO-S05": {
+      "path": "res://assets/heroes/neree/hero_neree_splash.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "HERO-B05": {
+      "path": "res://assets/heroes/neree/hero_neree_battle.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "HERO-B05-PARTS": {
+      "path": "res://assets/heroes/neree/parts/{variant}.png",
+      "phase": "P3",
+      "variants": [
+        "leg_l",
+        "leg_r",
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes",
+        "weapon"
+      ]
+    },
+    "HERO-S06": {
+      "path": "res://assets/heroes/sorbe/hero_sorbe_splash.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "HERO-B06": {
+      "path": "res://assets/heroes/sorbe/hero_sorbe_battle.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "HERO-B06-PARTS": {
+      "path": "res://assets/heroes/sorbe/parts/{variant}.png",
+      "phase": "P3",
+      "variants": [
+        "leg_l",
+        "leg_r",
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes",
+        "weapon"
+      ]
+    },
+    "HERO-S07": {
+      "path": "res://assets/heroes/ysolde/hero_ysolde_splash.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "HERO-B07": {
+      "path": "res://assets/heroes/ysolde/hero_ysolde_battle.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "HERO-B07-PARTS": {
+      "path": "res://assets/heroes/ysolde/parts/{variant}.png",
+      "phase": "P3",
+      "variants": [
+        "leg_l",
+        "leg_r",
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes",
+        "weapon"
+      ]
+    },
+    "HERO-S08": {
+      "path": "res://assets/heroes/brann/hero_brann_splash.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "HERO-B08": {
+      "path": "res://assets/heroes/brann/hero_brann_battle.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "HERO-B08-PARTS": {
+      "path": "res://assets/heroes/brann/parts/{variant}.png",
+      "phase": "P3",
+      "variants": [
+        "leg_l",
+        "leg_r",
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes",
+        "weapon"
+      ]
+    },
+    "HERO-S09": {
+      "path": "res://assets/heroes/lys/hero_lys_splash.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "HERO-B09": {
+      "path": "res://assets/heroes/lys/hero_lys_battle.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "HERO-B09-PARTS": {
+      "path": "res://assets/heroes/lys/parts/{variant}.png",
+      "phase": "P3",
+      "variants": [
+        "leg_l",
+        "leg_r",
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes",
+        "weapon"
+      ]
+    },
+    "HERO-S10": {
+      "path": "res://assets/heroes/corvin/hero_corvin_splash.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "HERO-B10": {
+      "path": "res://assets/heroes/corvin/hero_corvin_battle.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "HERO-B10-PARTS": {
+      "path": "res://assets/heroes/corvin/parts/{variant}.png",
+      "phase": "P3",
+      "variants": [
+        "leg_l",
+        "leg_r",
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes",
+        "weapon"
+      ]
+    },
+    "HERO-S11": {
+      "path": "res://assets/heroes/tilde/hero_tilde_splash.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "HERO-B11": {
+      "path": "res://assets/heroes/tilde/hero_tilde_battle.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "HERO-B11-PARTS": {
+      "path": "res://assets/heroes/tilde/parts/{variant}.png",
+      "phase": "P3",
+      "variants": [
+        "leg_l",
+        "leg_r",
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes",
+        "weapon"
+      ]
+    },
+    "HERO-S12": {
+      "path": "res://assets/heroes/garo/hero_garo_splash.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "HERO-B12": {
+      "path": "res://assets/heroes/garo/hero_garo_battle.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "HERO-B12-PARTS": {
+      "path": "res://assets/heroes/garo/parts/{variant}.png",
+      "phase": "P3",
+      "variants": [
+        "leg_l",
+        "leg_r",
+        "cape",
+        "torso",
+        "arm_l",
+        "arm_r",
+        "head",
+        "eyes",
+        "weapon"
+      ]
+    },
+    "SK-17": {
+      "path": "res://assets/icons/skills/sk_17.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-18": {
+      "path": "res://assets/icons/skills/sk_18.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-19": {
+      "path": "res://assets/icons/skills/sk_19.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-20": {
+      "path": "res://assets/icons/skills/sk_20.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-21": {
+      "path": "res://assets/icons/skills/sk_21.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-22": {
+      "path": "res://assets/icons/skills/sk_22.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-23": {
+      "path": "res://assets/icons/skills/sk_23.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-24": {
+      "path": "res://assets/icons/skills/sk_24.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-25": {
+      "path": "res://assets/icons/skills/sk_25.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-26": {
+      "path": "res://assets/icons/skills/sk_26.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-27": {
+      "path": "res://assets/icons/skills/sk_27.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-28": {
+      "path": "res://assets/icons/skills/sk_28.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-29": {
+      "path": "res://assets/icons/skills/sk_29.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-30": {
+      "path": "res://assets/icons/skills/sk_30.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-31": {
+      "path": "res://assets/icons/skills/sk_31.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-32": {
+      "path": "res://assets/icons/skills/sk_32.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-33": {
+      "path": "res://assets/icons/skills/sk_33.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-34": {
+      "path": "res://assets/icons/skills/sk_34.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-35": {
+      "path": "res://assets/icons/skills/sk_35.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-36": {
+      "path": "res://assets/icons/skills/sk_36.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-37": {
+      "path": "res://assets/icons/skills/sk_37.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-38": {
+      "path": "res://assets/icons/skills/sk_38.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-39": {
+      "path": "res://assets/icons/skills/sk_39.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-40": {
+      "path": "res://assets/icons/skills/sk_40.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-41": {
+      "path": "res://assets/icons/skills/sk_41.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-42": {
+      "path": "res://assets/icons/skills/sk_42.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-43": {
+      "path": "res://assets/icons/skills/sk_43.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-44": {
+      "path": "res://assets/icons/skills/sk_44.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-45": {
+      "path": "res://assets/icons/skills/sk_45.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-46": {
+      "path": "res://assets/icons/skills/sk_46.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-47": {
+      "path": "res://assets/icons/skills/sk_47.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "SK-48": {
+      "path": "res://assets/icons/skills/sk_48.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "IT-08": {
+      "path": "res://assets/icons/items/it_08_scroll_standard.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "IT-09": {
+      "path": "res://assets/icons/items/it_09_scroll_featured.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "IT-10": {
+      "path": "res://assets/icons/items/it_10_shard_neree.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "IT-11": {
+      "path": "res://assets/icons/items/it_11_shard_sorbe.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "IT-12": {
+      "path": "res://assets/icons/items/it_12_shard_ysolde.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "IT-13": {
+      "path": "res://assets/icons/items/it_13_shard_brann.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "IT-14": {
+      "path": "res://assets/icons/items/it_14_shard_lys.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "IT-15": {
+      "path": "res://assets/icons/items/it_15_shard_corvin.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "IT-16": {
+      "path": "res://assets/icons/items/it_16_shard_tilde.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "IT-17": {
+      "path": "res://assets/icons/items/it_17_shard_garo.png",
+      "phase": "P3",
+      "note": "hors annexe"
+    },
+    "UI-16": {
+      "path": "res://assets/ui/frames/ui_summon_crystal.png",
+      "phase": "P3",
+      "note": "hors annexe : cristal d'invocation (écran Invocation)"
     }
   }
 }

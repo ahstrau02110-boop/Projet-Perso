@@ -1,0 +1,128 @@
+class_name SummonScreen
+extends BaseScreen
+## Écran Invocation : bannières (vedette / standard), art, compteur de pity, x1 / x10,
+## taux affichés (base + réels), historique, animation de tirage.
+
+var banner_id := "featured_neree"
+var _content: VBoxContainer
+
+
+static func make() -> SummonScreen:
+	var s := SummonScreen.new()
+	s.screen_id = &"summon"
+	s.title_key = "screen.summon.title"
+	s.empty_key = ""
+	s.full_backdrop = true
+	return s
+
+
+func _ready() -> void:
+	super._ready()
+	var tabs := HBoxContainer.new()
+	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
+	tabs.add_theme_constant_override("separation", 16)
+	column.add_child(tabs)
+	var ids: Array = GameData.loader.banners.keys()
+	ids.sort_custom(func(a: String, b: String) -> bool:
+		return GameData.loader.banners[a]["kind"] == "featured" and GameData.loader.banners[b]["kind"] != "featured")
+	for id in ids:
+		var b := UiKit.button(GameData.loader.banners[id]["name_key"], func() -> void:
+			banner_id = id
+			_refresh(), id == banner_id, Vector2(380, 100))
+		b.set_meta("banner", id)
+		tabs.add_child(b)
+	_content = VBoxContainer.new()
+	_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_content.add_theme_constant_override("separation", 14)
+	column.add_child(_content)
+	EventBus.game_state_changed.connect(_refresh)
+	_refresh()
+
+
+func _refresh() -> void:
+	if not is_inside_tree():
+		return
+	for tab in column.get_child(column.get_child_count() - 2).get_children():
+		(tab as GameButton).theme_type_variation = &"Button" if tab.get_meta("banner") == banner_id else &"SecondaryButton"
+	for c in _content.get_children():
+		c.queue_free()
+	var b: Dictionary = GameData.loader.banners[banner_id]
+	var gs := SaveService.game()
+	var svc := GachaService.new(GameData.loader)
+	# art de bannière : splash + cristal
+	var art := Control.new()
+	art.custom_minimum_size = Vector2(0, 760)
+	art.clip_contents = true
+	_content.add_child(art)
+	var splash := TextureRect.new()
+	splash.texture = Assets.texture(b["art"])
+	splash.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	splash.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	splash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	splash.modulate = Color(1, 1, 1, 0.9)
+	art.add_child(splash)
+	var frame := GamePanel.new()
+	frame.animate_in = false
+	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	frame.add_theme_stylebox_override("panel", _frame_only())
+	art.add_child(frame)
+	var info := VBoxContainer.new()
+	info.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	info.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	info.offset_bottom = -30
+	info.offset_left = 40
+	info.offset_right = -40
+	art.add_child(info)
+	var name_l := UiKit.label(b["name_key"], &"TitleLabel")
+	info.add_child(name_l)
+	var desc := UiKit.label(b["desc_key"], &"BodyLabel")
+	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	info.add_child(desc)
+	if b["kind"] == "featured":
+		var fl := UiKit.label("", &"HeaderLabel", false)
+		fl.text = "%s : %s" % [tr("summon.featured"), tr(GameData.hero(b["featured"]).name_key)]
+		fl.add_theme_color_override("font_color", Palette.RARITY["legendary"])
+		info.add_child(fl)
+	var pity_l := UiKit.label("", &"CurrencyLabel", false)
+	pity_l.text = tr("summon.pity") % svc.pulls_to_hard_pity(gs, banner_id)
+	_content.add_child(pity_l)
+	if b["kind"] == "featured" and bool(svc.pity(gs, banner_id)["guaranteed"]):
+		var g := UiKit.label("summon.guaranteed", &"HintLabel")
+		g.add_theme_color_override("font_color", Palette.GOLD)
+		_content.add_child(g)
+	var tools_row := HBoxContainer.new()
+	tools_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	tools_row.add_theme_constant_override("separation", 16)
+	tools_row.add_child(UiKit.button("summon.rates", func() -> void: RatesPopup.open(self, banner_id), false, Vector2(240, 90)))
+	tools_row.add_child(UiKit.button("summon.history", func() -> void: HistoryPopup.open(self), false, Vector2(260, 90)))
+	_content.add_child(tools_row)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 24)
+	for n in [1, 10]:
+		var col := VBoxContainer.new()
+		col.add_child(UiKit.cost_row(svc.cost(gs, banner_id, n), gs))
+		var key := "summon.single" if n == 1 else "summon.multi"
+		col.add_child(UiKit.button(key, func() -> void: _summon(n), n == 10, Vector2(400, 140)))
+		row.add_child(col)
+	_content.add_child(row)
+
+
+func _frame_only() -> StyleBoxTexture:
+	var sb: StyleBoxTexture = get_theme_stylebox("panel", &"GoldPanel").duplicate()
+	sb.draw_center = false
+	return sb
+
+
+func _summon(n: int) -> void:
+	var now := int(BackendService.impl.server_time()["unix"])
+	var r := GachaService.new(GameData.loader).summon(SaveService.game(), banner_id, n, now)
+	if r["error"] != GachaService.Err.OK:
+		UiKit.toast(self, "summon.not_enough")
+		return
+	SaveService.commit()
+	SaveService.save_now()
+	Analytics.log_event("summon", {"banner": banner_id, "count": n})
+	var anim := SummonAnimation.new()
+	anim.results = r["results"]
+	get_tree().current_scene.add_child(anim)

@@ -1,0 +1,40 @@
+{
+  "id": "brann",
+  "name_key": "hero.brann.name",
+  "title_key": "hero.brann.title",
+  "lore_key": "hero.brann.lore",
+  "faction": "braise",
+  "role": "tank",
+  "rarity": "rare",
+  "row_pref": "front",
+  "base_stats": {
+    "hp": 4140,
+    "atk": 63,
+    "def": 81,
+    "spd": 90,
+    "crit_rate": 50
+  },
+  "growth": {
+    "hp": 288,
+    "atk": 4,
+    "def": 5
+  },
+  "skills": {
+    "basic": "brann_basic",
+    "active": "brann_active",
+    "passive": "brann_passive",
+    "ultimate": "brann_ult"
+  },
+  "assets": {
+    "splash": "HERO-S08",
+    "battle": "HERO-B08",
+    "rig": "humanoid",
+    "parts": "HERO-B08-PARTS"
+  },
+  "ai": {
+    "ult_policy": "asap"
+  },
+  "tags": [
+    "summon"
+  ]
+}

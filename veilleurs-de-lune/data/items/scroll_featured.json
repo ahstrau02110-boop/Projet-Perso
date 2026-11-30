@@ -1,0 +1,8 @@
+{
+  "id": "scroll_featured",
+  "name_key": "item.scroll_featured.name",
+  "desc_key": "item.scroll_featured.desc",
+  "kind": "material",
+  "rarity": "epic",
+  "icon": "IT-09"
+}

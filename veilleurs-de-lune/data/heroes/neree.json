@@ -1,0 +1,41 @@
+{
+  "id": "neree",
+  "name_key": "hero.neree.name",
+  "title_key": "hero.neree.title",
+  "lore_key": "hero.neree.lore",
+  "faction": "abysse",
+  "role": "controle",
+  "rarity": "legendary",
+  "row_pref": "back",
+  "base_stats": {
+    "hp": 2640,
+    "atk": 121,
+    "def": 44,
+    "spd": 102,
+    "crit_rate": 80
+  },
+  "growth": {
+    "hp": 176,
+    "atk": 9,
+    "def": 3
+  },
+  "skills": {
+    "basic": "neree_basic",
+    "active": "neree_active",
+    "passive": "neree_passive",
+    "ultimate": "neree_ult"
+  },
+  "assets": {
+    "splash": "HERO-S05",
+    "battle": "HERO-B05",
+    "rig": "humanoid",
+    "parts": "HERO-B05-PARTS"
+  },
+  "ai": {
+    "ult_policy": "enemies_ge_n",
+    "ult_param": 2
+  },
+  "tags": [
+    "summon"
+  ]
+}

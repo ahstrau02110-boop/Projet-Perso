@@ -40,6 +40,14 @@
         {
           "id": "shard_orme",
           "qty": 10.0
+        },
+        {
+          "id": "scroll_standard",
+          "qty": 5
+        },
+        {
+          "id": "scroll_featured",
+          "qty": 2
         }
       ],
       "equipment": [
@@ -74,6 +82,10 @@
       {
         "item": "shard_aurele",
         "per_hour": 320.0
+      },
+      {
+        "item": "scroll_standard",
+        "per_hour": 90.0
       }
     ],
     "equipment": {

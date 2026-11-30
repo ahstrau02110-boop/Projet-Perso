@@ -57,3 +57,16 @@ Format : date · décision · raison · impact.
 - **2026-11-29 · Rythme visé et mesuré** (`balance/report_p2.md`, 5 parties par profil) : chapitre 1 en ~19 h (13 h gros payant), chapitre 2 en ~3,3 jours non payant / 2,8 petit payant / 2,5 gros payant. Écart non payant / gros payant ×1,3, sous la limite de ×2 fixée par les tests (pas de mur de paiement).
 - **2026-11-29 · À surveiller** : les boss (ch1 12 %, ch2 46 % des combats) finissent souvent au temps limite ; à revoir au polish (P6) avec les vrais assets et le ressenti en jeu.
 - **2026-11-29 · Hors périmètre P2** : éditeur de formation (formation de départ fixe), boutique, quêtes, onboarding (P4).
+
+## P3
+- **2026-11-30 · Gacha isolé** : `GachaEngine.pull()` pur (pity en paramètre, RNG injecté), `GachaService` applique coûts et résultats à l'état, `GachaMath` calcule les taux réels exacts (chaîne de Markov). Tout est piloté par `data/banners/*.json`.
+- **2026-11-30 · Règles** : taux de base commun 50 %, rare 40 %, épique 8 %, légendaire 2 % ; pity doux +6 % par tirage à partir du 60e sans légendaire ; pity dur au 80e ; épique ou mieux garanti tous les 10 ; vedette 50/50 puis garantie. Taux réels affichés : légendaire 2,76 %, épique 13,0 %. Avec la garantie, la vedette représente 2/3 des légendaires (et non 75 % comme écrit d'abord dans le plan).
+- **2026-11-30 · Compteurs de pity par groupe** (standard / vedette), conservés d'une bannière vedette à l'autre du même groupe.
+- **2026-11-30 · Anti-relance** : RNG seedé par (joueur, groupe, n° de tirage global) et sauvegarde forcée juste après l'invocation ; recharger la partie ne change pas le résultat. L'autorité serveur arrive en P5/P6.
+- **2026-11-30 · Coût** : parchemins de la bannière s'il y en a assez, sinon gemmes (x1 300, x10 2 700, soit −10 %). Pas de paiement mixte parchemins + gemmes.
+- **2026-11-30 · Doublons → fragments** : commun 5, rare 10, épique 20, légendaire 40. Nouveau héros = niveau 1 aux étoiles de départ de sa rareté.
+- **2026-11-30 · 8 nouveaux héros** (Nérée légendaire vedette, Sorbe et Ysolde épiques, Brann, Lys et Corvin rares, Tilde et Garo communs) ; la faction Abysse est désormais jouable. Stats issues de gabarits par rôle × multiplicateur de rareté (0,8 / 0,9 / 1,0 / 1,1). Identifiants d'assets créés hors annexe (HERO-S/B05..12, SK-17..48, IT-08..17, UI-16).
+- **2026-11-30 · Équipe à 5** : éditeur d'équipe (2 avant + 3 arrière) et bouton Auto (5 plus puissants, les héros « avant » d'abord en ligne avant).
+- **2026-11-30 · Sauvegarde** : bloc `gacha` (pity, historique de 100 entrées, compteur global) ajouté sans changer de version ; les sauvegardes v2 existantes le reçoivent par l'état par défaut.
+- **2026-11-30 · Économie des invocations** : parchemins en première victoire (étapes 5 et 10 de chaque chapitre) et en butin AFK rare ; gemmes des premières victoires et des fins de chapitre. Mesure `balance/report_p3.md` : chapitre 2 en 2,8 jours (non payant) contre 2,3 jours (payants), écart ×1,2.
+- **2026-11-30 · Onboarding (invocation légendaire garantie)** : prévu en P4 ; le moteur l'acceptera via une bannière « débutant » dédiée.

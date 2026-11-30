@@ -1,0 +1,41 @@
+{
+  "id": "lys",
+  "name_key": "hero.lys.name",
+  "title_key": "hero.lys.title",
+  "lore_key": "hero.lys.lore",
+  "faction": "aube",
+  "role": "dps",
+  "rarity": "rare",
+  "row_pref": "front",
+  "base_stats": {
+    "hp": 2160,
+    "atk": 112,
+    "def": 36,
+    "spd": 105,
+    "crit_rate": 150,
+    "crit_dmg": 1600
+  },
+  "growth": {
+    "hp": 153,
+    "atk": 8,
+    "def": 3
+  },
+  "skills": {
+    "basic": "lys_basic",
+    "active": "lys_active",
+    "passive": "lys_passive",
+    "ultimate": "lys_ult"
+  },
+  "assets": {
+    "splash": "HERO-S09",
+    "battle": "HERO-B09",
+    "rig": "humanoid",
+    "parts": "HERO-B09-PARTS"
+  },
+  "ai": {
+    "ult_policy": "asap"
+  },
+  "tags": [
+    "summon"
+  ]
+}

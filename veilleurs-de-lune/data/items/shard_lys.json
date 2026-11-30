@@ -1,0 +1,9 @@
+{
+  "id": "shard_lys",
+  "name_key": "item.shard_lys.name",
+  "desc_key": "item.shard_lys.desc",
+  "kind": "shard",
+  "rarity": "epic",
+  "icon": "IT-14",
+  "hero": "lys"
+}

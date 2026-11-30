@@ -1,0 +1,21 @@
+{
+  "id": "tilde_basic",
+  "name_key": "skill.tilde_basic.name",
+  "desc_key": "skill.tilde_basic.desc",
+  "kind": "basic",
+  "icon": "SK-41",
+  "targeting": {
+    "side": "enemy",
+    "selector": "nearest"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 800
+    }
+  ],
+  "presentation": {
+    "anim": "attack",
+    "vfx": "orb_cyan"
+  }
+}

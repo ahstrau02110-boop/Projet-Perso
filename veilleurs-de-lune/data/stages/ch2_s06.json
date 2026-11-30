@@ -72,6 +72,10 @@
       {
         "item": "shard_aurele",
         "per_hour": 280.0
+      },
+      {
+        "item": "scroll_standard",
+        "per_hour": 78.0
       }
     ],
     "equipment": {

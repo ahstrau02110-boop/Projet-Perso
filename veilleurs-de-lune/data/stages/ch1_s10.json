@@ -36,6 +36,14 @@
         {
           "id": "shard_selene",
           "qty": 10
+        },
+        {
+          "id": "scroll_standard",
+          "qty": 5
+        },
+        {
+          "id": "scroll_featured",
+          "qty": 2
         }
       ]
     }
@@ -63,6 +71,10 @@
       {
         "item": "shard_aurele",
         "per_hour": 220.0
+      },
+      {
+        "item": "scroll_standard",
+        "per_hour": 60.0
       }
     ],
     "equipment": {

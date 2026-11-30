@@ -1,0 +1,24 @@
+{
+  "id": "lys_active",
+  "name_key": "skill.lys_active.name",
+  "desc_key": "skill.lys_active.desc",
+  "kind": "active",
+  "icon": "SK-34",
+  "targeting": {
+    "side": "enemy",
+    "selector": "lowest_hp"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 1500
+    }
+  ],
+  "cooldown_ms": 7000,
+  "initial_cooldown_ms": 2500,
+  "presentation": {
+    "anim": "skill",
+    "vfx": "slash_violet",
+    "hitstop_ms": 50
+  }
+}

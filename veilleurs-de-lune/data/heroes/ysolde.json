@@ -1,0 +1,41 @@
+{
+  "id": "ysolde",
+  "name_key": "hero.ysolde.name",
+  "title_key": "hero.ysolde.title",
+  "lore_key": "hero.ysolde.lore",
+  "faction": "abysse",
+  "role": "soutien",
+  "rarity": "epic",
+  "row_pref": "back",
+  "base_stats": {
+    "hp": 2600,
+    "atk": 90,
+    "def": 50,
+    "spd": 100,
+    "crit_rate": 50
+  },
+  "growth": {
+    "hp": 187,
+    "atk": 6,
+    "def": 4
+  },
+  "skills": {
+    "basic": "ysolde_basic",
+    "active": "ysolde_active",
+    "passive": "ysolde_passive",
+    "ultimate": "ysolde_ult"
+  },
+  "assets": {
+    "splash": "HERO-S07",
+    "battle": "HERO-B07",
+    "rig": "humanoid",
+    "parts": "HERO-B07-PARTS"
+  },
+  "ai": {
+    "ult_policy": "ally_hp_below",
+    "ult_param": 600
+  },
+  "tags": [
+    "summon"
+  ]
+}

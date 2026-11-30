@@ -1,0 +1,21 @@
+{
+  "id": "lys_basic",
+  "name_key": "skill.lys_basic.name",
+  "desc_key": "skill.lys_basic.desc",
+  "kind": "basic",
+  "icon": "SK-33",
+  "targeting": {
+    "side": "enemy",
+    "selector": "nearest"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 1000
+    }
+  ],
+  "presentation": {
+    "anim": "attack",
+    "vfx": "slash_violet"
+  }
+}

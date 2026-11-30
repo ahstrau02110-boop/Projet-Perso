@@ -1,0 +1,9 @@
+{
+  "id": "shard_neree",
+  "name_key": "item.shard_neree.name",
+  "desc_key": "item.shard_neree.desc",
+  "kind": "shard",
+  "rarity": "epic",
+  "icon": "IT-10",
+  "hero": "neree"
+}

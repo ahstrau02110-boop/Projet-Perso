@@ -1,0 +1,51 @@
+{
+  "id": "featured_neree",
+  "name_key": "banner.featured_neree.name",
+  "desc_key": "banner.featured_neree.desc",
+  "kind": "featured",
+  "art": "HERO-S05",
+  "pity_group": "featured",
+  "scroll": "scroll_featured",
+  "pool": {
+    "legendary": [
+      "selene",
+      "neree"
+    ],
+    "epic": [
+      "orme",
+      "cendre",
+      "aurele",
+      "sorbe",
+      "ysolde"
+    ],
+    "rare": [
+      "brann",
+      "lys",
+      "corvin"
+    ],
+    "common": [
+      "tilde",
+      "garo"
+    ]
+  },
+  "featured": "neree",
+  "featured_share": 500,
+  "rates": {
+    "common": 500,
+    "rare": 400,
+    "epic": 80,
+    "legendary": 20
+  },
+  "soft_pity": {
+    "start": 60,
+    "step": 60
+  },
+  "hard_pity": 80,
+  "epic_guarantee": 10,
+  "cost_single": {
+    "gems": 300
+  },
+  "cost_multi": {
+    "gems": 2700
+  }
+}

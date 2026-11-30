@@ -1,0 +1,9 @@
+{
+  "id": "shard_sorbe",
+  "name_key": "item.shard_sorbe.name",
+  "desc_key": "item.shard_sorbe.desc",
+  "kind": "shard",
+  "rarity": "epic",
+  "icon": "IT-11",
+  "hero": "sorbe"
+}

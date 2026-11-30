@@ -1,0 +1,29 @@
+{
+  "id": "brann_ult",
+  "name_key": "skill.brann_ult.name",
+  "desc_key": "skill.brann_ult.desc",
+  "kind": "ultimate",
+  "icon": "SK-32",
+  "targeting": {
+    "side": "enemy",
+    "selector": "all"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 700
+    },
+    {
+      "type": "apply_status",
+      "status": "burn",
+      "duration_ms": 4000
+    }
+  ],
+  "energy_cost": 100,
+  "presentation": {
+    "anim": "ultimate",
+    "vfx": "ember_storm",
+    "shake": 0.6,
+    "hitstop_ms": 90
+  }
+}

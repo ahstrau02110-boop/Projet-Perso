@@ -1,0 +1,41 @@
+{
+  "id": "garo",
+  "name_key": "hero.garo.name",
+  "title_key": "hero.garo.title",
+  "lore_key": "hero.garo.lore",
+  "faction": "braise",
+  "role": "dps",
+  "rarity": "common",
+  "row_pref": "front",
+  "base_stats": {
+    "hp": 1920,
+    "atk": 100,
+    "def": 32,
+    "spd": 105,
+    "crit_rate": 150,
+    "crit_dmg": 1600
+  },
+  "growth": {
+    "hp": 136,
+    "atk": 7,
+    "def": 2
+  },
+  "skills": {
+    "basic": "garo_basic",
+    "active": "garo_active",
+    "passive": "garo_passive",
+    "ultimate": "garo_ult"
+  },
+  "assets": {
+    "splash": "HERO-S12",
+    "battle": "HERO-B12",
+    "rig": "humanoid",
+    "parts": "HERO-B12-PARTS"
+  },
+  "ai": {
+    "ult_policy": "asap"
+  },
+  "tags": [
+    "summon"
+  ]
+}

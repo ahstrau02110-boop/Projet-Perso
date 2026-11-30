@@ -1,0 +1,8 @@
+{
+  "id": "scroll_standard",
+  "name_key": "item.scroll_standard.name",
+  "desc_key": "item.scroll_standard.desc",
+  "kind": "material",
+  "rarity": "rare",
+  "icon": "IT-08"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "brann_passive",
+  "name_key": "skill.brann_passive.name",
+  "desc_key": "skill.brann_passive.desc",
+  "kind": "passive",
+  "icon": "SK-31",
+  "targeting": {
+    "side": "self",
+    "selector": "self"
+  },
+  "effects": [
+    {
+      "type": "shield",
+      "mult": 2500,
+      "stat": "def",
+      "duration_ms": 8000
+    }
+  ],
+  "trigger": {
+    "on": "hp_below",
+    "param": 400
+  }
+}

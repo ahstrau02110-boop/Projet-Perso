@@ -1,0 +1,49 @@
+{
+  "id": "standard",
+  "name_key": "banner.standard.name",
+  "desc_key": "banner.standard.desc",
+  "kind": "standard",
+  "art": "HERO-S01",
+  "pity_group": "standard",
+  "scroll": "scroll_standard",
+  "pool": {
+    "legendary": [
+      "selene",
+      "neree"
+    ],
+    "epic": [
+      "orme",
+      "cendre",
+      "aurele",
+      "sorbe",
+      "ysolde"
+    ],
+    "rare": [
+      "brann",
+      "lys",
+      "corvin"
+    ],
+    "common": [
+      "tilde",
+      "garo"
+    ]
+  },
+  "rates": {
+    "common": 500,
+    "rare": 400,
+    "epic": 80,
+    "legendary": 20
+  },
+  "soft_pity": {
+    "start": 60,
+    "step": 60
+  },
+  "hard_pity": 80,
+  "epic_guarantee": 10,
+  "cost_single": {
+    "gems": 300
+  },
+  "cost_multi": {
+    "gems": 2700
+  }
+}

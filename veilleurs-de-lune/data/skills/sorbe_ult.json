@@ -1,0 +1,25 @@
+{
+  "id": "sorbe_ult",
+  "name_key": "skill.sorbe_ult.name",
+  "desc_key": "skill.sorbe_ult.desc",
+  "kind": "ultimate",
+  "icon": "SK-24",
+  "targeting": {
+    "side": "enemy",
+    "selector": "highest_atk"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 2600,
+      "ignore_def": 300
+    }
+  ],
+  "energy_cost": 100,
+  "presentation": {
+    "anim": "ultimate",
+    "vfx": "forest",
+    "shake": 0.5,
+    "hitstop_ms": 110
+  }
+}

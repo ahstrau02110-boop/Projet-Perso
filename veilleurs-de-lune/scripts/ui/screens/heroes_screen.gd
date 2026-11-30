@@ -4,6 +4,7 @@ extends BaseScreen
 
 var _grid: GridContainer
 var _power: Label
+var _faction := ""
 
 
 static func make() -> HeroesScreen:
@@ -17,9 +18,24 @@ static func make() -> HeroesScreen:
 
 func _ready() -> void:
 	super._ready()
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 12)
 	_power = UiKit.label("", &"CurrencyLabel", false)
-	_power.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	column.add_child(_power)
+	_power.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(_power)
+	top.add_child(UiKit.button("heroes.team", func() -> void: FormationEditor.open(self), true, Vector2(220, 96)))
+	column.add_child(top)
+	var filters := HBoxContainer.new()
+	filters.alignment = BoxContainer.ALIGNMENT_CENTER
+	filters.add_theme_constant_override("separation", 8)
+	for f in ["", "lune", "sylve", "abysse", "braise", "aube"]:
+		var fb := UiKit.button("heroes.all" if f == "" else "faction." + f, func() -> void:
+			_faction = f
+			_refresh(), f == _faction, Vector2(0, 80))
+		fb.add_theme_font_size_override("font_size", 26)
+		fb.set_meta("faction", f)
+		filters.add_child(fb)
+	column.add_child(filters)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -43,10 +59,17 @@ func _refresh() -> void:
 		c.queue_free()
 	var gs := SaveService.game()
 	var prog := HeroProgression.new(GameData.loader)
-	var ids: Array = gs.heroes().keys()
+	for fb in column.get_child(column.get_child_count() - 2).get_children():
+		(fb as GameButton).theme_type_variation = &"Button" if fb.get_meta("faction") == _faction else &"SecondaryButton"
+	var ids: Array = GameData.loader.heroes.keys().filter(func(h: String) -> bool:
+		return _faction == "" or GameData.hero(h).faction == _faction)
 	# tri : rareté puis puissance
 	var order := {"legendary": 0, "epic": 1, "rare": 2, "common": 3}
 	ids.sort_custom(func(a: String, b: String) -> bool:
+		if gs.has_hero(a) != gs.has_hero(b):
+			return gs.has_hero(a)
+		if not gs.has_hero(a):
+			return order[GameData.hero(a).rarity] < order[GameData.hero(b).rarity]
 		var ra: int = order[GameData.hero(a).rarity]
 		var rb: int = order[GameData.hero(b).rarity]
 		if ra != rb:
@@ -55,7 +78,8 @@ func _refresh() -> void:
 	for id in ids:
 		var card := HeroCard.new()
 		card.hero_id = id
-		card.pressed.connect(_open.bind(id))
+		if gs.has_hero(id):
+			card.pressed.connect(_open.bind(id))
 		_grid.add_child(card)
 	_power.text = tr("heroes.power") % NumberFormat.compact(prog.team_power(gs))
 

@@ -1,0 +1,9 @@
+{
+  "id": "shard_corvin",
+  "name_key": "item.shard_corvin.name",
+  "desc_key": "item.shard_corvin.desc",
+  "kind": "shard",
+  "rarity": "epic",
+  "icon": "IT-15",
+  "hero": "corvin"
+}

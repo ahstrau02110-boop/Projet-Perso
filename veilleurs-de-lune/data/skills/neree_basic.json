@@ -1,0 +1,21 @@
+{
+  "id": "neree_basic",
+  "name_key": "skill.neree_basic.name",
+  "desc_key": "skill.neree_basic.desc",
+  "kind": "basic",
+  "icon": "SK-17",
+  "targeting": {
+    "side": "enemy",
+    "selector": "nearest"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 1000
+    }
+  ],
+  "presentation": {
+    "anim": "attack",
+    "vfx": "orb_cyan"
+  }
+}

@@ -107,6 +107,7 @@ func _fight(stage_id: String, now: int) -> bool:
 ## Dépenses gloutonnes : équipement d'abord (gratuit), puis étoiles/éveil, puis niveaux
 ## du héros le plus bas, puis améliorations d'équipement avec le reste.
 func _spend() -> void:
+	_summon()
 	_auto_equip()
 	for hid in state.heroes():
 		while prog.star_up(state, hid) == HeroProgression.Err.OK:
@@ -139,6 +140,29 @@ func _spend() -> void:
 			break
 
 
+## Invocations : parchemins dès qu'il y en a 10, gemmes au-delà d'une réserve (récoltes rapides).
+## L'équipe est recomposée automatiquement par puissance après chaque invocation.
+var summons := 0
+
+
+func _summon() -> void:
+	var g := GachaService.new(data)
+	var changed := false
+	for bid in ["standard", "featured_neree"]:
+		var scroll: String = data.banners[bid]["scroll"]
+		while state.balance(scroll) >= 10:
+			g.summon(state, bid, 10)
+			summons += 10
+			changed = true
+	var reserve := 150 if profile.get("pay_quick_claims", false) else 0
+	while state.balance("gems") >= 2700 + reserve:
+		g.summon(state, "featured_neree", 10)
+		summons += 10
+		changed = true
+	if changed or state.formation().size() < mini(Formation.MAX, state.heroes().size()):
+		Formation.apply(state, Formation.auto(data, state))
+
+
 ## Meilleure pièce par emplacement, attribuée dans l'ordre de la formation.
 func _auto_equip() -> void:
 	var order := {"legendary": 4, "epic": 3, "rare": 2, "common": 1}
@@ -169,5 +193,5 @@ func _result(chapter_done: Dictionary, now: int) -> Dictionary:
 		"profile": profile["id"], "chapters": chapter_done, "hours": float(now - T0) / 3600.0,
 		"frontier": camp.frontier(state), "cleared": state.cleared().size(), "battles": battles, "wins": wins,
 		"levels": levels, "power": prog.team_power(state), "gold": state.balance("gold"), "gems": state.balance("gems"),
-		"equipment": state.equipment_list().size(),
+		"equipment": state.equipment_list().size(), "summons": summons, "heroes": state.heroes().size(),
 	}

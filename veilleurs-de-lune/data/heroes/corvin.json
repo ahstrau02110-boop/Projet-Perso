@@ -1,0 +1,42 @@
+{
+  "id": "corvin",
+  "name_key": "hero.corvin.name",
+  "title_key": "hero.corvin.title",
+  "lore_key": "hero.corvin.lore",
+  "faction": "lune",
+  "role": "assassin",
+  "rarity": "rare",
+  "row_pref": "front",
+  "base_stats": {
+    "hp": 2340,
+    "atk": 122,
+    "def": 38,
+    "spd": 120,
+    "crit_rate": 200,
+    "crit_dmg": 1700,
+    "evasion": 80
+  },
+  "growth": {
+    "hp": 154,
+    "atk": 9,
+    "def": 3
+  },
+  "skills": {
+    "basic": "corvin_basic",
+    "active": "corvin_active",
+    "passive": "corvin_passive",
+    "ultimate": "corvin_ult"
+  },
+  "assets": {
+    "splash": "HERO-S10",
+    "battle": "HERO-B10",
+    "rig": "humanoid",
+    "parts": "HERO-B10-PARTS"
+  },
+  "ai": {
+    "ult_policy": "asap"
+  },
+  "tags": [
+    "summon"
+  ]
+}

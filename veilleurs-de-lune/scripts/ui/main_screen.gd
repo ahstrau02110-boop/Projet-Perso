@@ -109,6 +109,8 @@ func _on_tab(id: StringName, index: int) -> void:
 	var next: BaseScreen
 	if id == &"heroes":
 		next = HeroesScreen.make()
+	elif id == &"summon":
+		next = SummonScreen.make()
 	else:
 		next = BaseScreen.create(id, tab["title"], "" if index == HOME_TAB else tab["empty"], index != HOME_TAB)
 	_screen_layer.add_child(next)

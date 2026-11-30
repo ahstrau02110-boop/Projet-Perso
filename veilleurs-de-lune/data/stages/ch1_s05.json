@@ -37,6 +37,10 @@
         {
           "id": "rune_dust",
           "qty": 50.0
+        },
+        {
+          "id": "scroll_standard",
+          "qty": 2
         }
       ]
     }
@@ -64,6 +68,10 @@
       {
         "item": "shard_aurele",
         "per_hour": 170.0
+      },
+      {
+        "item": "scroll_standard",
+        "per_hour": 45.0
       }
     ],
     "equipment": {

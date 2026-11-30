@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.4.0] — P3 Gacha et collection — 2026-11-30
+### Ajouté
+- Gacha : bannière standard + bannière vedette (Nérée), pity doux et dur, épique garanti tous les 10, 50/50 avec garantie,
+  x1 / x10, parchemins ou gemmes, doublons convertis en fragments, historique (100 derniers).
+- Taux affichés : base et réels (avec pity) par rareté, taux par héros, règles en clair.
+- Cinématique d'invocation (cristal, éclat à la couleur de rareté, révélation des cartes, passer / continuer).
+- 8 nouveaux héros et 32 compétences ; collection complète (non obtenus en silhouette, filtres de faction) ; éditeur d'équipe 5 places.
+- Tests : moteur (pity, garanties), service (coûts, doublons, historique, déterminisme), formation, **1 000 000 de tirages** comparés aux taux exacts.
+- Simulateur de progression avec invocations et équipe automatique (`balance/report_p3.md`).
+
 ## [0.3.0] — P2 Progression, équipement, campagne, AFK — 2026-11-29
 ### Ajouté
 - Progression des héros : niveaux (essence + or), étoiles (fragments), éveil, statistiques finales, puissance.

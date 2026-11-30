@@ -70,6 +70,14 @@ LOOKS = {
  "arch_guardian": dict(main=(84, 78, 120), sec=(50, 46, 80), accent=CYAN, extra="rubble", cracks=VIOLET),
  "arch_guardian_enraged": dict(main=(96, 60, 120), sec=(60, 30, 80), accent=PINK, extra="rubble", cracks=PINK),
  "shadow_wolf": dict(main=(40, 40, 80), sec=(22, 22, 50), accent=CYAN),
+ "neree": dict(main=(30, 70, 110), sec=(16, 36, 70), skin=(200, 225, 240), accent=CYAN, hair=(120, 220, 230), hood=False, weapon="staff_orb"),
+ "sorbe": dict(main=(60, 90, 50), sec=(36, 56, 30), skin=(220, 190, 160), accent=(150, 240, 120), hair=(110, 70, 40), hood=True, weapon="sword"),
+ "ysolde": dict(main=(40, 90, 120), sec=(24, 50, 80), skin=(230, 215, 225), accent=(140, 230, 255), hair=(220, 230, 255), hood=False, weapon="staff_orb"),
+ "brann": dict(main=(110, 60, 40), sec=(60, 30, 24), skin=(200, 150, 120), accent=(255, 140, 60), hair=(60, 30, 20), hood=False, weapon="shield", bulky=True),
+ "lys": dict(main=(240, 220, 180), sec=(200, 150, 90), skin=(240, 205, 175), accent=GOLD, hair=(255, 230, 160), hood=False, weapon="sword"),
+ "corvin": dict(main=(34, 30, 56), sec=(16, 14, 30), skin=(200, 190, 210), accent=VIOLET, hair=(20, 20, 30), hood=True, weapon="blades"),
+ "tilde": dict(main=(90, 120, 70), sec=(140, 110, 70), skin=(235, 200, 170), accent=(150, 240, 120), hair=(170, 110, 60), hood=False, weapon="staff_orb"),
+ "garo": dict(main=(130, 70, 40), sec=(80, 50, 30), skin=(210, 160, 120), accent=(255, 122, 61), hair=(90, 40, 20), hood=False, weapon="blades"),
  "gargoyle_matriarch": dict(main=(96, 80, 96), sec=(60, 48, 64), accent=(255, 122, 61), extra="wings", cracks=(255, 122, 61)),
  "gargoyle_matriarch_enraged": dict(main=(120, 60, 60), sec=(70, 30, 34), accent=(255, 80, 40), extra="wings", cracks=(255, 200, 80)),
 }
@@ -302,6 +310,7 @@ def sym(kind, size, color):
     elif kind == "helm": d.chord([s * .2, s * .15, s * .8, s * .75], 180, 360, fill=255); d.rectangle([s * .2, s * .45, s * .8, s * .78], fill=255); d.rectangle([s * .3, s * .5, s * .7, s * .58], fill=0)
     elif kind == "pendant": d.arc([s * .25, s * .1, s * .75, s * .55], 200, 340, fill=255, width=int(s * .04)); d.polygon([(c, s * .45), (s * .65, s * .65), (c, s * .9), (s * .35, s * .65)], fill=255)
     elif kind == "ring": d.ellipse([s * .22, s * .3, s * .78, s * .86], outline=255, width=int(s * .1)); d.regular_polygon((c, s * .28, s * .12), 6, fill=255)
+    elif kind == "scroll": d.rounded_rectangle([s * .22, s * .2, s * .78, s * .8], 8, fill=255); d.ellipse([s * .14, s * .14, s * .3, s * .3], fill=255); d.ellipse([s * .7, s * .7, s * .86, s * .86], fill=255); d.line([s * .32, s * .4, s * .68, s * .4], fill=0, width=5); d.line([s * .32, s * .55, s * .62, s * .55], fill=0, width=5)
     elif kind == "target":
         for r in (.32, .2): d.ellipse([c - s * r, c - s * r, c + s * r, c + s * r], outline=255, width=int(s * .05))
         d.ellipse([c - s * .06, c - s * .06, c + s * .06, c + s * .06], fill=255)
@@ -349,6 +358,37 @@ if __name__ == "__main__":
         ic = icon_frame(256); ic.alpha_composite(sym(k, 256, c)); save(ic, f"assets/icons/skills/sk_{i:02d}_{n}.png")
     for i, ((k, c), n) in enumerate(zip(ST, STN), 1):
         ic = icon_frame(128, True); ic.alpha_composite(sym(k, 128, c)); save(ic, f"assets/icons/status/st_{i:02d}_{n}.png")
+    # icônes de compétences des héros P3 (SK-17..48) : symbole par type, couleur de faction
+    FCOL = {"lune": (124, 92, 255), "sylve": (120, 230, 120), "abysse": CYAN, "braise": (255, 122, 61), "aube": GOLD}
+    KSYM = {"basic": ["blade", "ray", "fist", "crescent"], "active": ["waves", "roots", "step", "hand"], "passive": ["eye", "trunk", "skull", "sun"], "ultimate": ["eclipse", "vortex", "tree", "sunrise"]}
+    for f in sorted(x for x in os.listdir(P("data/skills")) if x.endswith(".json")):
+        sd = json.load(open(P("data/skills", f)))
+        icon = sd.get("icon", "")
+        if not icon.startswith("SK-") or int(icon[3:]) < 17:
+            continue
+        hid = sd["id"].rsplit("_", 1)[0]
+        fac = heroes[hid]["faction"]
+        k = KSYM[sd["kind"]][int(icon[3:]) % 4]
+        ic = icon_frame(256); ic.alpha_composite(sym(k, 256, FCOL[fac])); save(ic, f"assets/icons/skills/sk_{int(icon[3:]):02d}.png")
+    for f in sorted(x for x in os.listdir(P("data/items")) if x.endswith(".json")):
+        it = json.load(open(P("data/items", f)))
+        n = int(it["icon"].split("-")[1])
+        if n < 8:
+            continue
+        if it["kind"] == "shard":
+            c = FCOL[heroes[it["hero"]]["faction"]]; k = "crystal"
+        else:
+            c = CYAN if it["id"] == "scroll_standard" else GOLD; k = "scroll"
+        ic = icon_frame(256, True); ic.alpha_composite(sym(k, 256, c)); save(ic, f"assets/icons/items/it_{n:02d}_{it['id']}.png")
+    # cristal d'invocation (UI-16)
+    cr = Image.new("RGBA", (512, 768))
+    body = shade(poly(512, 768, [(0.5, 0), (0.85, 0.35), (0.7, 0.95), (0.3, 0.95), (0.15, 0.35)]), (160, 140, 255), (60, 40, 150), rim=CYAN, rim_strength=0.9)
+    cr.alpha_composite(body)
+    d = ImageDraw.Draw(cr)
+    for x0, y0, x1, y1 in [(256, 0, 256, 730), (77, 270, 256, 420), (435, 270, 256, 420)]:
+        d.line([x0, y0, x1, y1], fill=(255, 255, 255, 90), width=4)
+    cr = glow_dot(cr, (256, 330), 40, CYAN)
+    save(cr, "assets/ui/frames/ui_summon_crystal.png")
     # objets (hors annexe)
     ITEMS = [(1, "hero_xp", "flask", (180, 160, 255)), (2, "rune_dust", "dust", CYAN), (3, "star_tear", "star_drop", (255, 220, 140)),
              (4, "shard_selene", "crystal", CYAN), (5, "shard_orme", "crystal", (120, 230, 120)), (6, "shard_cendre", "crystal", (255, 122, 61)), (7, "shard_aurele", "crystal", GOLD)]

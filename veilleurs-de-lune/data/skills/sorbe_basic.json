@@ -1,0 +1,21 @@
+{
+  "id": "sorbe_basic",
+  "name_key": "skill.sorbe_basic.name",
+  "desc_key": "skill.sorbe_basic.desc",
+  "kind": "basic",
+  "icon": "SK-21",
+  "targeting": {
+    "side": "enemy",
+    "selector": "lowest_hp_pct"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 1050
+    }
+  ],
+  "presentation": {
+    "anim": "attack",
+    "vfx": "ray_gold"
+  }
+}

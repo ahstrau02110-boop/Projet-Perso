@@ -1,0 +1,29 @@
+{
+  "id": "neree_active",
+  "name_key": "skill.neree_active.name",
+  "desc_key": "skill.neree_active.desc",
+  "kind": "active",
+  "icon": "SK-18",
+  "targeting": {
+    "side": "enemy",
+    "selector": "all"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 380
+    },
+    {
+      "type": "apply_status",
+      "status": "slow",
+      "duration_ms": 3000
+    }
+  ],
+  "cooldown_ms": 9000,
+  "initial_cooldown_ms": 3000,
+  "presentation": {
+    "anim": "skill",
+    "vfx": "wave_silver",
+    "shake": 0.2
+  }
+}

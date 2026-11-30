@@ -111,11 +111,28 @@ Tous en 🟨 (générés par `tools/gen_battle_placeholders.py`).
 | EQ-05 … EQ-08 | set Écorce ancienne : arme, armure, casque, accessoire | `assets/icons/equipment/` | 🟨 |
 | BOSS-02 | `boss_gargoyle_matriarch_{normal,enraged}.png` + `parts/`, `parts_enraged/` (gabarit golem, ailes) | `assets/bosses/gargoyle_matriarch/` | 🟨 |
 
+| HERO-S05 … S12 | splash 2:3 des héros P3 : Nérée, Sorbe, Ysolde, Brann, Lys, Corvin, Tilde, Garo | `assets/heroes/<id>/` | 🟨 |
+| HERO-B05 … B12 (+ `-PARTS`) | pose de combat + pièces (gabarit humanoid) des mêmes héros | `assets/heroes/<id>/` | 🟨 |
+| SK-17 … SK-48 | icônes des 32 compétences P3 (4 par héros : basique, active, passive, ultime) | `assets/icons/skills/sk_NN.png` | 🟨 |
+| IT-08 / IT-09 | parchemin d'invocation standard / lunaire | `assets/icons/items/` | 🟨 |
+| IT-10 … IT-17 | fragments des héros P3 | `assets/icons/items/` | 🟨 |
+| UI-16 | `ui_summon_crystal.png` : cristal d'invocation (écran et cinématique d'invocation) | `assets/ui/frames/` | 🟨 |
+
+Descriptions pour la génération (même style que Selène) :
+- Nérée (Abysse, légendaire) : reine des abysses, couronne de corail lumineux, longue robe d'eau sombre, sceptre à perle cyan.
+- Sorbe (Sylve, épique) : archère capuchonnée, arc de ronces, carquois de flèches-épines, cape de feuilles.
+- Ysolde (Abysse, épique) : chanteuse des profondeurs, cheveux argentés flottants, robe nacrée, bulles lumineuses.
+- Brann (Braise, rare) : forgeron trapu, tablier de cuir, grand bouclier-enclume incandescent.
+- Lys (Aube, rare) : épéiste en armure claire et or, cape de lumière, lame dorée.
+- Corvin (Lune, assassin rare) : capuche de plumes noires, masque de corbeau, dagues violettes.
+- Tilde (Sylve, commune) : cueilleuse, panier d'herbes, bâton noueux, mousse lumineuse.
+- Garo (Braise, commun) : soldat jovial, casque cabossé, hachette fumante.
+
 Prompt type équipement : "[STYLE] icône d'équipement 512x512, <objet> (<set>), cadre doré gravé, fond uni, lisible à 64 px".
 La rareté est portée par le cadre de l'UI (couleurs imposées), pas par l'icône.
 
 ## Sons (hors annexe, à définir)
-IDs appelés par le code, déclarés dans `data/config/audio.json` (à créer) : `ui_tap`, `ui_tab`, `ui_popup_open`, `ui_ult`, `ui_upgrade`, `afk_claim`, `battle_victory`, `battle_defeat`, plus les `sfx` déclarés dans `presentation` des compétences (`cast_moon`, `hit_blade`, `ult_eclipse`…). Sans fichier, le jeu reste silencieux (avertissement unique).
+IDs appelés par le code, déclarés dans `data/config/audio.json` (à créer) : `ui_tap`, `ui_tab`, `ui_popup_open`, `ui_ult`, `ui_upgrade`, `afk_claim`, `summon_charge`, `summon_burst_<rareté>`, `summon_legendary`, `battle_victory`, `battle_defeat`, plus les `sfx` déclarés dans `presentation` des compétences (`cast_moon`, `hit_blade`, `ult_eclipse`…). Sans fichier, le jeu reste silencieux (avertissement unique).
 
 ## Essais de génération
 - 2026-11-29 · BG-01 via Canva generate-image avec MAHcVL-0rvY en référence → média `MAHcVf7RKWo`, **rejeté** : reprend le sol et l'arche de la référence (consigne « aucun sol » ignorée) et sort en 944×1680. Pistes : générer sans image de référence avec la palette dans le prompt, ou découper le décor de référence en plans (separate-image-layers + remove-background) puis repeindre les raccords.

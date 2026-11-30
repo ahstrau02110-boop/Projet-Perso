@@ -1,0 +1,30 @@
+{
+  "id": "corvin_ult",
+  "name_key": "skill.corvin_ult.name",
+  "desc_key": "skill.corvin_ult.desc",
+  "kind": "ultimate",
+  "icon": "SK-40",
+  "targeting": {
+    "side": "enemy",
+    "selector": "back_row",
+    "count": 2,
+    "fallback": "lowest_hp_pct"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 1800
+    },
+    {
+      "type": "execute",
+      "threshold": 250
+    }
+  ],
+  "energy_cost": 100,
+  "presentation": {
+    "anim": "ultimate",
+    "vfx": "eclipse",
+    "shake": 0.5,
+    "hitstop_ms": 100
+  }
+}

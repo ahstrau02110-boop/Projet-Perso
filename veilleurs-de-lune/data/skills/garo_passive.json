@@ -1,0 +1,22 @@
+{
+  "id": "garo_passive",
+  "name_key": "skill.garo_passive.name",
+  "desc_key": "skill.garo_passive.desc",
+  "kind": "passive",
+  "icon": "SK-47",
+  "targeting": {
+    "side": "self",
+    "selector": "self"
+  },
+  "effects": [
+    {
+      "type": "apply_status",
+      "status": "atk_up",
+      "duration_ms": 10000
+    }
+  ],
+  "trigger": {
+    "on": "hp_below",
+    "param": 300
+  }
+}

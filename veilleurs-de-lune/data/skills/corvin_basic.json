@@ -1,0 +1,22 @@
+{
+  "id": "corvin_basic",
+  "name_key": "skill.corvin_basic.name",
+  "desc_key": "skill.corvin_basic.desc",
+  "kind": "basic",
+  "icon": "SK-37",
+  "targeting": {
+    "side": "enemy",
+    "selector": "back_row",
+    "fallback": "nearest"
+  },
+  "effects": [
+    {
+      "type": "damage",
+      "mult": 1000
+    }
+  ],
+  "presentation": {
+    "anim": "attack",
+    "vfx": "claw"
+  }
+}

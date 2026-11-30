@@ -24,6 +24,7 @@ static func default_state(new_player: Dictionary, now_unix: int, starters: Dicti
 		"next_uid": 1,
 		"formation": formation.duplicate(true),
 		"campaign": {"cleared": [], "chapter": "ch1"},
+		"gacha": {"pity": {}, "history": [], "total_pulls": 0},
 		"afk": {"last_claim": now_unix, "quick_day": "", "quick_used": 0},
 		"profile": {
 			"player_id": _new_player_id(),

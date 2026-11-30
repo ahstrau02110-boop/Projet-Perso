@@ -1,0 +1,21 @@
+{
+  "id": "sorbe_passive",
+  "name_key": "skill.sorbe_passive.name",
+  "desc_key": "skill.sorbe_passive.desc",
+  "kind": "passive",
+  "icon": "SK-23",
+  "targeting": {
+    "side": "self",
+    "selector": "self"
+  },
+  "effects": [
+    {
+      "type": "apply_status",
+      "status": "atk_up",
+      "duration_ms": 6000
+    }
+  ],
+  "trigger": {
+    "on": "on_kill"
+  }
+}

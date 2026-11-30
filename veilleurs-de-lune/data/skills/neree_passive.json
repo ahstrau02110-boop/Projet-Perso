@@ -1,0 +1,21 @@
+{
+  "id": "neree_passive",
+  "name_key": "skill.neree_passive.name",
+  "desc_key": "skill.neree_passive.desc",
+  "kind": "passive",
+  "icon": "SK-19",
+  "targeting": {
+    "side": "ally",
+    "selector": "all"
+  },
+  "effects": [
+    {
+      "type": "energy",
+      "amount": 20
+    }
+  ],
+  "trigger": {
+    "on": "battle_start",
+    "once": true
+  }
+}

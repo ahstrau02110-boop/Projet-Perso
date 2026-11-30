@@ -18,6 +18,7 @@ const ENTITY_TYPES := {
 	"item": {"dir": "items", "schema": "item.schema.json"},
 	"equipment": {"dir": "equipment", "schema": "equipment.schema.json"},
 	"set": {"dir": "sets", "schema": "set.schema.json"},
+	"banner": {"dir": "banners", "schema": "banner.schema.json"},
 }
 
 var root: String
@@ -40,6 +41,7 @@ var progression: Dictionary = {}
 var items: Dictionary = {}      # id -> Dictionary (matériaux, fragments)
 var equipment: Dictionary = {}  # id -> Dictionary (définitions d'équipement)
 var sets: Dictionary = {}       # id -> Dictionary
+var banners: Dictionary = {}    # id -> Dictionary
 var asset_registry: AssetRegistry
 var loc_keys: Dictionary = {}  # clé -> true
 
@@ -187,6 +189,8 @@ func _build_defs() -> void:
 		equipment[id] = raw["equipment"][id]
 	for id in raw.get("set", {}):
 		sets[id] = raw["set"][id]
+	for id in raw.get("banner", {}):
+		banners[id] = raw["banner"][id]
 
 
 func _check_refs() -> void:
@@ -258,6 +262,23 @@ func _check_semantics() -> void:
 			last = p["hp_below"]
 		if not e.phases.is_empty() and not e.is_boss:
 			warnings.append("enemy '%s' : phases déclarées mais is_boss=false" % eid)
+	# Bannières : taux = 1000 ‰, vedette légendaire présente dans le pool, pity cohérent, rareté du pool = rareté du héros
+	for bid in banners:
+		var b: Dictionary = banners[bid]
+		var total := 0
+		for r in b["rates"]:
+			total += int(b["rates"][r])
+		if total != 1000:
+			errors.append("banner '%s' : somme des taux = %d ‰ (attendu 1000)" % [bid, total])
+		if int(b["soft_pity"]["start"]) >= int(b["hard_pity"]):
+			errors.append("banner '%s' : pity doux (%d) doit précéder le pity dur (%d)" % [bid, b["soft_pity"]["start"], b["hard_pity"]])
+		for r in b["pool"]:
+			for hid in b["pool"][r]:
+				if heroes.has(hid) and heroes[hid].rarity != r:
+					errors.append("banner '%s' : %s est %s, pas %s" % [bid, hid, heroes[hid].rarity, r])
+		if b["kind"] == "featured":
+			if not b.has("featured") or not (b["featured"] in b["pool"]["legendary"]):
+				errors.append("banner '%s' : la vedette doit être un légendaire du pool" % bid)
 	# Règles : le cycle de factions couvre les 5 factions
 	if not rules.is_empty():
 		var cycle: Array = rules["faction_cycle"]

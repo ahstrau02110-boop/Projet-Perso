@@ -1,0 +1,165 @@
+{
+  "$comment": "Bannière d'invocation. Taux en ‰ (somme = 1000). Pool explicite par rareté.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name_key",
+    "desc_key",
+    "kind",
+    "art",
+    "pity_group",
+    "scroll",
+    "pool",
+    "rates",
+    "soft_pity",
+    "hard_pity",
+    "epic_guarantee",
+    "cost_single",
+    "cost_multi"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "name_key": {
+      "$ref": "common.schema.json#/$defs/loc_key"
+    },
+    "desc_key": {
+      "$ref": "common.schema.json#/$defs/loc_key"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "featured"
+      ]
+    },
+    "art": {
+      "$ref": "common.schema.json#/$defs/asset_id"
+    },
+    "pity_group": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "scroll": {
+      "type": "string",
+      "x-ref": "item"
+    },
+    "pool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "common",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "properties": {
+        "common": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "x-ref": "hero"
+          },
+          "uniqueItems": true
+        },
+        "rare": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "x-ref": "hero"
+          },
+          "uniqueItems": true
+        },
+        "epic": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "x-ref": "hero"
+          },
+          "uniqueItems": true
+        },
+        "legendary": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "x-ref": "hero"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "rates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "common",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "properties": {
+        "common": {
+          "$ref": "common.schema.json#/$defs/permille"
+        },
+        "rare": {
+          "$ref": "common.schema.json#/$defs/permille"
+        },
+        "epic": {
+          "$ref": "common.schema.json#/$defs/permille"
+        },
+        "legendary": {
+          "$ref": "common.schema.json#/$defs/permille"
+        }
+      }
+    },
+    "soft_pity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "step"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "step": {
+          "$ref": "common.schema.json#/$defs/permille"
+        }
+      }
+    },
+    "hard_pity": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "epic_guarantee": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "featured": {
+      "type": "string",
+      "x-ref": "hero"
+    },
+    "featured_share": {
+      "$ref": "common.schema.json#/$defs/permille"
+    },
+    "cost_single": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "minProperties": 1
+    },
+    "cost_multi": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "minProperties": 1
+    }
+  }
+}

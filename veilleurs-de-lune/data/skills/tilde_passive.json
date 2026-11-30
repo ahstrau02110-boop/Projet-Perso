@@ -1,0 +1,22 @@
+{
+  "id": "tilde_passive",
+  "name_key": "skill.tilde_passive.name",
+  "desc_key": "skill.tilde_passive.desc",
+  "kind": "passive",
+  "icon": "SK-43",
+  "targeting": {
+    "side": "ally",
+    "selector": "lowest_hp_pct"
+  },
+  "effects": [
+    {
+      "type": "apply_status",
+      "status": "regen",
+      "duration_ms": 4000
+    }
+  ],
+  "trigger": {
+    "on": "periodic",
+    "param": 9000
+  }
+}

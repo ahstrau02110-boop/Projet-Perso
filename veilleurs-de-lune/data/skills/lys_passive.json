@@ -1,0 +1,22 @@
+{
+  "id": "lys_passive",
+  "name_key": "skill.lys_passive.name",
+  "desc_key": "skill.lys_passive.desc",
+  "kind": "passive",
+  "icon": "SK-35",
+  "targeting": {
+    "side": "self",
+    "selector": "self"
+  },
+  "effects": [
+    {
+      "type": "apply_status",
+      "status": "atk_up",
+      "duration_ms": 8000
+    }
+  ],
+  "trigger": {
+    "on": "battle_start",
+    "once": true
+  }
+}

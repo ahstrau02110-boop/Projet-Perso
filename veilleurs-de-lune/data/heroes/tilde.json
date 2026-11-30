@@ -1,0 +1,41 @@
+{
+  "id": "tilde",
+  "name_key": "hero.tilde.name",
+  "title_key": "hero.tilde.title",
+  "lore_key": "hero.tilde.lore",
+  "faction": "sylve",
+  "role": "soutien",
+  "rarity": "common",
+  "row_pref": "back",
+  "base_stats": {
+    "hp": 2080,
+    "atk": 72,
+    "def": 40,
+    "spd": 100,
+    "crit_rate": 50
+  },
+  "growth": {
+    "hp": 150,
+    "atk": 5,
+    "def": 3
+  },
+  "skills": {
+    "basic": "tilde_basic",
+    "active": "tilde_active",
+    "passive": "tilde_passive",
+    "ultimate": "tilde_ult"
+  },
+  "assets": {
+    "splash": "HERO-S11",
+    "battle": "HERO-B11",
+    "rig": "humanoid",
+    "parts": "HERO-B11-PARTS"
+  },
+  "ai": {
+    "ult_policy": "ally_hp_below",
+    "ult_param": 600
+  },
+  "tags": [
+    "summon"
+  ]
+}

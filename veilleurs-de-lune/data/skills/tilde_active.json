@@ -1,0 +1,24 @@
+{
+  "id": "tilde_active",
+  "name_key": "skill.tilde_active.name",
+  "desc_key": "skill.tilde_active.desc",
+  "kind": "active",
+  "icon": "SK-42",
+  "targeting": {
+    "side": "ally",
+    "selector": "lowest_hp_pct"
+  },
+  "effects": [
+    {
+      "type": "heal",
+      "mult": 1300,
+      "stat": "atk"
+    }
+  ],
+  "cooldown_ms": 6000,
+  "initial_cooldown_ms": 2000,
+  "presentation": {
+    "anim": "skill",
+    "vfx": "heal_gold"
+  }
+}

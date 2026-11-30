@@ -1,0 +1,9 @@
+{
+  "id": "shard_tilde",
+  "name_key": "item.shard_tilde.name",
+  "desc_key": "item.shard_tilde.desc",
+  "kind": "shard",
+  "rarity": "epic",
+  "icon": "IT-16",
+  "hero": "tilde"
+}

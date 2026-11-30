@@ -77,3 +77,23 @@ func test_ecran_principal_se_construit() -> void:
 func test_safe_area_sans_ecran() -> void:
 	var r := SafeArea.compute_insets(get_viewport())
 	assert_true(r.position.x >= 0 and r.position.y >= 0)
+
+
+func test_ecrans_p3_se_construisent() -> void:
+	SaveService.save_path = "user://test_ui/profile.vdls"
+	SaveService.boot(GameData.rules()["new_player"], {"orme": 3, "selene": 4}, [{"hero": "orme", "slot": 0}])
+	var s := SummonScreen.make()
+	add_child_autofree(s)
+	await wait_process_frames(3)
+	assert_not_null(s.column)
+	var h := HeroesScreen.make()
+	add_child_autofree(h)
+	await wait_process_frames(3)
+	assert_eq(h._grid.get_child_count(), GameData.loader.heroes.size(), "collection complète, non obtenus compris")
+	var p := FormationEditor.open(self)
+	await wait_process_frames(2)
+	assert_not_null(p)
+	p.queue_free()
+	var r := RatesPopup.open(self, "featured_neree")
+	await wait_process_frames(2)
+	r.queue_free()

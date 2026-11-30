@@ -80,5 +80,14 @@
       100
     ],
     "min_claim_minutes": 1
+  },
+  "gacha": {
+    "duplicate_shards": {
+      "common": 5,
+      "rare": 10,
+      "epic": 20,
+      "legendary": 40
+    },
+    "history_size": 100
   }
 }
