@@ -14,6 +14,7 @@ var _was_online := false
 
 
 func _ready() -> void:
+	EventBus.save_completed.connect(_auto_backup)
 	url = str(ProjectSettings.get_setting(SETTING, ""))
 	if OS.is_debug_build():
 		for a in OS.get_cmdline_user_args():
@@ -62,7 +63,10 @@ static func credentials(gs: GameState) -> Dictionary:
 	var prof: Dictionary = gs.data.get_or_add("profile", {})
 	if String(prof.get("device_secret", "")) == "":
 		prof["device_secret"] = Crypto.new().generate_random_bytes(24).hex_encode()
-	return {"device_id": String(prof.get("player_id", "local")), "secret": String(prof["device_secret"])}
+	# l'identifiant d'appareil reste celui de CE téléphone, même après une récupération de partie
+	if String(prof.get("device_id", "")) == "":
+		prof["device_id"] = String(prof.get("player_id", "local"))
+	return {"device_id": String(prof["device_id"]), "secret": String(prof["device_secret"])}
 
 
 ## Appel authentifié : {ok, error, ...}. Sans session : {ok: false, error: "offline"}.
@@ -73,6 +77,27 @@ func call_api(method: String, path: String, body: Dictionary = {}) -> Dictionary
 	var r: Dictionary = await impl.request(method, path, body)
 	_notify()
 	return r
+
+
+## Oublie la session (après un transfert de compte : la prochaine connexion change de compte).
+func reset_session() -> void:
+	if impl is HttpBackend:
+		(impl as HttpBackend).token = ""
+
+
+const BACKUP_EVERY_S := 600
+var _last_backup := 0
+
+
+## Copie de sauvegarde en ligne automatique (au plus toutes les 10 min, si connecté).
+func _auto_backup(ok: bool) -> void:
+	if not ok or not is_configured() or not impl.is_online():
+		return
+	var now := int(Time.get_unix_time_from_system())
+	if now - _last_backup < BACKUP_EVERY_S:
+		return
+	_last_backup = now
+	CloudSave.backup()
 
 
 func display_name() -> String:

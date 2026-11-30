@@ -37,6 +37,15 @@ func _ready() -> void:
 	lvl.position = Vector2(26, 22)
 	lvl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(lvl)
+	# rareté aussi en toutes lettres (pas seulement par la couleur du cadre)
+	var rar := UiKit.label("rarity.short." + hd.rarity, &"HintLabel")
+	rar.add_theme_font_size_override("font_size", 22)
+	rar.add_theme_color_override("font_color", Palette.RARITY[hd.rarity].lightened(0.35))
+	rar.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	rar.position = Vector2(150, 288)
+	rar.size = Vector2(124, 30)
+	rar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(rar)
 	var st := UiKit.stars(int(h["stars"]), int(GameData.loader.progression["stars"]["max"]), 30)
 	st.position = Vector2(55, 366)
 	st.mouse_filter = Control.MOUSE_FILTER_IGNORE

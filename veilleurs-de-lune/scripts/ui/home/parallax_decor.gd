@@ -68,14 +68,14 @@ func _process(delta: float) -> void:
 	_time += delta
 	if not _dragging:
 		_drag = _drag.lerp(Vector2.ZERO, clampf(SPRING * delta, 0, 1))
-	if _gyro_enabled and OS.has_feature("mobile"):
+	if _gyro_enabled and not Prefs.reduce_motion and OS.has_feature("mobile"):
 		var g := Input.get_gravity()
 		if g.length_squared() > 0.01:
 			var target := Vector2(clampf(g.x / 4.0, -1, 1), clampf((g.y + 7.0) / 5.0, -1, 1)) * GYRO_GAIN
 			_gyro = _gyro.lerp(target, clampf(4.0 * delta, 0, 1))
 	else:
 		_gyro = _gyro.lerp(Vector2.ZERO, clampf(4.0 * delta, 0, 1))
-	var breathe := Vector2(sin(_time * 0.35), cos(_time * 0.27)) * 0.12
+	var breathe := Vector2(sin(_time * 0.35), cos(_time * 0.27)) * Prefs.motion(0.12)
 	var target_off := (_drag + _gyro + breathe).limit_length(1.0)
 	_current = _current.lerp(target_off, clampf(FOLLOW * delta, 0, 1))
 	_apply()

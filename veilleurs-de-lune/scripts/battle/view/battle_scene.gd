@@ -420,7 +420,7 @@ func _show_banner(text_value: String, c: Color) -> void:
 # ---------------------------------------------------------------- juice
 
 func _add_shake(amount: float) -> void:
-	_shake = minf(1.2, _shake + amount)
+	_shake = minf(1.2, _shake + Prefs.motion(amount))
 
 
 func _update_shake(delta: float) -> void:
@@ -435,6 +435,8 @@ func _update_shake(delta: float) -> void:
 
 ## Hitstop : quasi-arrêt du temps pendant `seconds` réelles, puis retour à la vitesse.
 func _hitstop(seconds: float) -> void:
+	if Prefs.reduce_motion:
+		return
 	Engine.time_scale = 0.05
 	get_tree().create_timer(seconds, true, false, true).timeout.connect(func() -> void:
 		Engine.time_scale = SPEEDS[speed_index] if not get_tree().paused else 1.0)

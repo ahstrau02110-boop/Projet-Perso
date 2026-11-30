@@ -24,3 +24,8 @@ func purchase(sku: String) -> Dictionary:
 
 func show_rewarded_ad() -> Dictionary:
 	return {"ok": false, "error": "ads_unavailable"}
+
+
+## Produit consommé après versement (rachat possible).
+func consume(_purchase_token: String) -> void:
+	pass

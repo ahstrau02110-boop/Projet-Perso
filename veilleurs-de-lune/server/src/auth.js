@@ -33,7 +33,9 @@ export function deviceLogin(ctx, body) {
     throw new ApiError(400, "device_invalid");
   }
   const sh = hash(`${deviceId}:${secret}`);
-  let row = db.prepare("SELECT id, secret_hash FROM players WHERE secret_hash = ?").get(sh);
+  // un appareil rattaché à un compte par un code de transfert prime sur son compte d'origine
+  let row = db.prepare("SELECT player_id AS id FROM devices WHERE secret_hash = ?").get(sh)
+    || db.prepare("SELECT id, secret_hash FROM players WHERE secret_hash = ?").get(sh);
   if (!row) {
     // un même appareil ne crée qu'un compte : le hachage identifie le couple (appareil, secret)
     const id = newId("p");
@@ -44,3 +46,5 @@ export function deviceLogin(ctx, body) {
   const token = sign({ p: row.id, exp: now + env.tokenTtl }, env.secret);
   return { player_id: row.id, token, expires: now + env.tokenTtl, server_time: now };
 }
+
+export const deviceHash = hash;

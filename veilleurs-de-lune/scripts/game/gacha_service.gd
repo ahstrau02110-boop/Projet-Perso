@@ -99,14 +99,64 @@ func summon(state: GameState, banner_id: String, count: int, now_unix: int = 0) 
 	for i in count:
 		var rng := RandomNumberGenerator.new()
 		rng.seed = ("%s|%s|%d" % [state.player_id(), b["pity_group"], int(g["total_pulls"])]).hash()
-		g["total_pulls"] = int(g["total_pulls"]) + 1
-		var r := GachaEngine.pull(p, _effective_banner(state, b), rng)
-		r.merge(_grant_hero(state, r["hero"], r["rarity"]))
-		results.append(r)
-		_history(g, {"t": now_unix, "banner": banner_id, "hero": r["hero"], "rarity": r["rarity"], "pity": r["pity"]})
-	g["banner_pulls"][banner_id] = banner_pulls(state, banner_id) + count
-	QuestTracker.record(state, "summon", count)
+		# héros versé à chaque tirage : le filtre « légendaire non possédé » en tient compte
+		results.append(_apply_one(state, banner_id, GachaEngine.pull(p, _effective_banner(state, b), rng), now_unix))
+	_finish(state, banner_id, count)
 	return {"error": Err.OK, "results": results}
+
+
+## Moyen de paiement d'une invocation (pour le serveur) : « scroll » ou « gems ».
+func payment(state: GameState, banner_id: String, count: int) -> String:
+	return "gems" if cost(state, banner_id, count).has("gems") else "scroll"
+
+
+func can_summon(state: GameState, banner_id: String, count: int) -> Err:
+	if not data.banners.has(banner_id):
+		return Err.UNKNOWN_BANNER
+	if not (count in allowed_counts(banner_id)):
+		return Err.LIMIT
+	var left := pulls_left(state, banner_id)
+	if left >= 0 and count > left:
+		return Err.LIMIT
+	if not Wallet.new(state).can_afford(cost(state, banner_id, count)):
+		return Err.NOT_ENOUGH
+	return Err.OK
+
+
+## Invocation tirée par le serveur (autorité en ligne) : le coût est débité ici, les
+## résultats et le pity viennent du serveur. `server` = réponse de /v1/gacha/summon.
+func apply_server(state: GameState, banner_id: String, count: int, server: Dictionary, now_unix: int = 0) -> Dictionary:
+	var err := can_summon(state, banner_id, count)
+	if err != Err.OK:
+		return {"error": err, "results": []}
+	var b: Dictionary = data.banners[banner_id]
+	Wallet.new(state).spend(cost(state, banner_id, count), "summon_online:" + banner_id)
+	var results: Array[Dictionary] = []
+	for r in server["results"]:
+		results.append({"rarity": String(r["rarity"]), "hero": String(r["hero"]), "featured": bool(r["featured"]),
+			"lost_5050": bool(r["lost_5050"]), "pity": int(r["pity"])})
+	var out: Array[Dictionary] = []
+	for r in results:
+		out.append(_apply_one(state, banner_id, r, now_unix))
+	_finish(state, banner_id, count)
+	var sp: Dictionary = server["pity"]
+	gacha_state(state)["pity"][b["pity_group"]] = {"since_legendary": int(sp["since_legendary"]), "since_epic": int(sp["since_epic"]), "guaranteed": bool(sp["guaranteed"])}
+	gacha_state(state)["banner_pulls"][banner_id] = int(server.get("banner_pulls", banner_pulls(state, banner_id)))
+	return {"error": Err.OK, "results": out}
+
+
+## Partie commune : héros ou fragments, historique.
+func _apply_one(state: GameState, banner_id: String, r: Dictionary, now_unix: int) -> Dictionary:
+	var g := gacha_state(state)
+	g["total_pulls"] = int(g["total_pulls"]) + 1
+	r.merge(_grant_hero(state, r["hero"], r["rarity"]))
+	_history(g, {"t": now_unix, "banner": banner_id, "hero": r["hero"], "rarity": r["rarity"], "pity": r["pity"]})
+	return r
+
+
+func _finish(state: GameState, banner_id: String, count: int) -> void:
+	gacha_state(state)["banner_pulls"][banner_id] = banner_pulls(state, banner_id) + count
+	QuestTracker.record(state, "summon", count)
 
 
 ## `new_legendary_first` : le pool légendaire est réduit aux héros non possédés (s'il en reste).

@@ -6,6 +6,7 @@ extends BaseScreen
 var banner_id := "featured_neree"
 var _content: VBoxContainer
 var _tabs: HBoxContainer
+var _busy := false
 
 
 static func make() -> SummonScreen:
@@ -137,8 +138,28 @@ func _frame_only() -> StyleBoxTexture:
 
 
 func _summon(n: int) -> void:
+	if _busy:
+		return
 	var now := int(BackendService.impl.server_time()["unix"])
-	var r := GachaService.new(GameData.loader).summon(SaveService.game(), banner_id, n, now)
+	var svc := GachaService.new(GameData.loader)
+	var gs := SaveService.game()
+	var r: Dictionary
+	var check := svc.can_summon(gs, banner_id, n)
+	if check != GachaService.Err.OK:
+		UiKit.toast(self, "summon.not_enough" if check == GachaService.Err.NOT_ENOUGH else "summon.limit")
+		return
+	if BackendService.is_configured():
+		# en ligne : le serveur tire (pity et aléa côté serveur), le coût est débité ici
+		_busy = true
+		var srv: Dictionary = await BackendService.call_api("POST", "/v1/gacha/summon",
+			{"banner": banner_id, "count": n, "paid": svc.payment(gs, banner_id, n), "owned": gs.heroes().keys()})
+		_busy = false
+		if not srv["ok"]:
+			UiKit.toast(self, "summon.online_required" if String(srv["error"]) in ["offline", "network"] else "summon.limit")
+			return
+		r = svc.apply_server(SaveService.game(), banner_id, n, srv, now)
+	else:
+		r = svc.summon(gs, banner_id, n, now)
 	if r["error"] != GachaService.Err.OK:
 		UiKit.toast(self, "summon.not_enough" if r["error"] == GachaService.Err.NOT_ENOUGH else "summon.limit")
 		return

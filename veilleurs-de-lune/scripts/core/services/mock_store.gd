@@ -20,7 +20,8 @@ func purchase(sku: String) -> Dictionary:
 		fail_next = false
 		return {"ok": false, "error": "user_cancelled", "sku": sku, "order_id": ""}
 	_n += 1
-	return {"ok": true, "error": "", "sku": sku, "order_id": "mock-%d-%d" % [Time.get_ticks_usec(), _n]}
+	var id := "mock-%d-%d" % [Time.get_ticks_usec(), _n]
+	return {"ok": true, "error": "", "sku": sku, "order_id": id, "purchase_token": id}
 
 
 func show_rewarded_ad() -> Dictionary:

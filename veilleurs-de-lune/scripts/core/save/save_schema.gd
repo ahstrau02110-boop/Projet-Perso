@@ -43,6 +43,9 @@ static func default_state(new_player: Dictionary, now_unix: int, starters: Dicti
 			"sfx_volume": 1000,
 			"gyro": true,
 			"haptics": true,
+			"text_scale": 100,
+			"reduce_motion": false,
+			"battery_saver": false,
 		},
 		"meta": {
 			"last_seen": now_unix,

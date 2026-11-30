@@ -93,7 +93,8 @@ func _burst(col: Color, best: String) -> void:
 	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(flash)
 	var tw2 := create_tween()
-	tw2.tween_property(flash, "color:a", 0.55 if best == "legendary" else 0.3, 0.08)
+	# éclair plein écran atténué si les animations sont réduites (photosensibilité)
+	tw2.tween_property(flash, "color:a", (0.55 if best == "legendary" else 0.3) * (0.25 if Prefs.reduce_motion else 1.0), 0.08)
 	tw2.tween_property(flash, "color:a", 0.0, 0.5)
 	tw2.tween_callback(flash.queue_free)
 

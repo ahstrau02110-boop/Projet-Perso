@@ -25,6 +25,25 @@ const MIGRATIONS = [
      name TEXT NOT NULL, text TEXT NOT NULL, t INTEGER NOT NULL, kind TEXT NOT NULL DEFAULT 'chat');
    CREATE INDEX guild_chat_g ON guild_chat(guild_id, id);
    CREATE TABLE guild_checkins (player_id TEXT NOT NULL, day TEXT NOT NULL, guild_id TEXT NOT NULL, PRIMARY KEY (player_id, day));`,
+  // v2 (P6) : achats vérifiés, gacha serveur, sauvegarde en ligne, transfert, signalements
+  `CREATE TABLE purchases (
+     order_id TEXT PRIMARY KEY, player_id TEXT NOT NULL, sku TEXT NOT NULL, pack_id TEXT NOT NULL, token_hash TEXT NOT NULL UNIQUE,
+     gems INTEGER NOT NULL DEFAULT 0, cents INTEGER NOT NULL DEFAULT 0, t INTEGER NOT NULL, test INTEGER NOT NULL DEFAULT 0);
+   CREATE INDEX purchases_p ON purchases(player_id);
+   CREATE TABLE gacha_pity (
+     player_id TEXT NOT NULL, pity_group TEXT NOT NULL, since_legendary INTEGER NOT NULL DEFAULT 0, since_epic INTEGER NOT NULL DEFAULT 0,
+     guaranteed INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (player_id, pity_group));
+   CREATE TABLE gacha_counts (player_id TEXT NOT NULL, banner_id TEXT NOT NULL, pulls INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (player_id, banner_id));
+   CREATE TABLE gacha_log (id INTEGER PRIMARY KEY AUTOINCREMENT, player_id TEXT NOT NULL, banner_id TEXT NOT NULL, t INTEGER NOT NULL,
+     hero TEXT NOT NULL, rarity TEXT NOT NULL, paid TEXT NOT NULL);
+   CREATE INDEX gacha_log_p ON gacha_log(player_id, id);
+   ALTER TABLE players ADD COLUMN gems_spent INTEGER NOT NULL DEFAULT 0;
+   ALTER TABLE players ADD COLUMN flagged TEXT NOT NULL DEFAULT '';
+   CREATE TABLE devices (secret_hash TEXT PRIMARY KEY, player_id TEXT NOT NULL, t INTEGER NOT NULL);
+   CREATE TABLE saves (player_id TEXT PRIMARY KEY, data TEXT NOT NULL, version INTEGER NOT NULL, t INTEGER NOT NULL);
+   CREATE TABLE transfer_codes (code TEXT PRIMARY KEY, player_id TEXT NOT NULL, expires INTEGER NOT NULL);
+   CREATE TABLE feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, player_id TEXT NOT NULL, t INTEGER NOT NULL, kind TEXT NOT NULL,
+     text TEXT NOT NULL, context TEXT NOT NULL);`,
 ];
 
 export function openDb(path) {

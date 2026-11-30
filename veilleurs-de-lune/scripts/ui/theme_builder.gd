@@ -123,6 +123,12 @@ func build() -> Theme:
 	t.set_color("caret_color", "LineEdit", Palette.CYAN)
 	t.set_color("selection_color", "LineEdit", Color(Palette.VIOLET, 0.6))
 	t.set_font_size("font_size", "LineEdit", 34)
+	t.set_stylebox("normal", "TextEdit", field)
+	t.set_stylebox("focus", "TextEdit", field_focus)
+	t.set_color("font_color", "TextEdit", Palette.ICE)
+	t.set_color("font_placeholder_color", "TextEdit", Color(Palette.ICE, 0.45))
+	t.set_color("caret_color", "TextEdit", Palette.CYAN)
+	t.set_color("background_color", "TextEdit", Color(Palette.NIGHT, 0.9))
 	return t
 
 

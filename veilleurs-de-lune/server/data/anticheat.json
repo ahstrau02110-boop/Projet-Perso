@@ -1,0 +1,5 @@
+{
+  "$comment": "Vraisemblance des gemmes dépensées au gacha : gemmes de départ + achats vérifiés + plafond quotidien gagnable en jeu × ancienneté (jours). Dépassement = compte signalé (pas de blocage).",
+  "start_gems": 300,
+  "daily_gem_cap": 1500
+}

@@ -17,6 +17,8 @@ export function loadRules() {
     arena: readJson("data/config/arena.json"),
     guild: readJson("data/config/guild.json"),
     tower: readJson("data/config/tower.json"),
+    shop: readJson("data/config/shop.json"),
+    anticheat: readJson("server/data/anticheat.json"),
     bots: existsSync(join(PROJECT_ROOT, "server/data/bots.json")) ? readJson("server/data/bots.json").bots : [],
     banned: [],
   };
@@ -38,5 +40,8 @@ export function loadEnv(env = process.env) {
     godot: env.VDL_GODOT || "",           // binaire Godot pour la vérification des combats
     verify: env.VDL_VERIFY || "optional", // required | optional | off
     production: env.NODE_ENV === "production",
+    playCredentials: env.VDL_PLAY_CREDENTIALS || "", // chemin du JSON du compte de service Google Play
+    packageName: env.VDL_PACKAGE || "com.veilleursdelune.game",
+    purchaseMock: env.VDL_PURCHASE_MOCK === "1",
   };
 }

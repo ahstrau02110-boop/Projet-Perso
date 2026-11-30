@@ -48,6 +48,28 @@ func _repair(starters: Dictionary, formation: Array) -> void:
 		gs.formation().append_array(formation.duplicate(true))
 
 
+## Remplace la partie par une sauvegarde récupérée en ligne (migrée si plus ancienne).
+## Les identifiants de CET appareil sont conservés. Retourne "" ou un message d'erreur.
+func restore(remote: Dictionary, version: int) -> String:
+	var m := SaveMigrator.new(SaveSchema.VERSION, SaveSchema.registry()).migrate(remote.duplicate(true), version)
+	if not m["ok"]:
+		return String(m["error"])
+	var keep: Dictionary = manager.data.get("profile", {}).duplicate()
+	var data: Dictionary = SaveManager.deep_merge_defaults(m["data"], SaveSchema.default_state({}, int(Time.get_unix_time_from_system())))
+	var prof: Dictionary = data.get_or_add("profile", {})
+	for k in ["device_id", "device_secret"]:
+		if keep.has(k):
+			prof[k] = keep[k]
+	if not prof.has("device_id"):
+		prof["device_id"] = String(keep.get("player_id", ""))
+	data["settings"] = manager.data["settings"]
+	manager.data = data
+	_dirty = true
+	save_now()
+	commit()
+	return ""
+
+
 func is_ready() -> bool:
 	return manager != null
 

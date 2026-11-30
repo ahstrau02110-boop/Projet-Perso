@@ -5,12 +5,15 @@ import { deviceLogin, verifyToken } from "./auth.js";
 import * as arena from "./arena.js";
 import * as guild from "./guild.js";
 import * as lb from "./leaderboard.js";
+import * as gacha from "./gacha.js";
+import * as purchases from "./purchases.js";
+import * as cloud from "./cloud.js";
 
 const MAX_BODY = 64 * 1024;
 const RATE_WINDOW_S = 10;
 const RATE_MAX = 60;
 
-export function createApp({ db, rules, env, verifier = null, clock = () => Math.floor(Date.now() / 1000) }) {
+export function createApp({ db, rules, env, verifier = null, purchaseValidator = null, banners = gacha.loadBanners(), clock = () => Math.floor(Date.now() / 1000) }) {
   arena.seedBots(db, rules.bots, clock());
   const hits = new Map(); // joueur -> {t, n} : limitation simple par fenêtre
 
@@ -41,6 +44,15 @@ export function createApp({ db, rules, env, verifier = null, clock = () => Math.
     ["POST", /^\/v1\/guilds\/([\w-]+)\/chat$/, true, (c, b, m) => guild.post(c, m[1], b)],
     ["POST", /^\/v1\/guilds\/([\w-]+)\/checkin$/, true, (c, b, m) => guild.checkin(c, m[1])],
     ["GET", /^\/v1\/leaderboard\/tower$/, true, (c) => lb.towerBoard(c)],
+    ["POST", /^\/v1\/gacha\/summon$/, true, (c, b) => gacha.summon(c, b)],
+    ["GET", /^\/v1\/gacha$/, true, (c) => gacha.gachaState(c)],
+    ["POST", /^\/v1\/purchases\/verify$/, true, (c, b) => purchases.verify(c, b)],
+    ["GET", /^\/v1\/purchases$/, true, (c) => purchases.history(c)],
+    ["PUT", /^\/v1\/save$/, true, (c, b) => cloud.putSave(c, b)],
+    ["GET", /^\/v1\/save$/, true, (c) => cloud.getSave(c)],
+    ["POST", /^\/v1\/transfer\/code$/, true, (c) => cloud.newTransferCode(c)],
+    ["POST", /^\/v1\/transfer\/redeem$/, false, (c, b) => cloud.redeem(c, b)],
+    ["POST", /^\/v1\/feedback$/, true, (c, b) => cloud.feedback(c, b)],
     ["POST", /^\/v1\/leaderboard\/tower$/, true, (c, b) => lb.submitTower(c, b)],
   ];
 
@@ -77,7 +89,7 @@ export function createApp({ db, rules, env, verifier = null, clock = () => Math.
       for (const [method, re, auth, fn] of routes) {
         const m = url.pathname.match(re);
         if (!m || method !== req.method) continue;
-        const ctx = { db, rules, env, now, verifier, player: null };
+        const ctx = { db, rules, env, now, verifier, purchaseValidator, banners, player: null };
         if (auth) {
           const h = req.headers.authorization || "";
           ctx.player = verifyToken(h.replace(/^Bearer /, ""), env.secret, now);

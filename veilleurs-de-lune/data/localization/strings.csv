@@ -408,10 +408,10 @@ team.auto,Auto,Auto
 team.save,Valider,Confirm
 team.empty_slot,Vide,Empty
 team.need_one,Au moins un héros,At least one hero
-rarity.short.common,C,C
-rarity.short.rare,R,R
-rarity.short.epic,É,E
-rarity.short.legendary,L,L
+rarity.short.common,COM,COM
+rarity.short.rare,RARE,RARE
+rarity.short.epic,ÉPIQ,EPIC
+rarity.short.legendary,LÉG,LEG
 quest.daily_login.name,Se connecter,Log in
 quest.daily_battles.name,Remporter %d combats,Win %d battles
 quest.daily_afk.name,Récolter le coffre de veille %d fois,Collect the vigil chest %d times
@@ -646,3 +646,43 @@ guild.event.join,%s a rejoint la guilde.,%s joined the guild.
 guild.event.leave,%s a quitté la guilde.,%s left the guild.
 guild.event.kick,%s a été exclu.,%s was removed.
 guild.event.leader,%s dirige désormais la guilde.,%s now leads the guild.
+settings.tab.general,Général,General
+settings.tab.access,Accessibilité,Accessibility
+settings.tab.account,Compte,Account
+settings.text_size,Taille du texte,Text size
+settings.text_size.100,100 %,100%
+settings.text_size.115,115 %,115%
+settings.text_size.130,130 %,130%
+settings.reduce_motion,Réduire les animations,Reduce motion
+settings.reduce_motion_hint,"Supprime les secousses, ralentis et mouvements du décor, et atténue les éclairs.","Removes screen shake, slow-motion and background motion, and dims flashes."
+settings.battery_saver,Économie d'énergie,Battery saver
+settings.battery_saver_hint,Limite le jeu à 30 images par seconde.,Caps the game at 30 frames per second.
+settings.account_name,Veilleur : %s,Warden: %s
+settings.account_anonymous,anonyme,anonymous
+settings.cloud_backup,Sauvegarder en ligne,Back up online
+settings.cloud_saved,Partie sauvegardée en ligne.,Game backed up online.
+settings.transfer_code,Code de transfert,Transfer code
+settings.transfer_code_value,Votre code (valable 24 h) : %s,Your code (valid 24 h): %s
+settings.transfer_placeholder,Code d'un autre appareil,Code from another device
+settings.transfer_redeem,Récupérer la partie,Recover game
+settings.transfer_confirm_title,Remplacer cette partie ?,Replace this game?
+settings.transfer_confirm_body,La partie de cet appareil sera remplacée par celle du code. Cette action est définitive.,The game on this device will be replaced by the one linked to the code. This cannot be undone.
+settings.feedback,Signaler un bug,Report a bug
+settings.privacy,Confidentialité,Privacy
+settings.privacy_body,"Veilleurs de Lune n'enregistre ni nom réel, ni e-mail, ni position. En ligne, le serveur conserve : un identifiant d'appareil anonyme, votre nom de veilleur, votre équipe d'arène, votre guilde et ses messages, une copie de votre sauvegarde et vos signalements de bug. Les achats sont vérifiés auprès de Google Play. Pour supprimer vos données, utilisez « Signaler un bug » en demandant la suppression.","Moon Wardens stores no real name, e-mail or location. Online, the server keeps: an anonymous device identifier, your warden name, your arena team, your guild and its messages, a copy of your save and your bug reports. Purchases are verified with Google Play. To delete your data, use ""Report a bug"" and ask for deletion."
+settings.version,Version %s,Version %s
+feedback.title,Signaler un bug,Report a bug
+feedback.kind.bug,Bug,Bug
+feedback.kind.idea,Idée,Idea
+feedback.kind.other,Autre,Other
+feedback.placeholder,Décrivez ce qui s'est passé et ce que vous attendiez.,Describe what happened and what you expected.
+feedback.hint,"La version du jeu, le modèle d'appareil et votre progression sont joints pour nous aider.","The game version, device model and your progress are attached to help us."
+feedback.send,Envoyer,Send
+feedback.thanks,"Merci, signalement envoyé !","Thanks, report sent!"
+summon.online_required,Connexion requise pour invoquer.,Connection required to summon.
+social.error.code_invalid,Code invalide ou expiré.,Invalid or expired code.
+social.error.no_save,Aucune sauvegarde en ligne pour ce compte.,No online save for this account.
+social.error.feedback_limit,Trop de signalements : réessayez dans une heure.,Too many reports: try again in an hour.
+social.error.banner_limit,Cette bannière est épuisée.,This banner is exhausted.
+social.error.store_unavailable,Achats indisponibles pour le moment.,Purchases unavailable right now.
+social.error.purchase_invalid,Achat non reconnu par le magasin.,Purchase not recognised by the store.
