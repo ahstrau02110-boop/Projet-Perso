@@ -28,7 +28,7 @@ func _ready() -> void:
 		var errs: PackedStringArray = []
 		var t: Variant = JsonUtil.read_json(AUDIO_TABLE, errs)
 		if t is Dictionary:
-			_table = t
+			_table = t.get("sounds", {})
 	EventBus.settings_changed.connect(_apply_settings)
 
 
@@ -49,6 +49,13 @@ func play_music(id: String, fade_s: float = 1.0) -> void:
 		return
 	var tw := create_tween()
 	tw.tween_property(_music, "volume_db", -40.0, fade_s * 0.5)
+	if _music.stream == stream and _music.playing:
+		return
+	# boucle : propriété propre à chaque format importé
+	if stream is AudioStreamOggVorbis:
+		(stream as AudioStreamOggVorbis).loop = true
+	elif stream is AudioStreamWAV:
+		(stream as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
 	tw.tween_callback(func() -> void:
 		_music.stream = stream
 		_music.play())
@@ -66,9 +73,17 @@ func _apply_settings(settings: Dictionary) -> void:
 	set_bus_volume("SFX", int(settings.get("sfx_volume", 1000)))
 
 
+## Chemin final, ou son PLACEHOLDER_ voisin tant que l'asset final manque.
+static func resolve(path: String) -> String:
+	if path == "" or ResourceLoader.exists(path):
+		return path
+	var ph := path.get_base_dir().path_join("PLACEHOLDER_" + path.get_file())
+	return ph if ResourceLoader.exists(ph) else ""
+
+
 func _stream(id: String) -> AudioStream:
-	var path: String = _table.get(id, "")
-	if path == "" or not ResourceLoader.exists(path):
+	var path := resolve(String(_table.get(id, "")))
+	if path == "":
 		if not _warned.has(id):
 			_warned[id] = true
 			push_warning("AudioService : son '%s' non disponible" % id)

@@ -1,0 +1,10 @@
+{
+  "$comment": "Table des sons : identifiant -> chemin res:// du fichier final.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sounds"],
+  "properties": {
+    "$comment": {"type": "string"},
+    "sounds": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^res://assets/audio/.+\\.(wav|ogg)$"}}
+  }
+}

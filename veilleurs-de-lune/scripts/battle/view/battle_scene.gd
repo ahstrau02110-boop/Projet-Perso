@@ -48,6 +48,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 	Engine.time_scale = 1.0
+	AudioService.play_music("music_battle")
 
 
 func _exit_tree() -> void:
@@ -356,6 +357,8 @@ func _on_resolve(e: Dictionary) -> void:
 	if vfx != "" and not targets.is_empty():
 		_hit_delay = _fx.play(vfx, _fx.to_local(caster.center()), targets, 1.0)
 		_hit_delay_t = int(e["t"])
+	if sk.presentation.has("sfx"):
+		AudioService.play_sfx(String(sk.presentation["sfx"]), 0.04)
 	var shake := float(sk.presentation.get("shake", 0.0))
 	if shake > 0.0:
 		_add_shake(shake)

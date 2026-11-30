@@ -51,6 +51,7 @@ func _ready() -> void:
 	_daily_refresh()
 	_apply_locks()
 	Analytics.log_event("home_shown")
+	AudioService.play_music("music_home")
 	if Session.return_overlay != "" and _current_index == HOME_TAB:
 		open_mode(Session.return_overlay)
 	Session.return_overlay = ""
