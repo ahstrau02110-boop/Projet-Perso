@@ -1,8 +1,8 @@
 {
   "max_floor": 200,
   "time_limit_ms": 90000,
-  "level_base": 10,
-  "level_per_floor": 1.5,
+  "level_base": 9,
+  "level_per_floor": 1.4,
   "boss_every": 10,
   "boss_level_bonus": 3,
   "backgrounds": [

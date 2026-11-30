@@ -5,150 +5,150 @@
   "icon": "DG-01",
   "battle_bg": "BTL-BG-02",
   "days": [
-    0,
-    1,
-    3,
-    5
+    0.0,
+    1.0,
+    3.0,
+    5.0
   ],
-  "runs_per_day": 2,
-  "time_limit_ms": 60000,
+  "runs_per_day": 2.0,
+  "time_limit_ms": 60000.0,
   "tiers": [
     {
-      "recommended_level": 8,
+      "recommended_level": 8.0,
       "formation": [
         {
           "unit": "cracked_gargoyle",
-          "slot": 0,
-          "level": 15
+          "slot": 0.0,
+          "level": 34
         },
         {
           "unit": "ruin_golem",
-          "slot": 1,
-          "level": 15
+          "slot": 1.0,
+          "level": 34
         },
         {
           "unit": "spectral_warrior",
-          "slot": 3,
-          "level": 15
+          "slot": 3.0,
+          "level": 34
         }
       ],
       "rewards": {
-        "gold": 6000
+        "gold": 6000.0
       }
     },
     {
-      "recommended_level": 14,
+      "recommended_level": 14.0,
       "formation": [
         {
           "unit": "cracked_gargoyle",
-          "slot": 0,
-          "level": 22
+          "slot": 0.0,
+          "level": 58
         },
         {
           "unit": "ruin_golem",
-          "slot": 1,
-          "level": 22
+          "slot": 1.0,
+          "level": 58
         },
         {
           "unit": "spectral_warrior",
-          "slot": 3,
-          "level": 22
+          "slot": 3.0,
+          "level": 58
         }
       ],
       "rewards": {
-        "gold": 12000
+        "gold": 12000.0
       }
     },
     {
-      "recommended_level": 20,
+      "recommended_level": 20.0,
       "formation": [
         {
           "unit": "cracked_gargoyle",
-          "slot": 0,
-          "level": 30
+          "slot": 0.0,
+          "level": 76
         },
         {
           "unit": "ruin_golem",
-          "slot": 1,
-          "level": 30
+          "slot": 1.0,
+          "level": 76
         },
         {
           "unit": "spectral_warrior",
-          "slot": 3,
-          "level": 30
+          "slot": 3.0,
+          "level": 76
         }
       ],
       "rewards": {
-        "gold": 20000
+        "gold": 20000.0
       }
     },
     {
-      "recommended_level": 30,
+      "recommended_level": 30.0,
       "formation": [
         {
           "unit": "cracked_gargoyle",
-          "slot": 0,
-          "level": 40
+          "slot": 0.0,
+          "level": 102
         },
         {
           "unit": "ruin_golem",
-          "slot": 1,
-          "level": 40
+          "slot": 1.0,
+          "level": 102
         },
         {
           "unit": "spectral_warrior",
-          "slot": 3,
-          "level": 40
+          "slot": 3.0,
+          "level": 102
         }
       ],
       "rewards": {
-        "gold": 32000
+        "gold": 32000.0
       }
     },
     {
-      "recommended_level": 40,
+      "recommended_level": 40.0,
       "formation": [
         {
           "unit": "cracked_gargoyle",
-          "slot": 0,
-          "level": 50
+          "slot": 0.0,
+          "level": 123
         },
         {
           "unit": "ruin_golem",
-          "slot": 1,
-          "level": 50
+          "slot": 1.0,
+          "level": 123
         },
         {
           "unit": "spectral_warrior",
-          "slot": 3,
-          "level": 50
+          "slot": 3.0,
+          "level": 123
         }
       ],
       "rewards": {
-        "gold": 48000
+        "gold": 48000.0
       }
     },
     {
-      "recommended_level": 55,
+      "recommended_level": 55.0,
       "formation": [
         {
           "unit": "cracked_gargoyle",
-          "slot": 0,
-          "level": 65
+          "slot": 0.0,
+          "level": 152
         },
         {
           "unit": "ruin_golem",
-          "slot": 1,
-          "level": 65
+          "slot": 1.0,
+          "level": 152
         },
         {
           "unit": "spectral_warrior",
-          "slot": 3,
-          "level": 65
+          "slot": 3.0,
+          "level": 152
         }
       ],
       "rewards": {
-        "gold": 70000
+        "gold": 70000.0
       }
     }
   ]

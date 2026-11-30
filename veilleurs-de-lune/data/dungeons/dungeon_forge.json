@@ -17,22 +17,22 @@
   "time_limit_ms": 60000.0,
   "tiers": [
     {
-      "recommended_level": 8,
+      "recommended_level": 8.0,
       "formation": [
         {
           "unit": "ruin_golem",
           "slot": 0.0,
-          "level": 1
+          "level": 20
         },
         {
           "unit": "shadow_wolf",
           "slot": 1.0,
-          "level": 1
+          "level": 20
         },
         {
           "unit": "mist_specter",
           "slot": 4.0,
-          "level": 1
+          "level": 20
         }
       ],
       "rewards": {
@@ -49,22 +49,22 @@
       }
     },
     {
-      "recommended_level": 14,
+      "recommended_level": 14.0,
       "formation": [
         {
           "unit": "ruin_golem",
           "slot": 0.0,
-          "level": 13
+          "level": 38
         },
         {
           "unit": "shadow_wolf",
           "slot": 1.0,
-          "level": 13
+          "level": 38
         },
         {
           "unit": "mist_specter",
           "slot": 4.0,
-          "level": 13
+          "level": 38
         }
       ],
       "rewards": {
@@ -81,22 +81,22 @@
       }
     },
     {
-      "recommended_level": 20,
+      "recommended_level": 20.0,
       "formation": [
         {
           "unit": "ruin_golem",
           "slot": 0.0,
-          "level": 30
+          "level": 54
         },
         {
           "unit": "shadow_wolf",
           "slot": 1.0,
-          "level": 30
+          "level": 54
         },
         {
           "unit": "mist_specter",
           "slot": 4.0,
-          "level": 30
+          "level": 54
         }
       ],
       "rewards": {
@@ -113,22 +113,22 @@
       }
     },
     {
-      "recommended_level": 30,
+      "recommended_level": 30.0,
       "formation": [
         {
           "unit": "ruin_golem",
           "slot": 0.0,
-          "level": 50
+          "level": 90
         },
         {
           "unit": "shadow_wolf",
           "slot": 1.0,
-          "level": 50
+          "level": 90
         },
         {
           "unit": "mist_specter",
           "slot": 4.0,
-          "level": 50
+          "level": 90
         }
       ],
       "rewards": {
@@ -145,22 +145,22 @@
       }
     },
     {
-      "recommended_level": 40,
+      "recommended_level": 40.0,
       "formation": [
         {
           "unit": "ruin_golem",
           "slot": 0.0,
-          "level": 76
+          "level": 127
         },
         {
           "unit": "shadow_wolf",
           "slot": 1.0,
-          "level": 76
+          "level": 127
         },
         {
           "unit": "mist_specter",
           "slot": 4.0,
-          "level": 76
+          "level": 127
         }
       ],
       "rewards": {
@@ -177,22 +177,22 @@
       }
     },
     {
-      "recommended_level": 55,
+      "recommended_level": 55.0,
       "formation": [
         {
           "unit": "ruin_golem",
           "slot": 0.0,
-          "level": 112
+          "level": 161
         },
         {
           "unit": "shadow_wolf",
           "slot": 1.0,
-          "level": 112
+          "level": 161
         },
         {
           "unit": "mist_specter",
           "slot": 4.0,
-          "level": 112
+          "level": 161
         }
       ],
       "rewards": {

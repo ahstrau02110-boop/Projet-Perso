@@ -5,150 +5,150 @@
   "icon": "DG-02",
   "battle_bg": "BTL-BG-03",
   "days": [
-    0,
-    2,
-    4,
-    6
+    0.0,
+    2.0,
+    4.0,
+    6.0
   ],
-  "runs_per_day": 2,
-  "time_limit_ms": 60000,
+  "runs_per_day": 2.0,
+  "time_limit_ms": 60000.0,
   "tiers": [
     {
-      "recommended_level": 8,
+      "recommended_level": 8.0,
       "formation": [
         {
           "unit": "mist_specter",
-          "slot": 0,
-          "level": 15
+          "slot": 0.0,
+          "level": 34
         },
         {
           "unit": "phantom_sorcerer",
-          "slot": 2,
-          "level": 15
+          "slot": 2.0,
+          "level": 34
         },
         {
           "unit": "phantom_sorcerer",
-          "slot": 4,
-          "level": 15
+          "slot": 4.0,
+          "level": 34
         }
       ],
       "rewards": {
-        "hero_xp": 3000
+        "hero_xp": 3000.0
       }
     },
     {
-      "recommended_level": 14,
+      "recommended_level": 14.0,
       "formation": [
         {
           "unit": "mist_specter",
-          "slot": 0,
-          "level": 22
+          "slot": 0.0,
+          "level": 57
         },
         {
           "unit": "phantom_sorcerer",
-          "slot": 2,
-          "level": 22
+          "slot": 2.0,
+          "level": 57
         },
         {
           "unit": "phantom_sorcerer",
-          "slot": 4,
-          "level": 22
+          "slot": 4.0,
+          "level": 57
         }
       ],
       "rewards": {
-        "hero_xp": 6000
+        "hero_xp": 6000.0
       }
     },
     {
-      "recommended_level": 20,
+      "recommended_level": 20.0,
       "formation": [
         {
           "unit": "mist_specter",
-          "slot": 0,
-          "level": 30
+          "slot": 0.0,
+          "level": 78
         },
         {
           "unit": "phantom_sorcerer",
-          "slot": 2,
-          "level": 30
+          "slot": 2.0,
+          "level": 78
         },
         {
           "unit": "phantom_sorcerer",
-          "slot": 4,
-          "level": 30
+          "slot": 4.0,
+          "level": 78
         }
       ],
       "rewards": {
-        "hero_xp": 10000
+        "hero_xp": 10000.0
       }
     },
     {
-      "recommended_level": 30,
+      "recommended_level": 30.0,
       "formation": [
         {
           "unit": "mist_specter",
-          "slot": 0,
-          "level": 40
+          "slot": 0.0,
+          "level": 109
         },
         {
           "unit": "phantom_sorcerer",
-          "slot": 2,
-          "level": 40
+          "slot": 2.0,
+          "level": 109
         },
         {
           "unit": "phantom_sorcerer",
-          "slot": 4,
-          "level": 40
+          "slot": 4.0,
+          "level": 109
         }
       ],
       "rewards": {
-        "hero_xp": 16000
+        "hero_xp": 16000.0
       }
     },
     {
-      "recommended_level": 40,
+      "recommended_level": 40.0,
       "formation": [
         {
           "unit": "mist_specter",
-          "slot": 0,
-          "level": 50
+          "slot": 0.0,
+          "level": 140
         },
         {
           "unit": "phantom_sorcerer",
-          "slot": 2,
-          "level": 50
+          "slot": 2.0,
+          "level": 140
         },
         {
           "unit": "phantom_sorcerer",
-          "slot": 4,
-          "level": 50
+          "slot": 4.0,
+          "level": 140
         }
       ],
       "rewards": {
-        "hero_xp": 24000
+        "hero_xp": 24000.0
       }
     },
     {
-      "recommended_level": 55,
+      "recommended_level": 55.0,
       "formation": [
         {
           "unit": "mist_specter",
-          "slot": 0,
-          "level": 65
+          "slot": 0.0,
+          "level": 175
         },
         {
           "unit": "phantom_sorcerer",
-          "slot": 2,
-          "level": 65
+          "slot": 2.0,
+          "level": 175
         },
         {
           "unit": "phantom_sorcerer",
-          "slot": 4,
-          "level": 65
+          "slot": 4.0,
+          "level": 175
         }
       ],
       "rewards": {
-        "hero_xp": 35000
+        "hero_xp": 35000.0
       }
     }
   ]
