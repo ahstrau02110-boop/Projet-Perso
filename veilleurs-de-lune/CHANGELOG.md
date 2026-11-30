@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.6.0] — P5 Social (backend, arène, guilde) — 2026-11-30
+### Ajouté
+- Backend `server/` (Node 22 sans dépendance, SQLite) : comptes anonymes par appareil, arène asynchrone, guildes, classements, Dockerfile.
+- Arène : défense automatique, 3 adversaires, 5 billets/jour, cote Elo, classement, journal, récompense quotidienne par rang, 40 bots.
+- Anti-triche : chaque combat d'arène est rejoué par le serveur avec le vrai simulateur (Godot headless) ; tout écart est refusé.
+- Guilde : création, recherche, adhésion libre ou sur demande, rôles, exclusion, discussion, présence quotidienne, niveaux de guilde.
+- Classement de la tour ; pseudo public ; états hors-ligne explicites ; quêtes d'arène et de guilde.
+- Tests : serveur (`node --test`), vecteurs Elo partagés, rejeu au bit près client/vérificateur, bout en bout en CI.
+
 ## [0.5.0] — P4 Tour, donjons, quêtes, boutique, onboarding — 2026-11-30
 ### Ajouté
 - Quêtes quotidiennes, hebdomadaires et succès en chaîne, points d'activité et coffres, pastille sur l'accueil.

@@ -151,6 +151,12 @@ Placeholders générés par `tools/gen_p4_placeholders.py` (qui inscrit aussi le
 
 Le guide de l'onboarding utilise le splash de Selène (HERO-S01) ; un portrait dédié en buste serait plus lisible dans la bulle.
 
+## Hors annexe (P5) — à valider
+| ID | Fichier / contenu | Chemin | Statut |
+|---|---|---|---|
+| UI-25 | `ui_25_arena.png` : icône Arène (bouclier, épées) 256×256 | `assets/ui/icons/` | 🟨 |
+| UI-26 | `ui_26_guild_crest.png` : blason de guilde (en-tête Guilde) 256×256 | `assets/ui/icons/` | 🟨 |
+
 ## Sons (hors annexe, à définir)
 IDs appelés par le code, déclarés dans `data/config/audio.json` (à créer) : `ui_tap`, `ui_tab`, `ui_popup_open`, `ui_ult`, `ui_upgrade`, `afk_claim`, `summon_charge`, `summon_burst_<rareté>`, `summon_legendary`, `battle_victory`, `battle_defeat`, `reward_claim`, plus les `sfx` déclarés dans `presentation` des compétences (`cast_moon`, `hit_blade`, `ult_eclipse`…). Sans fichier, le jeu reste silencieux (avertissement unique).
 

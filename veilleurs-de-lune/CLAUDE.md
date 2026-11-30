@@ -23,6 +23,9 @@ tools/capture.sh out.png 540x960 [--tab=N --popup --locale=en --notch=90]
 godot --headless --path . -s tools/tune_modes.gd -- [--dungeons|--tower] [--dry]   # calibrage P4
 python3 tools/gen_p4_placeholders.py   # placeholders + IDs P4 (depuis tools/)
 tools/build_android.sh [apk|aab] [debug|release]
+(cd server && npm test)                              # tests du backend (P5)
+(cd server && VDL_GODOT=godot npm start)             # serveur local :8787 ; client : -- --backend=http://127.0.0.1:8787
+godot --headless --path . -s tools/gen_arena_bots.gd # régénère server/data/bots.json après un changement de héros
 ```
 
 ## Pièges connus
