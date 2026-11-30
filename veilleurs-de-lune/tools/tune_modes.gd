@@ -90,7 +90,7 @@ func _tower(data: DataLoader) -> void:
 	var tw := TowerService.new(data)
 	var xs: Array[float] = []
 	var ys: Array[float] = []
-	for f in [1, 5, 11, 21, 31, 41, 61, 81]:
+	for f in [1, 3, 7, 13, 19, 27, 33, 41, 53, 61, 77, 87]:
 		var units: Array = []
 		for u in tw.composition(f):
 			units.append({"unit": u["unit"], "slot": u["slot"], "delta": int(u.get("level_delta", 0))})

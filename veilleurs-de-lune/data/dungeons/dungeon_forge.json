@@ -17,7 +17,7 @@
   "time_limit_ms": 60000.0,
   "tiers": [
     {
-      "recommended_level": 5.0,
+      "recommended_level": 8,
       "formation": [
         {
           "unit": "ruin_golem",
@@ -27,11 +27,6 @@
         {
           "unit": "shadow_wolf",
           "slot": 1.0,
-          "level": 1
-        },
-        {
-          "unit": "shadow_wolf",
-          "slot": 2.0,
           "level": 1
         },
         {
@@ -54,7 +49,7 @@
       }
     },
     {
-      "recommended_level": 12.0,
+      "recommended_level": 14,
       "formation": [
         {
           "unit": "ruin_golem",
@@ -64,11 +59,6 @@
         {
           "unit": "shadow_wolf",
           "slot": 1.0,
-          "level": 13
-        },
-        {
-          "unit": "shadow_wolf",
-          "slot": 2.0,
           "level": 13
         },
         {
@@ -91,7 +81,7 @@
       }
     },
     {
-      "recommended_level": 20.0,
+      "recommended_level": 20,
       "formation": [
         {
           "unit": "ruin_golem",
@@ -101,11 +91,6 @@
         {
           "unit": "shadow_wolf",
           "slot": 1.0,
-          "level": 30
-        },
-        {
-          "unit": "shadow_wolf",
-          "slot": 2.0,
           "level": 30
         },
         {
@@ -128,7 +113,7 @@
       }
     },
     {
-      "recommended_level": 30.0,
+      "recommended_level": 30,
       "formation": [
         {
           "unit": "ruin_golem",
@@ -138,11 +123,6 @@
         {
           "unit": "shadow_wolf",
           "slot": 1.0,
-          "level": 50
-        },
-        {
-          "unit": "shadow_wolf",
-          "slot": 2.0,
           "level": 50
         },
         {
@@ -165,7 +145,7 @@
       }
     },
     {
-      "recommended_level": 40.0,
+      "recommended_level": 40,
       "formation": [
         {
           "unit": "ruin_golem",
@@ -175,11 +155,6 @@
         {
           "unit": "shadow_wolf",
           "slot": 1.0,
-          "level": 76
-        },
-        {
-          "unit": "shadow_wolf",
-          "slot": 2.0,
           "level": 76
         },
         {
@@ -202,7 +177,7 @@
       }
     },
     {
-      "recommended_level": 55.0,
+      "recommended_level": 55,
       "formation": [
         {
           "unit": "ruin_golem",
@@ -212,11 +187,6 @@
         {
           "unit": "shadow_wolf",
           "slot": 1.0,
-          "level": 112
-        },
-        {
-          "unit": "shadow_wolf",
-          "slot": 2.0,
           "level": 112
         },
         {

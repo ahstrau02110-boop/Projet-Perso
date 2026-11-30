@@ -14,7 +14,7 @@
   "time_limit_ms": 60000,
   "tiers": [
     {
-      "recommended_level": 5,
+      "recommended_level": 8,
       "formation": [
         {
           "unit": "cracked_gargoyle",
@@ -37,7 +37,7 @@
       }
     },
     {
-      "recommended_level": 12,
+      "recommended_level": 14,
       "formation": [
         {
           "unit": "cracked_gargoyle",

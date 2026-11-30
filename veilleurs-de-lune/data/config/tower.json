@@ -41,6 +41,10 @@
       {
         "unit": "mist_specter",
         "slot": 3
+      },
+      {
+        "unit": "phantom_sorcerer",
+        "slot": 4
       }
     ],
     [
@@ -113,11 +117,6 @@
       {
         "unit": "spectral_warrior",
         "slot": 3
-      },
-      {
-        "unit": "mist_specter",
-        "slot": 4,
-        "level_delta": -2
       }
     ]
   ],
@@ -193,6 +192,6 @@
       }
     }
   ],
-  "recommended_base": 1,
+  "recommended_base": 5,
   "recommended_per_floor": 0.5
 }
