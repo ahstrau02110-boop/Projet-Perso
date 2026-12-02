@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/weapon_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/projectile_weapon.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"ember_spit"
+display_name = "Crachat de braise"
+tags = PackedStringArray("feu", "distance")
+weapon_scene = ExtResource("2")
+damage = 6.0
+cooldown = 0.4
+attack_range = 520.0
+knockback = 140.0
+projectile_speed = 950.0
+projectile_count = 1
+spread_degrees = 12.0
+pierce = 1
+projectile_radius = 10.0
+color = Color(1, 0.55, 0.15, 1)
