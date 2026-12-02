@@ -1,0 +1,64 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/visual/placeholder_shape.gd" id="2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurt"]
+radius = 22.0
+
+[node name="Player" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Placeholder" type="Node2D" parent="Visual"]
+
+[node name="WingBack" type="Node2D" parent="Visual/Placeholder"]
+position = Vector2(-22, -18)
+rotation = -2.4
+script = ExtResource("2")
+kind = 2
+radius = 18.0
+color = Color(1, 0.75, 0.45, 1)
+
+[node name="Snout" type="Node2D" parent="Visual/Placeholder"]
+position = Vector2(24, 2)
+script = ExtResource("2")
+kind = 2
+radius = 16.0
+color = Color(0.9, 0.42, 0.15, 1)
+
+[node name="Body" type="Node2D" parent="Visual/Placeholder"]
+script = ExtResource("2")
+radius = 30.0
+color = Color(1, 0.5, 0.2, 1)
+
+[node name="Eye" type="Node2D" parent="Visual/Placeholder"]
+position = Vector2(12, -9)
+script = ExtResource("2")
+radius = 8.0
+outline = 0.0
+
+[node name="Pupil" type="Node2D" parent="Visual/Placeholder"]
+position = Vector2(14, -9)
+script = ExtResource("2")
+radius = 4.0
+color = Color(0.12, 0.08, 0.15, 1)
+outline = 0.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual"]
+visible = false
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CircleShape2D_hurt")
+
+[node name="Weapons" type="Node2D" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"soldier_spearman"
+display_name = "Lancier"
+tier = 1
+max_hp = 5.0
+speed = 150.0
+contact_damage = 2.0
+radius = 20.0
+knockback_resistance = 0.0
+xp_value = 1.0
+color = Color(0.92, 0.3, 0.35, 1)
+placeholder_kind = 0

@@ -1,0 +1,106 @@
+class_name Enemy
+extends Area2D
+## Ennemi poolé. Déplacé par EnemySpawner (boucle centrale), pas de _physics_process propre.
+
+signal died(enemy: Enemy)
+
+## Apparition : semi-transparent, inoffensif et intouchable (lisibilité).
+const SPAWN_DURATION: float = 0.6
+const FLASH_DURATION: float = 0.08
+const KNOCKBACK_DAMPING: float = 10.0
+const SEPARATION_STRENGTH: float = 0.7
+
+var data: EnemyData
+## Poussée de séparation calculée par EnemySpawner (positions relatives au pool, à l'origine).
+var separation: Vector2 = Vector2.ZERO
+var hp: float = 0.0
+var radius: float = 16.0
+
+var _knockback: Vector2 = Vector2.ZERO
+var _spawn_timer: float = 0.0
+var _flash_timer: float = 0.0
+var _alive: bool = false
+var _circle: CircleShape2D = CircleShape2D.new()
+
+@onready var _collision: CollisionShape2D = $CollisionShape2D
+@onready var _visual: Node2D = $Visual
+@onready var _body: PlaceholderShape = $Visual/Body
+@onready var _sprite: Sprite2D = $Visual/Sprite2D
+
+
+func _ready() -> void:
+	_collision.shape = _circle
+
+
+func setup(enemy_data: EnemyData, hp_multiplier: float, spawn_position: Vector2) -> void:
+	data = enemy_data
+	hp = data.max_hp * hp_multiplier
+	radius = data.radius
+	_circle.radius = radius
+	global_position = spawn_position
+	_knockback = Vector2.ZERO
+	separation = Vector2.ZERO
+	_flash_timer = 0.0
+	_spawn_timer = SPAWN_DURATION
+	_alive = true
+	modulate = Color(1, 1, 1, 0.35)
+	_visual.scale = Vector2.ONE * 0.5
+	if data.texture != null:
+		_sprite.texture = data.texture
+		_sprite.visible = true
+		_body.visible = false
+	else:
+		_sprite.visible = false
+		_body.visible = true
+		_body.kind = data.placeholder_kind
+		_body.color = data.color
+		_body.radius = radius
+
+
+func is_alive() -> bool:
+	return _alive
+
+
+func is_spawning() -> bool:
+	return _spawn_timer > 0.0
+
+
+func is_targetable() -> bool:
+	return _alive and _spawn_timer <= 0.0
+
+
+func get_contact_damage() -> float:
+	return data.contact_damage if is_targetable() else 0.0
+
+
+func tick(delta: float, target: Vector2, bounds: Rect2) -> void:
+	if _spawn_timer > 0.0:
+		_spawn_timer -= delta
+		var t: float = clampf(1.0 - _spawn_timer / SPAWN_DURATION, 0.0, 1.0)
+		_visual.scale = Vector2.ONE * lerpf(0.5, 1.0, t)
+		if _spawn_timer <= 0.0:
+			modulate = Color.WHITE
+		return
+	if _flash_timer > 0.0:
+		_flash_timer -= delta
+		if _flash_timer <= 0.0:
+			modulate = Color.WHITE
+	var direction: Vector2 = (target - position).normalized()
+	var velocity: Vector2 = direction * data.speed + separation * data.speed * SEPARATION_STRENGTH + _knockback
+	_knockback = _knockback.lerp(Vector2.ZERO, minf(1.0, KNOCKBACK_DAMPING * delta))
+	position = (position + velocity * delta).clamp(bounds.position, bounds.end)
+	if absf(direction.x) > 0.1:
+		_visual.scale.x = signf(direction.x)
+
+
+func take_damage(amount: float, knockback: Vector2) -> void:
+	if not is_targetable():
+		return
+	hp -= amount
+	_knockback += knockback * (1.0 - data.knockback_resistance)
+	_flash_timer = FLASH_DURATION
+	modulate = Color(2.5, 2.5, 2.5)
+	if hp <= 0.0:
+		_alive = false
+		Events.enemy_died.emit(data, global_position)
+		died.emit(self)

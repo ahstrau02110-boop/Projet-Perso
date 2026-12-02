@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"soldier_shield"
+display_name = "Bouclier"
+tier = 1
+max_hp = 14.0
+speed = 105.0
+contact_damage = 3.0
+radius = 26.0
+knockback_resistance = 0.6
+xp_value = 2.0
+color = Color(0.5, 0.58, 0.78, 1)
+placeholder_kind = 3
