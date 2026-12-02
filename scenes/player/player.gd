@@ -5,6 +5,8 @@ extends Node2D
 const INVULNERABILITY_DURATION: float = 0.5
 ## Réduction d'armure : dégâts × K / (K + armure).
 const ARMOR_SCALE: float = 10.0
+## Les armes sont réparties en cercle autour du dragon.
+const WEAPON_ORBIT_RADIUS: float = 46.0
 
 var bounds: Rect2 = Rect2(-1000, -1000, 2000, 2000)
 var hp: float = 0.0
@@ -47,16 +49,31 @@ func setup(species: SpeciesData, arena_bounds: Rect2) -> void:
 			_body.color = species.color
 			_snout.color = species.color.darkened(0.15)
 			_wing.color = species.color.lightened(0.35)
-		if species.starting_weapon != null:
-			add_weapon(species.starting_weapon)
+	Events.inventory_changed.connect(_sync_weapons)
+	Events.wave_started.connect(_on_wave_started)
+	_sync_weapons()
 	_emit_hp()
 
 
-func add_weapon(weapon_data: WeaponData) -> Weapon:
-	var weapon: Weapon = weapon_data.weapon_scene.instantiate() as Weapon
-	_weapons.add_child(weapon)
-	weapon.setup(weapon_data)
-	return weapon
+## Recrée les nœuds d'armes depuis l'inventaire (appelé hors vague, coût négligeable).
+func _sync_weapons() -> void:
+	for child: Node in _weapons.get_children():
+		_weapons.remove_child(child)
+		child.queue_free()
+	var slots: Array[WeaponSlot] = GameState.inventory.weapons
+	for i: int in slots.size():
+		var slot: WeaponSlot = slots[i]
+		var weapon: Weapon = slot.data.weapon_scene.instantiate() as Weapon
+		if slots.size() > 1:
+			weapon.position = Vector2.from_angle(TAU * i / slots.size() - PI * 0.5) * WEAPON_ORBIT_RADIUS
+		_weapons.add_child(weapon)
+		weapon.setup(slot.data, slot.level)
+
+
+func _on_wave_started(_plan: WavePlan) -> void:
+	hp = max_hp
+	_invulnerability = 0.0
+	_emit_hp()
 
 
 func is_dead() -> bool:

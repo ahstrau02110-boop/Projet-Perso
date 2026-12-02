@@ -1,12 +1,16 @@
 class_name WeaponData
 extends Resource
 ## Définition d'une arme. `weapon_scene` porte le comportement (projectile, cône, aura…).
-## Les 4 niveaux et le statut appliqué arrivent en Phase 2-3.
+## 4 niveaux (amélioration par doublons). Le statut appliqué arrive en Phase 3.
+
+const MAX_LEVEL: int = 4
 
 @export var id: StringName
 @export var display_name: String = ""
 @export var tags: PackedStringArray = []
 @export var weapon_scene: PackedScene
+@export var base_price: int = 20
+@export var in_shop: bool = true
 
 @export_group("Combat")
 @export var damage: float = 6.0
@@ -21,6 +25,52 @@ extends Resource
 @export var pierce: int = 0
 @export var projectile_radius: float = 10.0
 
+@export_group("Niveaux (index 0 = niveau 1)")
+@export var level_damage: PackedFloat32Array = PackedFloat32Array([1.0, 1.4, 1.9, 2.6])
+@export var level_cooldown: PackedFloat32Array = PackedFloat32Array([1.0, 0.92, 0.84, 0.75])
+@export var level_extra_projectiles: PackedInt32Array = PackedInt32Array([0, 0, 1, 1])
+@export var level_extra_pierce: PackedInt32Array = PackedInt32Array([0, 0, 0, 1])
+
 @export_group("Visuel")
 @export var projectile_texture: Texture2D
 @export var color: Color = Color(1.0, 0.6, 0.2)
+
+
+func get_damage(level: int) -> float:
+	return damage * _at(level_damage, level, 1.0)
+
+
+func get_cooldown(level: int) -> float:
+	return cooldown * _at(level_cooldown, level, 1.0)
+
+
+func get_projectile_count(level: int) -> int:
+	return maxi(1, projectile_count + roundi(_at(level_extra_projectiles, level, 0.0)))
+
+
+func get_pierce(level: int) -> int:
+	return pierce + roundi(_at(level_extra_pierce, level, 0.0))
+
+
+func describe(level: int) -> String:
+	var lines: PackedStringArray = []
+	lines.append("%s dégâts · %s s" % [snappedf(get_damage(level), 0.1), snappedf(get_cooldown(level), 0.01)])
+	var count: int = get_projectile_count(level)
+	if count > 1:
+		lines.append("%d projectiles" % count)
+	var pierce_value: int = get_pierce(level)
+	if pierce_value > 0:
+		lines.append("perfore %d ennemi%s" % [pierce_value, "s" if pierce_value > 1 else ""])
+	lines.append("portée %d" % roundi(attack_range))
+	return "\n".join(lines)
+
+
+static func _at(values: Variant, level: int, fallback: float) -> float:
+	var index: int = clampi(level, 1, MAX_LEVEL) - 1
+	if values is PackedFloat32Array:
+		var floats: PackedFloat32Array = values
+		return floats[index] if index < floats.size() else fallback
+	if values is PackedInt32Array:
+		var ints: PackedInt32Array = values
+		return float(ints[index]) if index < ints.size() else fallback
+	return fallback

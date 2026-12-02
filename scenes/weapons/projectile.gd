@@ -20,12 +20,12 @@ func _ready() -> void:
 	area_entered.connect(_on_area_entered)
 
 
-func launch(origin: Vector2, direction: Vector2, weapon: WeaponData, damage: float, is_crit: bool, reach: float) -> void:
+func launch(origin: Vector2, direction: Vector2, weapon: WeaponData, damage: float, is_crit: bool, reach: float, pierce: int) -> void:
 	global_position = origin
 	rotation = direction.angle()
 	_velocity = direction * weapon.projectile_speed
 	_damage = damage
-	_pierce = weapon.pierce
+	_pierce = pierce
 	_knockback = weapon.knockback
 	_life = reach / maxf(1.0, weapon.projectile_speed)
 	_active = true

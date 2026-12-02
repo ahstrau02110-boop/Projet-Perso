@@ -9,6 +9,7 @@ id = &"ember_spit"
 display_name = "Crachat de braise"
 tags = PackedStringArray("feu", "distance")
 weapon_scene = ExtResource("2")
+base_price = 20
 damage = 6.0
 cooldown = 0.4
 attack_range = 520.0
