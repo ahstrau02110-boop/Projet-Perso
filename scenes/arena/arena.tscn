@@ -1,0 +1,82 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scenes/arena/arena.gd" id="1"]
+[ext_resource type="Resource" path="res://data/species/fire.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/systems/pool/node_pool.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/arena/gem.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/projectile.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="7"]
+[ext_resource type="Script" path="res://scripts/systems/spawner/enemy_spawner.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="9"]
+[ext_resource type="Resource" path="res://data/enemies/soldier_spearman.tres" id="10"]
+[ext_resource type="Resource" path="res://data/enemies/soldier_shield.tres" id="11"]
+[ext_resource type="Script" path="res://scripts/systems/pickups/gem_dropper.gd" id="12"]
+[ext_resource type="Script" path="res://scenes/ui/hud.gd" id="13"]
+[ext_resource type="Script" path="res://scenes/ui/level_up_panel.gd" id="14"]
+[ext_resource type="Script" path="res://scenes/ui/game_over_panel.gd" id="15"]
+
+[node name="Arena" type="Node2D"]
+script = ExtResource("1")
+species = ExtResource("2")
+
+[node name="Pools" type="Node2D" parent="."]
+
+[node name="GemPool" type="Node2D" parent="Pools"]
+script = ExtResource("3")
+pool_id = &"gems"
+scene = ExtResource("4")
+prewarm = 200
+
+[node name="EnemyPool" type="Node2D" parent="Pools"]
+script = ExtResource("3")
+pool_id = &"enemies"
+scene = ExtResource("5")
+prewarm = 300
+
+[node name="ProjectilePool" type="Node2D" parent="Pools"]
+script = ExtResource("3")
+pool_id = &"projectiles"
+scene = ExtResource("6")
+prewarm = 120
+
+[node name="Player" parent="." instance=ExtResource("7")]
+
+[node name="EnemySpawner" type="Node" parent="."]
+script = ExtResource("8")
+enemies = Array[ExtResource("9")]([ExtResource("10"), ExtResource("11")])
+weights = PackedFloat32Array(4, 1)
+
+[node name="GemDropper" type="Node" parent="."]
+script = ExtResource("12")
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Hud" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("13")
+
+[node name="LevelUpPanel" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("14")
+
+[node name="GameOverPanel" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15")
