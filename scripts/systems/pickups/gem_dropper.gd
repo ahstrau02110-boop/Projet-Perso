@@ -1,0 +1,24 @@
+class_name GemDropper
+extends Node
+## Fait tomber une gemme à la mort d'un ennemi. Au-delà de `max_gems`, l'XP est ajoutée
+## à une gemme existante pour borner le nombre d'objets.
+
+@export var max_gems: int = 250
+
+
+func _ready() -> void:
+	Events.enemy_died.connect(_on_enemy_died)
+
+
+func _on_enemy_died(data: EnemyData, death_position: Vector2) -> void:
+	if data.xp_value <= 0.0:
+		return
+	var pool: NodePool = PoolRegistry.get_pool(PoolRegistry.GEMS)
+	if pool == null:
+		return
+	if pool.active.size() >= max_gems:
+		var existing: Gem = pool.active[randi() % pool.active.size()] as Gem
+		existing.add_value(data.xp_value)
+		return
+	var gem: Gem = pool.acquire() as Gem
+	gem.setup(data.xp_value, death_position)

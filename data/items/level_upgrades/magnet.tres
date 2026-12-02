@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LevelUpgradeData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_upgrade_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2"]
+
+[sub_resource type="Resource" id="mod_0"]
+script = ExtResource("2")
+stat = &"pickup_range"
+flat = 40.0
+multiplier = 1.0
+
+[resource]
+script = ExtResource("1")
+id = &"magnet"
+title = "Magnétisme"
+modifiers = Array[ExtResource("2")]([SubResource("mod_0")])
+weight = 1.0
+color = Color(0.4, 1.0, 0.85, 1)
