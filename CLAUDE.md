@@ -51,4 +51,11 @@ tests/               scènes de test lançables par phase
 - Pas de refactor hors périmètre de la phase.
 - Chaque phase se termine par : scène de test lançable, liste du reste à faire, points d'équilibrage à tester.
 - Doute de game design → choisir le plus simple et le noter dans `PLAN.md` (section Décisions).
-- Validation : `godot --headless --path . --quit` (chargement) et `godot --headless --path . --import` après ajout d'assets. Pas d'erreur ni de warning de parse toléré.
+- Val n'a pas Godot : **c'est à moi de tester**. Godot 4.3 headless + templates s'installent dans le scratchpad (voir `.github/workflows/build.yml` pour les URL).
+- Tests : `tests/run_tests.sh <godot>` lance chaque `tests/test_*.tscn` en headless ; une scène réussie imprime une ligne `[nom] ... OK`. Aucune erreur ni warning toléré.
+- Chaque scène de test doit être auto-vérifiante (assertions + ligne OK), et la scène principale doit rester jouable au clavier/souris.
+- Vérifier le build web dans Chromium (Playwright, capture d'écran) avant de clore une phase.
+
+## Builds jouables
+- Presets `export_presets.cfg` : **Web** (sans threads, compatible GitHub Pages/itch.io) et **Windows** (exe unique, pck embarqué). Sortie dans `build/` (ignoré).
+- CI `.github/workflows/build.yml` à chaque push : tests headless, export Web + Windows. Exe Windows en artefact ; le web est publié sur GitHub Pages depuis `main` uniquement.

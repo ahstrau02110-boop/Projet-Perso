@@ -113,6 +113,8 @@ Windows + web (itch.io).
 - Moteur validé sur Godot 4.3-stable (headless). Le projet doit rester compatible 4.3+.
 - Phase 0 : scène principale provisoire = `tests/test_phase_0.tscn` (sera remplacée par le menu en Phase 6).
 - Couches de collision : world, player, enemies, player_attacks, enemy_attacks, pickups (cf. CLAUDE.md).
+- Builds Web + Windows mis en place dès la Phase 0 (Val n'a pas Godot) : chaque phase est jouable sur PC ou navigateur. La Phase 7 garde la publication itch.io et le polish d'export.
+- Web exporté sans threads : pas besoin d'en-têtes COOP/COEP, fonctionne sur GitHub Pages et itch.io.
 
 ## À fournir par Val
 Sprites du dragon (5 stades × 6 espèces), ennemis, UI, sons. Placeholders en attendant.

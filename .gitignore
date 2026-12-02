@@ -2,3 +2,4 @@
 *.import.tmp
 export/
 *.translation
+build/
