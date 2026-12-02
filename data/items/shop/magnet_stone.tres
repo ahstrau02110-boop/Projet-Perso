@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2"]
+
+[sub_resource type="Resource" id="mod_0"]
+script = ExtResource("2")
+stat = &"pickup_range"
+flat = 60.0
+multiplier = 1.0
+
+[resource]
+script = ExtResource("1")
+id = &"magnet_stone"
+display_name = "Pierre aimantée"
+modifiers = Array[ExtResource("2")]([SubResource("mod_0")])
+base_price = 12
+rarity = 1
+color = Color(0.4, 1.0, 0.85, 1)

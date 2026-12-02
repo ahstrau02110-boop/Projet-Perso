@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="2"]
+
+[sub_resource type="Resource" id="mod_0"]
+script = ExtResource("2")
+stat = &"crit_chance"
+flat = 0.08
+multiplier = 1.0
+
+[sub_resource type="Resource" id="mod_1"]
+script = ExtResource("2")
+stat = &"crit_damage"
+flat = 0.25
+multiplier = 1.0
+
+[resource]
+script = ExtResource("1")
+id = &"lynx_eye"
+display_name = "Œil de lynx"
+modifiers = Array[ExtResource("2")]([SubResource("mod_0"), SubResource("mod_1")])
+base_price = 35
+rarity = 3
+color = Color(1.0, 0.4, 0.75, 1)
