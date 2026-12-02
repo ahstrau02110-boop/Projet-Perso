@@ -1,6 +1,6 @@
 extends Node
-## Simulation Phase 1 : un bot joue 2 min (invulnérable), choisit ses niveaux, puis stress à 400 ennemis
-## et vérification de la mort. Mesure le temps CPU par frame (hors rendu).
+## Simulation Phase 1 : un bot joue 2 min (invulnérable) sur une vague unique de 130 s à débit croissant,
+## puis stress à 400 ennemis et vérification de la mort. Mesure le temps CPU par frame (hors rendu).
 
 const ARENA_SCENE: PackedScene = preload("res://scenes/arena/arena.tscn")
 const RUN_DURATION: float = 120.0
@@ -26,6 +26,7 @@ var _last_tick: int = 0
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_arena = ARENA_SCENE.instantiate()
+	_arena.run_config = _make_config()
 	add_child(_arena)
 	_enemy_pool = PoolRegistry.get_pool(PoolRegistry.ENEMIES)
 	var god: Array[StatModifier] = [StatModifier.create(Stat.ARMOR, 1.0e7)]
@@ -51,6 +52,24 @@ func _physics_process(delta: float) -> void:
 		_run_samples.append(frame_ms)
 	if GameState.run_time >= RUN_DURATION:
 		_start_stress()
+
+
+## Une vague de 130 s qui reproduit le spawner continu de la Phase 1.
+func _make_config() -> RunConfig:
+	var spearman: WaveSpawnEntry = WaveSpawnEntry.new()
+	spearman.enemy = load("res://data/enemies/soldier_spearman.tres")
+	spearman.weight = 4.0
+	var shield: WaveSpawnEntry = WaveSpawnEntry.new()
+	shield.enemy = load("res://data/enemies/soldier_shield.tres")
+	var wave: WaveData = WaveData.new()
+	wave.duration = 130.0
+	wave.spawns = [spearman, shield]
+	wave.rate_start = 1.0
+	wave.rate_end = 8.8
+	wave.hp_multiplier = 1.25
+	var config: RunConfig = RunConfig.new()
+	config.waves = [wave]
+	return config
 
 
 ## Le bot tourne en rond autour du centre pour kiter les ennemis.
@@ -97,8 +116,9 @@ func _finish() -> void:
 		_enemy_pool.active.size(), stress_stats.x, stress_stats.y, stress_stats.z])
 	_check(_max_alive >= 100, "au moins 100 ennemis simultanés (%d)" % _max_alive)
 	_check(_seconds_over_100 >= 20.0, "au moins 20 s à 100+ ennemis (%.0f)" % _seconds_over_100)
-	_check(GameState.level >= 5, "niveau ≥ 5 (%d)" % GameState.level)
-	_check(GameState.kills >= 150, "≥ 150 ennemis vaincus (%d)" % GameState.kills)
+	# Depuis la Phase 2, les améliorations de niveau ne s'appliquent qu'en fin de vague.
+	_check(GameState.level >= 4, "niveau ≥ 4 (%d)" % GameState.level)
+	_check(GameState.kills >= 100, "≥ 100 ennemis vaincus (%d)" % GameState.kills)
 	_check(_enemy_pool.active.size() >= 300, "stress ≥ 300 ennemis (%d)" % _enemy_pool.active.size())
 	_check(run_stats.x <= MAX_MEAN_MS, "CPU moyen run ≤ %.0f ms" % MAX_MEAN_MS)
 	_check(stress_stats.x <= MAX_STRESS_MEAN_MS, "CPU moyen stress ≤ %.0f ms" % MAX_STRESS_MEAN_MS)
@@ -118,7 +138,7 @@ func _test_death() -> void:
 	_arena.player.take_damage(1.0e6)
 	_check(_arena.player.is_dead(), "le joueur meurt")
 	_check(not GameState.is_running, "la run s'arrête")
-	_check(_arena.game_over_panel.visible and get_tree().paused, "écran de mort + pause")
+	_check(_arena.run_end_panel.visible and get_tree().paused, "écran de fin + pause")
 
 
 func _check(condition: bool, message: String) -> void:

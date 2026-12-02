@@ -96,8 +96,21 @@ Déplacement, auto-visée, auto-tir, ennemi qui poursuit, PV, mort, drop de gemm
   - Spawn : 1/s + 0,06/s par seconde écoulée, PV ennemis +25 %/min, plafond 400.
   - XP : (niveau + 3)² par niveau, +1 PV max auto par niveau ; 10 améliorations de niveau (valeurs dans `data/items/level_upgrades/`).
 
-### Phase 2 — Boucle de run
+### Phase 2 — Boucle de run ✅
 Spawner data-driven (`WaveData`), vagues 1-20, boutique (reroll, verrou), 6 slots, écran de fin, choix victoire/infini avec scaling.
+- Jeu : `scenes/arena/arena.tscn`. Boucle : vague → choix de niveaux → boutique → vague suivante ; vague 20 → Victoire (Terminer / Infini).
+- Données : `data/waves/run_config.tres` (20 vagues `wave_XX.tres`, boss de palier, infini, boutique), `data/items/shop/` (15 objets), `data/weapons/` (3 armes).
+- Tests : `tests/test_phase_2_systems.tscn` (plans, infini, inventaire, boutique, récompenses) et `tests/test_phase_2_run.tscn` (20 vagues + vague 21 + mort, bot invulnérable à dégâts ×3).
+- Équilibrage : `tests/balance_run.tscn` (bot qui fuit les ennemis, sans aide, journal par vague ; hors suite de tests, à lancer à la main).
+  Dernière mesure : 3 victoires sur 4, morts autour des vagues 9-12, mini-boss 17-53 s, Gorgone 28-53 s, run ≈ 13-14 min hors boutique, CPU ≈ 0,5-0,8 ms/frame.
+- Reste à faire (phases suivantes) : vrais comportements de boss et ennemis variés (P4), vente d'armes et effets spéciaux d'objets (non prévus pour l'instant), sauvegarde des récompenses (P5).
+- Équilibrage à tester :
+  - Rythme : vague 1 = 20 s, +2,5 s par vague, plafond 60 s ; débit 0,7 + 0,2/vague groupes/s (×1,8 en fin de vague).
+  - PV ennemis : 1 + 0,2k + 0,03k² + 0,0015k³ (k = vague − 1) → ×1 / ×4,6 / ×23,2 aux vagues 1 / 10 / 20 ; dégâts +8 %/vague.
+  - Boss : Capitaine 1 500 PV (vague 10), Gorgone 45 000 (vague 20), Hydre 60 000 (vague 40). Pour l'instant ils ne font que poursuivre.
+  - Économie : 1 or par XP, prix +15 %/vague, relance 1 + 0,5 × vague (+1 par relance), 4 offres dont 45 % d'armes.
+  - Infini : ×2 PV, ×1,5 dégâts, ×1,2 débit par palier. Bonus de victoire : 150 or et 10 gemmes × numéro du palier.
+  - Le joueur devient très fort en fin de palier (50+ objets) : à surveiller avec les vrais tests.
 
 ### Phase 3 — Identité dragon + statuts
 Œuf qui éclot, 5 stades, statuts (brûlure, gel, poison, étourdissement…), 6 armes de base (Souffle de feu, Souffle glacial, Éclair en chaîne, Crachat toxique, Coup de queue, Éboulis).
@@ -135,6 +148,14 @@ Windows + web (itch.io).
 - Ennemis en apparition (0,6 s) : semi-transparents, ni ciblables ni dangereux.
 - Gemmes plafonnées à 250 : au-delà, l'XP s'ajoute à une gemme existante (couleur selon la valeur).
 - Le compteur de FPS reste affiché dans le HUD jusqu'à la Phase 6 (debug).
+- Phase 2 — vagues : une vague normale se termine au chrono ; une vague avec boss (10, 20…) se termine à la mort du boss (le chrono affiche « BOSS », les renforts continuent).
+- Phase 2 — fin de vague : ennemis et projectiles retirés, gemmes restantes ramassées automatiquement, PV remis au max au début de la vague suivante.
+- Phase 2 — niveaux : les choix d'amélioration sont proposés en fin de vague (un par niveau gagné), pas en plein combat (moins d'interruptions).
+- Phase 2 — monnaie de run : chaque point d'XP ramassé donne aussi 1 or (`gold_per_xp`), dépensé en boutique. Récompense méta en fin de run = or total ramassé (dépenses non déduites) + gemmes des boss + bonus des paliers terminés. Dans le code, les gouttes d'XP s'appellent `Gem` : ce n'est pas la monnaie « gemmes ».
+- Phase 2 — doublons : acheter une arme déjà possédée améliore l'exemplaire de plus bas niveau (max 4) au lieu de prendre un slot ; si tous sont au niveau 4 et que les 6 slots sont pleins, l'achat est impossible. Pas de vente d'arme.
+- Phase 2 — boutique : 4 offres, verrou par offre (conservé entre relances et boutiques), prix et relance croissants. Les objets se cumulent sans limite.
+- Phase 2 — boss : PV multipliés par le palier seulement (pas par la vague). Boss de palier en boucle (Gorgone, Hydre, Gorgone…). Capitaine, Gorgone et Hydre sont des placeholders qui poursuivent, en attendant leurs patterns (Phase 4).
+- Phase 2 — armes de test « Stalactites » (éventail perforant) et « Épines venimeuses » (tir circulaire) : versions sans statut des armes de la Phase 4, pour tester les slots et doublons.
 
 ## À fournir par Val
 Sprites du dragon (5 stades × 6 espèces), ennemis, UI, sons. Placeholders en attendant.

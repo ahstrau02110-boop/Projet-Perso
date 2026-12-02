@@ -55,7 +55,9 @@ tests/               scènes de test lançables par phase
 - Tests : `tests/run_tests.sh <godot>` lance chaque `tests/test_*.tscn` en headless ; une scène réussie imprime une ligne `[nom] ... OK`. Aucune erreur ni warning toléré.
 - Chaque scène de test doit être auto-vérifiante (assertions + ligne OK), et la scène principale doit rester jouable au clavier/souris.
 - Perf : mesurer en temps réel par frame (`Time.get_ticks_usec`) avec `--fixed-fps 60` ; les moniteurs `Performance` sont peu fiables en headless.
-- Vérifier le build web dans Chromium (Playwright, capture d'écran) avant de clore une phase.
+- Vérifier le build web dans Chromium (Playwright, capture d'écran) avant de clore une phase. Pour montrer un écran précis, utiliser une scène de démo temporaire (non commitée) comme scène principale du build.
+- Équilibrage : `tests/balance_run.tscn` (hors suite) ; les tests de flux utilisent un bot assisté pour ne pas dépendre de l'équilibrage.
+- Police par défaut : éviter les symboles hors Latin étendu dans l'UI (« ▶ », « ★ »… s'affichent en carré).
 
 ## Builds jouables
 - Presets `export_presets.cfg` : **Web** (sans threads, compatible GitHub Pages/itch.io) et **Windows** (exe unique, pck embarqué). Sortie dans `build/` (ignoré).

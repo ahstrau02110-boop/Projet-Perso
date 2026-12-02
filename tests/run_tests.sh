@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 "$GODOT" --headless --path . --import >/dev/null 2>&1
 status=0
 for scene in tests/test_*.tscn; do
-	log=$("$GODOT" --headless --path . --fixed-fps 60 --quit-after 20000 "res://$scene" 2>&1)
+	log=$("$GODOT" --headless --path . --fixed-fps 60 --quit-after 150000 "res://$scene" 2>&1)
 	if echo "$log" | grep -qE "SCRIPT ERROR|ERROR:|WARNING:|Parse Error" || ! echo "$log" | grep -qE "\] .* OK$"; then
 		echo "ÉCHEC $scene"; echo "$log"; status=1
 	else
