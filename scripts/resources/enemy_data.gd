@@ -11,6 +11,10 @@ extends Resource
 @export var radius: float = 20.0
 @export_range(0.0, 1.0) var knockback_resistance: float = 0.0
 @export var xp_value: float = 1.0
+## Monnaie méta « gemmes » donnée à la mort (boss, élites).
+@export var gem_reward: int = 0
+## Boss : barre de vie dédiée, ignore le multiplicateur de PV de la vague.
+@export var is_boss: bool = false
 
 @export_group("Visuel")
 @export var texture: Texture2D

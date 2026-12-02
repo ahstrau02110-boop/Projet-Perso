@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"boss_gorgon"
+display_name = "Gorgone"
+tier = 4
+max_hp = 45000.0
+speed = 110.0
+contact_damage = 10.0
+radius = 60.0
+xp_value = 60.0
+gem_reward = 10
+knockback_resistance = 1.0
+is_boss = true
+color = Color(0.25, 0.7, 0.55, 1)
+placeholder_kind = 1

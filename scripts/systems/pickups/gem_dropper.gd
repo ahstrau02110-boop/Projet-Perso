@@ -1,13 +1,26 @@
 class_name GemDropper
 extends Node
 ## Fait tomber une gemme à la mort d'un ennemi. Au-delà de `max_gems`, l'XP est ajoutée
-## à une gemme existante pour borner le nombre d'objets.
+## à une gemme existante pour borner le nombre d'objets. En fin de vague, les gemmes restantes sont ramassées.
 
 @export var max_gems: int = 250
 
 
 func _ready() -> void:
 	Events.enemy_died.connect(_on_enemy_died)
+	Events.wave_ended.connect(_on_wave_ended)
+
+
+func _on_wave_ended(_plan: WavePlan) -> void:
+	var pool: NodePool = PoolRegistry.get_pool(PoolRegistry.GEMS)
+	if pool == null:
+		return
+	var total: float = 0.0
+	for node: Node2D in pool.active:
+		total += (node as Gem).value
+	pool.release_all()
+	if total > 0.0:
+		Events.xp_collected.emit(total)
 
 
 func _on_enemy_died(data: EnemyData, death_position: Vector2) -> void:

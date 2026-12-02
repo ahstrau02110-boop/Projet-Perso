@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RunConfig" load_steps=25 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/run_config.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/resources/wave_data.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="3"]
+[ext_resource type="Resource" path="res://data/enemies/boss_gorgon.tres" id="4"]
+[ext_resource type="Resource" path="res://data/enemies/boss_hydra.tres" id="5"]
+[ext_resource type="Resource" path="res://data/waves/wave_01.tres" id="w1"]
+[ext_resource type="Resource" path="res://data/waves/wave_02.tres" id="w2"]
+[ext_resource type="Resource" path="res://data/waves/wave_03.tres" id="w3"]
+[ext_resource type="Resource" path="res://data/waves/wave_04.tres" id="w4"]
+[ext_resource type="Resource" path="res://data/waves/wave_05.tres" id="w5"]
+[ext_resource type="Resource" path="res://data/waves/wave_06.tres" id="w6"]
+[ext_resource type="Resource" path="res://data/waves/wave_07.tres" id="w7"]
+[ext_resource type="Resource" path="res://data/waves/wave_08.tres" id="w8"]
+[ext_resource type="Resource" path="res://data/waves/wave_09.tres" id="w9"]
+[ext_resource type="Resource" path="res://data/waves/wave_10.tres" id="w10"]
+[ext_resource type="Resource" path="res://data/waves/wave_11.tres" id="w11"]
+[ext_resource type="Resource" path="res://data/waves/wave_12.tres" id="w12"]
+[ext_resource type="Resource" path="res://data/waves/wave_13.tres" id="w13"]
+[ext_resource type="Resource" path="res://data/waves/wave_14.tres" id="w14"]
+[ext_resource type="Resource" path="res://data/waves/wave_15.tres" id="w15"]
+[ext_resource type="Resource" path="res://data/waves/wave_16.tres" id="w16"]
+[ext_resource type="Resource" path="res://data/waves/wave_17.tres" id="w17"]
+[ext_resource type="Resource" path="res://data/waves/wave_18.tres" id="w18"]
+[ext_resource type="Resource" path="res://data/waves/wave_19.tres" id="w19"]
+[ext_resource type="Resource" path="res://data/waves/wave_20.tres" id="w20"]
+
+[resource]
+script = ExtResource("1")
+waves = Array[ExtResource("2")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w7"), ExtResource("w8"), ExtResource("w9"), ExtResource("w10"), ExtResource("w11"), ExtResource("w12"), ExtResource("w13"), ExtResource("w14"), ExtResource("w15"), ExtResource("w16"), ExtResource("w17"), ExtResource("w18"), ExtResource("w19"), ExtResource("w20")])
+tier_bosses = Array[ExtResource("3")]([ExtResource("4"), ExtResource("5")])

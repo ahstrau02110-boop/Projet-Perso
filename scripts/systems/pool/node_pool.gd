@@ -7,6 +7,8 @@ extends Node2D
 @export var pool_id: StringName
 @export var scene: PackedScene
 @export var prewarm: int = 32
+## Libère toutes les instances à la fin de chaque vague (ennemis, projectiles).
+@export var clear_on_wave_end: bool = false
 
 ## Instances en jeu. Ordre non garanti (retrait par échange avec le dernier).
 var active: Array[Node2D] = []
@@ -20,6 +22,8 @@ func _ready() -> void:
 	PoolRegistry.register(pool_id, self)
 	for _i: int in prewarm:
 		_free.append(_create())
+	if clear_on_wave_end:
+		Events.wave_ended.connect(func(_plan: WavePlan) -> void: release_all())
 
 
 func _exit_tree() -> void:
@@ -51,6 +55,12 @@ func release(node: Node2D) -> void:
 	node.visible = false
 	node.set_deferred(&"process_mode", Node.PROCESS_MODE_DISABLED)
 	_free.append(node)
+
+
+func release_all() -> void:
+	while not active.is_empty():
+		var last: Node2D = active.back()
+		release(last)
 
 
 func free_count() -> int:

@@ -1,17 +1,10 @@
 class_name EnemySpawner
 extends Node
-## Spawner continu de la Phase 1 (remplacé par les vagues WaveData en Phase 2).
+## Fait apparaître les ennemis de la vague en cours (WavePlan) par groupes, et le boss éventuel.
 ## Déplace aussi tous les ennemis actifs dans une seule boucle (moins coûteux que 300 _physics_process).
 
-@export var enemies: Array[EnemyData] = []
-## Poids de tirage, même ordre que `enemies` (1 par défaut).
-@export var weights: PackedFloat32Array = []
-## Ennemis/s au départ, puis + rate_growth par seconde écoulée.
-@export var base_rate: float = 1.0
-@export var rate_growth: float = 0.06
-@export var max_alive: int = 400
-@export var hp_growth_per_minute: float = 0.25
 @export var min_spawn_distance: float = 650.0
+@export var group_radius: float = 90.0
 @export var grid_cell_size: float = 64.0
 
 var bounds: Rect2 = Rect2()
@@ -19,7 +12,10 @@ var spawning_enabled: bool = false
 
 var _pool: NodePool
 var _grid: SpatialGrid
+var _plan: WavePlan
+var _elapsed: float = 0.0
 var _accumulator: float = 0.0
+var _boss_spawned: bool = true
 var _frame: int = 0
 var _total_weight: float = 0.0
 
@@ -28,22 +24,16 @@ func setup(arena_bounds: Rect2) -> void:
 	bounds = arena_bounds
 	_pool = PoolRegistry.get_pool(PoolRegistry.ENEMIES)
 	_grid = SpatialGrid.new(bounds.grow(grid_cell_size), grid_cell_size)
-	_total_weight = 0.0
-	for i: int in enemies.size():
-		_total_weight += _weight(i)
-	spawning_enabled = true
+	Events.wave_started.connect(_on_wave_started)
+	Events.wave_ended.connect(_on_wave_ended)
 	Events.player_died.connect(func() -> void: spawning_enabled = false)
 
 
 func _physics_process(delta: float) -> void:
 	if _pool == null:
 		return
-	if spawning_enabled and GameState.is_running:
-		_accumulator += (base_rate + rate_growth * GameState.run_time) * delta
-		while _accumulator >= 1.0:
-			_accumulator -= 1.0
-			if _pool.active.size() < max_alive:
-				spawn_random()
+	if spawning_enabled and _plan != null:
+		_spawn_step(delta)
 	var count: int = _pool.active.size()
 	_grid.positions.resize(count)
 	_grid.radii.resize(count)
@@ -62,36 +52,79 @@ func _physics_process(delta: float) -> void:
 		enemy.tick(delta, target, bounds)
 
 
+func _spawn_step(delta: float) -> void:
+	_elapsed += delta
+	if not _boss_spawned and _elapsed >= _plan.data.boss_delay:
+		_boss_spawned = true
+		spawn(_plan.boss, _pick_position())
+	_accumulator += _plan.spawn_rate(_elapsed) * delta
+	while _accumulator >= 1.0:
+		_accumulator -= 1.0
+		spawn_group()
+
+
+func spawn_group() -> void:
+	var entry: WaveSpawnEntry = _pick_entry()
+	if entry == null:
+		return
+	var center: Vector2 = _pick_position()
+	var count: int = randi_range(entry.group_min, maxi(entry.group_min, entry.group_max))
+	for i: int in count:
+		if _pool.active.size() >= _plan.data.max_alive:
+			return
+		var offset: Vector2 = Vector2.ZERO if i == 0 else Vector2.from_angle(randf() * TAU) * randf_range(20.0, group_radius)
+		spawn(entry.enemy, (center + offset).clamp(bounds.position, bounds.end))
+
+
+## Un ennemi de la vague en cours, sans limite de nombre (utilisé par les tests de charge).
 func spawn_random() -> Enemy:
-	if enemies.is_empty():
+	var entry: WaveSpawnEntry = _pick_entry()
+	if entry == null:
 		return null
-	return spawn(_pick_enemy(), _pick_position())
+	return spawn(entry.enemy, _pick_position())
 
 
 func spawn(data: EnemyData, spawn_position: Vector2) -> Enemy:
+	var hp_multiplier: float = 1.0
+	var damage_multiplier: float = 1.0
+	if _plan != null:
+		hp_multiplier = _plan.boss_hp_multiplier if data.is_boss else _plan.hp_multiplier
+		damage_multiplier = _plan.damage_multiplier
 	var enemy: Enemy = _pool.acquire() as Enemy
-	var hp_multiplier: float = 1.0 + hp_growth_per_minute * GameState.run_time / 60.0
-	enemy.setup(data, hp_multiplier, spawn_position)
+	enemy.setup(data, hp_multiplier, damage_multiplier, spawn_position)
 	if not enemy.died.is_connected(_on_enemy_died):
 		enemy.died.connect(_on_enemy_died)
 	return enemy
+
+
+func _on_wave_started(plan: WavePlan) -> void:
+	_plan = plan
+	_elapsed = 0.0
+	_accumulator = 0.0
+	_boss_spawned = not plan.has_boss()
+	_total_weight = 0.0
+	for entry: WaveSpawnEntry in plan.data.spawns:
+		_total_weight += entry.weight
+	spawning_enabled = true
+
+
+func _on_wave_ended(_plan_ended: WavePlan) -> void:
+	spawning_enabled = false
 
 
 func _on_enemy_died(enemy: Enemy) -> void:
 	_pool.release(enemy)
 
 
-func _weight(index: int) -> float:
-	return weights[index] if index < weights.size() else 1.0
-
-
-func _pick_enemy() -> EnemyData:
+func _pick_entry() -> WaveSpawnEntry:
+	if _plan == null or _plan.data.spawns.is_empty():
+		return null
 	var roll: float = randf() * _total_weight
-	for i: int in enemies.size():
-		roll -= _weight(i)
+	for entry: WaveSpawnEntry in _plan.data.spawns:
+		roll -= entry.weight
 		if roll <= 0.0:
-			return enemies[i]
-	return enemies.back()
+			return entry
+	return _plan.data.spawns.back()
 
 
 func _pick_position() -> Vector2:

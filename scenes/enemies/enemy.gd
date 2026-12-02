@@ -14,6 +14,8 @@ var data: EnemyData
 ## Poussée de séparation calculée par EnemySpawner (positions relatives au pool, à l'origine).
 var separation: Vector2 = Vector2.ZERO
 var hp: float = 0.0
+var max_hp: float = 0.0
+var contact_damage: float = 0.0
 var radius: float = 16.0
 
 var _knockback: Vector2 = Vector2.ZERO
@@ -32,9 +34,11 @@ func _ready() -> void:
 	_collision.shape = _circle
 
 
-func setup(enemy_data: EnemyData, hp_multiplier: float, spawn_position: Vector2) -> void:
+func setup(enemy_data: EnemyData, hp_multiplier: float, damage_multiplier: float, spawn_position: Vector2) -> void:
 	data = enemy_data
-	hp = data.max_hp * hp_multiplier
+	max_hp = data.max_hp * hp_multiplier
+	hp = max_hp
+	contact_damage = data.contact_damage * damage_multiplier
 	radius = data.radius
 	_circle.radius = radius
 	global_position = spawn_position
@@ -55,6 +59,9 @@ func setup(enemy_data: EnemyData, hp_multiplier: float, spawn_position: Vector2)
 		_body.kind = data.placeholder_kind
 		_body.color = data.color
 		_body.radius = radius
+	if data.is_boss:
+		Events.boss_spawned.emit(data)
+		Events.boss_hp_changed.emit(hp, max_hp)
 
 
 func is_alive() -> bool:
@@ -70,7 +77,7 @@ func is_targetable() -> bool:
 
 
 func get_contact_damage() -> float:
-	return data.contact_damage if is_targetable() else 0.0
+	return contact_damage if is_targetable() else 0.0
 
 
 func tick(delta: float, target: Vector2, bounds: Rect2) -> void:
@@ -100,7 +107,11 @@ func take_damage(amount: float, knockback: Vector2) -> void:
 	_knockback += knockback * (1.0 - data.knockback_resistance)
 	_flash_timer = FLASH_DURATION
 	modulate = Color(2.5, 2.5, 2.5)
+	if data.is_boss:
+		Events.boss_hp_changed.emit(maxf(hp, 0.0), max_hp)
 	if hp <= 0.0:
 		_alive = false
 		Events.enemy_died.emit(data, global_position)
+		if data.is_boss:
+			Events.boss_died.emit(data)
 		died.emit(self)

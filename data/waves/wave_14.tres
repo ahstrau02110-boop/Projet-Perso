@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="WaveData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/wave_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/enemies/soldier_spearman.tres" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/soldier_shield.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/resources/wave_spawn_entry.gd" id="4"]
+
+[sub_resource type="Resource" id="entry_0"]
+script = ExtResource("4")
+enemy = ExtResource("2")
+weight = 4.0
+group_min = 2
+group_max = 3
+
+[sub_resource type="Resource" id="entry_1"]
+script = ExtResource("4")
+enemy = ExtResource("3")
+weight = 2.0
+group_min = 1
+group_max = 2
+
+[resource]
+script = ExtResource("1")
+duration = 52.5
+spawns = Array[ExtResource("4")]([SubResource("entry_0"), SubResource("entry_1")])
+rate_start = 3.3
+rate_end = 5.94
+max_alive = 400
+hp_multiplier = 11.97
+damage_multiplier = 2.04

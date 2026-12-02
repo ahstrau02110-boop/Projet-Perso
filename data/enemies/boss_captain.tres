@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"boss_captain"
+display_name = "Capitaine"
+tier = 2
+max_hp = 1500.0
+speed = 125.0
+contact_damage = 6.0
+radius = 44.0
+xp_value = 20.0
+gem_reward = 3
+knockback_resistance = 1.0
+is_boss = true
+color = Color(0.65, 0.15, 0.2, 1)
+placeholder_kind = 3
