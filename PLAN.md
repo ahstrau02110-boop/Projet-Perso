@@ -74,9 +74,13 @@ Boss : patterns lisibles (zones au sol, projectiles, invocations). Gorgone : zon
 ## Phases
 Chaque phase est jouable et commitée avant la suivante. Fin de phase = scène de test lançable + reste à faire + points d'équilibrage.
 
-### Phase 0 — Setup
+### Phase 0 — Setup ✅
 Projet Godot 4, git, CLAUDE.md, PLAN.md, autoloads vides, arborescence, scène de test.
 **Fini quand** le projet se lance.
+- Scène de test : `tests/test_phase_0.tscn` (scène principale, affiche l'état des autoloads).
+- Validé : `godot --headless --path . --quit-after 5` → `[test_phase_0] autoloads OK`, aucun warning.
+- Reste à faire : rien pour cette phase.
+- Équilibrage : sans objet.
 
 ### Phase 1 — Cœur
 Déplacement, auto-visée, auto-tir, ennemi qui poursuit, PV, mort, drop de gemmes, XP/niveau, système de stats, pooling.
