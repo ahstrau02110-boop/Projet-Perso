@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scenes/arena/arena.gd" id="1"]
 [ext_resource type="Resource" path="res://data/species/fire.tres" id="2"]
@@ -8,17 +8,19 @@
 [ext_resource type="PackedScene" path="res://scenes/weapons/projectile.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="7"]
 [ext_resource type="Script" path="res://scripts/systems/spawner/enemy_spawner.gd" id="8"]
-[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="9"]
-[ext_resource type="Resource" path="res://data/enemies/soldier_spearman.tres" id="10"]
-[ext_resource type="Resource" path="res://data/enemies/soldier_shield.tres" id="11"]
+[ext_resource type="Resource" path="res://data/waves/run_config.tres" id="9"]
+[ext_resource type="Script" path="res://scripts/systems/run/run_director.gd" id="10"]
 [ext_resource type="Script" path="res://scripts/systems/pickups/gem_dropper.gd" id="12"]
 [ext_resource type="Script" path="res://scenes/ui/hud.gd" id="13"]
 [ext_resource type="Script" path="res://scenes/ui/level_up_panel.gd" id="14"]
-[ext_resource type="Script" path="res://scenes/ui/game_over_panel.gd" id="15"]
+[ext_resource type="Script" path="res://scenes/ui/shop_panel.gd" id="15"]
+[ext_resource type="Script" path="res://scenes/ui/victory_panel.gd" id="16"]
+[ext_resource type="Script" path="res://scenes/ui/run_end_panel.gd" id="17"]
 
 [node name="Arena" type="Node2D"]
 script = ExtResource("1")
 species = ExtResource("2")
+run_config = ExtResource("9")
 
 [node name="Pools" type="Node2D" parent="."]
 
@@ -33,19 +35,22 @@ script = ExtResource("3")
 pool_id = &"enemies"
 scene = ExtResource("5")
 prewarm = 300
+clear_on_wave_end = true
 
 [node name="ProjectilePool" type="Node2D" parent="Pools"]
 script = ExtResource("3")
 pool_id = &"projectiles"
 scene = ExtResource("6")
 prewarm = 120
+clear_on_wave_end = true
 
 [node name="Player" parent="." instance=ExtResource("7")]
 
 [node name="EnemySpawner" type="Node" parent="."]
 script = ExtResource("8")
-enemies = Array[ExtResource("9")]([ExtResource("10"), ExtResource("11")])
-weights = PackedFloat32Array(4, 1)
+
+[node name="RunDirector" type="Node" parent="."]
+script = ExtResource("10")
 
 [node name="GemDropper" type="Node" parent="."]
 script = ExtResource("12")
@@ -72,7 +77,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("14")
 
-[node name="GameOverPanel" type="Control" parent="UI"]
+[node name="ShopPanel" type="Control" parent="UI"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -80,3 +85,21 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("15")
+
+[node name="VictoryPanel" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("16")
+
+[node name="RunEndPanel" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("17")

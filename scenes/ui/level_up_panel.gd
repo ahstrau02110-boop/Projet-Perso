@@ -1,6 +1,7 @@
 class_name LevelUpPanel
 extends Control
-## Choix d'amélioration à chaque niveau : met le jeu en pause, 3 cartes (souris, touches 1-3, manette).
+## Choix d'amélioration, proposés en fin de vague pour chaque niveau gagné (jeu déjà en pause).
+## 3 cartes : souris, touches 1-3, manette.
 
 const CHOICE_COUNT: int = 3
 const UPGRADES_DIR: String = "res://data/items/level_upgrades"
@@ -9,7 +10,6 @@ const STYLE_STATES: Array[StringName] = [&"normal", &"hover", &"pressed", &"focu
 var choices: Array[LevelUpgradeData] = []
 
 var _upgrades: Array[LevelUpgradeData] = []
-var _pending: int = 0
 var _title: Label
 var _buttons: Array[Button] = []
 
@@ -23,8 +23,8 @@ func _ready() -> void:
 		if upgrade != null:
 			_upgrades.append(upgrade)
 	_build()
-	Events.level_gained.connect(_on_level_gained)
-	Events.player_died.connect(_on_player_died)
+	Events.level_up_requested.connect(_open)
+	Events.run_ended.connect(func(_rewards: RunRewards) -> void: visible = false)
 
 
 func is_open() -> bool:
@@ -35,12 +35,11 @@ func choose(index: int) -> void:
 	if not visible or index < 0 or index >= choices.size():
 		return
 	Events.upgrade_chosen.emit(choices[index])
-	_pending -= 1
-	if _pending > 0:
+	if GameState.pending_level_ups > 0:
 		_roll()
 	else:
 		visible = false
-		get_tree().paused = false
+		Events.level_ups_completed.emit()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -61,21 +60,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
-func _on_level_gained(_level: int) -> void:
-	_pending += 1
-	if not visible:
-		visible = true
-		get_tree().paused = true
-		_roll()
-
-
-func _on_player_died() -> void:
-	_pending = 0
-	visible = false
+func _open() -> void:
+	if GameState.pending_level_ups <= 0:
+		Events.level_ups_completed.emit()
+		return
+	visible = true
+	_roll()
 
 
 func _roll() -> void:
-	_title.text = "Niveau %d !" % (GameState.level - _pending + 1)
+	_title.text = "Niveau %d !" % (GameState.level - GameState.pending_level_ups + 1)
 	choices = _pick_choices()
 	for i: int in _buttons.size():
 		var button: Button = _buttons[i]

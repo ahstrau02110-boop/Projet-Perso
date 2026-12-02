@@ -1,14 +1,20 @@
 class_name Hud
 extends Control
-## HUD de run : PV, XP/niveau, chrono, compteurs. Alimenté uniquement par Events/GameState.
+## HUD de run : PV, XP/niveau, or, vague + chrono, barre de boss, compteurs.
 
 var _hp_bar: ProgressBar
 var _hp_label: Label
 var _xp_bar: ProgressBar
 var _level_label: Label
+var _gold_label: Label
+var _wave_label: Label
 var _timer_label: Label
+var _boss_box: VBoxContainer
+var _boss_name: Label
+var _boss_bar: ProgressBar
 var _info_label: Label
 var _info_refresh: float = 0.0
+var _boss_wave: bool = false
 
 
 func _ready() -> void:
@@ -17,10 +23,16 @@ func _ready() -> void:
 	_build()
 	Events.player_hp_changed.connect(_on_hp_changed)
 	Events.xp_changed.connect(_on_xp_changed)
+	Events.gold_changed.connect(_on_gold_changed)
+	Events.wave_started.connect(_on_wave_started)
+	Events.wave_ended.connect(func(_plan: WavePlan) -> void: _boss_box.visible = false)
+	Events.boss_spawned.connect(_on_boss_spawned)
+	Events.boss_hp_changed.connect(_on_boss_hp_changed)
+	Events.boss_died.connect(func(_data: EnemyData) -> void: _boss_box.visible = false)
 
 
 func _process(delta: float) -> void:
-	_timer_label.text = format_time(GameState.run_time)
+	_timer_label.text = "BOSS" if _boss_wave else UiStyle.format_time(ceilf(GameState.wave_time_left))
 	_info_refresh -= delta
 	if _info_refresh > 0.0:
 		return
@@ -31,9 +43,7 @@ func _process(delta: float) -> void:
 
 
 static func format_time(seconds: float) -> String:
-	var total: int = floori(seconds)
-	@warning_ignore("integer_division")
-	return "%02d:%02d" % [total / 60, total % 60]
+	return UiStyle.format_time(seconds)
 
 
 func _on_hp_changed(current: float, maximum: float) -> void:
@@ -48,6 +58,28 @@ func _on_xp_changed(current: float, required: float, level: int) -> void:
 	_level_label.text = "Niv. %d" % level
 
 
+func _on_gold_changed(amount: int) -> void:
+	_gold_label.text = "Or : %d" % amount
+
+
+func _on_wave_started(plan: WavePlan) -> void:
+	_boss_wave = plan.has_boss()
+	if plan.tier > 0:
+		_wave_label.text = "Vague %d  ·  Infini %d" % [plan.number, plan.tier]
+	else:
+		_wave_label.text = "Vague %d / %d" % [plan.number, GameState.config.waves_per_tier()]
+
+
+func _on_boss_spawned(data: EnemyData) -> void:
+	_boss_name.text = data.display_name
+	_boss_box.visible = true
+
+
+func _on_boss_hp_changed(current: float, maximum: float) -> void:
+	_boss_bar.max_value = maximum
+	_boss_bar.value = current
+
+
 func _build() -> void:
 	var top_left: VBoxContainer = VBoxContainer.new()
 	top_left.position = Vector2(32, 28)
@@ -56,7 +88,7 @@ func _build() -> void:
 
 	_hp_bar = _make_bar(Vector2(420, 40), Color(0.92, 0.28, 0.35))
 	top_left.add_child(_hp_bar)
-	_hp_label = _make_label(26)
+	_hp_label = UiStyle.label(26)
 	_hp_label.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hp_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -65,21 +97,42 @@ func _build() -> void:
 	var xp_row: HBoxContainer = HBoxContainer.new()
 	xp_row.add_theme_constant_override(&"separation", 12)
 	top_left.add_child(xp_row)
-	_level_label = _make_label(26)
+	_level_label = UiStyle.label(26)
 	_level_label.custom_minimum_size = Vector2(90, 0)
 	xp_row.add_child(_level_label)
 	_xp_bar = _make_bar(Vector2(318, 22), Color(0.35, 0.9, 0.55))
 	_xp_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	xp_row.add_child(_xp_bar)
 
-	_timer_label = _make_label(48)
-	_timer_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	_timer_label.position = Vector2(-80, 24)
-	_timer_label.custom_minimum_size = Vector2(160, 0)
-	_timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(_timer_label)
+	_gold_label = UiStyle.label(30, "Or : 0")
+	_gold_label.add_theme_color_override(&"font_color", UiStyle.GOLD)
+	top_left.add_child(_gold_label)
 
-	_info_label = _make_label(24)
+	var top_center: VBoxContainer = VBoxContainer.new()
+	top_center.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	top_center.position = Vector2(-350, 16)
+	top_center.custom_minimum_size = Vector2(700, 0)
+	top_center.alignment = BoxContainer.ALIGNMENT_BEGIN
+	top_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(top_center)
+	_wave_label = UiStyle.label(30)
+	_wave_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	top_center.add_child(_wave_label)
+	_timer_label = UiStyle.label(52)
+	_timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	top_center.add_child(_timer_label)
+
+	_boss_box = VBoxContainer.new()
+	_boss_box.visible = false
+	_boss_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top_center.add_child(_boss_box)
+	_boss_name = UiStyle.label(28)
+	_boss_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_boss_box.add_child(_boss_name)
+	_boss_bar = _make_bar(Vector2(700, 30), Color(0.75, 0.3, 0.95))
+	_boss_box.add_child(_boss_bar)
+
+	_info_label = UiStyle.label(24)
 	_info_label.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	_info_label.position = Vector2(-292, 28)
 	_info_label.custom_minimum_size = Vector2(260, 0)
@@ -92,23 +145,11 @@ func _make_bar(bar_size: Vector2, fill_color: Color) -> ProgressBar:
 	bar.custom_minimum_size = bar_size
 	bar.show_percentage = false
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var background: StyleBoxFlat = StyleBoxFlat.new()
-	background.bg_color = Color(0.1, 0.07, 0.13, 0.85)
-	background.set_corner_radius_all(10)
-	background.set_border_width_all(3)
-	background.border_color = Color(1, 1, 1, 0.9)
-	var fill: StyleBoxFlat = StyleBoxFlat.new()
-	fill.bg_color = fill_color
-	fill.set_corner_radius_all(8)
-	bar.add_theme_stylebox_override(&"background", background)
+	bar.add_theme_stylebox_override(&"background", UiStyle.box(Color(0.1, 0.07, 0.13, 0.85), 10, 3, Color(1, 1, 1, 0.9)))
+	var fill: StyleBoxFlat = UiStyle.box(fill_color, 8)
+	fill.content_margin_left = 0
+	fill.content_margin_right = 0
+	fill.content_margin_top = 0
+	fill.content_margin_bottom = 0
 	bar.add_theme_stylebox_override(&"fill", fill)
 	return bar
-
-
-static func _make_label(font_size: int) -> Label:
-	var label: Label = Label.new()
-	label.add_theme_font_size_override(&"font_size", font_size)
-	label.add_theme_color_override(&"font_outline_color", Color(0.1, 0.07, 0.13))
-	label.add_theme_constant_override(&"outline_size", 8)
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return label

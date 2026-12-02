@@ -3,6 +3,7 @@ extends Node2D
 ## Racine de composition d'une run : démarre la run et configure ses enfants.
 
 @export var species: SpeciesData
+@export var run_config: RunConfig
 @export var arena_size: Vector2 = Vector2(2400, 1500)
 
 const FLOOR_COLOR: Color = Color(0.96, 0.88, 0.72)
@@ -14,17 +15,21 @@ var bounds: Rect2
 
 @onready var player: Player = $Player
 @onready var spawner: EnemySpawner = $EnemySpawner
+@onready var run_director: RunDirector = $RunDirector
 @onready var level_up_panel: LevelUpPanel = $UI/LevelUpPanel
-@onready var game_over_panel: GameOverPanel = $UI/GameOverPanel
+@onready var shop_panel: ShopPanel = $UI/ShopPanel
+@onready var victory_panel: VictoryPanel = $UI/VictoryPanel
+@onready var run_end_panel: RunEndPanel = $UI/RunEndPanel
 
 
 func _ready() -> void:
 	get_tree().paused = false
 	bounds = Rect2(-arena_size * 0.5, arena_size)
-	GameState.start_run(species)
+	GameState.start_run(species, run_config)
 	player.setup(species, bounds)
 	spawner.setup(bounds)
 	queue_redraw()
+	run_director.start()
 
 
 func _draw() -> void:

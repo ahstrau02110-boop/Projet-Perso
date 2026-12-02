@@ -4,6 +4,21 @@ extends Node
 
 # Run
 signal run_started()
+signal run_ended(rewards: RunRewards)
+signal victory_reached(tiers_completed: int)
+signal endless_chosen()
+signal finish_chosen()
+
+# Vagues
+signal wave_started(plan: WavePlan)
+signal wave_ended(plan: WavePlan)
+signal next_wave_requested()
+
+# Boutique et inventaire
+signal shop_opened()
+signal shop_closed()
+signal inventory_changed()
+signal gold_changed(amount: int)
 
 # Joueur
 signal player_hp_changed(current: float, maximum: float)
@@ -11,9 +26,14 @@ signal player_died()
 
 # Ennemis
 signal enemy_died(data: EnemyData, position: Vector2)
+signal boss_spawned(data: EnemyData)
+signal boss_hp_changed(current: float, maximum: float)
+signal boss_died(data: EnemyData)
 
-# Expérience et niveaux
+# Expérience et niveaux (les choix sont proposés en fin de vague)
 signal xp_collected(amount: float)
 signal xp_changed(current: float, required: float, level: int)
 signal level_gained(level: int)
+signal level_up_requested()
 signal upgrade_chosen(upgrade: LevelUpgradeData)
+signal level_ups_completed()
