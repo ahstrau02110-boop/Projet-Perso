@@ -6,7 +6,7 @@ Plan complet et décisions : `PLAN.md`.
 ## Stack
 - Godot 4.3+ (validé en headless avec 4.3-stable). Aucun plugin externe sans accord.
 - Résolution 1920×1080, `stretch_mode = canvas_items`, `aspect = keep`.
-- GDScript **typé partout** (variables, paramètres, retours). Warnings de typage traités comme erreurs à corriger.
+- GDScript **typé partout** (variables, paramètres, retours). Les warnings de typage/inutilisés sont réglés en erreur dans `project.godot` (Godot ne les affiche pas à l'exécution sinon) : un script fautif ne se charge pas et les tests échouent.
 
 ## Arborescence
 ```
@@ -54,6 +54,7 @@ tests/               scènes de test lançables par phase
 - Val n'a pas Godot : **c'est à moi de tester**. Godot 4.3 headless + templates s'installent dans le scratchpad (voir `.github/workflows/build.yml` pour les URL).
 - Tests : `tests/run_tests.sh <godot>` lance chaque `tests/test_*.tscn` en headless ; une scène réussie imprime une ligne `[nom] ... OK`. Aucune erreur ni warning toléré.
 - Chaque scène de test doit être auto-vérifiante (assertions + ligne OK), et la scène principale doit rester jouable au clavier/souris.
+- Perf : mesurer en temps réel par frame (`Time.get_ticks_usec`) avec `--fixed-fps 60` ; les moniteurs `Performance` sont peu fiables en headless.
 - Vérifier le build web dans Chromium (Playwright, capture d'écran) avant de clore une phase.
 
 ## Builds jouables

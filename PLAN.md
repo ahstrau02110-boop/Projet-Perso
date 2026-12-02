@@ -82,9 +82,19 @@ Projet Godot 4, git, CLAUDE.md, PLAN.md, autoloads vides, arborescence, scène d
 - Reste à faire : rien pour cette phase.
 - Équilibrage : sans objet.
 
-### Phase 1 — Cœur
+### Phase 1 — Cœur ✅
 Déplacement, auto-visée, auto-tir, ennemi qui poursuit, PV, mort, drop de gemmes, XP/niveau, système de stats, pooling.
 **Fini quand** on joue 2 min contre 100+ ennemis à 60 fps.
+- Jeu : `scenes/arena/arena.tscn` (scène principale). ZQSD/WASD/flèches/stick gauche, choix de niveau à la souris, touches 1-3 ou manette, R pour rejouer.
+- Tests : `tests/test_phase_1_systems.tscn` (stats, pool, XP, données) et `tests/test_phase_1_simulation.tscn` (bot 2 min invulnérable, puis 400 ennemis, puis mort).
+- Mesures (CPU, hors rendu) : run 2 min ≈ 1 ms/frame en moyenne, jusqu'à 366 ennemis ; 400 ennemis ≈ 4 ms/frame en natif, boucle ennemis ≈ 3,5 ms/frame en WebAssembly.
+- Reste à faire (phases suivantes) : vagues WaveData et boutique (P2), espèces/stades/statuts (P3), nombres de dégâts et juice (P6). Les FPS réels sur GPU sont à confirmer par Val (compteur en haut à droite).
+- Équilibrage à tester :
+  - Dragon : 20 PV, vitesse 420, ramassage 140 ; invulnérabilité 0,5 s après un coup.
+  - Crachat de braise : 6 dégâts, 0,4 s, portée 520, perforation 1.
+  - Lancier 5 PV / 150 vitesse / 2 dégâts ; Bouclier 14 PV / 105 / 3 (tirage 4:1).
+  - Spawn : 1/s + 0,06/s par seconde écoulée, PV ennemis +25 %/min, plafond 400.
+  - XP : (niveau + 3)² par niveau, +1 PV max auto par niveau ; 10 améliorations de niveau (valeurs dans `data/items/level_upgrades/`).
 
 ### Phase 2 — Boucle de run
 Spawner data-driven (`WaveData`), vagues 1-20, boutique (reroll, verrou), 6 slots, écran de fin, choix victoire/infini avec scaling.
@@ -115,6 +125,16 @@ Windows + web (itch.io).
 - Couches de collision : world, player, enemies, player_attacks, enemy_attacks, pickups (cf. CLAUDE.md).
 - Builds Web + Windows mis en place dès la Phase 0 (Val n'a pas Godot) : chaque phase est jouable sur PC ou navigateur. La Phase 7 garde la publication itch.io et le polish d'export.
 - Web exporté sans threads : pas besoin d'en-têtes COOP/COEP, fonctionne sur GitHub Pages et itch.io.
+- Godot n'affiche pas les warnings GDScript à l'exécution : les warnings de typage/inutilisés sont réglés en **erreur** dans `project.godot`, donc détectés par les tests.
+- Phase 1 : spawner continu temporaire (exports sur `EnemySpawner`), remplacé par WaveData en Phase 2.
+- Arme de test Phase 1 : « Crachat de braise » (projectile simple), arme de départ provisoire de l'espèce Feu jusqu'au Souffle de feu (Phase 3).
+- Armure : dégâts reçus × 10 / (10 + armure). Pas d'armure négative pour l'instant.
+- Régénération : PV par seconde (stat `hp_regen`).
+- Bonus automatique de +1 PV max par niveau, en plus du choix d'amélioration.
+- Ennemis : déplacés par une boucle centrale (`EnemySpawner`) avec grille spatiale compacte ; séparation recalculée une frame sur deux. Grille dimensionnée pour des rayons ≤ 32 px : les gros ennemis (boss) auront leur propre logique.
+- Ennemis en apparition (0,6 s) : semi-transparents, ni ciblables ni dangereux.
+- Gemmes plafonnées à 250 : au-delà, l'XP s'ajoute à une gemme existante (couleur selon la valeur).
+- Le compteur de FPS reste affiché dans le HUD jusqu'à la Phase 6 (debug).
 
 ## À fournir par Val
 Sprites du dragon (5 stades × 6 espèces), ennemis, UI, sons. Placeholders en attendant.
