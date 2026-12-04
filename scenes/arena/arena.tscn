@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://scenes/arena/arena.gd" id="1"]
 [ext_resource type="Resource" path="res://data/species/fire.tres" id="2"]
@@ -18,11 +18,13 @@
 [ext_resource type="Script" path="res://scenes/ui/run_end_panel.gd" id="17"]
 [ext_resource type="Script" path="res://scenes/fx/fx_layer.gd" id="18"]
 [ext_resource type="Script" path="res://scenes/fx/hazard_layer.gd" id="19"]
+[ext_resource type="Resource" path="res://data/arenas/1_meadow.tres" id="20"]
 
 [node name="Arena" type="Node2D"]
 script = ExtResource("1")
 species = ExtResource("2")
 run_config = ExtResource("9")
+arena_data = ExtResource("20")
 
 [node name="Pools" type="Node2D" parent="."]
 

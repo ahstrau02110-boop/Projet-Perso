@@ -20,6 +20,8 @@ var kills: int = 0
 var run_time: float = 0.0
 var is_running: bool = false
 var player_position: Vector2 = Vector2.ZERO
+## Arène choisie au menu (null : celle de la scène).
+var selected_arena: ArenaData
 
 var wave: int = 0
 var wave_time_left: float = 0.0

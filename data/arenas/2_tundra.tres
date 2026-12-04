@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ArenaData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/arena_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"tundra"
+display_name = "Toundra"
+description = "Très vaste : de la place pour fuir, mais les ennemis arrivent de loin."
+size = Vector2(3200, 2000)
+floor_color = Color(0.86, 0.93, 0.98, 1)
+grid_color = Color(0.74, 0.84, 0.93, 1)
+border_color = Color(0.3, 0.42, 0.58, 1)
+grid_step = 140.0
+decor_color = Color(1, 1, 1, 0.7)
+decor_count = 70

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ArenaData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/arena_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"caldera"
+display_name = "Caldeira"
+description = "Arène étroite : combats rapprochés, pour dragons aguerris."
+size = Vector2(1800, 1150)
+floor_color = Color(0.42, 0.3, 0.3, 1)
+grid_color = Color(0.5, 0.36, 0.34, 1)
+border_color = Color(0.95, 0.45, 0.15, 1)
+grid_step = 100.0
+decor_color = Color(0.3, 0.2, 0.2, 0.5)
+decor_count = 25

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ArenaData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/arena_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"meadow"
+display_name = "Prairie"
+description = "Terrain dégagé, taille moyenne."
+size = Vector2(2400, 1500)
+floor_color = Color(0.96, 0.88, 0.72, 1)
+grid_color = Color(0.88, 0.78, 0.6, 1)
+border_color = Color(0.55, 0.38, 0.3, 1)
+decor_color = Color(0.78, 0.86, 0.5, 0.55)
+decor_count = 40

@@ -4,13 +4,10 @@ extends Node2D
 
 @export var species: SpeciesData
 @export var run_config: RunConfig
-@export var arena_size: Vector2 = Vector2(2400, 1500)
+## Arène par défaut ; remplacée par celle choisie au menu (GameState.selected_arena).
+@export var arena_data: ArenaData
 
-const FLOOR_COLOR: Color = Color(0.96, 0.88, 0.72)
-const GRID_COLOR: Color = Color(0.88, 0.78, 0.6)
-const BORDER_COLOR: Color = Color(0.55, 0.38, 0.3)
-const GRID_STEP: float = 120.0
-
+var arena_size: Vector2 = Vector2(2400, 1500)
 var bounds: Rect2
 
 @onready var player: Player = $Player
@@ -25,6 +22,11 @@ var bounds: Rect2
 
 func _ready() -> void:
 	get_tree().paused = false
+	if GameState.selected_arena != null:
+		arena_data = GameState.selected_arena
+	if arena_data == null:
+		arena_data = ArenaData.new()
+	arena_size = arena_data.size
 	bounds = Rect2(-arena_size * 0.5, arena_size)
 	GameState.start_run(species, run_config)
 	player.setup(species, bounds)
@@ -41,13 +43,20 @@ func _ready() -> void:
 
 
 func _draw_floor(canvas: Node2D) -> void:
-	canvas.draw_rect(bounds.grow(24.0), BORDER_COLOR)
-	canvas.draw_rect(bounds, FLOOR_COLOR)
-	var x: float = bounds.position.x + GRID_STEP
+	var data: ArenaData = arena_data
+	canvas.draw_rect(bounds.grow(24.0), data.border_color)
+	canvas.draw_rect(bounds, data.floor_color)
+	# Décor reproductible : même graine pour une même arène.
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = hash(data.id)
+	for i: int in data.decor_count:
+		var at: Vector2 = Vector2(rng.randf_range(bounds.position.x, bounds.end.x), rng.randf_range(bounds.position.y, bounds.end.y))
+		canvas.draw_circle(at, rng.randf_range(10.0, 34.0), data.decor_color)
+	var x: float = bounds.position.x + data.grid_step
 	while x < bounds.end.x:
-		canvas.draw_line(Vector2(x, bounds.position.y), Vector2(x, bounds.end.y), GRID_COLOR, 3.0)
-		x += GRID_STEP
-	var y: float = bounds.position.y + GRID_STEP
+		canvas.draw_line(Vector2(x, bounds.position.y), Vector2(x, bounds.end.y), data.grid_color, 3.0)
+		x += data.grid_step
+	var y: float = bounds.position.y + data.grid_step
 	while y < bounds.end.y:
-		canvas.draw_line(Vector2(bounds.position.x, y), Vector2(bounds.end.x, y), GRID_COLOR, 3.0)
-		y += GRID_STEP
+		canvas.draw_line(Vector2(bounds.position.x, y), Vector2(bounds.end.x, y), data.grid_color, 3.0)
+		y += data.grid_step
