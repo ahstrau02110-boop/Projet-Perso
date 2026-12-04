@@ -1,7 +1,7 @@
 class_name WeaponData
 extends Resource
 ## Définition d'une arme. `weapon_scene` porte le comportement (projectile, cône, aura…).
-## 4 niveaux (amélioration par doublons). Le statut appliqué arrive en Phase 3.
+## 4 niveaux (amélioration par doublons).
 
 const MAX_LEVEL: int = 4
 
@@ -24,6 +24,24 @@ const MAX_LEVEL: int = 4
 @export var spread_degrees: float = 12.0
 @export var pierce: int = 0
 @export var projectile_radius: float = 10.0
+
+@export_group("Zone")
+## Ouverture du cône / de l'arc (armes de zone), en degrés.
+@export var area_angle_degrees: float = 60.0
+## Rayon des flaques, distance de rebond des chaînes.
+@export var area_radius: float = 80.0
+## Durée de vie des flaques.
+@export var area_duration: float = 3.0
+## Intervalle entre deux dégâts d'une flaque.
+@export var area_tick: float = 0.5
+## Libellé du nombre (« projectiles », « rebonds », « flaques »…).
+@export var count_label: String = "projectiles"
+
+@export_group("Statut")
+@export var status: StatusData
+@export_range(0.0, 1.0) var status_chance: float = 1.0
+## Dégâts par tick du statut (avant niveau et stat Dégâts), pour les statuts de dégâts.
+@export var status_power: float = 0.0
 
 @export_group("Niveaux (index 0 = niveau 1)")
 @export var level_damage: PackedFloat32Array = PackedFloat32Array([1.0, 1.4, 1.9, 2.6])
@@ -52,15 +70,22 @@ func get_pierce(level: int) -> int:
 	return pierce + roundi(_at(level_extra_pierce, level, 0.0))
 
 
+func get_status_power(level: int) -> float:
+	return status_power * _at(level_damage, level, 1.0)
+
+
 func describe(level: int) -> String:
 	var lines: PackedStringArray = []
 	lines.append("%s dégâts · %s s" % [snappedf(get_damage(level), 0.1), snappedf(get_cooldown(level), 0.01)])
 	var count: int = get_projectile_count(level)
 	if count > 1:
-		lines.append("%d projectiles" % count)
+		lines.append("%d %s" % [count, count_label])
 	var pierce_value: int = get_pierce(level)
 	if pierce_value > 0:
 		lines.append("perfore %d ennemi%s" % [pierce_value, "s" if pierce_value > 1 else ""])
+	if status != null:
+		var chance: String = "" if status_chance >= 1.0 else " (%d %%)" % roundi(status_chance * 100.0)
+		lines.append(status.display_name + chance)
 	lines.append("portée %d" % roundi(attack_range))
 	return "\n".join(lines)
 

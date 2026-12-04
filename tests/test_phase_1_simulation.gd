@@ -101,6 +101,9 @@ func _stress_step() -> void:
 	# Les 60 premières frames couvrent l'apparition (ennemis immobiles) : on mesure après.
 	if _stress_frame > 60:
 		_stress_samples.append(frame_ms)
+	# Les armes de zone tuent vite : on maintient la population pour mesurer à charge constante.
+	while _enemy_pool.active.size() < STRESS_ENEMIES:
+		_arena.spawner.spawn_random()
 	if _stress_frame >= STRESS_FRAMES + 60:
 		_stress_frame = -2
 		_finish()

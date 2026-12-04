@@ -1,12 +1,14 @@
 class_name Projectile
 extends Area2D
-## Projectile poolé : ligne droite, perforation, recul.
+## Projectile poolé : ligne droite, perforation, recul, statut de l'arme.
 
 var _velocity: Vector2 = Vector2.ZERO
 var _damage: float = 0.0
 var _pierce: int = 0
 var _life: float = 0.0
 var _knockback: float = 0.0
+var _weapon: WeaponData
+var _status_power: float = 0.0
 var _active: bool = false
 var _circle: CircleShape2D = CircleShape2D.new()
 
@@ -20,7 +22,9 @@ func _ready() -> void:
 	area_entered.connect(_on_area_entered)
 
 
-func launch(origin: Vector2, direction: Vector2, weapon: WeaponData, damage: float, is_crit: bool, reach: float, pierce: int) -> void:
+func launch(origin: Vector2, direction: Vector2, weapon: WeaponData, damage: float, is_crit: bool, reach: float, pierce: int, status_power: float = 0.0) -> void:
+	_weapon = weapon
+	_status_power = status_power
 	global_position = origin
 	rotation = direction.angle()
 	_velocity = direction * weapon.projectile_speed
@@ -58,7 +62,7 @@ func _on_area_entered(area: Area2D) -> void:
 	var enemy: Enemy = area as Enemy
 	if enemy == null or not enemy.is_targetable():
 		return
-	enemy.take_damage(_damage, _velocity.normalized() * _knockback)
+	Weapon.strike(enemy, _damage, _velocity.normalized() * _knockback, _weapon, _status_power)
 	if _pierce <= 0:
 		_finish()
 	else:
