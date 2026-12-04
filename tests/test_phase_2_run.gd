@@ -70,18 +70,31 @@ func _physics_process(_delta: float) -> void:
 			_finish()
 
 
-## Fuit les ennemis proches (répulsion en 1/d²), tourne autour du centre et y revient s'il s'en éloigne.
+## Fuit les ennemis trop proches (répulsion en 1/d²) en restant à portée de sa plus courte arme,
+## se rapproche de l'ennemi le plus proche s'il est hors de portée, tourne autour du centre.
 func _drive_bot() -> void:
 	var me: Vector2 = GameState.player_position
+	var reach: float = 350.0
+	for slot: WeaponSlot in GameState.inventory.weapons:
+		reach = minf(reach, slot.data.attack_range * GameState.stats.get_value(Stat.RANGE))
+	var comfort: float = reach * 0.7
 	var repel: Vector2 = Vector2.ZERO
+	var nearest: Vector2 = Vector2.ZERO
+	var nearest_sq: float = INF
 	for node: Node2D in PoolRegistry.get_pool(PoolRegistry.ENEMIES).active:
 		var offset: Vector2 = me - node.global_position
 		var dist_sq: float = offset.length_squared()
-		if dist_sq < 350.0 * 350.0:
+		if dist_sq < nearest_sq:
+			nearest_sq = dist_sq
+			nearest = offset
+		if dist_sq < comfort * comfort:
 			repel += offset / maxf(dist_sq, 100.0)
+	var approach: Vector2 = Vector2.ZERO
+	if nearest_sq < INF and nearest_sq > reach * reach * 0.8:
+		approach = -nearest.normalized() * 0.6
 	var to_center: Vector2 = -me / maxf(_arena.arena_size.y * 0.5, 1.0)
 	var tangent: Vector2 = Vector2(-me.y, me.x).normalized() * 0.4
-	var direction: Vector2 = (repel * 400.0 + to_center + tangent).limit_length(1.0)
+	var direction: Vector2 = (repel * 400.0 + approach + to_center + tangent).limit_length(1.0)
 	_set_axis(&"move_left", &"move_right", direction.x)
 	_set_axis(&"move_up", &"move_down", direction.y)
 
@@ -137,6 +150,8 @@ func _check_endless_and_die() -> void:
 	var expected_hp: float = config.waves[0].hp_multiplier * config.endless_hp_multiplier
 	var scaled_ok: bool = true
 	var seen: int = 0
+	# Les armes de zone peuvent avoir tout nettoyé : on garantit au moins un ennemi à mesurer.
+	_arena.spawner.spawn_random()
 	for node: Node2D in PoolRegistry.get_pool(PoolRegistry.ENEMIES).active:
 		var enemy: Enemy = node as Enemy
 		seen += 1

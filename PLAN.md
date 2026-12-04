@@ -112,8 +112,20 @@ Spawner data-driven (`WaveData`), vagues 1-20, boutique (reroll, verrou), 6 slot
   - Infini : ×2 PV, ×1,5 dégâts, ×1,2 débit par palier. Bonus de victoire : 150 or et 10 gemmes × numéro du palier.
   - Le joueur devient très fort en fin de palier (50+ objets) : à surveiller avec les vrais tests.
 
-### Phase 3 — Identité dragon + statuts
+### Phase 3 — Identité dragon + statuts ✅
 Œuf qui éclot, 5 stades, statuts (brûlure, gel, poison, étourdissement…), 6 armes de base (Souffle de feu, Souffle glacial, Éclair en chaîne, Crachat toxique, Coup de queue, Éboulis).
+- Statuts : `data/statuses/` (`StatusData` : dégâts sur la durée, ralentissement ou étourdissement ; durée, cumuls, réduction sur boss, teinte). `StatusSet` par ennemi, interrogeable (`has`, `stacks_of`) pour les réactions de la Phase 4.
+- Armes : 4 comportements réutilisables (`projectile_weapon`, `cone_weapon` pour souffles et coup de queue, `chain_weapon`, `puddle_weapon`) ; chaque arme = un `.tres` (statut, chance, puissance, zone). Espèce Feu : Souffle de feu au départ.
+- Dragon : `data/stages/` (`DragonStageData` : niveau requis, échelle, coquille, aura, son). Œuf qui tremble et éclot au début de la run (1,1 s), flash + son + annonce à chaque évolution, hitbox inchangée.
+- Tests : `tests/test_phase_3_systems.tscn` (statuts, ennemi sous statut, données d'armes, stades) et `tests/test_phase_3_combat.tscn` (éclosion, chaque arme sur des mannequins, évolution jusqu'à la forme ultime, 400 ennemis + 6 armes : ≈ 3 ms/frame).
+- Équilibrage : bot de `balance_run` revu (garde ses distances à ~70 % de la portée de sa plus courte arme au lieu de fuir à 350 px). Dernière mesure : 3 victoires sur 3, niveau 27-29 en fin de palier, vague 20 bouclée en ≈ 58 s, run ≈ 14 min.
+- Reste à faire (phases suivantes) : réactions entre statuts et synergies (P4), sprites des 5 stades × 6 espèces (Val), vrais sons (P6), nombres de dégâts (P6).
+- Équilibrage à tester :
+  - Souffle de feu : 4 dégâts / 0,35 s, cône 55°, portée 280, brûlure 1,5 / 0,5 s pendant 3 s (non cumulable).
+  - Souffle glacial : 3 / 0,4 s, cône 45°, portée 260, gel −50 % pendant 2 s (1 s sur boss).
+  - Éclair en chaîne : 9 / 0,9 s, 3 cibles, rebond 220. Crachat toxique : flaque Ø150, 3 s, 2 dégâts / 0,5 s + poison 1/s cumulable ×10 pendant 4 s.
+  - Coup de queue : 9 / 1,1 s, arc 220°, portée 170, gros recul. Éboulis : 14 / 1,5 s, lent (380 px/s), perfore 2, étourdit 1 s à 50 % (boss immunisés).
+  - Le run paraît plus facile qu'en Phase 2 (armes de zone) ; la forme ultime (niveau 30) n'est atteinte qu'en infini.
 
 ### Phase 4 — Contenu
 20 armes, sets, réactions, 6 fusions, grimoire, 4 tiers d'ennemis, élites, mini-boss, Gorgone, 2-3 arènes.
@@ -156,6 +168,11 @@ Windows + web (itch.io).
 - Phase 2 — boutique : 4 offres, verrou par offre (conservé entre relances et boutiques), prix et relance croissants. Les objets se cumulent sans limite.
 - Phase 2 — boss : PV multipliés par le palier seulement (pas par la vague). Boss de palier en boucle (Gorgone, Hydre, Gorgone…). Capitaine, Gorgone et Hydre sont des placeholders qui poursuivent, en attendant leurs patterns (Phase 4).
 - Phase 2 — armes de test « Stalactites » (éventail perforant) et « Épines venimeuses » (tir circulaire) : versions sans statut des armes de la Phase 4, pour tester les slots et doublons.
+
+- Phase 3 — stades : 5 stades aux niveaux 1/5/12/20/30. Le premier (« Dragonnet en coquille ») est le dragon tout juste éclos, avec un reste de coquille ; l'œuf lui-même n'est que l'animation de départ (le joueur peut déjà bouger, les armes tirent).
+- Phase 3 — statuts : un statut de dégâts tire sa puissance de l'arme (× niveau × stat Dégâts). Brûlure : rafraîchie, pas de cumul (garde la meilleure). Poison : cumulable. Gel : ralentit (le plus fort gagne). Étourdissement : immobile ; boss immunisés, gel réduit de moitié sur boss. Les dégâts de statut ne font ni flash ni recul.
+- Phase 3 — Crachat de braise retiré de la boutique (reste en données pour les tests). Stalactites et Épines venimeuses restent sans statut jusqu'à la Phase 4.
+- Phase 3 — sons d'éclosion et d'évolution générés (placeholders, `assets/audio/`), en attendant les vrais en Phase 6.
 
 ## À fournir par Val
 Sprites du dragon (5 stades × 6 espèces), ennemis, UI, sons. Placeholders en attendant.
