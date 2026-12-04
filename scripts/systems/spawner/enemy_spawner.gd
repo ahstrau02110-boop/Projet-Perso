@@ -46,8 +46,10 @@ func _physics_process(delta: float) -> void:
 	_frame += 1
 	var target: Vector2 = GameState.player_position
 	# Parcours à rebours : un ennemi tué par un statut pendant son tick est retiré du pool
-	# par échange avec le dernier, déjà traité.
+	# par échange avec le dernier, déjà traité. La mort d'un boss peut vider tout le pool.
 	for i: int in range(count - 1, -1, -1):
+		if i >= _pool.active.size():
+			continue
 		var enemy: Enemy = _pool.active[i] as Enemy
 		if (i + _frame) % 2 == 0:
 			enemy.separation = _grid.compute_push(i)
