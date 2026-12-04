@@ -57,6 +57,9 @@ func _hit_enemies() -> void:
 	var origin: Vector2 = global_position
 	var enemies: Array[Node2D] = Weapon.active_enemies()
 	for i: int in range(enemies.size() - 1, -1, -1):
+		# Un coup peut vider le pool (mort d'un boss en fin de vague) : on revérifie l'indice.
+		if i >= enemies.size():
+			continue
 		var enemy: Enemy = enemies[i] as Enemy
 		if not enemy.is_targetable():
 			continue

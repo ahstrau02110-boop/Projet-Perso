@@ -20,6 +20,7 @@ var bounds: Rect2
 @onready var shop_panel: ShopPanel = $UI/ShopPanel
 @onready var victory_panel: VictoryPanel = $UI/VictoryPanel
 @onready var run_end_panel: RunEndPanel = $UI/RunEndPanel
+@onready var hud: Hud = $UI/Hud
 
 
 func _ready() -> void:
@@ -28,18 +29,24 @@ func _ready() -> void:
 	GameState.start_run(species, run_config)
 	player.setup(species, bounds)
 	spawner.setup(bounds)
-	queue_redraw()
+	# Sol sur un calque très bas : flaques et souffles (z = -1) passent dessus, sous les ennemis.
+	var floor_layer: Node2D = Node2D.new()
+	floor_layer.name = &"Floor"
+	floor_layer.z_index = -10
+	floor_layer.draw.connect(_draw_floor.bind(floor_layer))
+	add_child(floor_layer)
+	move_child(floor_layer, 0)
 	run_director.start()
 
 
-func _draw() -> void:
-	draw_rect(bounds.grow(24.0), BORDER_COLOR)
-	draw_rect(bounds, FLOOR_COLOR)
+func _draw_floor(canvas: Node2D) -> void:
+	canvas.draw_rect(bounds.grow(24.0), BORDER_COLOR)
+	canvas.draw_rect(bounds, FLOOR_COLOR)
 	var x: float = bounds.position.x + GRID_STEP
 	while x < bounds.end.x:
-		draw_line(Vector2(x, bounds.position.y), Vector2(x, bounds.end.y), GRID_COLOR, 3.0)
+		canvas.draw_line(Vector2(x, bounds.position.y), Vector2(x, bounds.end.y), GRID_COLOR, 3.0)
 		x += GRID_STEP
 	var y: float = bounds.position.y + GRID_STEP
 	while y < bounds.end.y:
-		draw_line(Vector2(bounds.position.x, y), Vector2(bounds.end.x, y), GRID_COLOR, 3.0)
+		canvas.draw_line(Vector2(bounds.position.x, y), Vector2(bounds.end.x, y), GRID_COLOR, 3.0)
 		y += GRID_STEP
