@@ -65,16 +65,7 @@ func _hit_enemies(stats: Stats) -> void:
 
 
 func _block_projectiles() -> void:
-	var pool: NodePool = PoolRegistry.get_pool(PoolRegistry.ENEMY_PROJECTILES)
-	if pool == null:
-		return
-	for i: int in range(pool.active.size() - 1, -1, -1):
-		var projectile: Node2D = pool.active[i]
-		for orb: Vector2 in _orbs:
-			if projectile.global_position.distance_squared_to(orb) <= (_size + 10.0) * (_size + 10.0):
-				FxLayer.burst(projectile.global_position, 18.0, data.color, 0.2)
-				pool.release(projectile)
-				break
+	HazardLayer.block_projectiles(_orbs, _size, data.color)
 
 
 func orb_positions() -> PackedVector2Array:

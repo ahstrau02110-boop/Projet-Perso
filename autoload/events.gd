@@ -25,9 +25,16 @@ signal player_hp_changed(current: float, maximum: float)
 signal player_died()
 ## Charge du dragon : déplacement `offset` en `duration` secondes, invulnérable pendant la charge.
 signal dash_triggered(offset: Vector2, duration: float)
+## Attaque ennemie (projectile, zone, regard) qui atteint le dragon (dégâts avant armure).
+signal player_hit(damage: float)
+## Ralentissement du dragon (regard de la Gorgone…) : vitesse × `factor` pendant `duration` s.
+signal player_slowed(factor: float, duration: float)
 
 # Ennemis
 signal enemy_died(data: EnemyData, position: Vector2)
+signal elite_killed(data: EnemyData, position: Vector2)
+## Un ennemi invoque des renforts (le spawner les fait apparaître autour de `position`).
+signal minions_summoned(data: EnemyData, position: Vector2, count: int)
 signal boss_spawned(data: EnemyData)
 signal boss_hp_changed(current: float, maximum: float)
 signal boss_died(data: EnemyData)

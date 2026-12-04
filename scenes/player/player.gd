@@ -15,6 +15,8 @@ var max_hp: float = 0.0
 var _invulnerability: float = 0.0
 var _dash_velocity: Vector2 = Vector2.ZERO
 var _dash_time: float = 0.0
+var _slow_factor: float = 1.0
+var _slow_time: float = 0.0
 var _dead: bool = false
 var _stats: Stats
 
@@ -49,6 +51,8 @@ func setup(species: SpeciesData, arena_bounds: Rect2) -> void:
 	Events.inventory_changed.connect(_sync_weapons)
 	Events.wave_started.connect(_on_wave_started)
 	Events.dash_triggered.connect(_on_dash_triggered)
+	Events.player_hit.connect(take_damage)
+	Events.player_slowed.connect(_on_slowed)
 	_sync_weapons()
 	_emit_hp()
 
@@ -72,6 +76,7 @@ func _on_wave_started(_plan: WavePlan) -> void:
 	hp = max_hp
 	_invulnerability = 0.0
 	_dash_time = 0.0
+	_slow_time = 0.0
 	_emit_hp()
 
 
@@ -88,6 +93,9 @@ func _physics_process(delta: float) -> void:
 		return
 	var input: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
 	var speed: float = _stats.get_value(Stat.MOVE_SPEED)
+	if _slow_time > 0.0:
+		_slow_time -= delta
+		speed *= _slow_factor
 	var motion: Vector2 = input * speed * delta
 	if _dash_time > 0.0:
 		_dash_time -= delta
@@ -109,6 +117,17 @@ func _physics_process(delta: float) -> void:
 
 func is_dashing() -> bool:
 	return _dash_time > 0.0
+
+
+func is_slowed() -> bool:
+	return _slow_time > 0.0
+
+
+func _on_slowed(factor: float, duration: float) -> void:
+	if _dead or _dash_time > 0.0:
+		return
+	_slow_factor = minf(factor, _slow_factor) if _slow_time > 0.0 else factor
+	_slow_time = maxf(_slow_time, duration)
 
 
 func _on_dash_triggered(offset: Vector2, duration: float) -> void:

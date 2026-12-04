@@ -9,6 +9,7 @@ extends Node
 func _ready() -> void:
 	Events.enemy_died.connect(_on_enemy_died)
 	Events.wave_ended.connect(_on_wave_ended)
+	Events.elite_killed.connect(_on_elite_killed)
 
 
 func _on_wave_ended(_plan: WavePlan) -> void:
@@ -21,6 +22,12 @@ func _on_wave_ended(_plan: WavePlan) -> void:
 	pool.release_all()
 	if total > 0.0:
 		Events.xp_collected.emit(total)
+
+
+## Une élite lâche deux gemmes de plus.
+func _on_elite_killed(data: EnemyData, death_position: Vector2) -> void:
+	for i: int in 2:
+		_on_enemy_died(data, death_position + Vector2.from_angle(randf() * TAU) * 24.0)
 
 
 func _on_enemy_died(data: EnemyData, death_position: Vector2) -> void:

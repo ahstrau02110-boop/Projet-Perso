@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"creature_golem"
+display_name = "Golem"
+tier = 3
+max_hp = 90.0
+speed = 70.0
+contact_damage = 6.0
+radius = 32.0
+knockback_resistance = 0.95
+xp_value = 8.0
+color = Color(0.55, 0.5, 0.45, 1)
+placeholder_kind = 3

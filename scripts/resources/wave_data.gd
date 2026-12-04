@@ -13,3 +13,5 @@ extends Resource
 ## Boss de la vague : s'il existe, la vague se termine à sa mort et non au chrono.
 @export var boss: EnemyData
 @export var boss_delay: float = 1.5
+## Chance qu'un ennemi apparaisse en élite (PV ×4, dégâts ×1,5, gemme et XP bonus).
+@export_range(0.0, 1.0) var elite_chance: float = 0.0

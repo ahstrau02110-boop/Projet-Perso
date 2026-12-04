@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"creature_harpy"
+display_name = "Harpie"
+tier = 3
+max_hp = 18.0
+speed = 230.0
+contact_damage = 3.0
+radius = 18.0
+xp_value = 3.0
+movement = 1
+color = Color(0.95, 0.55, 0.75, 1)
+placeholder_kind = 2

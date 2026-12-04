@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_attack_data.gd" id="2"]
+
+[sub_resource type="Resource" id="attack_0"]
+script = ExtResource("2")
+kind = 1
+cooldown = 5.0
+attack_range = 950.0
+damage = 6.0
+radius = 95.0
+windup = 1.6
+color = Color(0.75, 0.5, 0.3, 1)
+
+[resource]
+script = ExtResource("1")
+id = &"elite_catapult"
+display_name = "Catapulte"
+tier = 2
+max_hp = 45.0
+speed = 55.0
+contact_damage = 3.0
+radius = 30.0
+knockback_resistance = 0.9
+xp_value = 5.0
+preferred_distance = 650.0
+color = Color(0.6, 0.45, 0.3, 1)
+placeholder_kind = 3
+attacks = Array[ExtResource("2")]([SubResource("attack_0")])

@@ -29,6 +29,7 @@ func _ready() -> void:
 	GameState.start_run(species, run_config)
 	player.setup(species, bounds)
 	spawner.setup(bounds)
+	($HazardLayer as HazardLayer).bounds = bounds.grow(300.0)
 	# Sol sur un calque très bas : flaques et souffles (z = -1) passent dessus, sous les ennemis.
 	var floor_layer: Node2D = Node2D.new()
 	floor_layer.name = &"Floor"

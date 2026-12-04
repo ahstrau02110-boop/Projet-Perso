@@ -4,6 +4,8 @@ extends Node
 const LEVEL_SOURCE: StringName = &"level"
 ## Bonus automatique par niveau, en plus du choix d'amélioration.
 const LEVEL_MAX_HP_BONUS: float = 1.0
+## Gemmes (monnaie méta) par élite vaincue.
+const ELITE_GEMS: int = 1
 
 var config: RunConfig = RunConfig.new()
 var stats: Stats = Stats.new()
@@ -37,6 +39,7 @@ func _ready() -> void:
 	Events.upgrade_chosen.connect(_on_upgrade_chosen)
 	Events.player_died.connect(_on_player_died)
 	Events.wave_ended.connect(_on_wave_ended)
+	Events.elite_killed.connect(func(_data: EnemyData, _at: Vector2) -> void: gems_collected += ELITE_GEMS)
 
 
 func _physics_process(delta: float) -> void:

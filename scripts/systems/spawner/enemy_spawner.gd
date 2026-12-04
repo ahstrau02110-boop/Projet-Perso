@@ -7,6 +7,9 @@ extends Node
 @export var group_radius: float = 90.0
 @export var grid_cell_size: float = 64.0
 
+## Plafond absolu (invocations comprises).
+const MAX_ENEMIES: int = 450
+
 var bounds: Rect2 = Rect2()
 var spawning_enabled: bool = false
 
@@ -27,6 +30,7 @@ func setup(arena_bounds: Rect2) -> void:
 	Events.wave_started.connect(_on_wave_started)
 	Events.wave_ended.connect(_on_wave_ended)
 	Events.player_died.connect(func() -> void: spawning_enabled = false)
+	Events.minions_summoned.connect(_on_minions_summoned)
 
 
 func _physics_process(delta: float) -> void:
@@ -77,7 +81,7 @@ func spawn_group() -> void:
 		if _pool.active.size() >= _plan.data.max_alive:
 			return
 		var offset: Vector2 = Vector2.ZERO if i == 0 else Vector2.from_angle(randf() * TAU) * randf_range(20.0, group_radius)
-		spawn(entry.enemy, (center + offset).clamp(bounds.position, bounds.end))
+		spawn(entry.enemy, (center + offset).clamp(bounds.position, bounds.end), true)
 
 
 ## Un ennemi de la vague en cours, sans limite de nombre (utilisé par les tests de charge).
@@ -88,17 +92,29 @@ func spawn_random() -> Enemy:
 	return spawn(entry.enemy, _pick_position())
 
 
-func spawn(data: EnemyData, spawn_position: Vector2) -> Enemy:
+func spawn(data: EnemyData, spawn_position: Vector2, can_be_elite: bool = false) -> Enemy:
 	var hp_multiplier: float = 1.0
 	var damage_multiplier: float = 1.0
+	var elite: bool = false
 	if _plan != null:
 		hp_multiplier = _plan.boss_hp_multiplier if data.is_boss else _plan.hp_multiplier
 		damage_multiplier = _plan.damage_multiplier
+		elite = can_be_elite and randf() < _plan.data.elite_chance
 	var enemy: Enemy = _pool.acquire() as Enemy
-	enemy.setup(data, hp_multiplier, damage_multiplier, spawn_position)
+	enemy.setup(data, hp_multiplier, damage_multiplier, spawn_position, elite)
 	if not enemy.died.is_connected(_on_enemy_died):
 		enemy.died.connect(_on_enemy_died)
 	return enemy
+
+
+func _on_minions_summoned(data: EnemyData, at: Vector2, count: int) -> void:
+	if not spawning_enabled:
+		return
+	for i: int in count:
+		if _pool.active.size() >= MAX_ENEMIES:
+			return
+		var offset: Vector2 = Vector2.from_angle(TAU * i / maxf(1.0, count)) * group_radius
+		spawn(data, (at + offset).clamp(bounds.position, bounds.end))
 
 
 func _on_wave_started(plan: WavePlan) -> void:
