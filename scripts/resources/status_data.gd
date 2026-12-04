@@ -6,6 +6,8 @@ extends Resource
 enum Effect { DAMAGE_OVER_TIME, SLOW, STUN }
 
 @export var id: StringName
+## Famille (« burn » pour Brûlure et ses versions améliorées). Vide = id.
+@export var family: StringName
 @export var display_name: String = ""
 @export var effect: Effect = Effect.DAMAGE_OVER_TIME
 @export var duration: float = 3.0
@@ -20,3 +22,9 @@ enum Effect { DAMAGE_OVER_TIME, SLOW, STUN }
 @export var tint: Color = Color.WHITE
 ## Priorité d'affichage de la teinte quand plusieurs statuts sont actifs.
 @export var tint_priority: int = 0
+## À la mort de l'ennemi, le statut se propage aux ennemis dans ce rayon (0 = non).
+@export var spread_radius: float = 0.0
+
+
+func family_id() -> StringName:
+	return family if family != &"" else id

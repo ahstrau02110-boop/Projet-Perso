@@ -27,7 +27,10 @@ func apply(status: StatusData, power: float, is_boss: bool) -> bool:
 	var duration: float = status.duration * (status.boss_duration_multiplier if is_boss else 1.0)
 	if duration <= 0.0:
 		return false
-	var index: int = _data.find(status)
+	var index: int = _index_of(status.family_id())
+	if index >= 0 and _data[index] != status:
+		# Version améliorée (ou d'origine) du même statut : elle prend la place.
+		_data[index] = status
 	if index < 0:
 		_data.append(status)
 		_time_left.append(duration)
@@ -45,18 +48,44 @@ func apply(status: StatusData, power: float, is_boss: bool) -> bool:
 	return true
 
 
+## Vrai si un statut de cet id ou de cette famille est actif.
 func has(status_id: StringName) -> bool:
-	for status: StatusData in _data:
-		if status.id == status_id:
-			return true
-	return false
+	return _index_of(status_id) >= 0
 
 
 func stacks_of(status_id: StringName) -> int:
+	var index: int = _index_of(status_id)
+	return _stacks[index] if index >= 0 else 0
+
+
+func power_of(status_id: StringName) -> float:
+	var index: int = _index_of(status_id)
+	return _power[index] if index >= 0 else 0.0
+
+
+func size() -> int:
+	return _data.size()
+
+
+func status_at(index: int) -> StatusData:
+	return _data[index]
+
+
+func power_at(index: int) -> float:
+	return _power[index]
+
+
+func remove(status_id: StringName) -> void:
+	var index: int = _index_of(status_id)
+	if index >= 0:
+		_remove(index)
+
+
+func _index_of(status_id: StringName) -> int:
 	for i: int in _data.size():
-		if _data[i].id == status_id:
-			return _stacks[i]
-	return 0
+		if _data[i].id == status_id or _data[i].family == status_id:
+			return i
+	return -1
 
 
 ## Fait avancer les statuts ; retourne les dégâts à infliger cette frame.

@@ -43,6 +43,7 @@ func _run() -> void:
 	await _test_sun_ray()
 	await _test_gold_coins()
 	_test_data()
+	await _test_burn_spread()
 	await _test_stress()
 	TestConfig.report("test_phase_4_weapons", _checks, _failures)
 	get_tree().quit(0 if _failures.is_empty() else 1)
@@ -170,6 +171,17 @@ func _test_data() -> void:
 	_check(count == 20, "20 armes en boutique (%d)" % count)
 	_check((load("res://data/weapons/stalactites.tres") as WeaponData).status != null, "stalactites : gel")
 	_check((load("res://data/weapons/venom_thorns.tres") as WeaponData).status != null, "épines : poison")
+
+
+func _test_burn_spread() -> void:
+	var dummies: Array[Enemy] = await _setup(&"fire_breath", [Vector2(120, 0), Vector2(120, 120)])
+	for i: int in 3:
+		GameState.inventory.add_weapon(_weapon().data)
+	_check(GameState.synergies.points_of(Element.FIRE) == 4, "set feu à 4 points")
+	dummies[0].hp = 6.0
+	await _frames(60)
+	_check(not dummies[0].is_alive() or not NodePool.is_in_use(dummies[0]), "cible brûlée morte")
+	_check(dummies[1].statuses.has(&"burn"), "brûlure propagée au voisin hors du cône")
 
 
 func _test_stress() -> void:

@@ -9,6 +9,7 @@ var config: RunConfig = RunConfig.new()
 var stats: Stats = Stats.new()
 var inventory: RunInventory = RunInventory.new(stats)
 var shop: Shop
+var synergies: SynergyState = SynergyState.new(stats)
 
 var level: int = 1
 var xp: float = 0.0
@@ -51,7 +52,11 @@ func start_run(species: SpeciesData, run_config: RunConfig = null) -> void:
 			var value: float = species.base_stats[key]
 			stats.set_base(StringName(str(key)), value)
 	inventory = RunInventory.new(stats, config.weapon_slots)
-	inventory.changed.connect(func() -> void: Events.inventory_changed.emit())
+	synergies = SynergyState.create(stats)
+	# Les synergies sont recalculées avant que les autres systèmes apprennent le changement.
+	inventory.changed.connect(func() -> void:
+		synergies.refresh(inventory.weapons)
+		Events.inventory_changed.emit())
 	inventory.gold_changed.connect(func(amount: int) -> void: Events.gold_changed.emit(amount))
 	shop = Shop.create(config)
 	level = 1

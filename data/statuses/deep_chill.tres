@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatusData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/status_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"deep_chill"
+family = &"chill"
+display_name = "Gel profond"
+effect = 1
+duration = 2.5
+slow_factor = 0.3
+boss_duration_multiplier = 0.5
+tint = Color(0.45, 0.75, 1, 1)
+tint_priority = 2

@@ -69,7 +69,7 @@ static func damage_multiplier(weapon_data: WeaponData, stats: Stats) -> float:
 static func strike(enemy: Enemy, damage: float, knockback: Vector2, weapon_data: WeaponData, power: float) -> void:
 	enemy.take_damage(damage, knockback)
 	if weapon_data.status != null and enemy.is_alive() and randf() < weapon_data.status_chance:
-		enemy.apply_status(weapon_data.status, power)
+		enemy.apply_status(GameState.synergies.upgrade(weapon_data.status), power)
 
 
 ## Ennemis actifs (à parcourir à rebours si on peut en tuer pendant le parcours).

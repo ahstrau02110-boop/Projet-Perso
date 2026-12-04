@@ -7,6 +7,7 @@ var _hp_label: Label
 var _xp_bar: ProgressBar
 var _level_label: Label
 var _gold_label: Label
+var _sets_label: Label
 var _wave_label: Label
 var _timer_label: Label
 var _boss_box: VBoxContainer
@@ -34,6 +35,7 @@ func _ready() -> void:
 	Events.boss_hp_changed.connect(_on_boss_hp_changed)
 	Events.boss_died.connect(func(_data: EnemyData) -> void: _boss_box.visible = false)
 	Events.dragon_evolved.connect(_on_dragon_evolved)
+	Events.inventory_changed.connect(_refresh_sets)
 
 
 func _process(delta: float) -> void:
@@ -69,6 +71,15 @@ func _on_xp_changed(current: float, required: float, level: int) -> void:
 
 func _on_gold_changed(amount: int) -> void:
 	_gold_label.text = "Or : %d" % amount
+
+
+## Sets actifs : « Feu 4 · Glace 2 » (points, seulement si au moins un palier est atteint).
+func _refresh_sets() -> void:
+	var parts: PackedStringArray = []
+	for element_set: ElementSetData in GameState.synergies.sets:
+		if GameState.synergies.tier_count(element_set.element) > 0:
+			parts.append("%s %d" % [element_set.display_name, GameState.synergies.points_of(element_set.element)])
+	_sets_label.text = "  ·  ".join(parts)
 
 
 func _on_wave_started(plan: WavePlan) -> void:
@@ -126,6 +137,8 @@ func _build() -> void:
 	_gold_label = UiStyle.label(30, "Or : 0")
 	_gold_label.add_theme_color_override(&"font_color", UiStyle.GOLD)
 	top_left.add_child(_gold_label)
+	_sets_label = UiStyle.label(24)
+	top_left.add_child(_sets_label)
 
 	var top_center: VBoxContainer = VBoxContainer.new()
 	top_center.set_anchors_preset(Control.PRESET_CENTER_TOP)

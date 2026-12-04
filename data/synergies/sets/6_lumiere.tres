@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="ElementSetData" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/element_set_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/resources/set_tier_data.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/resources/status_data.gd" id="4"]
+
+[sub_resource type="Resource" id="mod_0_0"]
+script = ExtResource("3")
+stat = &"damage_lumiere"
+flat = 0.15
+multiplier = 1.0
+
+[sub_resource type="Resource" id="tier_0"]
+script = ExtResource("2")
+threshold = 2
+modifiers = Array[ExtResource("3")]([SubResource("mod_0_0")])
+status_from = Array[ExtResource("4")]([])
+status_to = Array[ExtResource("4")]([])
+description = ""
+
+[sub_resource type="Resource" id="mod_1_0"]
+script = ExtResource("3")
+stat = &"crit_chance"
+flat = 0.08
+multiplier = 1.0
+
+[sub_resource type="Resource" id="tier_1"]
+script = ExtResource("2")
+threshold = 4
+modifiers = Array[ExtResource("3")]([SubResource("mod_1_0")])
+status_from = Array[ExtResource("4")]([])
+status_to = Array[ExtResource("4")]([])
+description = ""
+
+[sub_resource type="Resource" id="mod_2_0"]
+script = ExtResource("3")
+stat = &"crit_damage"
+flat = 0.3
+multiplier = 1.0
+
+[sub_resource type="Resource" id="mod_2_1"]
+script = ExtResource("3")
+stat = &"damage_lumiere"
+flat = 0.2
+multiplier = 1.0
+
+[sub_resource type="Resource" id="tier_2"]
+script = ExtResource("2")
+threshold = 6
+modifiers = Array[ExtResource("3")]([SubResource("mod_2_0"), SubResource("mod_2_1")])
+status_from = Array[ExtResource("4")]([])
+status_to = Array[ExtResource("4")]([])
+description = ""
+
+[resource]
+script = ExtResource("1")
+element = &"lumiere"
+display_name = "Lumière"
+tiers = Array[ExtResource("2")]([SubResource("tier_0"), SubResource("tier_1"), SubResource("tier_2")])

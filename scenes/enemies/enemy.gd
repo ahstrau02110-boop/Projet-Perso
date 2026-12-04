@@ -135,7 +135,22 @@ func _lose_hp(amount: float) -> void:
 		Events.boss_hp_changed.emit(maxf(hp, 0.0), max_hp)
 	if hp <= 0.0:
 		_alive = false
+		_spread_statuses()
 		Events.enemy_died.emit(data, global_position)
 		if data.is_boss:
 			Events.boss_died.emit(data)
 		died.emit(self)
+
+
+## Statuts contagieux (ex. brûlure propagée) : transmis aux ennemis proches à la mort.
+func _spread_statuses() -> void:
+	for index: int in statuses.size():
+		var status: StatusData = statuses.status_at(index)
+		if status.spread_radius <= 0.0:
+			continue
+		var power: float = statuses.power_at(index)
+		for node: Node2D in Weapon.active_enemies():
+			var other: Enemy = node as Enemy
+			if other != self and other.is_targetable() and other.global_position.distance_squared_to(global_position) <= status.spread_radius * status.spread_radius:
+				other.apply_status(status, power)
+		FxLayer.burst(global_position, status.spread_radius, status.tint, 0.3)

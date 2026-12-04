@@ -15,7 +15,7 @@ func _ready() -> void:
 
 
 func _attack(target: Enemy, _reach: float, stats: Stats) -> void:
-	var count: int = data.get_projectile_count(level)
+	var count: int = data.get_projectile_count(level) + roundi(stats.get_value(Stat.CHAIN_BONUS))
 	var bounce: float = data.area_radius * stats.get_value(Stat.RANGE)
 	var power: float = status_power(stats)
 	var points: PackedVector2Array = [global_position]

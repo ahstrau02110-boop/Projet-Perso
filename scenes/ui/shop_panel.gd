@@ -16,6 +16,7 @@ var _weapons_title: Label
 var _weapon_slots: HBoxContainer
 var _items_label: Label
 var _stats_label: Label
+var _sets_label: Label
 
 
 func _ready() -> void:
@@ -141,6 +142,23 @@ func _refresh_inventory(inventory: RunInventory) -> void:
 		var stat_name: String = Stat.label(stat)
 		stat_lines.append("%s%s : %s" % [stat_name.left(1).to_upper(), stat_name.substr(1), shown])
 	_stats_label.text = "\n".join(stat_lines)
+	_sets_label.text = sets_text()
+
+
+## Points par élément possédé et effet de chaque palier (atteint ou non).
+static func sets_text() -> String:
+	var lines: PackedStringArray = []
+	var synergies: SynergyState = GameState.synergies
+	for element_set: ElementSetData in synergies.sets:
+		var points: int = synergies.points_of(element_set.element)
+		if points <= 0:
+			continue
+		var tiers: PackedStringArray = []
+		for tier: SetTierData in element_set.tiers:
+			var mark: String = "[%d] " % tier.threshold
+			tiers.append(mark + tier.describe() + ("" if points >= tier.threshold else " (inactif)"))
+		lines.append("%s : %d pt%s\n  %s" % [element_set.display_name, points, "s" if points > 1 else "", "\n  ".join(tiers)])
+	return "\n".join(lines) if not lines.is_empty() else "Aucun set : 2 points d'un élément (niveaux cumulés) activent un bonus."
 
 
 func _build() -> void:
@@ -215,6 +233,11 @@ func _build() -> void:
 	stats_column.add_child(UiStyle.label(34, "Statistiques"))
 	_stats_label = UiStyle.label(25, "", false)
 	stats_column.add_child(_stats_label)
+	stats_column.add_child(UiStyle.label(30, "Sets d'éléments"))
+	_sets_label = UiStyle.label(19, "", false)
+	_sets_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_sets_label.custom_minimum_size = Vector2(380, 0)
+	stats_column.add_child(_sets_label)
 
 
 func _build_card(index: int) -> PanelContainer:
