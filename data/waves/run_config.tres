@@ -1,10 +1,13 @@
-[gd_resource type="Resource" script_class="RunConfig" load_steps=25 format=3]
+[gd_resource type="Resource" script_class="RunConfig" load_steps=28 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/run_config.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/resources/wave_data.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="3"]
 [ext_resource type="Resource" path="res://data/enemies/boss_gorgon.tres" id="4"]
 [ext_resource type="Resource" path="res://data/enemies/boss_hydra.tres" id="5"]
+[ext_resource type="Resource" path="res://data/enemies/boss_chimera.tres" id="6"]
+[ext_resource type="Resource" path="res://data/enemies/boss_cerberus.tres" id="7"]
+[ext_resource type="Resource" path="res://data/enemies/boss_kraken.tres" id="8"]
 [ext_resource type="Resource" path="res://data/waves/wave_01.tres" id="w1"]
 [ext_resource type="Resource" path="res://data/waves/wave_02.tres" id="w2"]
 [ext_resource type="Resource" path="res://data/waves/wave_03.tres" id="w3"]
@@ -29,5 +32,5 @@
 [resource]
 script = ExtResource("1")
 waves = Array[ExtResource("2")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w7"), ExtResource("w8"), ExtResource("w9"), ExtResource("w10"), ExtResource("w11"), ExtResource("w12"), ExtResource("w13"), ExtResource("w14"), ExtResource("w15"), ExtResource("w16"), ExtResource("w17"), ExtResource("w18"), ExtResource("w19"), ExtResource("w20")])
-tier_bosses = Array[ExtResource("3")]([ExtResource("4"), ExtResource("5")])
+tier_bosses = Array[ExtResource("3")]([ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8")])
 gold_per_xp = 0.5

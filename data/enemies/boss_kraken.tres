@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_attack_data.gd" id="2"]
+
+[sub_resource type="Resource" id="attack_0"]
+script = ExtResource("2")
+kind = 1
+cooldown = 3.6
+attack_range = 1100.0
+damage = 6.0
+count = 6
+radius = 80.0
+windup = 1.2
+color = Color(0.3, 0.6, 1, 1)
+
+[sub_resource type="Resource" id="attack_1"]
+script = ExtResource("2")
+kind = 0
+cooldown = 5.0
+attack_range = 1100.0
+damage = 3.0
+count = 24
+spread_degrees = 360.0
+speed = 220.0
+radius = 12.0
+color = Color(0.25, 0.5, 0.95, 1)
+
+[sub_resource type="Resource" id="attack_2"]
+script = ExtResource("2")
+kind = 4
+cooldown = 9.0
+attack_range = 800.0
+damage = 5.0
+windup = 1.1
+angle_degrees = 70.0
+slow_factor = 0.4
+duration = 1.5
+color = Color(0.2, 0.3, 0.9, 1)
+
+[resource]
+script = ExtResource("1")
+id = &"boss_kraken"
+display_name = "Kraken"
+tier = 4
+max_hp = 65000.0
+speed = 80.0
+contact_damage = 12.0
+radius = 66.0
+xp_value = 90.0
+gem_reward = 18
+knockback_resistance = 1.0
+is_boss = true
+preferred_distance = 450.0
+color = Color(0.2, 0.45, 0.8, 1)
+placeholder_kind = 1
+attacks = Array[ExtResource("2")]([SubResource("attack_0"), SubResource("attack_1"), SubResource("attack_2")])

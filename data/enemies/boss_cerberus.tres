@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/creature_minotaur.tres" id="s_creature_minotaur"]
+
+[sub_resource type="Resource" id="attack_0"]
+script = ExtResource("2")
+kind = 2
+cooldown = 2.8
+attack_range = 650.0
+windup = 0.6
+speed = 760.0
+duration = 0.55
+
+[sub_resource type="Resource" id="attack_1"]
+script = ExtResource("2")
+kind = 0
+cooldown = 3.6
+attack_range = 900.0
+damage = 3.0
+count = 12
+spread_degrees = 360.0
+speed = 300.0
+radius = 12.0
+color = Color(1, 0.35, 0.15, 1)
+
+[sub_resource type="Resource" id="attack_2"]
+script = ExtResource("2")
+kind = 3
+cooldown = 12.0
+attack_range = 3000.0
+count = 2
+summon = ExtResource("s_creature_minotaur")
+
+[resource]
+script = ExtResource("1")
+id = &"boss_cerberus"
+display_name = "Cerbère"
+tier = 4
+max_hp = 55000.0
+speed = 150.0
+contact_damage = 14.0
+radius = 58.0
+xp_value = 80.0
+gem_reward = 15
+knockback_resistance = 1.0
+is_boss = true
+color = Color(0.35, 0.2, 0.25, 1)
+placeholder_kind = 3
+attacks = Array[ExtResource("2")]([SubResource("attack_0"), SubResource("attack_1"), SubResource("attack_2")])

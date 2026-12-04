@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_attack_data.gd" id="2"]
+
+[sub_resource type="Resource" id="attack_0"]
+script = ExtResource("2")
+kind = 2
+cooldown = 4.5
+attack_range = 600.0
+windup = 0.7
+speed = 720.0
+duration = 0.7
+
+[sub_resource type="Resource" id="attack_1"]
+script = ExtResource("2")
+kind = 1
+cooldown = 4.0
+attack_range = 800.0
+damage = 6.0
+count = 3
+radius = 100.0
+windup = 1.0
+color = Color(1, 0.45, 0.15, 1)
+
+[sub_resource type="Resource" id="attack_2"]
+script = ExtResource("2")
+kind = 0
+cooldown = 3.0
+attack_range = 750.0
+damage = 3.5
+count = 3
+spread_degrees = 30.0
+speed = 420.0
+radius = 13.0
+color = Color(1, 0.6, 0.2, 1)
+
+[resource]
+script = ExtResource("1")
+id = &"boss_chimera"
+display_name = "Chimère"
+tier = 4
+max_hp = 55000.0
+speed = 135.0
+contact_damage = 12.0
+radius = 60.0
+xp_value = 80.0
+gem_reward = 15
+knockback_resistance = 1.0
+is_boss = true
+color = Color(0.9, 0.55, 0.2, 1)
+placeholder_kind = 0
+attacks = Array[ExtResource("2")]([SubResource("attack_0"), SubResource("attack_1"), SubResource("attack_2")])

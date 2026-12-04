@@ -56,7 +56,7 @@ func _test_plans(config: RunConfig) -> void:
 	var forty: WavePlan = config.make_plan(40)
 	_check(forty.is_final and forty.boss.id == &"boss_hydra", "vague 40 : boss différent")
 	_check(is_equal_approx(forty.boss_hp_multiplier, config.endless_hp_multiplier), "PV du boss ×palier seulement")
-	_check(config.make_plan(60).boss.id == &"boss_gorgon", "boss en boucle")
+	_check(config.make_plan(60).boss.id == &"boss_chimera" and config.make_plan(120).boss.id == &"boss_gorgon", "boss en boucle")
 
 
 func _test_inventory() -> void:

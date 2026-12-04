@@ -11,6 +11,7 @@ var _checks: int = 0
 var _hits: int = 0
 var _slows: int = 0
 var _elite_kills: int = 0
+var _summons: int = 0
 
 
 func _ready() -> void:
@@ -26,6 +27,7 @@ func _ready() -> void:
 	Events.player_hit.connect(func(_damage: float) -> void: _hits += 1)
 	Events.player_slowed.connect(func(_factor: float, _duration: float) -> void: _slows += 1)
 	Events.elite_killed.connect(func(_data: EnemyData, _at: Vector2) -> void: _elite_kills += 1)
+	Events.minions_summoned.connect(func(_data: EnemyData, _at: Vector2, _count: int) -> void: _summons += 1)
 	_run()
 
 
@@ -41,6 +43,8 @@ func _run() -> void:
 	await _test_harpy()
 	await _test_gaze()
 	await _test_elite()
+	for id: StringName in [&"boss_captain", &"boss_gorgon", &"boss_hydra", &"boss_chimera", &"boss_cerberus", &"boss_kraken"]:
+		await _test_boss(id)
 	_test_summon()
 	_test_block()
 	_test_waves()
@@ -131,6 +135,33 @@ func _test_elite() -> void:
 	_reset()
 
 
+## Chaque boss enchaîne au moins deux types d'attaques différents en 10 s.
+func _test_boss(id: StringName) -> void:
+	var boss: Enemy = await _place(id, Vector2(400, 0))
+	_summons = 0
+	var kinds: Dictionary = {}
+	var layer: HazardLayer = HazardLayer.instance()
+	var counts: PackedInt32Array = [0, 0, 0]
+	for i: int in 600:
+		await get_tree().physics_frame
+		if layer.projectile_count() > counts[0]:
+			kinds[&"projectile"] = true
+		if layer.zone_count() > counts[1]:
+			kinds[&"zone"] = true
+		if layer.gaze_count() > counts[2]:
+			kinds[&"gaze"] = true
+		counts = [layer.projectile_count(), layer.zone_count(), layer.gaze_count()]
+		if boss.is_charging():
+			kinds[&"charge"] = true
+		if _summons > 0:
+			kinds[&"summon"] = true
+	_check(boss.data.attacks.size() >= 2 and kinds.size() >= 2, "%s : patterns variés (%s)" % [id, ", ".join(PackedStringArray(kinds.keys()))])
+	_check(not boss.is_enraged(), "%s : calme au-dessus de 50 %% PV" % id)
+	boss.hp = boss.max_hp * 0.4
+	_check(boss.is_enraged(), "%s : enragé sous 50 %% PV" % id)
+	_reset()
+
+
 func _test_summon() -> void:
 	_reset()
 	var before: int = _pool.active.size()
@@ -171,6 +202,7 @@ func _test_waves() -> void:
 	_check(ordered, "vagues : chance d'élite croissante")
 	_check(max_tier_late >= 3, "vagues : créatures (tier 3) en fin de run")
 	_check(config.waves[9].boss != null and not config.tier_bosses.is_empty(), "vagues : capitaine en 10, boss de palier en 20")
+	_check(config.tier_bosses.size() == 5, "vagues : 5 légendes en boucle (Gorgone, Hydre, Chimère, Cerbère, Kraken)")
 
 
 func _place(id: StringName, offset: Vector2) -> Enemy:

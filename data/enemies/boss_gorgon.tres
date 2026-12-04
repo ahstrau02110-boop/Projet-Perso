@@ -1,6 +1,40 @@
-[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="EnemyData" load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/soldier_archer.tres" id="s_soldier_archer"]
+
+[sub_resource type="Resource" id="attack_0"]
+script = ExtResource("2")
+kind = 4
+cooldown = 6.0
+attack_range = 750.0
+damage = 6.0
+windup = 1.0
+angle_degrees = 50.0
+slow_factor = 0.25
+duration = 2.0
+color = Color(0.4, 1, 0.6, 1)
+
+[sub_resource type="Resource" id="attack_1"]
+script = ExtResource("2")
+kind = 0
+cooldown = 4.5
+attack_range = 900.0
+damage = 3.0
+count = 16
+spread_degrees = 360.0
+speed = 260.0
+radius = 12.0
+color = Color(0.45, 0.9, 0.5, 1)
+
+[sub_resource type="Resource" id="attack_2"]
+script = ExtResource("2")
+kind = 3
+cooldown = 12.0
+attack_range = 3000.0
+count = 3
+summon = ExtResource("s_soldier_archer")
 
 [resource]
 script = ExtResource("1")
@@ -15,5 +49,7 @@ xp_value = 60.0
 gem_reward = 10
 knockback_resistance = 1.0
 is_boss = true
+preferred_distance = 300.0
 color = Color(0.25, 0.7, 0.55, 1)
 placeholder_kind = 1
+attacks = Array[ExtResource("2")]([SubResource("attack_0"), SubResource("attack_1"), SubResource("attack_2")])

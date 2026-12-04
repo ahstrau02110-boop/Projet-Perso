@@ -1,6 +1,37 @@
-[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="EnemyData" load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/soldier_spearman.tres" id="s_soldier_spearman"]
+
+[sub_resource type="Resource" id="attack_0"]
+script = ExtResource("2")
+kind = 2
+cooldown = 5.0
+attack_range = 520.0
+windup = 0.8
+speed = 640.0
+duration = 0.7
+
+[sub_resource type="Resource" id="attack_1"]
+script = ExtResource("2")
+kind = 0
+cooldown = 3.5
+attack_range = 650.0
+damage = 3.0
+count = 5
+spread_degrees = 60.0
+speed = 300.0
+radius = 11.0
+color = Color(0.95, 0.35, 0.3, 1)
+
+[sub_resource type="Resource" id="attack_2"]
+script = ExtResource("2")
+kind = 3
+cooldown = 9.0
+attack_range = 3000.0
+count = 4
+summon = ExtResource("s_soldier_spearman")
 
 [resource]
 script = ExtResource("1")
@@ -17,3 +48,4 @@ knockback_resistance = 1.0
 is_boss = true
 color = Color(0.65, 0.15, 0.2, 1)
 placeholder_kind = 3
+attacks = Array[ExtResource("2")]([SubResource("attack_0"), SubResource("attack_1"), SubResource("attack_2")])

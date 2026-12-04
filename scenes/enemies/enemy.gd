@@ -16,6 +16,9 @@ const ELITE_HP: float = 4.0
 const ELITE_DAMAGE: float = 1.5
 const ELITE_SCALE: float = 1.25
 const ELITE_COLOR: Color = Color(1.0, 0.8, 0.25)
+## Boss sous ce ratio de PV : attaques plus fréquentes.
+const BOSS_ENRAGE_HP: float = 0.5
+const BOSS_ENRAGE_RATE: float = 1.5
 
 var data: EnemyData
 ## Poussée de séparation calculée par EnemySpawner (positions relatives au pool, à l'origine).
@@ -181,8 +184,9 @@ func _update_attacks(delta: float, to_target: Vector2, distance: float, speed: f
 			_charge_time = _pending_charge.duration
 			_pending_charge = null
 		return 0.0
+	var rate: float = BOSS_ENRAGE_RATE if is_enraged() else 1.0
 	for i: int in _attack_timers.size():
-		_attack_timers[i] -= delta
+		_attack_timers[i] -= delta * rate
 		var attack: EnemyAttackData = data.attacks[i]
 		if _attack_timers[i] > 0.0 or distance > attack.attack_range:
 			continue
@@ -223,6 +227,10 @@ func _perform(attack: EnemyAttackData, to_target: Vector2) -> void:
 		EnemyAttackData.Kind.GAZE:
 			HazardLayer.gaze(global_position, direction, attack.angle_degrees, attack.attack_range, attack.windup,
 				damage, attack.slow_factor, attack.duration, attack.color)
+
+
+func is_enraged() -> bool:
+	return data.is_boss and hp < max_hp * BOSS_ENRAGE_HP
 
 
 func is_charging() -> bool:
