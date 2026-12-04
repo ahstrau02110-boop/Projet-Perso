@@ -163,7 +163,7 @@ Windows + web (itch.io).
 - Phase 2 — vagues : une vague normale se termine au chrono ; une vague avec boss (10, 20…) se termine à la mort du boss (le chrono affiche « BOSS », les renforts continuent).
 - Phase 2 — fin de vague : ennemis et projectiles retirés, gemmes restantes ramassées automatiquement, PV remis au max au début de la vague suivante.
 - Phase 2 — niveaux : les choix d'amélioration sont proposés en fin de vague (un par niveau gagné), pas en plein combat (moins d'interruptions).
-- Phase 2 — monnaie de run : chaque point d'XP ramassé donne aussi 1 or (`gold_per_xp`), dépensé en boutique. Récompense méta en fin de run = or total ramassé (dépenses non déduites) + gemmes des boss + bonus des paliers terminés. Dans le code, les gouttes d'XP s'appellent `Gem` : ce n'est pas la monnaie « gemmes ».
+- Phase 2 — monnaie de run : chaque point d'XP ramassé donne aussi 0,5 or (`gold_per_xp`, réduit de 1 à 0,5 à la demande de Val : trop d'or ; bot d'équilibrage : 3/3 victoires à 1,0 → 0/3 à 0,5, morts vagues 7-10), dépensé en boutique. Récompense méta en fin de run = or total ramassé (dépenses non déduites) + gemmes des boss + bonus des paliers terminés. Dans le code, les gouttes d'XP s'appellent `Gem` : ce n'est pas la monnaie « gemmes ».
 - Phase 2 — doublons : acheter une arme déjà possédée améliore l'exemplaire de plus bas niveau (max 4) au lieu de prendre un slot ; si tous sont au niveau 4 et que les 6 slots sont pleins, l'achat est impossible. Pas de vente d'arme.
 - Phase 2 — boutique : 4 offres, verrou par offre (conservé entre relances et boutiques), prix et relance croissants. Les objets se cumulent sans limite.
 - Phase 2 — boss : PV multipliés par le palier seulement (pas par la vague). Boss de palier en boucle (Gorgone, Hydre, Gorgone…). Capitaine, Gorgone et Hydre sont des placeholders qui poursuivent, en attendant leurs patterns (Phase 4).
@@ -173,6 +173,8 @@ Windows + web (itch.io).
 - Phase 3 — statuts : un statut de dégâts tire sa puissance de l'arme (× niveau × stat Dégâts). Brûlure : rafraîchie, pas de cumul (garde la meilleure). Poison : cumulable. Gel : ralentit (le plus fort gagne). Étourdissement : immobile ; boss immunisés, gel réduit de moitié sur boss. Les dégâts de statut ne font ni flash ni recul.
 - Phase 3 — Crachat de braise retiré de la boutique (reste en données pour les tests). Stalactites et Épines venimeuses restent sans statut jusqu'à la Phase 4.
 - Phase 3 — sons d'éclosion et d'évolution générés (placeholders, `assets/audio/`), en attendant les vrais en Phase 6.
+- DA validée par Val : chibi, contours bordeaux épais (#7A1E2B), couleurs chaudes et vives, grands yeux brillants (`assets/sprites/dragons/fire.svg`). Tout nouveau visuel suit cette DA. Un seul sprite pour les 5 stades en attendant mieux : seule l'échelle change.
+- Menu d'accueil (`scenes/ui/main_menu.tscn`, scène principale) : Jouer (Entrée), Quitter masqué sur le web. Rejouer en fin de run relance directement l'arène.
 
 ## À fournir par Val
-Sprites du dragon (5 stades × 6 espèces), ennemis, UI, sons. Placeholders en attendant.
+Sprites du dragon (5 stades × 6 espèces ; Feu chibi fourni, un sprite pour tous les stades), ennemis, UI, sons. Placeholders en attendant.
