@@ -7,7 +7,9 @@ const STAGES_DIR: String = "res://data/stages"
 const HATCH_DURATION: float = 1.1
 const FLASH_DURATION: float = 0.45
 const GROW_DURATION: float = 0.35
-const EGG_COLOR: Color = Color(0.98, 0.94, 0.82)
+const EGG_COLOR: Color = Color(1.0, 0.91, 0.79)
+## Contour sombre de la DA chibi.
+const OUTLINE_COLOR: Color = Color(0.48, 0.12, 0.17)
 const HATCH_SOUND: AudioStream = preload("res://assets/audio/hatch.wav")
 
 @export var visual: Node2D
@@ -147,16 +149,16 @@ func _draw_egg() -> void:
 	# Tremblement de plus en plus fort avant l'éclosion.
 	var wobble: float = sin(_time * lerpf(10.0, 38.0, progress)) * lerpf(0.05, 0.3, progress)
 	draw_set_transform(Vector2(0, 6), wobble, Vector2(0.82, 1.05))
-	draw_circle(Vector2.ZERO, 34.0, EGG_COLOR.darkened(0.35))
+	draw_circle(Vector2.ZERO, 35.0, OUTLINE_COLOR)
 	draw_circle(Vector2.ZERO, 31.0, EGG_COLOR)
 	var spot: Color = _species.color if _species != null else Color(1, 0.5, 0.2)
-	draw_circle(Vector2(-11, -12), 6.0, spot)
-	draw_circle(Vector2(12, 4), 8.0, spot)
-	draw_circle(Vector2(-6, 17), 5.0, spot)
+	for spot_shape: Vector3 in [Vector3(-11, -12, 6), Vector3(12, 4, 8), Vector3(-6, 17, 5)]:
+		draw_circle(Vector2(spot_shape.x, spot_shape.y), spot_shape.z + 2.0, OUTLINE_COLOR)
+		draw_circle(Vector2(spot_shape.x, spot_shape.y), spot_shape.z, spot)
 	if progress > 0.35:
 		var crack: PackedVector2Array = [Vector2(-28, -4), Vector2(-16, 4), Vector2(-6, -6), Vector2(6, 5), Vector2(17, -5), Vector2(28, 2)]
 		var count: int = clampi(ceili((progress - 0.35) / 0.65 * crack.size()), 2, crack.size())
-		draw_polyline(crack.slice(0, count), Color(0.3, 0.22, 0.18), 3.0)
+		draw_polyline(crack.slice(0, count), OUTLINE_COLOR, 4.0)
 	draw_set_transform(Vector2.ZERO)
 
 
@@ -172,7 +174,7 @@ func _draw_shell() -> void:
 		points.append(Vector2(cos(a) * r, sin(a) * r * 0.95 + r * 0.25))
 	draw_colored_polygon(points, EGG_COLOR)
 	points.append(points[0])
-	draw_polyline(points, EGG_COLOR.darkened(0.35), 2.5)
+	draw_polyline(points, OUTLINE_COLOR, 4.0)
 
 
 func _draw_aura() -> void:

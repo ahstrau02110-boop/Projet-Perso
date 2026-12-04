@@ -49,6 +49,9 @@ outline = 0.0
 
 [node name="Sprite2D" type="Sprite2D" parent="Visual"]
 visible = false
+texture_filter = 5
+scale = Vector2(0.65, 0.65)
+offset = Vector2(2.5, -26)
 
 [node name="Evolution" type="Node2D" parent="." node_paths=PackedStringArray("visual", "placeholder", "sprite")]
 script = ExtResource("3")
