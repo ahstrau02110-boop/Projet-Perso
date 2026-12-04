@@ -17,6 +17,7 @@ var _weapon_slots: HBoxContainer
 var _items_label: Label
 var _stats_label: Label
 var _sets_label: Label
+var _notice: Label
 
 
 func _ready() -> void:
@@ -25,7 +26,13 @@ func _ready() -> void:
 	visible = false
 	_build()
 	Events.shop_opened.connect(_on_shop_opened)
-	Events.shop_closed.connect(func() -> void: visible = false)
+	Events.shop_closed.connect(func() -> void:
+		visible = false
+		_notice.text = "")
+	Events.weapon_fused.connect(func(resource: Resource, first: bool) -> void:
+		var fusion: FusionData = resource as FusionData
+		_notice.text = "Fusion secrète : %s + %s = %s !%s" % [fusion.weapon_a.display_name, fusion.weapon_b.display_name,
+			fusion.result.display_name, "  Nouvelle entrée au grimoire (+%d gemmes)" % fusion.gem_reward if first else ""])
 	Events.run_ended.connect(func(_rewards: RunRewards) -> void: visible = false)
 
 
@@ -185,6 +192,9 @@ func _build() -> void:
 	_gold = UiStyle.label(48)
 	_gold.add_theme_color_override(&"font_color", UiStyle.GOLD)
 	header.add_child(_gold)
+	_notice = UiStyle.label(28)
+	_notice.add_theme_color_override(&"font_color", UiStyle.GOLD)
+	main.add_child(_notice)
 
 	var offers: HBoxContainer = HBoxContainer.new()
 	offers.add_theme_constant_override(&"separation", 24)

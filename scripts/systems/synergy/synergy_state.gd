@@ -5,12 +5,14 @@ extends RefCounted
 
 const SETS_DIR: String = "res://data/synergies/sets"
 const REACTIONS_DIR: String = "res://data/synergies/reactions"
+const FUSIONS_DIR: String = "res://data/synergies/fusions"
 ## Délai minimal entre deux réactions sur un même ennemi.
 const REACTION_COOLDOWN: float = 0.4
 const SOURCE_PREFIX: String = "set_"
 
 var sets: Array[ElementSetData] = []
 var reactions: Array[ReactionData] = []
+var fusions: Array[FusionData] = []
 ## id de réaction -> nombre de déclenchements pendant la run.
 var reaction_counts: Dictionary = {}
 ## élément -> points (somme des niveaux des armes de l'élément).
@@ -37,7 +39,12 @@ static func create(stats: Stats) -> SynergyState:
 		var reaction: ReactionData = res as ReactionData
 		if reaction != null:
 			reaction_list.append(reaction)
-	return SynergyState.new(stats, list, reaction_list)
+	var result: SynergyState = SynergyState.new(stats, list, reaction_list)
+	for res: Resource in DataLoader.load_all(FUSIONS_DIR):
+		var fusion: FusionData = res as FusionData
+		if fusion != null:
+			result.fusions.append(fusion)
+	return result
 
 
 func refresh(weapons: Array[WeaponSlot]) -> void:
@@ -168,6 +175,14 @@ func _record(reaction: ReactionData, at: Vector2) -> void:
 	if SaveManager.discover(reaction.id):
 		GameState.gems_collected += reaction.gem_reward
 		Events.reaction_discovered.emit(reaction, at)
+
+
+## Fusion effectuée : grimoire et gemmes à la première découverte, annonce.
+func on_fused(fusion: FusionData) -> void:
+	var first: bool = SaveManager.discover(fusion.id)
+	if first:
+		GameState.gems_collected += fusion.gem_reward
+	Events.weapon_fused.emit(fusion, first)
 
 
 func reaction_count(reaction_id: StringName) -> int:

@@ -43,3 +43,6 @@ signal dragon_evolved(stage: DragonStageData)
 
 # Synergies (première découverte d'une réaction ou fusion : grimoire)
 signal reaction_discovered(reaction: ReactionData, position: Vector2)
+## `fusion` est un FusionData (typé Resource : référencer FusionData ici crée un cycle de scripts
+## qui fuit à la fermeture en Godot 4.3).
+signal weapon_fused(fusion: Resource, first_time: bool)

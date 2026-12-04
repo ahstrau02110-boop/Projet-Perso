@@ -36,6 +36,9 @@ func _ready() -> void:
 	Events.boss_died.connect(func(_data: EnemyData) -> void: _boss_box.visible = false)
 	Events.dragon_evolved.connect(_on_dragon_evolved)
 	Events.inventory_changed.connect(_refresh_sets)
+	Events.weapon_fused.connect(func(resource: Resource, first: bool) -> void:
+		var fusion: FusionData = resource as FusionData
+		show_toast("Fusion : %s !%s" % [fusion.result.display_name, " (+%d gemmes)" % fusion.gem_reward if first else ""]))
 	Events.reaction_discovered.connect(func(reaction: ReactionData, _at: Vector2) -> void:
 		show_toast("Découverte : %s ! (+%d gemmes)" % [reaction.display_name, reaction.gem_reward]))
 

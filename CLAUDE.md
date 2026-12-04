@@ -57,6 +57,7 @@ tests/               scènes de test lançables par phase
 - Perf : mesurer en temps réel par frame (`Time.get_ticks_usec`) avec `--fixed-fps 60` ; les moniteurs `Performance` sont peu fiables en headless.
 - Vérifier le build web dans Chromium (Playwright, capture d'écran) avant de clore une phase. Pour montrer un écran précis, utiliser une scène de démo temporaire (non commitée) comme scène principale du build.
 - Équilibrage : `tests/balance_run.tscn` (hors suite) ; les tests de flux utilisent un bot assisté pour ne pas dépendre de l'équilibrage.
+- Signaux d'`Events` : ne pas typer un paramètre avec une Resource qui référence `WeaponData` (ex. `FusionData`) : le cycle de scripts fuit à la fermeture en Godot 4.3. Typer `Resource` et caster à la réception.
 - Police par défaut : éviter les symboles hors Latin étendu dans l'UI (« ▶ », « ★ »… s'affichent en carré).
 
 ## Builds jouables

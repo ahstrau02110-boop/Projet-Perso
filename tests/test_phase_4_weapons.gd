@@ -44,6 +44,7 @@ func _run() -> void:
 	await _test_gold_coins()
 	_test_data()
 	await _test_burn_spread()
+	await _test_fusion_in_run()
 	await _test_stress()
 	TestConfig.report("test_phase_4_weapons", _checks, _failures)
 	get_tree().quit(0 if _failures.is_empty() else 1)
@@ -182,6 +183,21 @@ func _test_burn_spread() -> void:
 	await _frames(60)
 	_check(not dummies[0].is_alive() or not NodePool.is_in_use(dummies[0]), "cible brûlée morte")
 	_check(dummies[1].statuses.has(&"burn"), "brûlure propagée au voisin hors du cône")
+
+
+func _test_fusion_in_run() -> void:
+	var dummies: Array[Enemy] = await _setup(&"fire_breath", [Vector2(200, 0)])
+	var fused: Array[Resource] = []
+	Events.weapon_fused.connect(func(fusion: Resource, _first: bool) -> void: fused.append(fusion))
+	for i: int in 3:
+		GameState.inventory.add_weapon(_weapon().data)
+	for i: int in 4:
+		GameState.inventory.add_weapon(load("res://data/weapons/fireball.tres") as WeaponData)
+	_check(fused.size() == 1 and GameState.inventory.weapons.size() == 1, "fusion en run : Souffle infernal")
+	_check(_weapon() != null and _weapon().data.id == &"inferno", "arme fusionnée équipée")
+	var before: float = dummies[0].hp
+	await _frames(30)
+	_check(dummies[0].hp < before, "arme fusionnée : touche")
 
 
 func _test_stress() -> void:

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FusionData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/fusion_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/weapons/tail_swipe.tres" id="2"]
+[ext_resource type="Resource" path="res://data/weapons/claws.tres" id="3"]
+[ext_resource type="Resource" path="res://data/weapons/fusions/dragon_dance.tres" id="4"]
+
+[resource]
+script = ExtResource("1")
+id = &"fusion_dragon_dance"
+weapon_a = ExtResource("2")
+weapon_b = ExtResource("3")
+result = ExtResource("4")
+gem_reward = 10
+hint = "Queue et griffes, maîtrisées ensemble…"

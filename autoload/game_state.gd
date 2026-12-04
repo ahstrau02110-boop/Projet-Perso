@@ -53,6 +53,8 @@ func start_run(species: SpeciesData, run_config: RunConfig = null) -> void:
 			stats.set_base(StringName(str(key)), value)
 	inventory = RunInventory.new(stats, config.weapon_slots)
 	synergies = SynergyState.create(stats)
+	inventory.fusions = synergies.fusions
+	inventory.fused.connect(synergies.on_fused)
 	# Les synergies sont recalculées avant que les autres systèmes apprennent le changement.
 	inventory.changed.connect(func() -> void:
 		synergies.refresh(inventory.weapons)

@@ -5,6 +5,7 @@ extends RefCounted
 
 signal changed()
 signal gold_changed(amount: int)
+signal fused(fusion: FusionData)
 
 var weapons: Array[WeaponSlot] = []
 var items: Array[ItemData] = []
@@ -12,6 +13,8 @@ var gold: int = 0
 ## Or total ramassé (dépenses non déduites) : base des récompenses de fin de run.
 var gold_collected: int = 0
 var max_weapon_slots: int = 6
+## Recettes de fusion vérifiées après chaque ajout d'arme.
+var fusions: Array[FusionData] = []
 
 var _stats: Stats
 
@@ -60,8 +63,28 @@ func add_weapon(weapon: WeaponData) -> bool:
 		weapons.append(WeaponSlot.new(weapon))
 	else:
 		return false
+	_check_fusions()
 	changed.emit()
 	return true
+
+
+## Fusionne les paires d'armes au niveau max qui correspondent à une recette.
+func _check_fusions() -> void:
+	for fusion: FusionData in fusions:
+		var a: WeaponSlot = _max_slot(fusion.weapon_a)
+		var b: WeaponSlot = _max_slot(fusion.weapon_b)
+		if a == null or b == null or a == b:
+			continue
+		weapons.erase(b)
+		weapons[weapons.find(a)] = WeaponSlot.new(fusion.result, WeaponData.MAX_LEVEL)
+		fused.emit(fusion)
+
+
+func _max_slot(weapon: WeaponData) -> WeaponSlot:
+	for slot: WeaponSlot in weapons:
+		if slot.data == weapon and slot.is_max_level():
+			return slot
+	return null
 
 
 func add_item(item: ItemData) -> void:

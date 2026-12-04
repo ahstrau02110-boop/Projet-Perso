@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/weapon_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/chain_weapon.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"tempest"
+display_name = "Tempête"
+tags = PackedStringArray("foudre", "distance")
+weapon_scene = ExtResource("2")
+in_shop = false
+base_price = 0
+damage = 10.0
+cooldown = 0.6
+attack_range = 600.0
+knockback = 60.0
+projectile_count = 6
+area_radius = 300.0
+count_label = "cibles"
+color = Color(0.85, 0.9, 1, 1)

@@ -8,6 +8,7 @@ var _checks: int = 0
 func _ready() -> void:
 	_test_sets()
 	_test_status_families()
+	_test_fusions()
 	TestConfig.report("test_phase_4_systems", _checks, _failures)
 	get_tree().quit(0 if _failures.is_empty() else 1)
 
@@ -65,6 +66,34 @@ func _test_status_families() -> void:
 	for i: int in 25:
 		poisoned.apply(venom, 1.0, false)
 	_check(poisoned.stacks_of(&"poison") == 20, "venin : 20 cumuls")
+
+
+func _test_fusions() -> void:
+	var fusions: Array[Resource] = DataLoader.load_all(SynergyState.FUSIONS_DIR)
+	_check(fusions.size() == 6, "6 fusions (%d)" % fusions.size())
+	var results: Dictionary = {}
+	for res: Resource in fusions:
+		var fusion: FusionData = res as FusionData
+		_check(fusion.weapon_a != null and fusion.weapon_b != null and fusion.result != null, "fusion %s complète" % fusion.id)
+		_check(fusion.weapon_a.in_shop and fusion.weapon_b.in_shop and not fusion.result.in_shop, "fusion %s : ingrédients en boutique, résultat secret" % fusion.id)
+		results[fusion.result.id] = true
+	_check(results.size() == 6, "6 armes fusionnées distinctes")
+	var stats: Stats = Stats.new()
+	var inventory: RunInventory = RunInventory.new(stats)
+	var inferno: FusionData = load("res://data/synergies/fusions/1_inferno.tres")
+	inventory.fusions = [inferno]
+	var fused: Array[FusionData] = []
+	inventory.fused.connect(func(fusion: FusionData) -> void: fused.append(fusion))
+	inventory.add_weapon(_weapon("claws"))
+	for i: int in 4:
+		inventory.add_weapon(_weapon("fire_breath"))
+	for i: int in 3:
+		inventory.add_weapon(_weapon("fireball"))
+	_check(fused.is_empty() and inventory.weapons.size() == 3, "pas de fusion avant le niveau max des deux")
+	inventory.add_weapon(_weapon("fireball"))
+	_check(fused.size() == 1 and inventory.weapons.size() == 2, "fusion au niveau max : 2 slots → 1")
+	_check(inventory.weapons[1].data.id == &"inferno" and inventory.weapons[1].level == WeaponData.MAX_LEVEL, "arme fusionnée au niveau max, à la place de la première")
+	_check(inventory.weapons[0].data.id == &"claws", "autres armes intactes")
 
 
 func _check(condition: bool, message: String) -> void:

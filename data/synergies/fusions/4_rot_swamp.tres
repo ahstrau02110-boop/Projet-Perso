@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FusionData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/fusion_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/weapons/toxic_spit.tres" id="2"]
+[ext_resource type="Resource" path="res://data/weapons/spore_cloud.tres" id="3"]
+[ext_resource type="Resource" path="res://data/weapons/fusions/rot_swamp.tres" id="4"]
+
+[resource]
+script = ExtResource("1")
+id = &"fusion_rot_swamp"
+weapon_a = ExtResource("2")
+weapon_b = ExtResource("3")
+result = ExtResource("4")
+gem_reward = 10
+hint = "Crachat et spores, au sommet de leur toxicité…"

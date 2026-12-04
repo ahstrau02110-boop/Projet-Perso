@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/weapon_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/cone_weapon.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"dragon_dance"
+display_name = "Danse du dragon"
+tags = PackedStringArray("roche", "melee")
+weapon_scene = ExtResource("2")
+in_shop = false
+base_price = 0
+damage = 8.0
+cooldown = 0.45
+attack_range = 200.0
+knockback = 700.0
+area_angle_degrees = 360.0
+crit_chance_bonus = 0.25
+color = Color(1, 0.75, 0.5, 1)
