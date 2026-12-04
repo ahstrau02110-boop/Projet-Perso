@@ -13,6 +13,8 @@ var hp: float = 0.0
 var max_hp: float = 0.0
 
 var _invulnerability: float = 0.0
+var _dash_velocity: Vector2 = Vector2.ZERO
+var _dash_time: float = 0.0
 var _dead: bool = false
 var _stats: Stats
 
@@ -46,6 +48,7 @@ func setup(species: SpeciesData, arena_bounds: Rect2) -> void:
 	_evolution.setup(species)
 	Events.inventory_changed.connect(_sync_weapons)
 	Events.wave_started.connect(_on_wave_started)
+	Events.dash_triggered.connect(_on_dash_triggered)
 	_sync_weapons()
 	_emit_hp()
 
@@ -68,6 +71,7 @@ func _sync_weapons() -> void:
 func _on_wave_started(_plan: WavePlan) -> void:
 	hp = max_hp
 	_invulnerability = 0.0
+	_dash_time = 0.0
 	_emit_hp()
 
 
@@ -84,12 +88,18 @@ func _physics_process(delta: float) -> void:
 		return
 	var input: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
 	var speed: float = _stats.get_value(Stat.MOVE_SPEED)
-	global_position = (global_position + input * speed * delta).clamp(bounds.position, bounds.end)
+	var motion: Vector2 = input * speed * delta
+	if _dash_time > 0.0:
+		_dash_time -= delta
+		motion = _dash_velocity * delta
+	global_position = (global_position + motion).clamp(bounds.position, bounds.end)
 	if absf(input.x) > 0.1:
 		_evolution.set_facing(signf(input.x))
 	GameState.player_position = global_position
 	_regenerate(delta)
-	if _invulnerability > 0.0:
+	if _dash_time > 0.0:
+		_visual.modulate.a = 0.7
+	elif _invulnerability > 0.0:
 		_invulnerability -= delta
 		_visual.modulate.a = 0.45 if int(_invulnerability * 20.0) % 2 == 0 else 1.0
 	else:
@@ -97,8 +107,21 @@ func _physics_process(delta: float) -> void:
 		_check_contacts()
 
 
+func is_dashing() -> bool:
+	return _dash_time > 0.0
+
+
+func _on_dash_triggered(offset: Vector2, duration: float) -> void:
+	if _dead or duration <= 0.0:
+		return
+	_dash_velocity = offset / duration
+	_dash_time = duration
+	if absf(offset.x) > 1.0:
+		_evolution.set_facing(signf(offset.x))
+
+
 func take_damage(raw_damage: float) -> void:
-	if _dead or _invulnerability > 0.0 or raw_damage <= 0.0:
+	if _dead or _invulnerability > 0.0 or _dash_time > 0.0 or raw_damage <= 0.0:
 		return
 	var armor: float = maxf(0.0, _stats.get_value(Stat.ARMOR))
 	hp -= raw_damage * ARMOR_SCALE / (ARMOR_SCALE + armor)

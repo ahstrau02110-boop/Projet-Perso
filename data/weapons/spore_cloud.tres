@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/weapon_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/puddle_weapon.tscn" id="2"]
+[ext_resource type="Resource" path="res://data/statuses/poison.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"spore_cloud"
+display_name = "Nuage de spores"
+tags = PackedStringArray("poison", "zone")
+weapon_scene = ExtResource("2")
+base_price = 28
+damage = 1.5
+cooldown = 3.0
+attack_range = 400.0
+knockback = 0.0
+area_radius = 95.0
+area_duration = 5.0
+area_tick = 0.5
+follow_speed = 90.0
+count_label = "nuages"
+status_power = 1.0
+color = Color(0.62, 0.78, 0.35, 1)
+status = ExtResource("3")

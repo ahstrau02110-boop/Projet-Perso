@@ -23,6 +23,8 @@ signal gold_changed(amount: int)
 # Joueur
 signal player_hp_changed(current: float, maximum: float)
 signal player_died()
+## Charge du dragon : déplacement `offset` en `duration` secondes, invulnérable pendant la charge.
+signal dash_triggered(offset: Vector2, duration: float)
 
 # Ennemis
 signal enemy_died(data: EnemyData, position: Vector2)

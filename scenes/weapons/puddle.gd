@@ -44,6 +44,8 @@ func _physics_process(delta: float) -> void:
 		return
 	_life -= delta
 	_tick -= delta
+	if _weapon.follow_speed > 0.0:
+		_follow(delta)
 	if _tick <= 0.0:
 		_tick += _weapon.area_tick
 		_hit_enemies()
@@ -51,6 +53,22 @@ func _physics_process(delta: float) -> void:
 		stop()
 	else:
 		queue_redraw()
+
+
+## Nuage mobile : dérive vers l'ennemi ciblable le plus proche.
+func _follow(delta: float) -> void:
+	var best: Vector2 = global_position
+	var best_dist: float = INF
+	for node: Node2D in Weapon.active_enemies():
+		var enemy: Enemy = node as Enemy
+		if not enemy.is_targetable():
+			continue
+		var dist: float = global_position.distance_squared_to(enemy.global_position)
+		if dist < best_dist:
+			best_dist = dist
+			best = enemy.global_position
+	if best_dist < INF:
+		global_position = global_position.move_toward(best, _weapon.follow_speed * delta)
 
 
 func _hit_enemies() -> void:

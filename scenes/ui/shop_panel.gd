@@ -92,7 +92,10 @@ func _refresh_card(index: int, shop: Shop, inventory: RunInventory) -> void:
 		name_label.text = weapon.display_name
 		var target: WeaponSlot = inventory.merge_target(weapon)
 		var level: int = target.level + 1 if target != null else 1
-		kind_label.text = "Arme · %s" % ", ".join(weapon.tags)
+		var tag_names: PackedStringArray = []
+		for tag: String in weapon.tags:
+			tag_names.append(Element.label(StringName(tag)))
+		kind_label.text = "Arme · %s" % ", ".join(tag_names)
 		desc_label.text = ("Améliore en niv. %d\n" % level if target != null else "") + weapon.describe(level)
 	else:
 		var item: ItemData = offer as ItemData

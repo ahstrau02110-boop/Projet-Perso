@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/weapon_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/orbit_weapon.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"stone_shell"
+display_name = "Carapace de pierre"
+tags = PackedStringArray("roche", "zone")
+weapon_scene = ExtResource("2")
+base_price = 26
+damage = 5.0
+cooldown = 0.5
+attack_range = 200.0
+knockback = 500.0
+projectile_count = 2
+projectile_radius = 22.0
+area_radius = 72.0
+area_tick = 0.8
+orbit_speed = 2.0
+blocks_projectiles = true
+count_label = "boucliers"
+color = Color(0.68, 0.58, 0.48, 1)

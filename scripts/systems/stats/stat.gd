@@ -13,6 +13,8 @@ const CRIT_CHANCE: StringName = &"crit_chance"
 const CRIT_DAMAGE: StringName = &"crit_damage"
 const PICKUP_RANGE: StringName = &"pickup_range"
 const XP_GAIN: StringName = &"xp_gain"
+## Cibles supplémentaires des armes en chaîne.
+const CHAIN_BONUS: StringName = &"chain_bonus"
 
 const DEFAULTS: Dictionary = {
 	MAX_HP: 20.0,
@@ -26,6 +28,14 @@ const DEFAULTS: Dictionary = {
 	CRIT_DAMAGE: 1.5,
 	PICKUP_RANGE: 140.0,
 	XP_GAIN: 1.0,
+	CHAIN_BONUS: 0.0,
+	# Dégâts par élément (cf. Element.damage_stat), multiplient les dégâts des armes de l'élément.
+	&"damage_feu": 1.0,
+	&"damage_glace": 1.0,
+	&"damage_foudre": 1.0,
+	&"damage_poison": 1.0,
+	&"damage_roche": 1.0,
+	&"damage_lumiere": 1.0,
 }
 
 const LABELS: Dictionary = {
@@ -40,10 +50,20 @@ const LABELS: Dictionary = {
 	CRIT_DAMAGE: "dégâts critiques",
 	PICKUP_RANGE: "rayon de ramassage",
 	XP_GAIN: "expérience",
+	CHAIN_BONUS: "cible de chaîne",
+	&"damage_feu": "dégâts de feu",
+	&"damage_glace": "dégâts de glace",
+	&"damage_foudre": "dégâts de foudre",
+	&"damage_poison": "dégâts de poison",
+	&"damage_roche": "dégâts de roche",
+	&"damage_lumiere": "dégâts de lumière",
 }
 
 ## Stats affichées en pourcentage (ajout de 0.1 → « +10 % »).
-const PERCENT: Array[StringName] = [DAMAGE, ATTACK_SPEED, RANGE, CRIT_CHANCE, CRIT_DAMAGE, XP_GAIN]
+const PERCENT: Array[StringName] = [
+	DAMAGE, ATTACK_SPEED, RANGE, CRIT_CHANCE, CRIT_DAMAGE, XP_GAIN,
+	&"damage_feu", &"damage_glace", &"damage_foudre", &"damage_poison", &"damage_roche", &"damage_lumiere",
+]
 
 
 static func label(stat: StringName) -> String:

@@ -4,6 +4,7 @@ class_name PoolRegistry
 const ENEMIES: StringName = &"enemies"
 const PROJECTILES: StringName = &"projectiles"
 const GEMS: StringName = &"gems"
+const ENEMY_PROJECTILES: StringName = &"enemy_projectiles"
 
 static var _pools: Dictionary = {}
 

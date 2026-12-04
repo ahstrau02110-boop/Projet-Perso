@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/weapon_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/projectile_weapon.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"gold_coins"
+display_name = "Pièces d'or lancées"
+tags = PackedStringArray("lumiere", "distance", "tresor")
+weapon_scene = ExtResource("2")
+base_price = 22
+damage = 5.0
+cooldown = 0.7
+attack_range = 500.0
+knockback = 80.0
+projectile_speed = 900.0
+projectile_radius = 9.0
+gold_damage_ratio = 0.02
+color = Color(1, 0.84, 0.3, 1)

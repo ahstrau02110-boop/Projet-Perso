@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/weapon_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/dash_weapon.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"charge"
+display_name = "Charge"
+tags = PackedStringArray("melee")
+weapon_scene = ExtResource("2")
+base_price = 24
+damage = 16.0
+cooldown = 2.5
+attack_range = 320.0
+knockback = 500.0
+projectile_radius = 40.0
+color = Color(1, 0.55, 0.45, 1)

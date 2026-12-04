@@ -37,6 +37,24 @@ const MAX_LEVEL: int = 4
 ## Libellé du nombre (« projectiles », « rebonds », « flaques »…).
 @export var count_label: String = "projectiles"
 
+@export_group("Spécial")
+## Chance de critique ajoutée (griffes…).
+@export var crit_chance_bonus: float = 0.0
+## Dégâts × (1 + or possédé × valeur) (pièces d'or).
+@export var gold_damage_ratio: float = 0.0
+## Projectile qui explose au premier impact (rayon de l'explosion).
+@export var explosion_radius: float = 0.0
+## Projectile qui revient vers le dragon (boomerang).
+@export var boomerang: bool = false
+## Frappes retardées : délai entre le marquage au sol et l'impact.
+@export var strike_delay: float = 0.6
+## Armes en orbite : vitesse angulaire (rad/s). Distance = `area_radius`, taille = `projectile_radius`.
+@export var orbit_speed: float = 3.0
+## Armes en orbite : détruisent les projectiles ennemis touchés.
+@export var blocks_projectiles: bool = false
+## Flaques mobiles : vitesse vers l'ennemi le plus proche (0 = immobile).
+@export var follow_speed: float = 0.0
+
 @export_group("Statut")
 @export var status: StatusData
 @export_range(0.0, 1.0) var status_chance: float = 1.0
@@ -49,9 +67,26 @@ const MAX_LEVEL: int = 4
 @export var level_extra_projectiles: PackedInt32Array = PackedInt32Array([0, 0, 1, 1])
 @export var level_extra_pierce: PackedInt32Array = PackedInt32Array([0, 0, 0, 1])
 
+var _elements: Array[StringName] = []
+var _elements_ready: bool = false
+
 @export_group("Visuel")
 @export var projectile_texture: Texture2D
 @export var color: Color = Color(1.0, 0.6, 0.2)
+
+
+## Éléments de l'arme (tags qui comptent pour les sets et réactions).
+func elements() -> Array[StringName]:
+	if not _elements_ready:
+		_elements_ready = true
+		for tag: String in tags:
+			if Element.is_element(StringName(tag)):
+				_elements.append(StringName(tag))
+	return _elements
+
+
+func has_element(element: StringName) -> bool:
+	return tags.has(String(element))
 
 
 func get_damage(level: int) -> float:
@@ -83,6 +118,14 @@ func describe(level: int) -> String:
 	var pierce_value: int = get_pierce(level)
 	if pierce_value > 0:
 		lines.append("perfore %d ennemi%s" % [pierce_value, "s" if pierce_value > 1 else ""])
+	if explosion_radius > 0.0:
+		lines.append("explose (rayon %d)" % roundi(explosion_radius))
+	if crit_chance_bonus > 0.0:
+		lines.append("+%d %% de critique" % roundi(crit_chance_bonus * 100.0))
+	if gold_damage_ratio > 0.0:
+		lines.append("+%d %% de dégâts par 10 or" % roundi(gold_damage_ratio * 1000.0))
+	if blocks_projectiles:
+		lines.append("bloque les projectiles")
 	if status != null:
 		var chance: String = "" if status_chance >= 1.0 else " (%d %%)" % roundi(status_chance * 100.0)
 		lines.append(status.display_name + chance)

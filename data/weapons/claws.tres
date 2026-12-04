@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/weapon_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/cone_weapon.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"claws"
+display_name = "Griffes"
+tags = PackedStringArray("melee")
+weapon_scene = ExtResource("2")
+base_price = 20
+damage = 5.0
+cooldown = 0.3
+attack_range = 130.0
+knockback = 80.0
+area_angle_degrees = 100.0
+crit_chance_bonus = 0.2
+color = Color(1, 0.92, 0.85, 1)

@@ -41,17 +41,28 @@ func _attack(_target: Enemy, _reach: float, _stats: Stats) -> void:
 	pass
 
 
-## Dégâts d'un coup (stat Dégâts, critique). `_last_crit` indique si c'était un critique.
+## Dégâts d'un coup (stat Dégâts, dégâts d'élément, or, critique).
+## `_last_crit` indique si c'était un critique.
 func roll_damage(stats: Stats) -> float:
-	var damage: float = data.get_damage(level) * stats.get_value(Stat.DAMAGE)
-	_last_crit = randf() < stats.get_value(Stat.CRIT_CHANCE)
+	var damage: float = data.get_damage(level) * damage_multiplier(data, stats)
+	if data.gold_damage_ratio > 0.0:
+		damage *= 1.0 + GameState.inventory.gold * data.gold_damage_ratio
+	_last_crit = randf() < stats.get_value(Stat.CRIT_CHANCE) + data.crit_chance_bonus
 	if _last_crit:
 		damage *= stats.get_value(Stat.CRIT_DAMAGE)
 	return damage
 
 
 func status_power(stats: Stats) -> float:
-	return data.get_status_power(level) * stats.get_value(Stat.DAMAGE)
+	return data.get_status_power(level) * damage_multiplier(data, stats)
+
+
+## Stat Dégâts × dégâts de chaque élément de l'arme.
+static func damage_multiplier(weapon_data: WeaponData, stats: Stats) -> float:
+	var mult: float = stats.get_value(Stat.DAMAGE)
+	for element: StringName in weapon_data.elements():
+		mult *= stats.get_value(Element.damage_stat(element))
+	return mult
 
 
 ## Inflige un coup : dégâts, recul, puis statut éventuel de l'arme.

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/weapon_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/aura_weapon.tscn" id="2"]
+[ext_resource type="Resource" path="res://data/statuses/chill.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"frost_aura"
+display_name = "Aura de givre"
+tags = PackedStringArray("glace", "zone")
+weapon_scene = ExtResource("2")
+base_price = 26
+damage = 2.0
+cooldown = 0.5
+attack_range = 150.0
+knockback = 20.0
+area_radius = 150.0
+status_chance = 0.5
+color = Color(0.7, 0.92, 1, 1)
+status = ExtResource("3")

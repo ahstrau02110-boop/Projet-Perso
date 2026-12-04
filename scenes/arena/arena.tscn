@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scenes/arena/arena.gd" id="1"]
 [ext_resource type="Resource" path="res://data/species/fire.tres" id="2"]
@@ -16,6 +16,7 @@
 [ext_resource type="Script" path="res://scenes/ui/shop_panel.gd" id="15"]
 [ext_resource type="Script" path="res://scenes/ui/victory_panel.gd" id="16"]
 [ext_resource type="Script" path="res://scenes/ui/run_end_panel.gd" id="17"]
+[ext_resource type="Script" path="res://scenes/fx/fx_layer.gd" id="18"]
 
 [node name="Arena" type="Node2D"]
 script = ExtResource("1")
@@ -43,6 +44,9 @@ pool_id = &"projectiles"
 scene = ExtResource("6")
 prewarm = 120
 clear_on_wave_end = true
+
+[node name="FxLayer" type="Node2D" parent="."]
+script = ExtResource("18")
 
 [node name="Player" parent="." instance=ExtResource("7")]
 

@@ -31,6 +31,14 @@ func _acquire() -> Puddle:
 	return created
 
 
+func puddle_positions() -> PackedVector2Array:
+	var result: PackedVector2Array = []
+	for puddle: Puddle in _puddles:
+		if puddle.is_active():
+			result.append(puddle.global_position)
+	return result
+
+
 func active_puddles() -> int:
 	var total: int = 0
 	for puddle: Puddle in _puddles:

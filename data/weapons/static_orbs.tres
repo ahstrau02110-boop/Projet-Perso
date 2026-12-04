@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/weapon_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/orbit_weapon.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"static_orbs"
+display_name = "Orbes statiques"
+tags = PackedStringArray("foudre", "zone")
+weapon_scene = ExtResource("2")
+base_price = 26
+damage = 6.0
+cooldown = 0.5
+attack_range = 200.0
+knockback = 90.0
+projectile_count = 2
+projectile_radius = 16.0
+area_radius = 110.0
+area_tick = 0.5
+orbit_speed = 3.0
+count_label = "orbes"
+color = Color(0.95, 0.95, 0.45, 1)

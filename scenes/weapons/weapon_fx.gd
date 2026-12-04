@@ -2,7 +2,7 @@ class_name WeaponFx
 extends Node2D
 ## Tracé éphémère d'une attaque (cône, arc, éclair), en coordonnées globales, qui s'estompe.
 
-enum Shape { NONE, CONE, CHAIN }
+enum Shape { NONE, CONE, CHAIN, BEAM }
 
 var _shape: Shape = Shape.NONE
 var _color: Color = Color.WHITE
@@ -33,6 +33,13 @@ func show_cone(origin: Vector2, direction: Vector2, angle_degrees: float, reach:
 func show_chain(points: PackedVector2Array, color: Color, duration: float) -> void:
 	_shape = Shape.CHAIN
 	_points = points
+	_start(color, duration)
+
+
+func show_beam(origin: Vector2, end: Vector2, width: float, color: Color, duration: float) -> void:
+	_shape = Shape.BEAM
+	_points = [origin, end]
+	_reach = width
 	_start(color, duration)
 
 
@@ -80,3 +87,10 @@ func _draw() -> void:
 			var core: Color = _color.lightened(0.6)
 			core.a = t
 			draw_polyline(_points, core, 3.0)
+		Shape.BEAM:
+			var glow: Color = _color
+			glow.a = 0.4 * t
+			draw_line(_points[0], _points[1], glow, _reach * 2.0)
+			var core: Color = _color.lightened(0.7)
+			core.a = 0.9 * t
+			draw_line(_points[0], _points[1], core, maxf(3.0, _reach * 0.6))
