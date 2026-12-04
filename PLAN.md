@@ -127,8 +127,26 @@ Spawner data-driven (`WaveData`), vagues 1-20, boutique (reroll, verrou), 6 slot
   - Coup de queue : 9 / 1,1 s, arc 220°, portée 170, gros recul. Éboulis : 14 / 1,5 s, lent (380 px/s), perfore 2, étourdit 1 s à 50 % (boss immunisés).
   - Le run paraît plus facile qu'en Phase 2 (armes de zone) ; la forme ultime (niveau 30) n'est atteinte qu'en infini.
 
-### Phase 4 — Contenu
+### Phase 4 — Contenu ✅
 20 armes, sets, réactions, 6 fusions, grimoire, 4 tiers d'ennemis, élites, mini-boss, Gorgone, 2-3 arènes.
+- Armes : 20 en boutique (`data/weapons/`) + 6 fusionnées (`data/weapons/fusions/`, hors boutique). Nouveaux comportements : frappe différée (`strike_weapon`), aura, orbes (`orbit_weapon`, bloquent les projectiles), rayon (`beam_weapon`), ruée (`dash_weapon`) ; options de données : explosion, boomerang, nuage qui suit, dégâts selon l'or, bonus de critique.
+- Éléments : feu, glace, foudre, poison, roche, lumière (`Element`), chacun avec sa stat de dégâts (`damage_<élément>`).
+- Sets (`data/synergies/sets/`) : points = somme des niveaux des armes de l'élément, paliers 2/4/6 cumulatifs (bonus de stats ou statut amélioré : brûlure contagieuse, gel profond, venin, long étourdissement).
+- Réactions (`data/synergies/reactions/`) : Vapeur, Brisure, Surcharge, Explosion toxique, Arc venimeux, Radiance. Délai de 0,4 s par ennemi.
+- Fusions (`data/synergies/fusions/`) : deux armes au niveau max fusionnent en une arme niveau max (Souffle infernal, Blizzard, Tempête, Marais putride, Danse du dragon, Rayon doré).
+- Grimoire : réactions et fusions découvertes sauvegardées (`SaveManager`, `user://save.json` v1), gemmes à la première découverte, consultable depuis le menu (« ??? » + indice sinon).
+- Ennemis : attaques data-driven (`EnemyAttackData` : projectile, zone au sol annoncée, charge, invocation, regard) gérées par `HazardLayer` (tableaux, pas de nœuds). Tier 1 Lancier/Bouclier/Archer, tier 2 Chevalier/Mage/Catapulte, tier 3 Golem/Harpie (zigzag)/Minotaure, tier 4 Légendes.
+- Élites : ×4 PV, ×1,5 dégâts, plus gros, anneau doré, 2 gemmes d'XP en plus et 1 gemme. Chance par vague : 0 (1-4), 1 % (5-9), 2 % (10-14), 3,5 % (15-20).
+- Boss : Capitaine (vague 10 : charge, éventail, invoque des lanciers), Gorgone (vague 20 : regard qui ralentit, anneau de projectiles, archers), puis en infini Hydre, Chimère, Cerbère, Kraken. Rage sous 50 % PV (attaques ×1,5 plus fréquentes).
+- Arènes (`data/arenas/`, choix au menu avec ← →) : Prairie 2400×1500, Toundra 3200×2000, Caldeira 1800×1150.
+- Tests : `test_phase_4_weapons` (chaque arme, fusion en run, 400 ennemis + 6 armes ≈ 4 ms/frame), `test_phase_4_systems` (sets, statuts améliorés, fusions), `test_phase_4_reactions` (réactions, grimoire), `test_phase_4_enemies` (attaques, déplacements, élites, 6 boss, vagues), `test_main_menu` (arènes, grimoire).
+- Équilibrage (bot `balance_run`, or 0,5/XP) : 0 victoire sur 3, morts vague 7 ; le bot n'achète qu'un ou deux objets et ne trouve jamais de 2ᵉ arme avant de mourir. Run assistée : Capitaine et Gorgone battus, run ≈ 13 min.
+- Reste à faire : sprites ennemis/boss/armes (Val), sons des attaques (P6), choix d'arène à sauvegarder avec la méta (P5), économie à revoir (voir ci-dessous).
+- Équilibrage à tester :
+  - Or à 0,5/XP : la 2ᵉ arme arrive trop tard (première arme en boutique ≈ 22 or + 15 %/vague). Pistes : or de départ, armes moins chères, ou 0,75/XP.
+  - Archers : 1,5 dégât, tir toutes les 3,2 s, projectiles à 260 px/s (adoucis : ils tuaient le bot dès la vague 4).
+  - Boss de palier : PV inchangés (Gorgone 45 000, Hydre 60 000, Chimère/Cerbère 55 000, Kraken 65 000) mais ils attaquent désormais ; à ressentir manette en main.
+  - Caldeira : petite arène, moins de place pour fuir (difficulté implicite, pas de bonus de récompense).
 
 ### Phase 5 — Idle
 Repaire, production hors-ligne, améliorations, œufs → 6 espèces, 2 monnaies, sauvegarde complète.
@@ -166,7 +184,7 @@ Windows + web (itch.io).
 - Phase 2 — monnaie de run : chaque point d'XP ramassé donne aussi 0,5 or (`gold_per_xp`, réduit de 1 à 0,5 à la demande de Val : trop d'or ; bot d'équilibrage : 3/3 victoires à 1,0 → 0/3 à 0,5, morts vagues 7-10), dépensé en boutique. Récompense méta en fin de run = or total ramassé (dépenses non déduites) + gemmes des boss + bonus des paliers terminés. Dans le code, les gouttes d'XP s'appellent `Gem` : ce n'est pas la monnaie « gemmes ».
 - Phase 2 — doublons : acheter une arme déjà possédée améliore l'exemplaire de plus bas niveau (max 4) au lieu de prendre un slot ; si tous sont au niveau 4 et que les 6 slots sont pleins, l'achat est impossible. Pas de vente d'arme.
 - Phase 2 — boutique : 4 offres, verrou par offre (conservé entre relances et boutiques), prix et relance croissants. Les objets se cumulent sans limite.
-- Phase 2 — boss : PV multipliés par le palier seulement (pas par la vague). Boss de palier en boucle (Gorgone, Hydre, Gorgone…). Capitaine, Gorgone et Hydre sont des placeholders qui poursuivent, en attendant leurs patterns (Phase 4).
+- Phase 2 — boss : PV multipliés par le palier seulement (pas par la vague). Boss en boucle depuis la Phase 4 : Gorgone, Hydre, Chimère, Cerbère, Kraken.
 - Phase 2 — armes de test « Stalactites » (éventail perforant) et « Épines venimeuses » (tir circulaire) : versions sans statut des armes de la Phase 4, pour tester les slots et doublons.
 
 - Phase 3 — stades : 5 stades aux niveaux 1/5/12/20/30. Le premier (« Dragonnet en coquille ») est le dragon tout juste éclos, avec un reste de coquille ; l'œuf lui-même n'est que l'animation de départ (le joueur peut déjà bouger, les armes tirent).
@@ -174,7 +192,14 @@ Windows + web (itch.io).
 - Phase 3 — Crachat de braise retiré de la boutique (reste en données pour les tests). Stalactites et Épines venimeuses restent sans statut jusqu'à la Phase 4.
 - Phase 3 — sons d'éclosion et d'évolution générés (placeholders, `assets/audio/`), en attendant les vrais en Phase 6.
 - DA validée par Val : chibi, contours bordeaux épais (#7A1E2B), couleurs chaudes et vives, grands yeux brillants (`assets/sprites/dragons/fire.svg`). Tout nouveau visuel suit cette DA. Un seul sprite pour les 5 stades en attendant mieux : seule l'échelle change.
-- Menu d'accueil (`scenes/ui/main_menu.tscn`, scène principale) : Jouer (Entrée), Quitter masqué sur le web. Rejouer en fin de run relance directement l'arène.
+- Phase 4 — sets : points = somme des niveaux (une arme niveau 3 compte 3) ; une arme multi-élément compte pour chacun. Paliers cumulatifs.
+- Phase 4 — fusions : automatiques dès que les deux armes sont au niveau max ; le résultat prend la place de la première et libère un slot.
+- Phase 4 — réactions : déclenchées par une frappe d'un élément sur un ennemi portant le statut d'un autre ; elles consomment le statut quand c'est indiqué. Découverte = gemmes une seule fois (grimoire).
+- Phase 4 — attaques ennemies : projectiles, zones et regards ne sont pas des nœuds (tableaux dans `HazardLayer`, collisions par distance au dragon) pour tenir 300+ ennemis. Les orbes de Carapace de pierre détruisent les projectiles.
+- Phase 4 — invocations : seulement pendant une vague active, plafond global de 450 ennemis.
+- Phase 4 — 4ᵉ tier d'ennemis = les Légendes (boss) ; pas de soldats tier 4 pour l'instant.
+- Phase 4 — arènes : seules la taille et la palette changent (décor purement visuel, sans obstacles).
+- Menu d'accueil (`scenes/ui/main_menu.tscn`, scène principale) : choix d'arène, Jouer (Entrée), Grimoire, Quitter masqué sur le web. Rejouer en fin de run relance directement l'arène.
 
 ## À fournir par Val
 Sprites du dragon (5 stades × 6 espèces ; Feu chibi fourni, un sprite pour tous les stades), ennemis, UI, sons. Placeholders en attendant.

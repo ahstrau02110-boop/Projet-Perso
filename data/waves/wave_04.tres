@@ -23,7 +23,7 @@ group_max = 1
 [sub_resource type="Resource" id="entry_2"]
 script = ExtResource("2")
 enemy = ExtResource("e_archer")
-weight = 2.0
+weight = 1.0
 group_min = 1
 group_max = 2
 

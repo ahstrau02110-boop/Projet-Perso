@@ -68,17 +68,22 @@ func _draw() -> void:
 	color.a = 0.55 * t
 	match _shape:
 		Shape.CONE:
+			# Le cône « avance » un peu pendant qu'il s'estompe.
+			var reach: float = _reach * lerpf(1.0, 0.75, t)
+			var edge: Color = _color.lightened(0.4)
+			edge.a = 0.8 * t
+			if _half_angle >= PI - 0.01:
+				# Cercle complet : un polygone centre + arc fermé ne se triangule pas.
+				draw_circle(_origin, reach, color)
+				draw_arc(_origin, reach, 0.0, TAU, 48, edge, 3.0)
+				return
 			var steps: int = maxi(4, ceili(_half_angle * 12.0))
 			var polygon: PackedVector2Array = [_origin]
 			var base: float = _direction.angle()
-			# Le cône « avance » un peu pendant qu'il s'estompe.
-			var reach: float = _reach * lerpf(1.0, 0.75, t)
 			for i: int in steps + 1:
 				var a: float = base - _half_angle + 2.0 * _half_angle * float(i) / float(steps)
 				polygon.append(_origin + Vector2.from_angle(a) * reach)
 			draw_colored_polygon(polygon, color)
-			var edge: Color = _color.lightened(0.4)
-			edge.a = 0.8 * t
 			draw_polyline(polygon.slice(1), edge, 3.0)
 		Shape.CHAIN:
 			var glow: Color = _color

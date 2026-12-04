@@ -198,6 +198,10 @@ func _test_fusion_in_run() -> void:
 	var before: float = dummies[0].hp
 	await _frames(30)
 	_check(dummies[0].hp < before, "arme fusionnée : touche")
+	# Cône à 360° : dessiné en cercle (un polygone fermé sur lui-même ne se triangule pas).
+	var around: Array[Enemy] = await _setup(&"fusions/dragon_dance", [Vector2(120, 0), Vector2(-120, 0)])
+	await _frames(90)
+	_check(_hurt(around[0]) and _hurt(around[1]), "danse du dragon : frappe tout autour")
 
 
 func _test_stress() -> void:
