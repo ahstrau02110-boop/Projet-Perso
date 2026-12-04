@@ -45,7 +45,9 @@ func _physics_process(delta: float) -> void:
 	# La séparation est recalculée une frame sur deux par ennemi (alternance pair/impair).
 	_frame += 1
 	var target: Vector2 = GameState.player_position
-	for i: int in count:
+	# Parcours à rebours : un ennemi tué par un statut pendant son tick est retiré du pool
+	# par échange avec le dernier, déjà traité.
+	for i: int in range(count - 1, -1, -1):
 		var enemy: Enemy = _pool.active[i] as Enemy
 		if (i + _frame) % 2 == 0:
 			enemy.separation = _grid.compute_push(i)

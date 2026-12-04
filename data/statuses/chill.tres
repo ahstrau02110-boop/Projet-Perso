@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StatusData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/status_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"chill"
+display_name = "Gel"
+effect = 1
+duration = 2.0
+slow_factor = 0.5
+boss_duration_multiplier = 0.5
+tint = Color(0.6, 0.85, 1.0, 1)
+tint_priority = 2

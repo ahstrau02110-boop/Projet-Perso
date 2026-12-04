@@ -1,0 +1,106 @@
+class_name StatusSet
+extends RefCounted
+## Statuts actifs sur un ennemi. Tableaux parallèles (peu d'entrées, aucune allocation au tick).
+
+var _data: Array[StatusData] = []
+var _time_left: PackedFloat32Array = []
+var _tick_timer: PackedFloat32Array = []
+var _stacks: PackedInt32Array = []
+var _power: PackedFloat32Array = []
+
+
+func clear() -> void:
+	_data.clear()
+	_time_left.clear()
+	_tick_timer.clear()
+	_stacks.clear()
+	_power.clear()
+
+
+func is_empty() -> bool:
+	return _data.is_empty()
+
+
+## Applique (ou rafraîchit / cumule) un statut. `power` = dégâts par tick pour un cumul.
+## Retourne false si la cible est immunisée.
+func apply(status: StatusData, power: float, is_boss: bool) -> bool:
+	var duration: float = status.duration * (status.boss_duration_multiplier if is_boss else 1.0)
+	if duration <= 0.0:
+		return false
+	var index: int = _data.find(status)
+	if index < 0:
+		_data.append(status)
+		_time_left.append(duration)
+		_tick_timer.append(status.tick_interval)
+		_stacks.append(1)
+		_power.append(power)
+		return true
+	_time_left[index] = maxf(_time_left[index], duration)
+	if _stacks[index] < status.max_stacks:
+		_stacks[index] += 1
+		_power[index] += power
+	else:
+		# Au plafond de cumuls, on garde la meilleure puissance moyenne.
+		_power[index] = maxf(_power[index], power * _stacks[index])
+	return true
+
+
+func has(status_id: StringName) -> bool:
+	for status: StatusData in _data:
+		if status.id == status_id:
+			return true
+	return false
+
+
+func stacks_of(status_id: StringName) -> int:
+	for i: int in _data.size():
+		if _data[i].id == status_id:
+			return _stacks[i]
+	return 0
+
+
+## Fait avancer les statuts ; retourne les dégâts à infliger cette frame.
+func tick(delta: float) -> float:
+	var damage: float = 0.0
+	var i: int = _data.size() - 1
+	while i >= 0:
+		var status: StatusData = _data[i]
+		if status.effect == StatusData.Effect.DAMAGE_OVER_TIME:
+			_tick_timer[i] -= delta
+			while _tick_timer[i] <= 0.0:
+				_tick_timer[i] += status.tick_interval
+				damage += _power[i]
+		_time_left[i] -= delta
+		if _time_left[i] <= 0.0:
+			_remove(i)
+		i -= 1
+	return damage
+
+
+## Multiplicateur de vitesse de déplacement (0 si étourdi).
+func speed_factor() -> float:
+	var factor: float = 1.0
+	for status: StatusData in _data:
+		match status.effect:
+			StatusData.Effect.STUN:
+				return 0.0
+			StatusData.Effect.SLOW:
+				factor = minf(factor, status.slow_factor)
+	return factor
+
+
+## Teinte du statut le plus prioritaire, ou blanc.
+func tint() -> Color:
+	var best: StatusData = null
+	for status: StatusData in _data:
+		if best == null or status.tint_priority > best.tint_priority:
+			best = status
+	return best.tint if best != null else Color.WHITE
+
+
+func _remove(index: int) -> void:
+	_data.remove_at(index)
+	_time_left.remove_at(index)
+	_tick_timer.remove_at(index)
+	_stacks.remove_at(index)
+	_power.remove_at(index)

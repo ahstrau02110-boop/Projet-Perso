@@ -17,6 +17,7 @@ var hp: float = 0.0
 var max_hp: float = 0.0
 var contact_damage: float = 0.0
 var radius: float = 16.0
+var statuses: StatusSet = StatusSet.new()
 
 var _knockback: Vector2 = Vector2.ZERO
 var _spawn_timer: float = 0.0
@@ -46,6 +47,7 @@ func setup(enemy_data: EnemyData, hp_multiplier: float, damage_multiplier: float
 	separation = Vector2.ZERO
 	_flash_timer = 0.0
 	_spawn_timer = SPAWN_DURATION
+	statuses.clear()
 	_alive = true
 	modulate = Color(1, 1, 1, 0.35)
 	_visual.scale = Vector2.ONE * 0.5
@@ -88,25 +90,47 @@ func tick(delta: float, target: Vector2, bounds: Rect2) -> void:
 		if _spawn_timer <= 0.0:
 			modulate = Color.WHITE
 		return
+	var speed_factor: float = 1.0
+	if not statuses.is_empty():
+		var dot: float = statuses.tick(delta)
+		if dot > 0.0:
+			_lose_hp(dot)
+			if not _alive:
+				return
+		speed_factor = statuses.speed_factor()
+		if _flash_timer <= 0.0:
+			modulate = statuses.tint()
 	if _flash_timer > 0.0:
 		_flash_timer -= delta
 		if _flash_timer <= 0.0:
-			modulate = Color.WHITE
+			modulate = statuses.tint()
 	var direction: Vector2 = (target - position).normalized()
-	var velocity: Vector2 = direction * data.speed + separation * data.speed * SEPARATION_STRENGTH + _knockback
+	var speed: float = data.speed * speed_factor
+	var velocity: Vector2 = direction * speed + separation * speed * SEPARATION_STRENGTH + _knockback
 	_knockback = _knockback.lerp(Vector2.ZERO, minf(1.0, KNOCKBACK_DAMPING * delta))
 	position = (position + velocity * delta).clamp(bounds.position, bounds.end)
-	if absf(direction.x) > 0.1:
+	if speed_factor > 0.0 and absf(direction.x) > 0.1:
 		_visual.scale.x = signf(direction.x)
 
 
 func take_damage(amount: float, knockback: Vector2) -> void:
 	if not is_targetable():
 		return
-	hp -= amount
 	_knockback += knockback * (1.0 - data.knockback_resistance)
 	_flash_timer = FLASH_DURATION
 	modulate = Color(2.5, 2.5, 2.5)
+	_lose_hp(amount)
+
+
+## Applique un statut ; `power` = dégâts par tick (statuts de dégâts sur la durée).
+func apply_status(status: StatusData, power: float) -> bool:
+	if not is_targetable():
+		return false
+	return statuses.apply(status, power, data.is_boss)
+
+
+func _lose_hp(amount: float) -> void:
+	hp -= amount
 	if data.is_boss:
 		Events.boss_hp_changed.emit(maxf(hp, 0.0), max_hp)
 	if hp <= 0.0:

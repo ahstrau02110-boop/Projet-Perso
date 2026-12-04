@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatusData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/status_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"burn"
+display_name = "Brûlure"
+effect = 0
+duration = 3.0
+tick_interval = 0.5
+max_stacks = 1
+boss_duration_multiplier = 1.0
+tint = Color(1.0, 0.62, 0.35, 1)
+tint_priority = 1
