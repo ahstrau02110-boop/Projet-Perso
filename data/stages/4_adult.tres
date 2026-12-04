@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DragonStageData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dragon_stage_data.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/evolve.wav" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"adult"
+display_name = "Dragon adulte"
+required_level = 20
+visual_scale = 1.15
+egg_shell = false
+aura_radius = 70.0
+aura_color = Color(1, 0.8, 0.35, 0.22)
+evolve_sound = ExtResource("2")

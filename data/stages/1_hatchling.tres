@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DragonStageData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dragon_stage_data.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/evolve.wav" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"hatchling"
+display_name = "Dragonnet en coquille"
+required_level = 1
+visual_scale = 0.7
+egg_shell = true
+aura_radius = 0.0
+aura_color = Color(1, 0.85, 0.4, 0.0)
+evolve_sound = ExtResource("2")

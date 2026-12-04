@@ -15,6 +15,10 @@ var _boss_bar: ProgressBar
 var _info_label: Label
 var _info_refresh: float = 0.0
 var _boss_wave: bool = false
+var _toast: Label
+var _toast_time: float = 0.0
+
+const TOAST_DURATION: float = 2.2
 
 
 func _ready() -> void:
@@ -29,9 +33,14 @@ func _ready() -> void:
 	Events.boss_spawned.connect(_on_boss_spawned)
 	Events.boss_hp_changed.connect(_on_boss_hp_changed)
 	Events.boss_died.connect(func(_data: EnemyData) -> void: _boss_box.visible = false)
+	Events.dragon_evolved.connect(_on_dragon_evolved)
 
 
 func _process(delta: float) -> void:
+	if _toast_time > 0.0:
+		_toast_time -= delta
+		_toast.modulate.a = clampf(_toast_time / 0.5, 0.0, 1.0)
+		_toast.visible = _toast_time > 0.0
 	_timer_label.text = "BOSS" if _boss_wave else UiStyle.format_time(ceilf(GameState.wave_time_left))
 	_info_refresh -= delta
 	if _info_refresh > 0.0:
@@ -68,6 +77,16 @@ func _on_wave_started(plan: WavePlan) -> void:
 		_wave_label.text = "Vague %d  ·  Infini %d" % [plan.number, plan.tier]
 	else:
 		_wave_label.text = "Vague %d / %d" % [plan.number, GameState.config.waves_per_tier()]
+
+
+func _on_dragon_evolved(stage: DragonStageData) -> void:
+	_toast.text = "Évolution : " + stage.display_name
+	_toast_time = TOAST_DURATION
+	_toast.visible = true
+
+
+func toast_text() -> String:
+	return _toast.text if _toast.visible else ""
 
 
 func _on_boss_spawned(data: EnemyData) -> void:
@@ -138,6 +157,15 @@ func _build() -> void:
 	_info_label.custom_minimum_size = Vector2(260, 0)
 	_info_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(_info_label)
+
+	_toast = UiStyle.label(44)
+	_toast.add_theme_color_override(&"font_color", UiStyle.GOLD)
+	_toast.set_anchors_preset(Control.PRESET_CENTER)
+	_toast.position = Vector2(-450, -260)
+	_toast.custom_minimum_size = Vector2(900, 0)
+	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_toast.visible = false
+	add_child(_toast)
 
 
 func _make_bar(bar_size: Vector2, fill_color: Color) -> ProgressBar:

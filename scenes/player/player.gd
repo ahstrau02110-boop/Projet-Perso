@@ -17,11 +17,10 @@ var _dead: bool = false
 var _stats: Stats
 
 @onready var _visual: Node2D = $Visual
-@onready var _placeholder: Node2D = $Visual/Placeholder
 @onready var _body: PlaceholderShape = $Visual/Placeholder/Body
 @onready var _snout: PlaceholderShape = $Visual/Placeholder/Snout
 @onready var _wing: PlaceholderShape = $Visual/Placeholder/WingBack
-@onready var _sprite: Sprite2D = $Visual/Sprite2D
+@onready var _evolution: DragonEvolution = $Evolution
 @onready var _hurtbox: Area2D = $Hurtbox
 @onready var _weapons: Node2D = $Weapons
 @onready var _camera: Camera2D = $Camera2D
@@ -41,14 +40,10 @@ func setup(species: SpeciesData, arena_bounds: Rect2) -> void:
 	_camera.limit_bottom = ceili(bounds.end.y) + 200
 	_camera.reset_smoothing()
 	if species != null:
-		if species.texture != null:
-			_sprite.texture = species.texture
-			_sprite.visible = true
-			_placeholder.visible = false
-		else:
-			_body.color = species.color
-			_snout.color = species.color.darkened(0.15)
-			_wing.color = species.color.lightened(0.35)
+		_body.color = species.color
+		_snout.color = species.color.darkened(0.15)
+		_wing.color = species.color.lightened(0.35)
+	_evolution.setup(species)
 	Events.inventory_changed.connect(_sync_weapons)
 	Events.wave_started.connect(_on_wave_started)
 	_sync_weapons()
@@ -76,6 +71,10 @@ func _on_wave_started(_plan: WavePlan) -> void:
 	_emit_hp()
 
 
+func evolution() -> DragonEvolution:
+	return _evolution
+
+
 func is_dead() -> bool:
 	return _dead
 
@@ -87,7 +86,7 @@ func _physics_process(delta: float) -> void:
 	var speed: float = _stats.get_value(Stat.MOVE_SPEED)
 	global_position = (global_position + input * speed * delta).clamp(bounds.position, bounds.end)
 	if absf(input.x) > 0.1:
-		_visual.scale.x = signf(input.x)
+		_evolution.set_facing(signf(input.x))
 	GameState.player_position = global_position
 	_regenerate(delta)
 	if _invulnerability > 0.0:
