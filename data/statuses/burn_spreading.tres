@@ -7,6 +7,7 @@ script = ExtResource("1")
 id = &"burn_spreading"
 family = &"burn"
 display_name = "Brûlure propagée"
+element = &"feu"
 effect = 0
 duration = 3.0
 tick_interval = 0.5

@@ -3,12 +3,14 @@ extends Resource
 ## Statut appliqué aux ennemis (brûlure, gel, poison, étourdissement…).
 ## La puissance (dégâts par tick et par cumul) vient de l'arme qui l'applique.
 
-enum Effect { DAMAGE_OVER_TIME, SLOW, STUN }
+enum Effect { DAMAGE_OVER_TIME, SLOW, STUN, BLIND }
 
 @export var id: StringName
 ## Famille (« burn » pour Brûlure et ses versions améliorées). Vide = id.
 @export var family: StringName
 @export var display_name: String = ""
+## Élément du statut (réactions entre éléments).
+@export var element: StringName
 @export var effect: Effect = Effect.DAMAGE_OVER_TIME
 @export var duration: float = 3.0
 ## Intervalle entre deux ticks de dégâts (DAMAGE_OVER_TIME).

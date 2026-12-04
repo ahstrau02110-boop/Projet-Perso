@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ReactionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/reaction_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"radiance"
+display_name = "Radiance"
+description = "Lumière + tout statut : la lumière amplifie de 50 % tous les statuts de la cible."
+element_a = &"lumiere"
+element_b = &"*"
+effect = 4
+value = 1.5
+consume = false
+gem_reward = 5
+color = Color(1, 0.95, 0.6, 1)

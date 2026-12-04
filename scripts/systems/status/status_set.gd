@@ -7,6 +7,8 @@ var _time_left: PackedFloat32Array = []
 var _tick_timer: PackedFloat32Array = []
 var _stacks: PackedInt32Array = []
 var _power: PackedFloat32Array = []
+## Statut déjà amplifié (réaction Lumière) : pas de cumul exponentiel.
+var _amplified: PackedByteArray = []
 
 
 func clear() -> void:
@@ -15,6 +17,7 @@ func clear() -> void:
 	_tick_timer.clear()
 	_stacks.clear()
 	_power.clear()
+	_amplified.clear()
 
 
 func is_empty() -> bool:
@@ -37,6 +40,7 @@ func apply(status: StatusData, power: float, is_boss: bool) -> bool:
 		_tick_timer.append(status.tick_interval)
 		_stacks.append(1)
 		_power.append(power)
+		_amplified.append(0)
 		return true
 	_time_left[index] = maxf(_time_left[index], duration)
 	if _stacks[index] < status.max_stacks:
@@ -106,6 +110,25 @@ func tick(delta: float) -> float:
 	return damage
 
 
+## Multiplie la puissance des statuts pas encore amplifiés ; retourne vrai si au moins un l'a été.
+func amplify(multiplier: float) -> bool:
+	var done: bool = false
+	for i: int in _data.size():
+		if _amplified[i] == 0:
+			_amplified[i] = 1
+			_power[i] *= multiplier
+			_time_left[i] = maxf(_time_left[i], _data[i].duration)
+			done = true
+	return done
+
+
+func is_blind() -> bool:
+	for status: StatusData in _data:
+		if status.effect == StatusData.Effect.BLIND:
+			return true
+	return false
+
+
 ## Multiplicateur de vitesse de déplacement (0 si étourdi).
 func speed_factor() -> float:
 	var factor: float = 1.0
@@ -133,3 +156,4 @@ func _remove(index: int) -> void:
 	_tick_timer.remove_at(index)
 	_stacks.remove_at(index)
 	_power.remove_at(index)
+	_amplified.remove_at(index)

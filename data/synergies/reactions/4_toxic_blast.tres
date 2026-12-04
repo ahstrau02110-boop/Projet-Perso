@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ReactionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/reaction_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"toxic_blast"
+display_name = "Explosion toxique"
+description = "Poison + Feu : le poison s'enflamme et explose (plus fort selon les cumuls)."
+element_a = &"feu"
+element_b = &"poison"
+effect = 0
+damage_multiplier = 1.5
+value = 3.0
+radius = 120.0
+consume = true
+gem_reward = 5
+color = Color(0.6, 0.95, 0.25, 1)

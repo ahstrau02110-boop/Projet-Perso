@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ReactionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/reaction_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shatter"
+display_name = "Brisure"
+description = "Glace + Roche : un coup de roche sur un ennemi gelé fait double dégâts et brise le gel."
+element_a = &"roche"
+element_b = &"glace"
+effect = 1
+value = 2.0
+consume = true
+gem_reward = 5
+color = Color(0.75, 0.9, 1, 1)

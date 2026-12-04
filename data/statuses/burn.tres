@@ -6,6 +6,7 @@
 script = ExtResource("1")
 id = &"burn"
 display_name = "Brûlure"
+element = &"feu"
 effect = 0
 duration = 3.0
 tick_interval = 0.5

@@ -27,5 +27,6 @@ func _attack(target: Enemy, _reach: float, stats: Stats) -> void:
 		points.append(position_hit)
 		var from: Vector2 = points[points.size() - 2]
 		Weapon.strike(current, roll_damage(stats), (position_hit - from).normalized() * data.knockback, data, power)
-		current = find_nearest_enemy(bounce, position_hit, _hit)
+		var reach: float = bounce * GameState.synergies.chain_range_multiplier(current, data) if current.is_alive() else bounce
+		current = find_nearest_enemy(reach, position_hit, _hit)
 	_fx.show_chain(points, data.color, FX_DURATION)

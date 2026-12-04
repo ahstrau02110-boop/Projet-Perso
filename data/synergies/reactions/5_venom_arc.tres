@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ReactionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/reaction_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"venom_arc"
+display_name = "Arc venimeux"
+description = "Poison + Foudre : la foudre transporte le poison vers 5 ennemis proches."
+element_a = &"foudre"
+element_b = &"poison"
+effect = 3
+radius = 220.0
+max_targets = 5
+consume = false
+gem_reward = 5
+color = Color(0.75, 1, 0.4, 1)

@@ -40,3 +40,6 @@ signal level_up_requested()
 signal upgrade_chosen(upgrade: LevelUpgradeData)
 signal level_ups_completed()
 signal dragon_evolved(stage: DragonStageData)
+
+# Synergies (première découverte d'une réaction ou fusion : grimoire)
+signal reaction_discovered(reaction: ReactionData, position: Vector2)

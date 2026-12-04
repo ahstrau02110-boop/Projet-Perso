@@ -65,9 +65,12 @@ static func damage_multiplier(weapon_data: WeaponData, stats: Stats) -> float:
 	return mult
 
 
-## Inflige un coup : dégâts, recul, puis statut éventuel de l'arme.
+## Inflige un coup : réactions éventuelles, dégâts, recul, puis statut de l'arme.
 static func strike(enemy: Enemy, damage: float, knockback: Vector2, weapon_data: WeaponData, power: float) -> void:
-	enemy.take_damage(damage, knockback)
+	var final_damage: float = GameState.synergies.react(enemy, damage, weapon_data)
+	if not enemy.is_targetable():
+		return
+	enemy.take_damage(final_damage, knockback)
 	if weapon_data.status != null and enemy.is_alive() and randf() < weapon_data.status_chance:
 		enemy.apply_status(GameState.synergies.upgrade(weapon_data.status), power)
 

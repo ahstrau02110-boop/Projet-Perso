@@ -18,11 +18,15 @@ var max_hp: float = 0.0
 var contact_damage: float = 0.0
 var radius: float = 16.0
 var statuses: StatusSet = StatusSet.new()
+## Délai avant qu'une nouvelle réaction puisse se déclencher sur cet ennemi.
+var reaction_cooldown: float = 0.0
 
 var _knockback: Vector2 = Vector2.ZERO
 var _spawn_timer: float = 0.0
 var _flash_timer: float = 0.0
 var _alive: bool = false
+## Direction d'errance pendant l'aveuglement.
+var _wander: Vector2 = Vector2.ZERO
 var _circle: CircleShape2D = CircleShape2D.new()
 
 @onready var _collision: CollisionShape2D = $CollisionShape2D
@@ -48,6 +52,8 @@ func setup(enemy_data: EnemyData, hp_multiplier: float, damage_multiplier: float
 	_flash_timer = 0.0
 	_spawn_timer = SPAWN_DURATION
 	statuses.clear()
+	reaction_cooldown = 0.0
+	_wander = Vector2.ZERO
 	_alive = true
 	modulate = Color(1, 1, 1, 0.35)
 	_visual.scale = Vector2.ONE * 0.5
@@ -79,7 +85,7 @@ func is_targetable() -> bool:
 
 
 func get_contact_damage() -> float:
-	return contact_damage if is_targetable() else 0.0
+	return contact_damage if is_targetable() and _wander == Vector2.ZERO else 0.0
 
 
 func tick(delta: float, target: Vector2, bounds: Rect2) -> void:
@@ -91,6 +97,8 @@ func tick(delta: float, target: Vector2, bounds: Rect2) -> void:
 			modulate = Color.WHITE
 		return
 	var speed_factor: float = 1.0
+	var direction: Vector2 = (target - position).normalized()
+	reaction_cooldown -= delta
 	if not statuses.is_empty():
 		var dot: float = statuses.tick(delta)
 		if dot > 0.0:
@@ -98,13 +106,18 @@ func tick(delta: float, target: Vector2, bounds: Rect2) -> void:
 			if not _alive:
 				return
 		speed_factor = statuses.speed_factor()
+		if statuses.is_blind():
+			if _wander == Vector2.ZERO:
+				_wander = Vector2.from_angle(randf() * TAU)
+			direction = _wander
+		else:
+			_wander = Vector2.ZERO
 		if _flash_timer <= 0.0:
 			modulate = statuses.tint()
 	if _flash_timer > 0.0:
 		_flash_timer -= delta
 		if _flash_timer <= 0.0:
 			modulate = statuses.tint()
-	var direction: Vector2 = (target - position).normalized()
 	var speed: float = data.speed * speed_factor
 	var velocity: Vector2 = direction * speed + separation * speed * SEPARATION_STRENGTH + _knockback
 	_knockback = _knockback.lerp(Vector2.ZERO, minf(1.0, KNOCKBACK_DAMPING * delta))

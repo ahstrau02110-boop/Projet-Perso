@@ -6,6 +6,7 @@
 script = ExtResource("1")
 id = &"poison"
 display_name = "Poison"
+element = &"poison"
 effect = 0
 duration = 4.0
 tick_interval = 1.0
