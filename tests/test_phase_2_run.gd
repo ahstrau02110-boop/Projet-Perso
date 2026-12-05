@@ -71,7 +71,8 @@ func _physics_process(_delta: float) -> void:
 
 
 ## Fuit les ennemis trop proches (répulsion en 1/d²) en restant à portée de sa plus courte arme,
-## se rapproche de l'ennemi le plus proche s'il est hors de portée, tourne autour du centre.
+## se rapproche de l'ennemi le plus proche s'il est hors de portée, tourne autour du centre,
+## esquive les attaques annoncées (zones, regards, projectiles).
 func _drive_bot() -> void:
 	var me: Vector2 = GameState.player_position
 	var reach: float = 350.0
@@ -94,7 +95,8 @@ func _drive_bot() -> void:
 		approach = -nearest.normalized() * 0.6
 	var to_center: Vector2 = -me / maxf(_arena.arena_size.y * 0.5, 1.0)
 	var tangent: Vector2 = Vector2(-me.y, me.x).normalized() * 0.4
-	var direction: Vector2 = (repel * 400.0 + approach + to_center + tangent).limit_length(1.0)
+	var dodge: Vector2 = HazardLayer.instance().avoidance(me)
+	var direction: Vector2 = (repel * 400.0 + approach + to_center + tangent + dodge * 2.0).limit_length(1.0)
 	_set_axis(&"move_left", &"move_right", direction.x)
 	_set_axis(&"move_up", &"move_down", direction.y)
 

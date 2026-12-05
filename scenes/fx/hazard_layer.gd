@@ -135,6 +135,30 @@ func clear() -> void:
 	queue_redraw()
 
 
+## Direction d'esquive conseillée en `at` (bots de test) : sortir des zones et cônes annoncés,
+## s'écarter de la trajectoire des projectiles proches. Vecteur nul si aucun danger.
+func avoidance(at: Vector2) -> Vector2:
+	var push: Vector2 = Vector2.ZERO
+	for i: int in _z_pos.size():
+		var offset: Vector2 = at - _z_pos[i]
+		var reach: float = _z_radius[i] + PLAYER_RADIUS + 20.0
+		if offset.length_squared() < reach * reach:
+			push += (offset if offset.length_squared() > 1.0 else Vector2.RIGHT).normalized() * 2.0
+	for i: int in _p_pos.size():
+		var offset: Vector2 = at - _p_pos[i]
+		if offset.length_squared() > 200.0 * 200.0 or offset.dot(_p_vel[i]) <= 0.0:
+			continue
+		var side: Vector2 = _p_vel[i].orthogonal().normalized()
+		push += side * signf(side.dot(offset) + 0.01)
+	for i: int in _g_origin.size():
+		var offset: Vector2 = at - _g_origin[i]
+		var dist: float = offset.length()
+		if dist <= _g_range[i] + PLAYER_RADIUS + 40.0 and offset.dot(_g_dir[i]) >= dist * cos(_g_half[i] + 0.2):
+			var side: Vector2 = _g_dir[i].orthogonal()
+			push += side * signf(side.dot(offset) + 0.01) * 2.0
+	return push
+
+
 func _physics_process(delta: float) -> void:
 	if not GameState.is_running:
 		return

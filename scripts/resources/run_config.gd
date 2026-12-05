@@ -27,7 +27,7 @@ extends Resource
 @export var reroll_step: int = 1
 @export var price_growth_per_wave: float = 0.15
 ## Or gagné par point d'XP ramassé.
-@export var gold_per_xp: float = 0.5
+@export var gold_per_xp: float = 0.75
 ## Poids de tirage des items par rareté (1 à 4).
 @export var rarity_weights: PackedFloat32Array = PackedFloat32Array([10.0, 5.0, 2.0, 1.0])
 
