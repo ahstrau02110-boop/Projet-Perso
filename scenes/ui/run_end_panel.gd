@@ -1,7 +1,11 @@
 class_name RunEndPanel
 extends Control
-## Écran de fin de run (victoire ou mort) : bilan et récompenses, Rejouer (Entrée / R).
+## Écran de fin de run (victoire ou mort) : bilan et récompenses (créditées au repaire par Meta),
+## Repaire (Entrée) ou Rejouer (R).
 
+const LAIR_SCENE: String = "res://scenes/lair/lair.tscn"
+
+var lair_button: Button
 var _title: Label
 var _summary: Label
 var _button: Button
@@ -17,7 +21,13 @@ func _ready() -> void:
 
 func restart() -> void:
 	get_tree().paused = false
+	GameState.run_bonuses = Meta.run_bonuses()
 	get_tree().reload_current_scene()
+
+
+func go_to_lair() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file(LAIR_SCENE)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -26,6 +36,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key: InputEventKey = event as InputEventKey
 	if key != null and key.pressed and key.physical_keycode == KEY_R:
 		restart()
+	elif key != null and key.pressed and (key.physical_keycode == KEY_ENTER or key.physical_keycode == KEY_KP_ENTER):
+		get_viewport().set_input_as_handled()
+		go_to_lair()
 
 
 func _on_run_ended(rewards: RunRewards) -> void:
@@ -42,7 +55,7 @@ func _on_run_ended(rewards: RunRewards) -> void:
 	lines.append("Total : %d or   ·   %d gemmes" % [rewards.total_gold(), rewards.total_gems()])
 	_summary.text = "\n".join(lines)
 	visible = true
-	_button.grab_focus()
+	lair_button.grab_focus()
 
 
 func _build() -> void:
@@ -59,7 +72,13 @@ func _build() -> void:
 	_summary = UiStyle.label(34)
 	_summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(_summary)
+	var buttons: HBoxContainer = HBoxContainer.new()
+	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
+	buttons.add_theme_constant_override(&"separation", 30)
+	column.add_child(buttons)
+	lair_button = UiStyle.button("Repaire  [Entrée]", 40, Vector2(420, 90))
+	lair_button.pressed.connect(go_to_lair)
+	buttons.add_child(lair_button)
 	_button = UiStyle.button("Rejouer  [R]", 40, Vector2(360, 90))
-	_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_button.pressed.connect(restart)
-	column.add_child(_button)
+	buttons.add_child(_button)
