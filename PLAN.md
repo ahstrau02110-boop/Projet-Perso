@@ -148,8 +148,21 @@ Spawner data-driven (`WaveData`), vagues 1-20, boutique (reroll, verrou), 6 slot
   - Boss de palier : PV inchangés (Gorgone 45 000, Hydre 60 000, Chimère/Cerbère 55 000, Kraken 65 000) mais ils attaquent désormais ; à ressentir manette en main.
   - Caldeira : petite arène, moins de place pour fuir (difficulté implicite, pas de bonus de récompense).
 
-### Phase 5 — Idle
+### Phase 5 — Idle ✅
 Repaire, production hors-ligne, améliorations, œufs → 6 espèces, 2 monnaies, sauvegarde complète.
+- Parcours : menu → **Repaire** (`scenes/lair/lair.tscn`) → run → fin de run (Repaire [Entrée] / Rejouer [R]). Repaire au clavier : Entrée pour partir, Échap pour le menu, ← → pour l'arène ; achats et éclosion à la souris.
+- Méta : autoload `Meta` (production, achats, œufs, espèces, bonus de run, récompenses créditées à chaque fin de run, y compris en mourant). Sauvegarde `SaveManager` v2 (or, gemmes, niveaux d'améliorations, espèces, choix, couvoir, horodatage, statistiques), migration v1 → v2. Sur le web, le fichier est conservé dans le navigateur (IndexedDB).
+- Améliorations (`data/lair/upgrades/`, `LairUpgradeData`) : Trésor (or/h), Nid douillet (incubation), Bourse de départ, Écailles robustes (PV), Griffes aiguisées (dégâts), Ailes agiles (vitesse), Flair du trésor (ramassage), Carapace (armure, gemmes), Œil du dragon (critique, gemmes), Râtelier (+1 emplacement d'arme, gemmes, 2 max). Rendements décroissants (×0,85-0,9 par niveau) et coûts croissants (×1,5-2,5), niveaux plafonnés.
+- Production : 20 or/h et 25 points d'incubation/h de base, +5 % par entrée du grimoire, hors-ligne plafonné à 8 h, crédité au chargement (bilan affiché au repaire) et en direct toutes les 5 s au repaire.
+- Œufs : 100 points (+50 % par œuf éclos), +3 points par vague terminée en run. Éclosion = espèce verrouillée au hasard ; une fois les 6 obtenues, 25 gemmes par œuf.
+- Espèces (`data/species/`) : Feu, Glace, Foudre, Poison, Roche, Lumière ; arme de départ de l'élément, passif +15 % de dégâts de l'élément + un bonus (armure, vitesse, régénération, PV/−vitesse, critique). Sprites = le chibi de Val recoloré (`tools/gen_species.py`), à remplacer par de vrais sprites.
+- Tests : `tests/test_phase_5_meta.tscn` (migration, améliorations, achats, hors-ligne, œufs, espèces, bonus en run, récompenses, relecture) et `tests/test_phase_5_lair.tscn` (repaire réel : bilan d'absence, achats, éclosion, choix, run avec bonus, mort, retour au repaire). Les scènes de `tests/` utilisent une sauvegarde séparée remise à zéro.
+- Reste à faire : vrais sprites des 5 espèces et de l'œuf (Val), déblocage d'armes au repaire (non prévu pour l'instant), animation d'éclosion au repaire et sons (P6), réinitialisation de la sauvegarde dans les options (P6).
+- Équilibrage à tester :
+  - Une run moyenne (mort vague 12-16) rapporte ≈ 900-2 700 or : les premières améliorations (40-100 or) tombent dès la 1ʳᵉ run ; à surveiller, le repaire peut rendre le jeu facile vite (Griffes 10 niveaux ≈ +27 % dégâts, Écailles ≈ +16 PV).
+  - Œufs : 1ᵉʳ œuf en ≈ 4 h d'absence ou 2-3 runs ; le 5ᵉ (dernière espèce) coûte 300 points.
+  - Trésor : 20 → ≈ 215 or/h au niveau 10 ; 8 h hors-ligne ≈ 160 or au départ, ≈ 1 700 au maximum.
+  - Râtelier en gemmes (40 puis 100) : les gemmes viennent des boss, élites et du grimoire.
 
 ### Phase 6 — Finition
 Juice (hit-stop, screenshake, nombres de dégâts), audio, menus, options, équilibrage.
@@ -199,7 +212,11 @@ Windows + web (itch.io).
 - Phase 4 — invocations : seulement pendant une vague active, plafond global de 450 ennemis.
 - Phase 4 — 4ᵉ tier d'ennemis = les Légendes (boss) ; pas de soldats tier 4 pour l'instant.
 - Phase 4 — arènes : seules la taille et la palette changent (décor purement visuel, sans obstacles).
-- Menu d'accueil (`scenes/ui/main_menu.tscn`, scène principale) : choix d'arène, Jouer (Entrée), Grimoire, Quitter masqué sur le web. Rejouer en fin de run relance directement l'arène.
+- Menu d'accueil (`scenes/ui/main_menu.tscn`, scène principale) : Jouer (Entrée → repaire), Grimoire, Quitter masqué sur le web. Le choix d'arène est passé au repaire en Phase 5. Rejouer en fin de run relance directement l'arène.
+- Phase 5 — récompenses : or et gemmes de la run (ramassés, sans déduire les dépenses) toujours crédités, victoire ou mort ; l'or de départ n'en fait pas partie.
+- Phase 5 — espèces : une seule espèce au départ (Feu) ; les œufs sont la seule façon d'en débloquer, au hasard parmi les espèces manquantes.
+- Phase 5 — production en direct : au repaire seulement (pas pendant les runs, où le temps compte comme absence au retour, plafonné à 8 h).
+- Phase 5 — horloge reculée (changement d'heure, triche) : aucune production négative, l'horodatage est simplement remis à l'heure actuelle.
 
 ## À fournir par Val
 Sprites du dragon (5 stades × 6 espèces ; Feu chibi fourni, un sprite pour tous les stades), ennemis, UI, sons. Placeholders en attendant.

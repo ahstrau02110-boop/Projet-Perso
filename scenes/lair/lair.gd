@@ -130,14 +130,14 @@ func refresh() -> void:
 		button.text = "Max" if price < 0 else "%d %s" % [price, unit]
 		button.disabled = not Meta.can_buy(upgrade)
 		var now: String = upgrade.describe(level) if level > 0 else "aucun effet"
-		var next: String = "" if price < 0 else "   →   " + upgrade.describe(level + 1)
+		var next: String = "" if price < 0 else "   »   " + upgrade.describe(level + 1)
 		info.text = "Niv. %d/%d   ·   %s%s" % [level, upgrade.max_level, now, next]
 	var selected: SpeciesData = Meta.selected_species()
 	for species: SpeciesData in Meta.species:
 		var card: Button = species_buttons[species.id]
 		var unlocked: bool = Meta.is_unlocked(species)
 		card.disabled = not unlocked
-		card.text = species.display_name.trim_prefix("Dragon de ") if unlocked else "???"
+		card.text = species.display_name.trim_prefix("Dragon de ").capitalize() if unlocked else "???"
 		card.add_theme_stylebox_override(&"normal", UiStyle.box(UiStyle.PANEL, 14, 4,
 			UiStyle.GOLD if species == selected else Color(1, 1, 1, 0.5)))
 	_species_label.text = "%s\n%s" % [selected.display_name, selected.description] if selected != null else ""
