@@ -16,3 +16,6 @@ Données de mouvement : [CMU Graphics Lab Motion Capture Database](http://mocap.
 
 ## v7
 Corps humains réalistes en 3D (MakeHuman, CC0) rendus en croquis, poses CMU + Universal Animation Library de Quaternius (CC0). Calques construction, ligne d'action, canon, équilibre.
+
+## v8
+Retour au mannequin de construction (humains, créatures, hybrides) en vraie 3D (three.js) : membres à profils musculaires, mains à phalanges, pieds modelés, hachures selon la lumière.
