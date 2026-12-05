@@ -13,6 +13,7 @@ config/features=PackedStringArray("4.3", "GL Compatibility")
 Events="*res://autoload/events.gd"
 GameState="*res://autoload/game_state.gd"
 SaveManager="*res://autoload/save_manager.gd"
+Meta="*res://autoload/meta.gd"
 Audio="*res://autoload/audio.gd"
 
 [debug]

@@ -22,6 +22,9 @@ var is_running: bool = false
 var player_position: Vector2 = Vector2.ZERO
 ## Arène choisie au menu (null : celle de la scène).
 var selected_arena: ArenaData
+## Espèce et bonus choisis au repaire (null : ceux de la scène / aucun).
+var selected_species: SpeciesData
+var run_bonuses: RunBonuses
 
 var wave: int = 0
 var wave_time_left: float = 0.0
@@ -49,14 +52,21 @@ func _physics_process(delta: float) -> void:
 		run_time += delta
 
 
-func start_run(species: SpeciesData, run_config: RunConfig = null) -> void:
+## `bonuses` : bonus permanents du repaire (Meta.run_bonuses()), aucun si null.
+func start_run(species: SpeciesData, run_config: RunConfig = null, bonuses: RunBonuses = null) -> void:
 	config = run_config if run_config != null else RunConfig.new()
+	if bonuses == null:
+		bonuses = RunBonuses.new()
 	stats = Stats.new()
 	if species != null:
 		for key: Variant in species.base_stats:
 			var value: float = species.base_stats[key]
 			stats.set_base(StringName(str(key)), value)
-	inventory = RunInventory.new(stats, config.weapon_slots)
+		if not species.passive_modifiers.is_empty():
+			stats.add_modifiers(Meta.SPECIES_SOURCE, species.passive_modifiers)
+	if not bonuses.modifiers.is_empty():
+		stats.add_modifiers(Meta.SOURCE, bonuses.modifiers)
+	inventory = RunInventory.new(stats, config.weapon_slots + bonuses.extra_slots)
 	synergies = SynergyState.create(stats)
 	inventory.fusions = synergies.fusions
 	inventory.fused.connect(synergies.on_fused)
@@ -82,7 +92,7 @@ func start_run(species: SpeciesData, run_config: RunConfig = null) -> void:
 	_gold_remainder = 0.0
 	player_position = Vector2.ZERO
 	is_running = true
-	inventory.add_gold(config.starting_gold)
+	inventory.add_gold(config.starting_gold + bonuses.starting_gold, false)
 	if species != null and species.starting_weapon != null:
 		inventory.add_weapon(species.starting_weapon)
 	Events.run_started.emit()

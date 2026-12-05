@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LairUpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/lair_upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"treasury"
+display_name = "Trésor"
+description = "Le repaire amasse de l'or, même en ton absence."
+effect = 1
+value = 30.0
+decay = 0.9
+max_level = 10
+currency = 0
+base_cost = 60
+cost_growth = 1.55

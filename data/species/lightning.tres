@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="SpeciesData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/species_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/weapons/chain_lightning.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dragons/lightning.svg" id="3"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="4"]
+
+[sub_resource type="Resource" id="mod_0"]
+script = ExtResource("4")
+stat = &"damage_foudre"
+flat = 0.15
+multiplier = 1.0
+
+[sub_resource type="Resource" id="mod_1"]
+script = ExtResource("4")
+stat = &"move_speed"
+flat = 0.0
+multiplier = 1.1
+
+[resource]
+script = ExtResource("1")
+id = &"lightning"
+display_name = "Dragon de foudre"
+starting_weapon = ExtResource("2")
+base_stats = {}
+passive_modifiers = Array[ExtResource("4")]([SubResource("mod_0"), SubResource("mod_1")])
+description = "Foudre : +15 % dégâts de foudre, +10 % vitesse."
+texture = ExtResource("3")
+color = Color(1, 0.79, 0.24, 1)

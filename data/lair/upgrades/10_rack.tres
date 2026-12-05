@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LairUpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/lair_upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"rack"
+display_name = "Râtelier"
+description = "Un emplacement d'arme en plus."
+effect = 4
+value = 1.0
+decay = 1.0
+max_level = 2
+currency = 1
+base_cost = 40
+cost_growth = 2.5

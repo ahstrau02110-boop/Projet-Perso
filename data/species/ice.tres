@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="SpeciesData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/species_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/weapons/frost_breath.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dragons/ice.svg" id="3"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="4"]
+
+[sub_resource type="Resource" id="mod_0"]
+script = ExtResource("4")
+stat = &"damage_glace"
+flat = 0.15
+multiplier = 1.0
+
+[sub_resource type="Resource" id="mod_1"]
+script = ExtResource("4")
+stat = &"armor"
+flat = 1.0
+multiplier = 1.0
+
+[resource]
+script = ExtResource("1")
+id = &"ice"
+display_name = "Dragon de glace"
+starting_weapon = ExtResource("2")
+base_stats = {}
+passive_modifiers = Array[ExtResource("4")]([SubResource("mod_0"), SubResource("mod_1")])
+description = "Glace : +15 % dégâts de glace, +1 armure."
+texture = ExtResource("3")
+color = Color(0.36, 0.75, 0.92, 1)

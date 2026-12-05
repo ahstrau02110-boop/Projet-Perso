@@ -1,16 +1,21 @@
 extends Node
-## Sauvegarde JSON versionnée (`user://save.json`). Pour l'instant : le grimoire.
-## La méta complète (repaire, monnaies, espèces) arrive en Phase 5.
+## Sauvegarde JSON versionnée (`user://save.json`) : grimoire, monnaies, repaire, espèces, choix.
+## La logique méta (production, achats, œufs) est dans l'autoload Meta ; ici, seulement le stockage.
 
 const SAVE_PATH: String = "user://save.json"
-const SAVE_VERSION: int = 1
+## Scènes lancées depuis tests/ : sauvegarde séparée, repartie à zéro à chaque lancement.
+const TEST_SAVE_PATH: String = "user://test_save.json"
+const SAVE_VERSION: int = 2
 
 var save_path: String = SAVE_PATH
 var data: Dictionary = {}
 
 
 func _ready() -> void:
-	load_save()
+	if _launched_from_tests():
+		use_path(TEST_SAVE_PATH, true)
+	else:
+		load_save()
 
 
 ## Utilise un autre fichier (tests) ; `wipe` repart d'une sauvegarde vide.
@@ -29,7 +34,7 @@ func load_save() -> void:
 	var parsed: Variant = JSON.parse_string(text)
 	if parsed is Dictionary:
 		var loaded: Dictionary = parsed
-		data = _migrate(loaded)
+		data = migrate(loaded)
 
 
 func save() -> void:
@@ -56,12 +61,60 @@ func discover(entry_id: StringName) -> bool:
 	return true
 
 
+func codex_size() -> int:
+	var codex: Array = data["codex"]
+	return codex.size()
+
+
+## Accès typés (le JSON relit tous les nombres en flottants).
+func get_int(key: String) -> int:
+	return roundi(get_float(key))
+
+
+func get_float(key: String) -> float:
+	var value: Variant = data.get(key, 0.0)
+	return value if value is float else float(str(value))
+
+
+func get_text(key: String) -> String:
+	return str(data.get(key, ""))
+
+
+func set_value(key: String, value: Variant) -> void:
+	data[key] = value
+
+
+func get_dict(key: String) -> Dictionary:
+	var value: Dictionary = data[key]
+	return value
+
+
+func get_list(key: String) -> Array:
+	var value: Array = data[key]
+	return value
+
+
 func _default() -> Dictionary:
-	return {"version": SAVE_VERSION, "codex": []}
+	return {
+		"version": SAVE_VERSION,
+		"codex": [],
+		"gold": 0,
+		"gems": 0,
+		"upgrades": {},
+		"species": ["fire"],
+		"selected_species": "fire",
+		"selected_arena": "meadow",
+		"egg_progress": 0.0,
+		"eggs_hatched": 0,
+		"last_seen": 0,
+		"runs": 0,
+		"victories": 0,
+		"best_wave": 0,
+	}
 
 
-## Migrations explicites d'une version à la suivante.
-func _migrate(loaded: Dictionary) -> Dictionary:
+## Migrations explicites d'une version à la suivante. v1 : grimoire seul.
+func migrate(loaded: Dictionary) -> Dictionary:
 	var result: Dictionary = _default()
 	var version: int = roundi(float(str(loaded.get("version", 0))))
 	if version > SAVE_VERSION:
@@ -69,4 +122,20 @@ func _migrate(loaded: Dictionary) -> Dictionary:
 	if loaded.get("codex") is Array:
 		var codex: Array = loaded["codex"]
 		result["codex"] = codex
+	if version < 2:
+		return result
+	for key: String in result:
+		if key == "version" or not loaded.has(key):
+			continue
+		var value: Variant = loaded[key]
+		# Un champ du mauvais type (fichier édité à la main) garde sa valeur par défaut.
+		if typeof(value) == typeof(result[key]) or (value is float and result[key] is int):
+			result[key] = value
 	return result
+
+
+func _launched_from_tests() -> bool:
+	for arg: String in OS.get_cmdline_args():
+		if arg.begins_with("res://tests/"):
+			return true
+	return false

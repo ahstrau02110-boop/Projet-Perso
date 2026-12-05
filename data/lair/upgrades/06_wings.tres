@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LairUpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/lair_upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wings"
+display_name = "Ailes agiles"
+description = "Vitesse de déplacement."
+effect = 0
+stat = &"move_speed"
+as_multiplier = true
+value = 0.03
+decay = 0.9
+max_level = 6
+currency = 0
+base_cost = 60
+cost_growth = 1.6

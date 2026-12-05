@@ -5,6 +5,8 @@ extends Node
 # Run
 signal run_started()
 signal run_ended(rewards: RunRewards)
+## Méta (repaire) modifiée : achat, éclosion, récompenses créditées.
+signal lair_changed()
 signal victory_reached(tiers_completed: int)
 signal endless_chosen()
 signal finish_chosen()

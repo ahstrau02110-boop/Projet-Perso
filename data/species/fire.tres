@@ -1,9 +1,15 @@
-[gd_resource type="Resource" script_class="SpeciesData" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="SpeciesData" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/species_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/weapons/fire_breath.tres" id="2"]
-
 [ext_resource type="Texture2D" path="res://assets/sprites/dragons/fire.svg" id="3"]
+[ext_resource type="Script" path="res://scripts/resources/stat_modifier.gd" id="4"]
+
+[sub_resource type="Resource" id="mod_0"]
+script = ExtResource("4")
+stat = &"damage_feu"
+flat = 0.15
+multiplier = 1.0
 
 [resource]
 script = ExtResource("1")
@@ -11,5 +17,7 @@ id = &"fire"
 display_name = "Dragon de feu"
 starting_weapon = ExtResource("2")
 base_stats = {}
+passive_modifiers = Array[ExtResource("4")]([SubResource("mod_0")])
+description = "Feu : +15 % dégâts de feu."
 texture = ExtResource("3")
 color = Color(0.91, 0.27, 0.24, 1)

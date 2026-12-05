@@ -28,7 +28,9 @@ func _ready() -> void:
 		arena_data = ArenaData.new()
 	arena_size = arena_data.size
 	bounds = Rect2(-arena_size * 0.5, arena_size)
-	GameState.start_run(species, run_config)
+	if GameState.selected_species != null:
+		species = GameState.selected_species
+	GameState.start_run(species, run_config, GameState.run_bonuses)
 	player.setup(species, bounds)
 	spawner.setup(bounds)
 	($HazardLayer as HazardLayer).bounds = bounds.grow(300.0)

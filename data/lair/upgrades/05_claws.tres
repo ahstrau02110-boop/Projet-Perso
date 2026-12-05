@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LairUpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/lair_upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"claws"
+display_name = "Griffes aiguisées"
+description = "Tous les dégâts augmentent."
+effect = 0
+stat = &"damage"
+as_multiplier = true
+value = 0.05
+decay = 0.85
+max_level = 10
+currency = 0
+base_cost = 70
+cost_growth = 1.5

@@ -24,11 +24,12 @@ func _init(stats: Stats, slots: int = 6) -> void:
 	max_weapon_slots = slots
 
 
-func add_gold(amount: int) -> void:
+## `collected` : compte dans l'or ramassé (récompense de fin de run) ; faux pour l'or de départ.
+func add_gold(amount: int, collected: bool = true) -> void:
 	if amount == 0:
 		return
 	gold += amount
-	if amount > 0:
+	if amount > 0 and collected:
 		gold_collected += amount
 	gold_changed.emit(gold)
 

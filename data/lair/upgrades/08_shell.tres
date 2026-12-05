@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LairUpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/lair_upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shell"
+display_name = "Carapace"
+description = "Armure permanente."
+effect = 0
+stat = &"armor"
+value = 1.0
+decay = 0.85
+max_level = 5
+currency = 1
+base_cost = 5
+cost_growth = 1.6

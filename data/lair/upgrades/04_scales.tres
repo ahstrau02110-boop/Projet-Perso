@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LairUpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/lair_upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"scales"
+display_name = "Écailles robustes"
+description = "PV max en plus."
+effect = 0
+stat = &"max_hp"
+value = 3.0
+decay = 0.85
+max_level = 10
+currency = 0
+base_cost = 50
+cost_growth = 1.5
