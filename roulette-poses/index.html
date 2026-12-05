@@ -383,6 +383,66 @@ function outfit(S,J,lower,sp){
   return{tshirt:'T-shirt et short',pull:'Pull et pantalon',combat:'Tenue de combat',debardeur:'Débardeur et pantalon'}[style];
 }
 
+
+// ================= Tête et visage sculptés en 3D =================
+const HEADP=[[0,.12,.1,.2],[.1,.2,.17,.17],[.22,.27,.26,.1],[.35,.31,.34,.05],[.5,.34,.39,.02],[.65,.36,.41,0],[.8,.35,.4,-.02],[.93,.28,.32,-.03],[1,.12,.15,-.03]];
+function profAt(P,t){let i=0;while(i<P.length-2&&P[i+1][0]<t)i++;const p=P[i],q=P[i+1],k=Math.max(0,Math.min(1,(t-p[0])/((q[0]-p[0])||1))),h=k*k*(3-2*k);return p.map((x,j)=>x+(q[j]-x)*h)}
+function grid(S,nu,nv,fn,c){const P=[],pts=[];for(let j=0;j<=nv;j++){const row=[];for(let i=0;i<=nu;i++){const p=fn(i/nu,j/nv);row.push(p);if(p)pts.push(p)}P.push(row)}if(pts.length>3)S.push({k:'g',P,pts,c})}
+function head3D(S,hc,hx,hy,hz,r,F){
+  const fw=mul(hz,-1),[bi,bo,eo,mc,mo,mw,as]=F.ex,jaw=Math.max(0,mo)*.07;
+  const sz=(u,v)=>{const[,w,d,ov]=profAt(HEADP,Math.max(0,Math.min(1,(v+.5+jaw)/(1+jaw))));return ov+d*Math.sqrt(Math.max(0,1-(u/w)*(u/w)))};
+  const surf=(u,v,o=0)=>add(add(add(hc,mul(hx,u*r)),mul(hy,v*r)),mul(fw,(sz(u,v)+o)*r));
+  // crâne + mâchoire (la mâchoire descend quand la bouche s'ouvre)
+  limb(S,ma(hc,hy,(-.5-jaw)*r),ma(hc,hy,.5*r),hx,fw,HEADP,r,'b');
+  // pommettes (montent avec le sourire)
+  const smile=Math.max(0,mc);for(const sg of[-1,1]){ball(S,surf(sg*.2,-.12+smile*.03,-.075),.1*r*(1+smile*.15),'b');S[S.length-1].nh=1}
+  // oreilles
+  for(const sg of[-1,1]){const c=add(add(add(hc,mul(hx,sg*.335*r)),mul(hy,-.04*r)),mul(hz,.04*r));limb(S,ma(c,hy,-.13*r),ma(c,hy,.13*r),hz,mul(hx,sg),[[0,.04,.022,.012],[.3,.07,.028,.02],[.7,.08,.028,.02],[1,.05,.02,.01]],r,'b')}
+  // yeux : globe, iris, pupille, paupières
+  const re=.074*r*(F.eye==='grand'?1.1:F.eye==='etroit'?.95:1),D=Math.PI/180;
+  for(const sg of[-1,1]){
+    const u0=sg*.15*F.sp,EC=surf(u0,-.01,-.062),g=nrm(add(add(fw,mul(hx,F.gaze[0]*.35)),mul(hy,F.gaze[1]*.35)));
+    ball(S,EC,re,'eye');ball(S,ma(EC,g,re*.8),re*.5,'iris');ball(S,ma(EC,g,re*.94),re*.24,'dark');
+    const sph=(a,b,R)=>add(EC,add(add(mul(hx,R*Math.cos(b)*Math.sin(a)),mul(hy,R*Math.sin(b))),mul(fw,R*Math.cos(b)*Math.cos(a))));
+    const inner=a=>Math.max(0,-sg*Math.sin(a)),shapeK=F.eye==='amande'?1.15:F.eye==='rond'?.85:1;
+    const base=(-4+Math.min(1.3,eo)*36*shapeK)*D,lowE=a=>(-20+smile*9)*D*Math.cos(a);
+    let upE=a=>Math.max(lowE(a)+1.5*D,base*Math.cos(a)-2*D*(1-Math.cos(a))+Math.min(0,bi)*7*D*inner(a));
+    const RL=re*1.09,A0=-115*D,A1=115*D;
+    grid(S,16,6,(i,j)=>{const a=A0+(A1-A0)*i,b0=upE(a);return sph(a,b0+(85*D-b0)*j,RL)},'b');
+    grid(S,16,5,(i,j)=>{const a=A0+(A1-A0)*i,b1=lowE(a);return sph(a,-80*D+(b1+80*D)*j,RL)},'b');
+    const lash=[],low=[];for(let k=0;k<=14;k++){const a=-85*D+170*D*k/14;lash.push(sph(a,upE(a),RL*1.01));low.push(sph(a,lowE(a),RL*1.005))}
+    ribbon(S,lash,lash.map((_,k)=>.011*r*Math.sin(Math.PI*(k+1)/16)+.003*r),'dark');ribbon(S,low,low.map(()=>.004*r),'lid');
+    // sourcil en relief
+    const bv=.13,br=[[sg*.06,bv+bi*.05],[sg*.11,bv+.025+(bi+bo)*.02],[sg*.17,bv+.03+(bi+bo)*.02],[sg*.25,bv-.01+bo*.045]],bp=[];
+    for(let k=0;k<=10;k++){const t=k/10,q=t<1/3?0:t<2/3?1:2,f=t*3-q,A=br[q],B=br[q+1];bp.push(surf(A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f,.012))}
+    ribbon(S,bp,bp.map((_,k)=>(.012+F.bw*.4)*r*(1.1-.6*k/10)),'brow');
+    if(F.glasses)S.push({k:'rg',c:ma(EC,fw,.07*r),d:fw,r:.11*r,w:1.6});
+  }
+  if(F.glasses){line(S,surf(-.05,0,.07),surf(.05,0,.07),2,'bone');for(const sg of[-1,1])line(S,surf(sg*.26,.01,.07),add(hc,add(mul(hx,sg*.34*r),mul(hz,.1*r))),2,'bone')}
+  // nez
+  const ntip={fin:[0,.065,.85],rond:[0,.075,1.2],long:[-.03,.075,1],retrousse:[.025,.06,.95]}[F.nose]||[0,.07,1];
+  const NB=surf(0,-.03,-.005),NT=ma(surf(0,-.19+ntip[0],0),fw,ntip[1]*r),nk=ntip[2];
+  limb(S,NB,NT,hx,fw,[[0,.025,.03,0],[.45,.03*nk,.04,.008],[.85,.048*nk,.055*nk,.008],[1,.04*nk,.04,0]],r,'b');
+  for(const sg of[-1,1]){ball(S,surf(sg*.05,-.19+ntip[0]*.5,.025),.03*r*nk,'b');S[S.length-1].nh=1}
+  // bouche : lèvres, cavité, dents
+  const W=.11*mw*F.ms,mv=-.31,cy0=mv+mc*.035,L=[-W,cy0-as*.012],Rr=[W,cy0+as*.05],M=[as*.02,mv-mc*.035],gap=Math.max(0,mo)*.09;
+  const qv=t=>{const a=(1-t)*(1-t),b=2*t*(1-t),c=t*t;return[a*L[0]+b*M[0]+c*Rr[0],a*L[1]+b*M[1]+c*Rr[1]]};
+  const lowV=t=>{const[u,v]=qv(t);return[u,v-gap*Math.sin(Math.PI*t)]};
+  const up=[],lo=[],n=14;for(let k=0;k<=n;k++){const t=k/n,[u,v]=qv(t),[u2,v2]=lowV(t);up.push(surf(u,v+.016,.018));lo.push(surf(u2,v2-.02,.02))}
+  ribbon(S,up,up.map((_,k)=>.02*r*(.35+.65*Math.sin(Math.PI*k/n))),'lip');ribbon(S,lo,lo.map((_,k)=>.026*r*(.3+.7*Math.sin(Math.PI*k/n))),'lip');
+  if(gap>.01){grid(S,12,4,(i,j)=>{const[u,v]=qv(i),[,v2]=lowV(i);return surf(u,v2+(v-v2)*j,.004)},'dark');
+    if(mo>.25)grid(S,12,2,(i,j)=>{const[u,v]=qv(.08+.84*i),[,v2]=lowV(.08+.84*i);return surf(u,v-(v-v2)*(.32-.32*j),.009)},'eye')}
+  else{const lp=[];for(let k=0;k<=n;k++){const[u,v]=qv(k/n);lp.push(surf(u,v,.022))}ribbon(S,lp,lp.map(()=>.005*r),'dark')}
+  // rides d'expression
+  const T=[],st2=(uv,w)=>T.push({pts:uv.map(([u,v])=>surf(u,v,.004)),w:w*r});
+  if(mc>.3)for(const sg of[-1,1])st2([[sg*.075,-.2],[sg*(W+.025),mv-.005],[sg*(W+.02),mv-.07]],.004);
+  if(bi+bo>1.1)for(const v of[.27,.32])st2([[-.18,v],[-.06,v+.012],[.06,v+.012],[.18,v]],.0035);
+  if(bi<-.4)for(const sg of[-1,1])st2([[sg*.025,.1],[sg*.035,.17]],.004);
+  if(F.freckles)for(const sg of[-1,1])for(const[du,dv]of[[0,0],[.05,.02],[-.04,.03],[.03,-.03]])T.push({pts:[surf(sg*(.18+du),-.11+dv,.012)],dot:.008*r});
+  if(T.length)S.push({k:'d',strokes:T,n:fw,cen:surf(0,0)});
+  // barbe en volume (autour de la bouche)
+  if(F.beard)grid(S,18,10,(i,j)=>{const v=-.52+.4*j,w=profAt(HEADP,v+.5)[1],u=(i-.5)*2*w*.97;if(Math.abs(u)<W+.035&&v>mv-gap-.06&&v<mv+.05)return null;if(Math.abs(u)<.12&&v>-.2)return null;return surf(u,v,.03)},'hair');
+}
 // ================= Humain (squelette CMU, 30 points) =================
 // 0 hanches · 1-5 jambe G · 6-10 jambe D · 11 dos · 12 poitrine · 13 cou · 14 tête · 15 sommet · 16-20 bras G · 21-25 bras D · 26 avant de la tête · 27 droite de la tête · 28/29 épaisseur main G/D
 function frames(J){const rx=nrm(sub(J[6],J[1])),uy=orth(sub(J[11],J[0]),rx),bz=cross(rx,uy),cy=nrm(sub(J[13],J[11])),cx=orth(sub(J[21],J[16]),cy),cz=cross(cx,cy);return{rx,uy,bz,cx,cy,cz}}
@@ -396,10 +456,10 @@ function human(S,J,sp,o={}){
   tube(S,J[13],J[14],.17*c,.15*c);ball(S,J[13],.18*c);
   const{hx,hy,hz}=headFrame(J,cx);
   const hcen=ma(ma(lrp(J[14],J[15],.4),hz,-.05),hy,(M.head-1)*.42);
-  head(S,hcen,hx,hy,hz,sp,M.head);
-  const AO=C&&C.opts||[];
+  const AO=C&&C.opts||[],face3=!sp&&AO.includes('face');
+  if(!face3)head(S,hcen,hx,hy,hz,sp,M.head);
   if(AO.includes('face')||AO.includes('hair')){const F=makeFace(sp);if(!AO.includes('hair'))F.hair=null;
-    if(AO.includes('face')){if(!sp)humanEars(S,hcen,hx,hy,hz,M.head);faceDecal(S,hcen,hx,hy,hz,M.head,F,!!sp,sp?sp.muz:0);FACETAGS.push('Expression : '+F.exName)}
+    if(AO.includes('face')){if(face3)head3D(S,ma(hcen,hy,.1),hx,hy,hz,M.head,F);else faceDecal(S,hcen,hx,hy,hz,M.head,F,!!sp,sp?sp.muz:0);FACETAGS.push('Expression : '+F.exName)}
     if(F.hair){hairGeo(S,hcen,hx,hy,hz,M.head,F.hair);FACETAGS.push(HAIRS[F.hair])}
     if(AO.includes('face')){if(F.glasses)FACETAGS.push('Lunettes');if(F.beard)FACETAGS.push('Barbe')}}
   if(AO.includes('tenue'))FACETAGS.push('Tenue : '+outfit(S,J,lower,sp));
@@ -604,7 +664,7 @@ function finish(o){
 }
 function bounds(S){const pts=allPts(S),mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(const[p,r]of pts)for(let a=0;a<3;a++){mn[a]=Math.min(mn[a],p[a]-r);mx[a]=Math.max(mx[a],p[a]+r)}const center=lrp(mn,mx,.5);let rad=0;for(const[p,r]of pts)rad=Math.max(rad,len(sub(p,center))+r);return{center,rad,ground:Math.max(mx[0]-mn[0],mx[2]-mn[2])/2+1}}
 function allPts(S){const o=[];for(const s of S){if(s.k==='t'||s.k==='m'){o.push([s.a,s.ra],[s.b,s.rb])}else if(s.k==='s')o.push([s.c,s.r]);else if(s.k==='l')o.push([s.a,0],[s.b,0]);else if(s.k==='r')s.pts.forEach((p,i)=>o.push([p,s.rads[i]]));else if(s.k==='d')o.push([s.cen,0]);else if(s.k==='rg')o.push([s.c,s.r]);else s.pts.forEach(p=>o.push([p,0]))}return o}
-function mapAll(S,f,mir){for(const s of S){if(s.k==='t'||s.k==='l'||s.k==='m'){s.a=f(s.a);s.b=f(s.b);if(s.k==='m'&&mir){s.u=f(s.u);s.v=f(s.v);if(s.u1)s.u1=f(s.u1)}}else if(s.k==='s')s.c=f(s.c);else if(s.k==='d'){s.strokes.forEach(t=>t.pts=t.pts.map(f));s.cen=f(s.cen);if(mir)s.n=[-s.n[0],s.n[1],s.n[2]]}else if(s.k==='rg'){s.c=f(s.c);if(mir)s.d=[-s.d[0],s.d[1],s.d[2]]}else{s.pts=s.pts.map(f);if(mir&&s.n)s.n=[-s.n[0],s.n[1],s.n[2]]}}}
+function mapAll(S,f,mir){for(const s of S){if(s.k==='g'){s.P=s.P.map(row=>row.map(p=>p&&f(p)));s.pts=s.pts.map(f);continue}if(s.k==='t'||s.k==='l'||s.k==='m'){s.a=f(s.a);s.b=f(s.b);if(s.k==='m'&&mir){s.u=f(s.u);s.v=f(s.v);if(s.u1)s.u1=f(s.u1)}}else if(s.k==='s')s.c=f(s.c);else if(s.k==='d'){s.strokes.forEach(t=>t.pts=t.pts.map(f));s.cen=f(s.cen);if(mir)s.n=[-s.n[0],s.n[1],s.n[2]]}else if(s.k==='rg'){s.c=f(s.c);if(mir)s.d=[-s.d[0],s.d[1],s.d[2]]}else{s.pts=s.pts.map(f);if(mir&&s.n)s.n=[-s.n[0],s.n[1],s.n[2]]}}}
 // séquence : 6 scènes du même mouvement
 function buildSeq(rec){
   rng=mulberry(rec.seed);C=rec.c;MORPH=morphOf(C);FACETAGS=[];
@@ -619,7 +679,7 @@ function buildSeq(rec){
 // ================= Rendu =================
 const INK='#2b2b2b',OR='#f3a43b',GR='#2f7d62';
 const LMC='#3b6fd6';
-const FILL={hair:'#efebf6',mus:'#f6c4b6',lm:'#7fa6f0',b:'#ffffff',j:OR,inner:'#f9c7a0',dark:INK,prop:'#e8eef7',horn:'#f6ecd6',wing:'#ffffff',ball:'#ffe3c2',bone:INK};
+const FILL={eye:'#fbfaf7',iris:'#9a95a6',brow:'#6b6676',lip:'#f3e6e6',lid:'#77727f',hair:'#efebf6',mus:'#f6c4b6',lm:'#7fa6f0',b:'#ffffff',j:OR,inner:'#f9c7a0',dark:INK,prop:'#e8eef7',horn:'#f6ecd6',wing:'#ffffff',ball:'#ffe3c2',bone:INK};
 const cv=document.getElementById('cv'),shadowCv=document.createElement('canvas');
 let camera={yaw:35,pitch:10};
 function hex(c){return[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
@@ -641,7 +701,7 @@ function drawScene(xo,P,rect,cam,dpr){
   const mode=st.mode,frame=C2().frame;let x=XB;
   x.save();x.beginPath();x.rect(rect.x,rect.y,rect.w,rect.h);x.clip();
   let center=P.center,rad=P.rad,close=false;
-  if(!hist[idx].scene.seq&&frame!=='corps'&&P.focus){const f=frame==='tete'?P.focus.head:(P.focus.hands||[])[P.handPick];if(f){center=f;rad=frame==='tete'?1.5:1.25;close=true}}
+  if(!hist[idx].scene.seq&&frame!=='corps'&&P.focus){const f=frame==='tete'?P.focus.head:(P.focus.hands||[])[P.handPick];if(f){center=f;rad=frame==='tete'?(st.opts.has('face')?1:1.5):1.25;close=true}}
   const th=(cam.yaw+180)*D2,ph=cam.pitch*D2,ct=Math.cos(th),stt=Math.sin(th),cp=Math.cos(ph),sp=Math.sin(ph);
   const Dc=rad*(close?9:st.persp>=.98?2.1:2.1+Math.pow(1-st.persp,2)*30),K=Math.min(rect.w,rect.h)*.46/rad,cx=rect.x+rect.w/2,cy=rect.y+rect.h/2+(close?0:8);
   const rot=v=>{const x1=v[0]*ct+v[2]*stt,z1=-v[0]*stt+v[2]*ct;return[x1,v[1]*cp-z1*sp,v[1]*sp+z1*cp]};
@@ -658,7 +718,7 @@ function drawScene(xo,P,rect,cam,dpr){
   if(lit&&!close){
     shadowCv.width=cv.width;shadowCv.height=cv.height;const g=shadowCv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=g.strokeStyle='#000';g.lineCap='round';g.lineJoin='round';
     const gp=p=>{const t=p[1]/Ldir[1];return pr([p[0]-Ldir[0]*t,0,p[2]-Ldir[2]*t])};
-    for(const s of P.S){if(s.k==='d'||s.k==='rg'||s.c==='j'||s.cl==='j'||s.c==='mus'||s.c==='lm'||s.cl==='lm')continue;
+    for(const s of P.S){if(s.k==='g'||s.k==='d'||s.k==='rg'||s.c==='j'||s.cl==='j'||s.c==='mus'||s.c==='lm'||s.cl==='lm')continue;
       if(s.k==='t'||s.k==='m'){const A=gp(s.a),B=gp(s.b);g.lineWidth=(s.ra+s.rb)*A[3];g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.stroke()}
       else if(s.k==='s'){const C0=gp(s.c);g.beginPath();g.arc(C0[0],C0[1],s.r*C0[3],0,7);g.fill()}
       else if(s.k==='l'){const A=gp(s.a),B=gp(s.b);g.lineWidth=s.w;g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.stroke()}
@@ -751,11 +811,11 @@ function moveJoint(J,j,T){
 
 // ================= État et interface =================
 const MOVES=['combat','danse','sport','saut','sol','grimper','objets','mime','marche'];
-const st={mode:'cons',view:'single',subj:new Set(['humain','creature','hybride']),moves:new Set(MOVES),opts:new Set(['obj','rand','light']),persp:.45,age:'adulte',sil:'neutre',vol:'std',expr:'',v6:1,corp:1,frame:'corps',ldir:135,lh:50,avsp:''};
-try{const s=JSON.parse(localStorage.getItem('roulette-poses8')||'null');if(s){Object.assign(st,s);st.subj=new Set(s.subj);st.moves=new Set(s.moves);st.opts=new Set(s.opts)}}catch(e){}
+const st={mode:'cons',view:'single',subj:new Set(['humain','creature','hybride']),moves:new Set(MOVES),opts:new Set(['obj','rand','light','face']),persp:.45,age:'adulte',sil:'neutre',vol:'std',expr:'',v6:1,corp:1,frame:'corps',ldir:135,lh:50,avsp:''};
+try{const s=JSON.parse(localStorage.getItem('roulette-poses9')||'null');if(s){Object.assign(st,s);st.subj=new Set(s.subj);st.moves=new Set(s.moves);st.opts=new Set(s.opts)}}catch(e){}
 st.subj.delete('furry');st.opts.delete('chim');st.avsp='';if(!st.subj.size)st.subj.add('humain');
 if(!st.subj.size)st.subj.add('humain');if(!st.moves.size)MOVES.forEach(m=>st.moves.add(m));
-const save=()=>{try{localStorage.setItem('roulette-poses8',JSON.stringify({...st,subj:[...st.subj],moves:[...st.moves],opts:[...st.opts]}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('roulette-poses9',JSON.stringify({...st,subj:[...st.subj],moves:[...st.moves],opts:[...st.opts]}))}catch(e){}};
 const C2=()=>({subj:[...st.subj],moves:[...st.moves],opts:[...st.opts].filter(o=>['obj','acc','bonus','chim','ecor','os','face','hair','tenue'].includes(o)),expr:st.expr,age:st.age,sil:st.sil,vol:st.vol,corp:st.corp,frame:st.frame});
 let hist=[],idx=-1,drag=null;const $=id=>document.getElementById(id);
 $('moves').innerHTML=MOVES.map(m=>`<button class="chip" data-v="${m}">${CATFR[m]}</button>`).join('');

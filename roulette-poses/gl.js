@@ -68,7 +68,7 @@ void main(){
  vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;vec3 V=normalize(cameraPosition-vW);
  float k=clamp(dot(N,uL)*.5+.5,0.,1.),dark=1.-k,nv=abs(dot(N,V)),rim=1.-smoothstep(.1,.28,nv);
  vec3 ink=vec3(.17,.17,.19),paper=vC;
- if(uStyle==2){gl_FragColor=vec4(vC.r>.85&&vC.b>.85&&vC.g>.85?vec3(.15,.14,.19):vec3(.42,.4,.5),1.);return;}
+ if(uStyle==2){gl_FragColor=vec4(vC.b>vC.r+.02&&vC.r>.85?vec3(.42,.4,.5):vec3(.15,.14,.19),1.);return;}
  if(uLit<.5){ // construction : aplats clairs, léger modelé pour lire les volumes
    float m=smoothstep(.25,1.,dark)*.16;gl_FragColor=vec4(mix(paper*(1.-m),ink,rim*.55),1.);return;}
  vec2 p=gl_FragCoord.xy/uPx;p+=vec2(sin(p.y*.045),cos(p.x*.05))*1.5;float l=0.;
@@ -90,7 +90,7 @@ export function init(cv){canvas=cv;renderer=new THREE.WebGLRenderer({canvas:cv,a
   return true}
 
 // ---------- conversion de la scène ----------
-const FILL={hair:'#efebf6',mus:'#f6c4b6',lm:'#7fa6f0',b:'#ffffff',j:'#f3a43b',inner:'#f9c7a0',dark:'#2b2b2b',prop:'#e8eef7',horn:'#f6ecd6',wing:'#ffffff',ball:'#ffe3c2',bone:'#2b2b2b',skin:'#ffffff'};
+const FILL={eye:'#fbfaf7',iris:'#9a95a6',brow:'#6b6676',lip:'#f3e6e6',lid:'#77727f',hair:'#efebf6',mus:'#f6c4b6',lm:'#7fa6f0',b:'#ffffff',j:'#f3a43b',inner:'#f9c7a0',dark:'#2b2b2b',prop:'#e8eef7',horn:'#f6ecd6',wing:'#ffffff',ball:'#ffe3c2',bone:'#2b2b2b',skin:'#ffffff'};
 const INK='#2b2b2b',PX=.0085; // PX : épaisseur d'1 px de trait en unités monde (vue d'ensemble)
 function buildMeshes(S){
   const solid=new Acc(),hullA=new Acc(),ink=new Acc();
@@ -98,8 +98,12 @@ function buildMeshes(S){
   for(const s of S){
     if(s.k==='t'){for(const A of[solid,hullA])capsule(A,s.a,s.b,s.ra,s.rb,col(s.c));
       if(s.ring){const d=nrm(sub(s.b,s.a)),u=perp(d),v=cross(d,u),m=lrp(s.a,s.b,.5),r=(s.ra+s.rb)/2*1.01,pts=[];for(let k=0;k<24;k++){const t=k/24*Math.PI*2;pts.push(add(m,add(mul(u,r*Math.cos(t)),mul(v,r*Math.sin(t)))))}inkLine(ink,pts,PX*.45,'#6d6a78',true)}}
-    else if(s.k==='s'){const r=s.r*(s.cl==='j'?.7:1);for(const A of[solid,hullA])sphere(A,s.c,r,col(s.cl))}
+    else if(s.k==='s'){const r=s.r*(s.cl==='j'?.7:1);for(const A of(s.nh?[solid]:[solid,hullA]))sphere(A,s.c,r,col(s.cl))}
     else if(s.k==='m'){for(const A of[solid,hullA])limb(A,s,col(s.c))}
+    else if(s.k==='g'){const b0=solid.p.length/3,rgb=hex(col(s.c)),nv=s.P.length,nu=s.P[0].length,id=[];
+      for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const p=s.P[j][i];id.push(p?solid.p.length/3:-1);if(p){solid.p.push(...p);solid.n.push(0,0,0);solid.c.push(...rgb)}}
+      for(let j=0;j<nv-1;j++)for(let i=0;i<nu-1;i++){const a=id[j*nu+i],b=id[j*nu+i+1],c=id[(j+1)*nu+i],d=id[(j+1)*nu+i+1];if(a<0||b<0||c<0||d<0)continue;solid.i.push(a,b,c,b,d,c)}
+      solid.smooth(b0)}
     else if(s.k==='r'){for(const A of[solid,hullA])sweep(A,s.pts,s.rads,col(s.c),14,[s.c0,s.c1])}
     else if(s.k==='f'){solid.flat(s.pts,col(s.c),s.n);inkLine(ink,s.pts,PX*.75,INK,true);
       if(s.mid){const m=(a,b)=>lrp(s.pts[a],s.pts[b],.5);inkLine(ink,[m(0,1),m(2,3)],PX*.35,'#6d6a78');inkLine(ink,[m(1,2),m(3,0)],PX*.35,'#6d6a78')}}
@@ -109,7 +113,7 @@ function buildMeshes(S){
       for(const t of s.strokes){const P=t.pts.map(off);
         if(t.dot){sphere(ink,P[0],Math.max(.012,t.dot),INK,8);continue}
         if(t.fill&&P.length>2){const c=P.reduce(add).map(x=>x/P.length);const b0=ink.p.length/3,rgb=hex(t.fill);ink.p.push(...ma(c,s.n,.002));ink.n.push(0,0,0);ink.c.push(...rgb);for(const p of P){ink.p.push(...ma(p,s.n,.002));ink.n.push(0,0,0);ink.c.push(...rgb)}for(let k=0;k<P.length;k++)ink.i.push(b0,b0+1+k,b0+1+(k+1)%P.length,b0,b0+1+(k+1)%P.length,b0+1+k)}
-        if(t.w>0)inkLine(ink,P,Math.max(.008,t.w*.5),INK,t.close)}}
+        if(t.w>0)inkLine(ink,P,Math.max(.003,t.w*.5),INK,t.close)}}
     else if(s.k==='rg'){const d=s.d,u=perp(d),v=cross(d,u),pts=[];for(let k=0;k<32;k++){const t=k/32*Math.PI*2;pts.push(add(s.c,add(mul(u,s.r*Math.cos(t)),mul(v,s.r*Math.sin(t)))))}inkLine(ink,pts,Math.max(PX*.4,(s.w||1)*PX*.5),INK,true)}
   }
   const g=new THREE.Group();
