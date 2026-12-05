@@ -5,6 +5,7 @@ App web de poses aléatoires pour s'entraîner au dessin : mannequin de construc
 - Poses humaines, duos et séquences issus de vraies captures de mouvement
 - Avatar libre manipulable
 - Morphologies, cadrage tête / mains, lumière et ombres
+- Visages et expressions (14), coiffures, tenues
 - Anatomie : écorché, repères osseux, canon en têtes, ligne d'équilibre
 - Favoris, codes de pose partageables, sessions guidées chronométrées
 
