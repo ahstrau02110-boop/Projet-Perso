@@ -469,17 +469,22 @@ function headGuide(S,hc,hx,hy,hz,r){
 // ================= Collisions : les membres ne se traversent pas =================
 function segClosest(p1,q1,p2,q2){const d1=sub(q1,p1),d2=sub(q2,p2),r=sub(p1,p2),a=dot(d1,d1),e=dot(d2,d2),f=dot(d2,r);let s=0,t=0;
   if(a<1e-9&&e<1e-9)return[0,0];if(a<1e-9){t=Math.max(0,Math.min(1,f/e))}else{const c=dot(d1,r);if(e<1e-9){s=Math.max(0,Math.min(1,-c/a))}else{const b=dot(d1,d2),den=a*e-b*b;s=den>1e-9?Math.max(0,Math.min(1,(b*f-c*e)/den)):0;t=(b*s+f)/e;if(t<0){t=0;s=Math.max(0,Math.min(1,-c/a))}else if(t>1){t=1;s=Math.max(0,Math.min(1,(b-c)/a))}}}return[s,t]}
-function solveBody(J,lower){
+function solveBody(J,lower,others){
   const c=MORPH.corp,l=c*MORPH.limb,legs=lower==='legs';
   const CH={aL:[16,17,18,[19,20,28]],aR:[21,22,23,[24,25,29]],lL:[1,2,3,[4,5]],lR:[6,7,8,[9,10]]},BL={};
   for(const k in CH){const[a,b,cc]=CH[k];BL[k]=[len(sub(J[b],J[a])),len(sub(J[cc],J[b]))]}
-  const hEnd=i=>ma(J[i],nrm(sub(J[i+1],J[i])),.5);
+  const hEnd=(i,Jx=J)=>ma(Jx[i],nrm(sub(Jx[i+1],Jx[i])),.5);
   const seg=(n,a,b,rr,ch,part)=>({n,a,b,rr,ch,part});
   const SEG=[seg('tor',0,12,.4*c,null),seg('pel',1,6,.3*c,null),seg('head',14,15,.4*MORPH.head,null),
     seg('uaL',16,17,.15*l,'aL',0),seg('faL',17,18,.12*l,'aL',1),seg('hdL',18,'h18',.09*c,'aL',2),
     seg('uaR',21,22,.15*l,'aR',0),seg('faR',22,23,.12*l,'aR',1),seg('hdR',23,'h23',.09*c,'aR',2)];
   if(legs)SEG.push(seg('thL',1,2,.25*l,'lL',0),seg('shL',2,3,.16*l,'lL',1),seg('ftL',3,5,.1*c,'lL',2),seg('thR',6,7,.25*l,'lR',0),seg('shR',7,8,.16*l,'lR',1),seg('ftR',8,10,.1*c,'lR',2));
-  const P=x=>typeof x==='string'?hEnd(+x.slice(1)):J[x];
+  // autres personnages : obstacles fixes (leurs segments ne bougent pas)
+  for(const[oi,Jo]of(others||[]).entries()){const sg=(n,a,b,rr)=>{const q=seg('o'+oi+n,a,b,rr,null);q.J=Jo;SEG.push(q)};
+    sg('tor',0,12,.4*c);sg('pel',1,6,.3*c);sg('head',14,15,.4*MORPH.head);
+    for(const[k,a,b,rr,ex]of[['uaL',16,17,.15*l],['faL',17,18,.12*l],['hdL','18','h18',.09*c],['uaR',21,22,.15*l],['faR',22,23,.12*l],['hdR','23','h23',.09*c],['thL',1,2,.25*l],['shL',2,3,.16*l],['thR',6,7,.25*l],['shR',7,8,.16*l]])
+      if(k[0]!=='h')sg(k,a,b,rr);else sg(k,+a,'h'+a,rr)}
+  const P=(x,Sg)=>{const Jx=Sg&&Sg.J||J;return typeof x==='string'?hEnd(+x.slice(1),Jx):Jx[x]};
   const skip=new Set(['uaL|tor','uaR|tor','uaL|head','uaR|head','thL|tor','thR|tor','thL|pel','thR|pel','thL|thR','uaL|pel','uaR|pel']);
   const fix=k=>{const[a,b,cc,ex]=CH[k],[L1,L2]=BL[k],old=J[cc].slice();J[b]=ma(J[a],nrm(sub(J[b],J[a])),L1);J[cc]=ma(J[b],nrm(sub(J[cc],J[b])),L2);const d=sub(J[cc],old);for(const i of ex)J[i]=add(J[i],d)};
   const push=(S1,s,v)=>{const[a,b,cc,ex]=CH[S1.ch];if(S1.part===2){for(const i of[cc,...ex])J[i]=add(J[i],v);return}
@@ -488,7 +493,7 @@ function solveBody(J,lower){
   for(let it=0;it<8;it++){let moved=false;
     for(let i=0;i<SEG.length;i++)for(let j=i+1;j<SEG.length;j++){const A=SEG[i],B=SEG[j];if(!A.ch&&!B.ch)continue;if(A.ch&&A.ch===B.ch)continue;
       if(skip.has(A.n+'|'+B.n)||skip.has(B.n+'|'+A.n))continue;
-      const a0=P(A.a),a1=P(A.b),b0=P(B.a),b1=P(B.b),[s1,t1]=segClosest(a0,a1,b0,b1),pa=lrp(a0,a1,s1),pb=lrp(b0,b1,t1);let dv=sub(pa,pb),d=len(dv);const md=(A.rr+B.rr)*.9;
+      const a0=P(A.a,A),a1=P(A.b,A),b0=P(B.a,B),b1=P(B.b,B),[s1,t1]=segClosest(a0,a1,b0,b1),pa=lrp(a0,a1,s1),pb=lrp(b0,b1,t1);let dv=sub(pa,pb),d=len(dv);const md=(A.rr+B.rr)*.9;
       if(d>=md)continue;if(d<1e-4){dv=sub(a1,J[0]);d=len(dv)||1}const n=mul(dv,1/d),pen=md-d+.005;moved=true;
       if(A.ch&&B.ch){push(A,s1,mul(n,pen/2));push(B,t1,mul(n,-pen/2))}else if(A.ch)push(A,s1,mul(n,pen));else push(B,t1,mul(n,-pen));
       if(A.ch)fix(A.ch);if(B.ch)fix(B.ch)}
@@ -622,9 +627,17 @@ function quad(S,P,sp,taur){
   const fs=step2(sh,up,-.25*g),hj=step2(hips,up,-.1*g);
   for(const s of[-1,1]){const i=s>0?1:0,z=s*.36*g;
     const fo=step2(fs,spA,i?.12:-.12),e=step2(fo,P['fu'+i],sp.fu),wr=step2(e,P['fl'+i],sp.fl),pw=step2(wr,P['fl'+i]+70,.3);
-    tube(S,Lp(fo,z),Lp(e,z),.24*gw,.17*gw);tube(S,Lp(e,z),Lp(wr,z),.16*gw,.13*gw);tube(S,Lp(wr,z),Lp(pw,z),.13*gw,.12*gw);[fo,e,wr].forEach((q,k)=>ball(S,Lp(q,z),[.24,.17,.13][k]*gw));
+    const L3=(p0,p1,rs,pr)=>{const a=Lp(p0,z),b=Lp(p1,z),d=nrm(sub(b,a));limb(S,a,b,X,nrm(cross(X,d)),pr,rs*gw,'b')};
+    // patte avant : épaule/bras (muscle), avant-bras, canon, patte
+    L3(fo,e,1,[[0,.22,.2,0,.02],[.3,.27,.23,.02,.03],[.7,.2,.18,0,.01],[1,.16,.15,0,0]]);
+    L3(e,wr,1,[[0,.16,.15,0,0],[.25,.18,.15,.02,0],[.65,.13,.11,0,0],[1,.11,.1,0,0]]);
+    L3(wr,pw,1,[[0,.11,.1,0,0],[.5,.12,.1,.02,0],[1,.13,.09,.03,0]]);
     const ho=step2(hj,spA,i?.1:-.1),k=step2(ho,P['ht'+i],sp.ht),an=step2(k,P['hs'+i],sp.hs),bl=step2(an,P['hm'+i],sp.hm),pw2=step2(bl,P['hm'+i]+70,.3);
-    tube(S,Lp(ho,z),Lp(k,z),.32*gw,.2*gw);tube(S,Lp(k,z),Lp(an,z),.19*gw,.14*gw);tube(S,Lp(an,z),Lp(bl,z),.14*gw,.12*gw);tube(S,Lp(bl,z),Lp(pw2,z),.13*gw,.12*gw);[ho,k,an,bl].forEach((q,j)=>ball(S,Lp(q,z),[.3,.19,.14,.12][j]*gw));
+    // patte arrière : cuisse massive, jambe, jarret, canon
+    L3(ho,k,1,[[0,.3,.27,0,.03],[.25,.34,.3,.03,.05],[.65,.24,.2,.02,.02],[1,.17,.15,0,0]]);
+    L3(k,an,1,[[0,.17,.15,0,0],[.3,.18,.14,-.02,0],[.7,.12,.1,0,0],[1,.12,.1,.01,0]]);
+    L3(an,bl,1,[[0,.12,.1,0,0],[.5,.11,.09,0,0],[1,.12,.09,0,0]]);
+    L3(bl,pw2,1,[[0,.12,.09,0,0],[.5,.13,.08,.03,0],[1,.12,.07,.04,0]]);
   }
   const tb=Lp(step2(step2(hips,spA,-.35),up,.25*g),0),tip=tail(S,tb,Ld(spA+180+Math.max(-60,Math.min(60,P.tailA))+45),uv,X,sp.tail,[P.curl/20,R(-.3,.3)]);
   const nb=step2(step2(sh,spA,.25),up,.3*g);let hp=Lp(nb,0);
@@ -671,7 +684,7 @@ function build(rec){
   }
   if(rec.m==='duo'){
     const d=pick(DUO),subs=C.subj.filter(s=>s==='humain'||s==='furry');const ss=subs.length?subs:['humain'];
-    const A=dec(d[2]),B=dec(d[3]);tags.push(['Duo','cat'],[d[0][0].toUpperCase()+d[0].slice(1)]);loa=[];
+    let A=dec(d[2]),B=dec(d[3]);A=solveBody(A.map(p=>p.slice()),'legs',[B]);B=solveBody(B.map(p=>p.slice()),'legs',[A]);A=solveBody(A,'legs',[B]);tags.push(['Duo','cat'],[d[0][0].toUpperCase()+d[0].slice(1)]);loa=[];
     for(const J of[A,B]){const subj=pick(ss),sp=speciesFor(subj),r=human(S,J,sp);tags.push([sp?sp.n+(sp.n.startsWith('Chimère')?'':' anthro'):'Humain']);loa=loa.length?loa:r.loa;focus.head=focus.head||r.headC;focus.hands=focus.hands||[r.H[0].grip,r.H[1].grip];
       if(d[1]==='ballon'&&J===A&&C.opts.includes('obj')){ball(S,ma(r.H[1].grip,r.H[1].th,-.35),.55,'ball');objName='ballon'}}
     return finish({S,tags,loa,air,lift,objName,focus});
