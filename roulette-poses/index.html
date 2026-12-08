@@ -97,6 +97,7 @@ select,input[type=text]{width:100%;background:#1c1f30;border:1px solid var(--lin
 .fav{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 10px;font-size:13px;background:#1c1f30}
 .fav button{border:0;background:none;color:var(--muted);padding:0 6px}
 .note{font-size:12px;color:var(--muted);margin:0}
+.terms p{font-size:13px;line-height:1.5;margin:0 0 8px}.terms .sig{text-align:right;font-weight:700;margin:4px 0 0}
 .credit{font-size:11.5px;color:var(--muted);margin:14px 4px 0;line-height:1.45}
 .credit a{color:var(--muted)}
 .hint{font-size:12px;color:var(--muted);margin:10px 4px 0}
@@ -166,6 +167,16 @@ select,input[type=text]{width:100%;background:#1c1f30;border:1px solid var(--lin
     <div class="row"><input type="text" id="code" aria-label="Code de la pose" readonly><button class="btn" id="copy">Copier</button></div>
     <div class="row"><input type="text" id="paste" aria-label="Coller un code de pose" placeholder="Coller un code de pose"><button class="btn" id="loadc">Charger</button></div>
     <p class="note" id="codemsg"></p><div class="favs" id="favs"></div>
+  </div></details>
+  <details class="cat" id="terms"><summary><span class="ic">§</span>Conditions d'utilisation</summary><div class="in terms">
+    <p><b>1. Usage.</b> « Roulette à poses » est un outil gratuit d'entraînement au dessin et à l'anatomie, offert par Val. Usage personnel, pédagogique et créatif libre.</p>
+    <p><b>2. Tes dessins.</b> Ce que tu dessines d'après les poses t'appartient. Tu peux le publier, le partager ou le vendre sans me demander.</p>
+    <p><b>3. Contenus interdits.</b> L'outil ne doit pas servir à produire des contenus sexuels, violents gratuitement, haineux ou portant atteinte à autrui.</p>
+    <p><b>4. Application.</b> Interdiction de revendre l'application, de la republier comme la tienne ou de retirer les crédits. Le partage du lien est encouragé.</p>
+    <p><b>5. Données.</b> Rien n'est envoyé ni collecté : favoris et réglages restent dans ton navigateur et s'effacent avec lui.</p>
+    <p><b>6. Sources.</b> Les poses viennent de bases ouvertes (voir les crédits plus bas), utilisées selon leurs licences respectives.</p>
+    <p><b>7. Garanties.</b> L'application est fournie telle quelle, sans garantie, et peut évoluer ou disparaître sans préavis. Les proportions sont des repères de travail, pas une référence anatomique médicale.</p>
+    <p class="sig">— Val, 2026</p>
   </div></details>
   <p class="hint" id="hint">Espace : nouvelle pose · ← → : historique · glisser : tourner</p>
   <p class="credit">Poses humaines, duos et séquences issus de la <a href="http://mocap.cs.cmu.edu">CMU Graphics Lab Motion Capture Database</a> (financement NSF EIA-0196217). Poses supplémentaires : Universal Animation Library de <a href="https://quaternius.com">Quaternius</a> (CC0). Créatures et hybrides générés.</p>
