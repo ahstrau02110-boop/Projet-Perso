@@ -1,0 +1,8 @@
+node_modules/
+out/
+dist/
+tests/.out/
+tests/fixtures/
+resources/bin/*.exe
+resources/bin/LibreOffice/
+*.log

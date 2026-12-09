@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- CSP stricte : aucune ressource distante, aucun script inline, aucune connexion réseau. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' ws:; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Convertis</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">⇄</span>
+        <div>
+          <h1>Convertis</h1>
+          <p class="tagline">Conversion locale · aucun envoi sur internet</p>
+        </div>
+      </div>
+      <ol class="steps" id="steps" aria-label="Étapes">
+        <li data-step="1"><button type="button" class="step-btn" data-goto="1"><span class="num">1</span>Déposer</button></li>
+        <li data-step="2"><button type="button" class="step-btn" data-goto="2"><span class="num">2</span>Format</button></li>
+        <li data-step="3"><button type="button" class="step-btn" data-goto="3"><span class="num">3</span>Convertir</button></li>
+      </ol>
+    </header>
+
+    <main>
+      <!-- Étape 1 : déposer -->
+      <section class="panel" id="panel-1" aria-labelledby="t1">
+        <h2 id="t1">Déposez vos fichiers</h2>
+        <div id="drop" class="dropzone" tabindex="0">
+          <p class="drop-big">Glissez vos fichiers ici</p>
+          <p class="drop-small">images · PDF · audio · vidéo · documents</p>
+          <button type="button" class="btn" id="btn-browse">Parcourir…</button>
+        </div>
+        <p class="notice" id="notice" hidden></p>
+        <ul class="file-list" id="file-list"></ul>
+        <div class="actions">
+          <span class="muted" id="count"></span>
+          <span class="spacer"></span>
+          <button type="button" class="btn ghost" id="btn-clear">Vider la liste</button>
+          <button type="button" class="btn primary" id="btn-next-1">Suivant</button>
+        </div>
+      </section>
+
+      <!-- Étape 2 : format -->
+      <section class="panel" id="panel-2" aria-labelledby="t2" hidden>
+        <h2 id="t2">Choisissez le format de sortie</h2>
+        <div class="chips" id="targets" role="radiogroup" aria-label="Format de sortie"></div>
+        <p class="notice" id="compat" hidden></p>
+
+        <fieldset class="options" id="options">
+          <legend>Options</legend>
+          <label class="opt" data-for="quality">
+            <span>Qualité</span>
+            <select id="opt-quality">
+              <option value="high">Haute</option>
+              <option value="medium" selected>Moyenne</option>
+              <option value="low">Légère (fichier plus petit)</option>
+            </select>
+          </label>
+          <label class="opt" data-for="gif">
+            <span>Largeur du GIF</span>
+            <select id="opt-gif-width">
+              <option value="0">Taille d’origine</option>
+              <option value="640">640 px</option>
+              <option value="480" selected>480 px</option>
+              <option value="320">320 px (léger)</option>
+            </select>
+          </label>
+          <label class="opt" data-for="gif">
+            <span>Images par seconde</span>
+            <select id="opt-gif-fps">
+              <option value="10">10</option>
+              <option value="15" selected>15</option>
+              <option value="25">25</option>
+            </select>
+          </label>
+          <label class="opt" data-for="pdf">
+            <span>Résolution (PDF vers image)</span>
+            <select id="opt-dpi">
+              <option value="96">96 dpi (écran)</option>
+              <option value="150" selected>150 dpi</option>
+              <option value="300">300 dpi (impression)</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <div class="actions">
+          <button type="button" class="btn ghost" data-goto="1">Retour</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn primary" id="btn-next-2" disabled>Suivant</button>
+        </div>
+      </section>
+
+      <!-- Étape 3 : convertir -->
+      <section class="panel" id="panel-3" aria-labelledby="t3" hidden>
+        <h2 id="t3">Conversion</h2>
+
+        <div class="outdir">
+          <div class="outdir-text">
+            <span class="label">Dossier de sortie</span>
+            <code id="outdir-path"></code>
+          </div>
+          <button type="button" class="btn" id="btn-change-dir">Changer…</button>
+          <button type="button" class="btn" id="btn-open-dir">Ouvrir le dossier</button>
+        </div>
+
+        <div class="overall" aria-live="polite">
+          <div class="bar"><div class="bar-fill" id="overall-fill"></div></div>
+          <p id="overall-text" class="muted"></p>
+        </div>
+
+        <ul class="file-list" id="job-list"></ul>
+
+        <div class="actions">
+          <span class="spacer"></span>
+          <button type="button" class="btn ghost" id="btn-cancel" hidden>Annuler</button>
+          <button type="button" class="btn ghost" id="btn-new" hidden>Nouvelle conversion</button>
+          <button type="button" class="btn primary" id="btn-start">Convertir</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom">
+      <span>Originaux intacts · aucun fichier n’est écrasé (suffixe _1, _2…)</span>
+      <span id="version"></span>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
