@@ -1,0 +1,31 @@
+{
+  "name": "convertis-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Convertis en ligne : conversion 100 % dans le navigateur",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/copy-ffmpeg.mjs && vite",
+    "prebuild": "node scripts/copy-ffmpeg.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node tests/e2e.mjs",
+    "postinstall": "node scripts/copy-ffmpeg.mjs"
+  },
+  "dependencies": {
+    "@ffmpeg/core": "^0.12.10",
+    "@ffmpeg/ffmpeg": "^0.12.15",
+    "@ffmpeg/util": "^0.12.2",
+    "fflate": "^0.8.4",
+    "mammoth": "^1.13.1",
+    "marked": "^18.4.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^5.7.284",
+    "turndown": "^7.2.5"
+  },
+  "devDependencies": {
+    "@types/turndown": "^5.0.6",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2"
+  }
+}
