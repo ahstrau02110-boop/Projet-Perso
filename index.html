@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- CSP : aucune connexion réseau, scripts et workers locaux uniquement. wasm-unsafe-eval pour ffmpeg. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'self' blob:; worker-src 'self' blob:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Convertisseur de fichiers en ligne : images, PDF, audio, vidéo, documents. Tout se passe dans votre navigateur." />
+    <title>Convertis : convertisseur de fichiers 100 % local</title>
+    <script type="module" crossorigin src="./assets/index-DfQNVUH6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CNRZy8Am.css">
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">⇄</span>
+        <div>
+          <h1>Convertis</h1>
+          <p class="tagline">Conversion dans votre navigateur · vos fichiers ne quittent pas votre appareil</p>
+        </div>
+      </div>
+      <ol class="steps" aria-label="Étapes">
+        <li><button type="button" class="step-btn" data-goto="1"><span class="num">1</span>Déposer</button></li>
+        <li><button type="button" class="step-btn" data-goto="2"><span class="num">2</span>Format</button></li>
+        <li><button type="button" class="step-btn" data-goto="3"><span class="num">3</span>Convertir</button></li>
+      </ol>
+    </header>
+
+    <main>
+      <section class="panel" id="panel-1" aria-labelledby="t1">
+        <h2 id="t1">Déposez vos fichiers</h2>
+        <div id="drop" class="dropzone" tabindex="0">
+          <p class="drop-big">Glissez vos fichiers ici</p>
+          <p class="drop-small">images · PDF · audio · vidéo · documents (txt, md, html, docx)</p>
+          <button type="button" class="btn" id="btn-browse">Parcourir…</button>
+          <input type="file" id="file-input" multiple hidden />
+        </div>
+        <p class="notice" id="notice" hidden></p>
+        <ul class="file-list" id="file-list"></ul>
+        <div class="actions">
+          <span class="muted" id="count"></span>
+          <span class="spacer"></span>
+          <button type="button" class="btn ghost" id="btn-clear">Vider la liste</button>
+          <button type="button" class="btn primary" id="btn-next-1">Suivant</button>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-2" aria-labelledby="t2" hidden>
+        <h2 id="t2">Choisissez le format de sortie</h2>
+        <div class="chips" id="targets" role="radiogroup" aria-label="Format de sortie"></div>
+        <p class="notice" id="compat" hidden></p>
+        <fieldset class="options" id="options">
+          <legend>Options</legend>
+          <label class="opt" data-for="quality">
+            <span>Qualité</span>
+            <select id="opt-quality">
+              <option value="high">Haute</option>
+              <option value="medium" selected>Moyenne</option>
+              <option value="low">Légère (fichier plus petit)</option>
+            </select>
+          </label>
+          <label class="opt" data-for="gif">
+            <span>Largeur du GIF</span>
+            <select id="opt-gif-width">
+              <option value="0">Taille d’origine</option>
+              <option value="640">640 px</option>
+              <option value="480" selected>480 px</option>
+              <option value="320">320 px (léger)</option>
+            </select>
+          </label>
+          <label class="opt" data-for="gif">
+            <span>Images par seconde</span>
+            <select id="opt-gif-fps">
+              <option value="10">10</option>
+              <option value="15" selected>15</option>
+              <option value="25">25</option>
+            </select>
+          </label>
+          <label class="opt" data-for="pdf">
+            <span>Résolution (PDF vers image)</span>
+            <select id="opt-dpi">
+              <option value="96">96 dpi (écran)</option>
+              <option value="150" selected>150 dpi</option>
+              <option value="300">300 dpi (impression)</option>
+            </select>
+          </label>
+        </fieldset>
+        <div class="actions">
+          <button type="button" class="btn ghost" data-goto="1">Retour</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn primary" id="btn-next-2" disabled>Suivant</button>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-3" aria-labelledby="t3" hidden>
+        <h2 id="t3">Conversion</h2>
+        <div class="overall" aria-live="polite">
+          <div class="bar"><div class="bar-fill" id="overall-fill"></div></div>
+          <p id="overall-text" class="muted"></p>
+        </div>
+        <ul class="file-list" id="job-list"></ul>
+        <div class="actions">
+          <button type="button" class="btn ghost" id="btn-cancel" hidden>Annuler</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn" id="btn-zip" hidden>Tout télécharger (ZIP)</button>
+          <button type="button" class="btn ghost" id="btn-new" hidden>Nouvelle conversion</button>
+          <button type="button" class="btn primary" id="btn-start">Convertir</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom">
+      <span>Aucun envoi sur internet · les originaux ne sont jamais modifiés</span>
+      <span>Vidéos : privilégiez des fichiers de moins de 300 Mo (limite du navigateur)</span>
+    </footer>
+
+  </body>
+</html>
