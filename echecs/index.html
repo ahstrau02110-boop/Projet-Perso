@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Échecs — Apprendre et jouer</title>
+<meta name="claude:search" content="Application d'échecs pour apprendre les règles pas à pas (pièces, échec et mat, pat, roque, prise en passant, promotion, nulles) avec exercices interactifs, et jouer un duel à deux sur le même écran avec pendules facultatives. Chaque coup refusé est expliqué. Aussi appelée jeu d'échecs, chess tutor, duel local.">
+<meta name="theme-color" content="#2b2118">
+<style>
+:root{--ink:#2b2118;--paper:#f6f1e7;--card:#fffdf8;--line:#e2d8c6;--acc:#2f6f4f;--acc2:#c8553d;--warn:#b7791f;--l:#f0d9b5;--d:#b58863;--bw:max(280px,min(calc(100vw - 24px),560px,calc(100dvh - 330px)))}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;gap:10px;padding:8px 12px;max-width:760px;margin:auto}
+.logo{font-weight:800;font-size:18px;letter-spacing:.2px;white-space:nowrap}
+.logo span{color:#e9c46a}
+nav{display:flex;gap:4px;margin-left:auto}
+nav button{background:transparent;border:0;color:#d9cfbd;font:inherit;font-weight:600;padding:8px 10px;border-radius:8px;cursor:pointer}
+nav button.on{background:#fff;color:var(--ink)}
+main{max-width:760px;margin:auto;padding:12px}
+section{display:none}section.on{display:block}
+h2{margin:6px 0 10px;font-size:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 14px;background:var(--acc);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.red{background:var(--acc2)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+/* liste des leçons */
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.lc{display:flex;gap:10px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
+.lc:active{transform:scale(.98)}
+.lc .ic{width:42px;height:42px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:26px;flex:none;font-family:"Noto Sans Symbols 2","Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif}
+.lc b{display:block}.lc small{color:#6b5f50}
+.lc.done .ic{background:var(--acc)}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+/* plateau */
+.bw{display:flex;justify-content:center;margin:8px 0}
+.board{width:var(--bw);height:var(--bw);display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));border:3px solid var(--ink);border-radius:6px;overflow:hidden;user-select:none;touch-action:manipulation}
+.sq{position:relative;display:grid;place-items:center;cursor:pointer}
+.sq.l{background:var(--l)}.sq.d{background:var(--d)}
+.sq.last::before{content:"";position:absolute;inset:0;background:rgba(255,214,10,.35)}
+.sq.sel::before{content:"";position:absolute;inset:0;background:rgba(80,170,255,.55)}
+.sq.chk::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(230,30,30,.85),rgba(230,30,30,0) 75%)}
+.sq.mark::before{content:"";position:absolute;inset:0;background:rgba(47,111,79,.5)}
+.sq.mv::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(30,90,60,.55)}
+.sq.cp::after{content:"";position:absolute;inset:4%;border-radius:50%;border:max(3px,.7vw) solid rgba(200,50,40,.65)}
+.pc{position:relative;z-index:1;font-size:calc(var(--bw)*.1);line-height:1;font-family:"Noto Sans Symbols 2","Segoe UI Symbol","Apple Symbols","DejaVu Sans","Arial Unicode MS",sans-serif;pointer-events:none}
+.pc.w{color:#fff;-webkit-text-stroke:1.3px #222;text-shadow:0 0 1px #000,0 1px 1px rgba(0,0,0,.5)}
+.pc.b{color:#1d1a17;text-shadow:0 0 1px #000}
+.pc.up{transform:rotate(180deg)}
+.sq i{position:absolute;z-index:2;font-style:normal;font-size:calc(var(--bw)*.032);font-weight:700;pointer-events:none;opacity:.85}
+.sq i.rk{top:2px;left:3px}.sq i.fl{bottom:1px;right:3px}
+.sq.l i{color:#8a6a47}.sq.d i{color:#f6e8d2}
+/* messages */
+.fb{min-height:44px;border-radius:12px;padding:10px 12px;margin:8px 0;background:#eee6d6;font-size:15px}
+.fb.good{background:#d6ecde;color:#164a2e}.fb.bad{background:#f7d9d2;color:#7a2514}.fb.warn{background:#faecc8;color:#6b4a0a}
+.steps{display:flex;gap:5px;margin:4px 0 6px}.steps i{flex:1;height:6px;border-radius:4px;background:var(--line)}.steps i.on{background:var(--acc)}.steps i.cur{background:var(--ink)}
+.q{display:grid;gap:8px;margin:8px 0}
+.q button{font:inherit;text-align:left;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.q button.ok{background:#d6ecde;border-color:var(--acc)}.q button.ko{background:#f7d9d2;border-color:var(--acc2)}
+.txt b{color:#1b4d36}
+/* duel */
+.pbar{display:flex;align-items:center;gap:8px;padding:6px 8px;background:var(--card);border:1px solid var(--line);border-radius:10px;width:var(--bw);margin:0 auto}
+.pbar.act{border-color:var(--acc);box-shadow:0 0 0 2px rgba(47,111,79,.25)}
+.pbar .dot{width:14px;height:14px;border-radius:50%;border:2px solid #222}
+.pbar .nm{font-weight:700}.pbar .cap{font-size:15px;color:#4a3f33;font-family:"Noto Sans Symbols 2","Segoe UI Symbol","DejaVu Sans",sans-serif;letter-spacing:-1px;overflow:hidden;white-space:nowrap}
+.pbar .clk{margin-left:auto;font:700 20px ui-monospace,Menlo,monospace;background:var(--ink);color:#fff;border-radius:8px;padding:2px 8px}
+.pbar .clk.low{background:var(--acc2)}
+.pbar.r180{transform:rotate(180deg)}
+.moves{font:14px ui-monospace,Menlo,monospace;color:#4a3f33;max-height:92px;overflow:auto;padding:8px 10px}
+.moves b{color:var(--ink)}
+.form{display:grid;gap:10px}.form label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.form input[type=text],.form select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.chk2{display:flex;gap:8px;align-items:center;font-weight:600;font-size:15px}.chk2 input{width:20px;height:20px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res{text-align:center}.res h3{margin:4px 0}
+/* modale */
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:20;padding:16px}
+#modal.on{display:grid}
+#mbox{background:var(--card);border-radius:16px;padding:16px;max-width:420px;width:100%}
+#mbox h3{margin:0 0 6px}
+.promo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.promo button{font:inherit;padding:8px 2px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.promo button span{display:block;font-size:40px;line-height:1;font-family:"Noto Sans Symbols 2","Segoe UI Symbol","DejaVu Sans",sans-serif}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 12px}
+summary{padding:12px 0;font-weight:700;cursor:pointer}
+details p,details ul{margin:0 0 10px}details ul{padding-left:20px}
+details .btn{margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+footer{text-align:center;color:#8a7d6a;font-size:12px;padding:18px}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo"><span>♞︎</span> Échecs</div>
+<nav><button data-tab="apprendre">Apprendre</button><button data-tab="duel">Duel</button><button data-tab="memo">Mémo</button></nav></div></header>
+<main>
+<section id="s-apprendre">
+  <div id="l-list">
+    <h2>Apprendre les échecs</h2>
+    <div class="card"><div class="row"><b id="l-prog">0 / 0 leçons</b><span class="sp"></span><button class="btn ghost" id="l-reset">Réinitialiser</button></div><div class="bar" style="margin-top:8px"><i id="l-bar" style="width:0"></i></div>
+    <p style="margin:8px 0 0;color:#6b5f50;font-size:14px">Suivez les leçons dans l’ordre : chacune explique une règle, puis vous la mettez en pratique sur le plateau. Les coups refusés sont toujours expliqués.</p></div>
+    <div class="lessons" id="l-grid"></div>
+  </div>
+  <div id="l-view" hidden>
+    <div class="row"><button class="btn ghost" id="l-back">← Leçons</button><b id="l-title" class="sp" style="text-align:right"></b></div>
+    <div class="steps" id="l-steps"></div>
+    <div class="card txt" id="l-text"></div>
+    <div class="bw" id="l-bw"><div class="board" id="l-board"></div></div>
+    <div class="q" id="l-quiz"></div>
+    <div class="fb" id="l-fb"></div>
+    <div class="row"><button class="btn ghost" id="l-prev">◀ Précédent</button><button class="btn ghost" id="l-rst">↻ Recommencer</button><span class="sp"></span><button class="btn" id="l-next">Suivant ▶</button></div>
+  </div>
+</section>
+
+<section id="s-duel">
+  <div id="d-setup">
+    <h2>Duel en local</h2>
+    <div class="card form">
+      <div class="cols"><label>Blancs<input type="text" id="d-nw" value="Joueur 1" maxlength="16"></label><label>Noirs<input type="text" id="d-nb" value="Joueur 2" maxlength="16"></label></div>
+      <label>Temps par joueur<select id="d-tc"><option value="0,0">Sans limite</option><option value="180,2">3 min + 2 s</option><option value="300,0">5 min</option><option value="600,0">10 min</option><option value="900,10">15 min + 10 s</option><option value="1800,0">30 min</option></select></label>
+      <label>Orientation du plateau<select id="d-or"><option value="fixed">Fixe (Blancs en bas)</option><option value="rotate">Se retourne à chaque coup (un seul côté de l’écran)</option><option value="facing">Face à face (pièces noires retournées, écran posé à plat)</option></select></label>
+      <label class="chk2"><input type="checkbox" id="d-aid" checked> Montrer les coups possibles</label>
+      <label class="chk2"><input type="checkbox" id="d-exp" checked> Expliquer les coups refusés et les coups spéciaux</label>
+      <label class="chk2"><input type="checkbox" id="d-crd" checked> Afficher les coordonnées (a–h, 1–8)</label>
+      <button class="btn" id="d-go">Lancer la partie</button>
+      <button class="btn ghost" id="d-resume" hidden>Reprendre la partie en cours</button>
+    </div>
+    <p style="color:#6b5f50;font-size:14px">Deux joueurs, un seul appareil. Touchez une pièce puis sa case d’arrivée. Toutes les règles officielles sont appliquées automatiquement : roque, prise en passant, promotion, échec, mat, pat et nulles.</p>
+  </div>
+  <div id="d-game" hidden>
+    <div class="pbar" id="d-top"></div>
+    <div class="bw"><div class="board" id="d-board"></div></div>
+    <div class="pbar" id="d-bot"></div>
+    <div class="fb" id="d-fb"></div>
+    <div class="card res" id="d-res" hidden></div>
+    <div class="row" id="d-btns" style="justify-content:center">
+      <button class="btn ghost" id="d-undo">↩ Reprendre le coup</button>
+      <button class="btn ghost" id="d-draw">½ Nulle</button>
+      <button class="btn ghost" id="d-claim" hidden>Revendiquer la nulle</button>
+      <button class="btn ghost" id="d-resign">⚑ Abandon</button>
+      <button class="btn red" id="d-new">Nouvelle partie</button>
+    </div>
+    <div class="card moves" id="d-moves"></div>
+  </div>
+</section>
+
+<section id="s-memo">
+  <h2>Mémo des règles</h2>
+  <div id="memo"></div>
+</section>
+</main>
+<footer>Outil pédagogique · La Co’Cotte, Bohain-en-Vermandois</footer>
+<div id="modal"><div id="mbox"></div></div>
+
+<script>
+// ==ENGINE==
+// Moteur d'échecs complet : génération des coups légaux, roque, prise en passant,
+// promotion, échec/mat/pat, nulles. Cases : index 0..63, 0 = a8, 63 = h1.
+const FILES='abcdefgh';
+const sqName=i=>FILES[i&7]+(8-(i>>3));
+const sqIdx=n=>(8-parseInt(n[1],10))*8+FILES.indexOf(n[0]);
+const opp=c=>c==='w'?'b':'w';
+const START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const KN=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+const KG=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+const DG=[[-1,-1],[-1,1],[1,-1],[1,1]], OR=[[-1,0],[1,0],[0,-1],[0,1]];
+const ok=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
+
+function parseFEN(fen){
+  const [pl,tn='w',ca='-',ep='-',hm='0',fm='1']=fen.split(' ');
+  const s={b:new Array(64).fill(null),turn:tn,castle:{wK:ca.includes('K'),wQ:ca.includes('Q'),bK:ca.includes('k'),bQ:ca.includes('q')},ep:ep==='-'?null:sqIdx(ep),half:+hm,full:+fm};
+  let i=0;
+  for(const ch of pl){
+    if(ch==='/') continue;
+    if(/\d/.test(ch)){i+=+ch;continue;}
+    s.b[i++]=(ch===ch.toUpperCase()?'w':'b')+ch.toUpperCase();
+  }
+  return s;
+}
+
+// La case sq est-elle attaquée par la couleur `by` ?
+function attacked(b,sq,by){
+  const r=sq>>3,c=sq&7;
+  const pr=by==='w'?r+1:r-1;
+  if(pr>=0&&pr<8) for(const dc of [-1,1]){const cc=c+dc; if(cc>=0&&cc<8&&b[pr*8+cc]===by+'P') return true;}
+  for(const [dr,dc] of KN){const rr=r+dr,cc=c+dc; if(ok(rr,cc)&&b[rr*8+cc]===by+'N') return true;}
+  for(const [dr,dc] of KG){const rr=r+dr,cc=c+dc; if(ok(rr,cc)&&b[rr*8+cc]===by+'K') return true;}
+  for(const [dr,dc] of DG){let rr=r+dr,cc=c+dc; while(ok(rr,cc)){const p=b[rr*8+cc]; if(p){ if(p[0]===by&&(p[1]==='B'||p[1]==='Q')) return true; break;} rr+=dr;cc+=dc;}}
+  for(const [dr,dc] of OR){let rr=r+dr,cc=c+dc; while(ok(rr,cc)){const p=b[rr*8+cc]; if(p){ if(p[0]===by&&(p[1]==='R'||p[1]==='Q')) return true; break;} rr+=dr;cc+=dc;}}
+  return false;
+}
+const findKing=(b,c)=>b.indexOf(c+'K');
+const inCheck=(s,c)=>{const k=findKing(s.b,c); return k>=0&&attacked(s.b,k,opp(c));};
+
+function pseudo(s){
+  const {b,turn:me}=s, en=opp(me), out=[];
+  const add=(from,to,piece,extra)=>out.push(Object.assign({from,to,piece},extra));
+  for(let i=0;i<64;i++){
+    const p=b[i]; if(!p||p[0]!==me) continue;
+    const t=p[1], r=i>>3, c=i&7;
+    if(t==='P'){
+      const d=me==='w'?-1:1, start=me==='w'?6:1, last=me==='w'?0:7, r1=r+d;
+      if(r1<0||r1>7) continue;
+      const push=(to,cap)=>{
+        if(r1===last) for(const pr of ['Q','R','B','N']) add(i,to,p,{capture:cap,promo:pr,flag:'promo'});
+        else add(i,to,p,{capture:cap});
+      };
+      if(!b[r1*8+c]){
+        push(r1*8+c,null);
+        if(r===start&&!b[(r+2*d)*8+c]) add(i,(r+2*d)*8+c,p,{flag:'double'});
+      }
+      for(const dc of [-1,1]){
+        const cc=c+dc; if(cc<0||cc>7) continue;
+        const to=r1*8+cc, tp=b[to];
+        if(tp&&tp[0]===en) push(to,tp);
+        else if(!tp&&s.ep===to) add(i,to,p,{capture:en+'P',flag:'ep'});
+      }
+    } else if(t==='N'||t==='K'){
+      for(const [dr,dc] of (t==='N'?KN:KG)){
+        const rr=r+dr,cc=c+dc; if(!ok(rr,cc)) continue;
+        const tp=b[rr*8+cc];
+        if(!tp) add(i,rr*8+cc,p,{capture:null}); else if(tp[0]===en) add(i,rr*8+cc,p,{capture:tp});
+      }
+      if(t==='K'){
+        const row=me==='w'?7:0;
+        if(i===row*8+4&&!attacked(b,i,en)){
+          if(s.castle[me+'K']&&b[row*8+7]===me+'R'&&!b[row*8+5]&&!b[row*8+6]&&!attacked(b,row*8+5,en)&&!attacked(b,row*8+6,en))
+            add(i,row*8+6,p,{flag:'castleK'});
+          if(s.castle[me+'Q']&&b[row*8]===me+'R'&&!b[row*8+1]&&!b[row*8+2]&&!b[row*8+3]&&!attacked(b,row*8+3,en)&&!attacked(b,row*8+2,en))
+            add(i,row*8+2,p,{flag:'castleQ'});
+        }
+      }
+    } else {
+      const dirs=t==='B'?DG:t==='R'?OR:DG.concat(OR);
+      for(const [dr,dc] of dirs){
+        let rr=r+dr,cc=c+dc;
+        while(ok(rr,cc)){
+          const tp=b[rr*8+cc];
+          if(!tp) add(i,rr*8+cc,p,{capture:null});
+          else { if(tp[0]===en) add(i,rr*8+cc,p,{capture:tp}); break; }
+          rr+=dr;cc+=dc;
+        }
+      }
+    }
+  }
+  return out;
+}
+
+function apply(s,m){
+  const b=s.b.slice(), me=s.turn;
+  let mv=b[m.from]; b[m.from]=null;
+  if(m.flag==='ep') b[(m.from>>3)*8+(m.to&7)]=null;
+  if(m.promo) mv=me+m.promo;
+  b[m.to]=mv;
+  if(m.flag==='castleK'){const row=m.from>>3; b[row*8+5]=b[row*8+7]; b[row*8+7]=null;}
+  if(m.flag==='castleQ'){const row=m.from>>3; b[row*8+3]=b[row*8]; b[row*8]=null;}
+  const ca=Object.assign({},s.castle);
+  if(m.piece[1]==='K'){ca[me+'K']=false;ca[me+'Q']=false;}
+  for(const sq of [m.from,m.to]){ if(sq===0) ca.bQ=false; if(sq===7) ca.bK=false; if(sq===56) ca.wQ=false; if(sq===63) ca.wK=false; }
+  return {b,turn:opp(me),castle:ca,ep:m.flag==='double'?(m.from+m.to)/2:null,
+          half:(m.piece[1]==='P'||m.capture)?0:s.half+1, full:me==='b'?s.full+1:s.full};
+}
+
+function legalMoves(s){
+  const me=s.turn;
+  return pseudo(s).filter(m=>!inCheck(apply(s,m),me));
+}
+
+// Notation algébrique (anglaise en interne ; convertie en français à l'affichage)
+function san(s,m,legal){
+  let base;
+  if(m.flag==='castleK') base='O-O';
+  else if(m.flag==='castleQ') base='O-O-O';
+  else {
+    const t=m.piece[1];
+    if(t==='P'){ base=m.capture?FILES[m.from&7]+'x':''; base+=sqName(m.to); if(m.promo) base+='='+m.promo; }
+    else {
+      base=t;
+      const others=legal.filter(o=>o.piece===m.piece&&o.to===m.to&&o.from!==m.from);
+      if(others.length){
+        const sf=others.some(o=>(o.from&7)===(m.from&7)), sr=others.some(o=>(o.from>>3)===(m.from>>3));
+        if(!sf) base+=FILES[m.from&7]; else if(!sr) base+=(8-(m.from>>3)); else base+=sqName(m.from);
+      }
+      if(m.capture) base+='x';
+      base+=sqName(m.to);
+    }
+  }
+  const ns=apply(s,m);
+  if(inCheck(ns,ns.turn)) base+=legalMoves(ns).length?'+':'#';
+  return base;
+}
+const sanFR=x=>x.replace(/^[KQRBN]/,c=>({K:'R',Q:'D',R:'T',B:'F',N:'C'})[c]).replace(/=([QRBN])/,(_,c)=>'='+({Q:'D',R:'T',B:'F',N:'C'})[c]);
+
+// Matériel insuffisant pour mater (roi seul, roi+fou/cavalier, fous de même couleur)
+function insufficient(b){
+  const ps=[]; for(let i=0;i<64;i++) if(b[i]&&b[i][1]!=='K') ps.push([b[i],i]);
+  if(ps.length===0) return true;
+  if(ps.some(([p])=>'PRQ'.includes(p[1]))) return false;
+  if(ps.length===1) return true;
+  if(ps.every(([p])=>p[1]==='B')){
+    const cols=new Set(ps.map(([,i])=>((i>>3)+(i&7))%2));
+    return cols.size===1;
+  }
+  return false;
+}
+// Un camp peut-il encore mater ? (pour le temps écoulé)
+function canMate(b,c){
+  let minor=0;
+  for(let i=0;i<64;i++){const p=b[i]; if(!p||p[0]!==c) continue; if('PRQ'.includes(p[1])) return true; if(p[1]==='B'||p[1]==='N') minor++;}
+  return minor>=2;
+}
+function keyOf(s,lm){
+  const ep=lm.some(m=>m.flag==='ep')?s.ep:'-';
+  return s.b.map(p=>p||'.').join('')+s.turn+(s.castle.wK?'K':'')+(s.castle.wQ?'Q':'')+(s.castle.bK?'k':'')+(s.castle.bQ?'q':'')+ep;
+}
+
+const NOM={P:'pion',N:'cavalier',B:'fou',R:'tour',Q:'dame',K:'roi'};
+const DET={P:'Le pion',N:'Le cavalier',B:'Le fou',R:'La tour',Q:'La dame',K:'Le roi'};
+
+// Explique pourquoi le coup from -> to est refusé (cœur pédagogique)
+function explainIllegal(s,from,to){
+  const p=s.b[from], me=s.turn;
+  if(!p) return "Aucune pièce sur cette case.";
+  if(p[0]!==me) return `C’est aux ${me==='w'?'Blancs':'Noirs'} de jouer : cette pièce appartient à l’adversaire.`;
+  const target=s.b[to], t=p[1];
+  if(target&&target[0]===me) return "Cette case est occupée par une de vos pièces : on ne peut jamais capturer ses propres pièces, ni passer par-dessus.";
+  const fr=from>>3,fc=from&7,tr=to>>3,tc=to&7,dr=tr-fr,dc=tc-fc,adr=Math.abs(dr),adc=Math.abs(dc);
+  const ps=pseudo(s).filter(m=>m.from===from&&m.to===to);
+  if(!ps.length){
+    const blocked=()=>{const sr=Math.sign(dr),sc=Math.sign(dc);let r=fr+sr,c=fc+sc;while(r!==tr||c!==tc){if(s.b[r*8+c]) return true;r+=sr;c+=sc;}return false;};
+    if(t==='P'){
+      const step=dr*(me==='w'?-1:1);
+      if(dc===0){
+        if(step<0) return "Un pion ne recule jamais : il avance toujours vers le camp adverse.";
+        if(step===1) return "Un pion avance tout droit, uniquement sur une case libre. Il ne capture pas devant lui : seulement en diagonale.";
+        if(step===2){ if(fr!==(me==='w'?6:1)) return "Un pion n’avance de deux cases que depuis sa case de départ, au premier coup de ce pion."; return "Le pion est bloqué : une pièce occupe la case devant lui ou la case d’arrivée."; }
+        return "Un pion avance d’une case à la fois (deux au tout premier coup).";
+      }
+      if(adc===1&&step===1) return "Un pion ne va en diagonale que pour capturer une pièce adverse, et il n’y en a pas ici. (Prise en passant : seulement juste après l’avance de deux cases d’un pion voisin.)";
+      return "Un pion avance tout droit (1 case, ou 2 depuis sa case de départ) et capture en diagonale vers l’avant.";
+    }
+    if(t==='N') return "Le cavalier se déplace en « L » : deux cases dans une direction, puis une case à angle droit.";
+    if(t==='B'){ if(adr!==adc) return "Le fou se déplace uniquement en diagonale, d’autant de cases qu’on veut."; return "Le fou ne saute pas par-dessus les autres pièces : son chemin est bloqué."; }
+    if(t==='R'){ if(dr!==0&&dc!==0) return "La tour se déplace uniquement en ligne droite : horizontalement ou verticalement."; return "La tour ne saute pas par-dessus les autres pièces : son chemin est bloqué."; }
+    if(t==='Q'){ if(!(dr===0||dc===0||adr===adc)) return "La dame combine la tour et le fou : elle se déplace en ligne droite ou en diagonale."; return "La dame ne saute pas par-dessus les autres pièces : son chemin est bloqué."; }
+    if(t==='K'){
+      const row=me==='w'?7:0;
+      if(fr===row&&fc===4&&dr===0&&adc===2){
+        const side=dc>0?'K':'Q', nom=dc>0?'petit':'grand';
+        if(!s.castle[me+side]||s.b[row*8+(dc>0?7:0)]!==me+'R') return `Roque impossible : le roi ou la tour de ce côté a déjà bougé (ou la tour a été capturée). Le ${nom} roque est perdu pour toute la partie.`;
+        const between=dc>0?[5,6]:[1,2,3];
+        if(between.some(c=>s.b[row*8+c])) return `Roque impossible : il reste des pièces entre le roi et la tour. Toutes les cases doivent être libres.`;
+        if(attacked(s.b,from,opp(me))) return "Roque impossible : on ne peut pas roquer quand le roi est en échec.";
+        const pass=dc>0?[5,6]:[3,2];
+        const bad=pass.find(c=>attacked(s.b,row*8+c,opp(me)));
+        if(bad!==undefined) return `Roque impossible : le roi traverserait ou atterrirait sur une case attaquée (${sqName(row*8+bad)}). Il ne peut jamais passer par un échec.`;
+      }
+      return "Le roi se déplace d’une seule case, dans toutes les directions.";
+    }
+    return "Coup impossible.";
+  }
+  const chk=inCheck(s,me);
+  if(t==='K') return "Le roi ne peut pas aller sur une case attaquée par l’adversaire : ce serait se mettre lui-même en échec.";
+  if(chk) return "Votre roi est en échec : ce coup ne le protège pas. Il faut parer l’échec : déplacer le roi, capturer la pièce qui attaque ou s’interposer.";
+  return "Cette pièce est « clouée » : elle protège votre roi contre une attaque. La déplacer mettrait votre roi en échec, ce qui est interdit.";
+}
+// Commentaire pédagogique sur un coup spécial
+function describeMove(m){
+  const n=NOM[m.piece[1]];
+  if(m.flag==='castleK') return "Petit roque : le roi glisse de deux cases vers la tour, qui passe de l’autre côté du roi.";
+  if(m.flag==='castleQ') return "Grand roque : le roi glisse de deux cases vers la tour, qui passe de l’autre côté du roi.";
+  if(m.flag==='ep') return "Prise en passant : le pion capture le pion adverse qui venait d’avancer de deux cases, comme s’il n’en avait avancé qu’une.";
+  if(m.promo) return `Promotion : le pion arrivé au bout du plateau devient ${({Q:'une dame',R:'une tour',B:'un fou',N:'un cavalier'})[m.promo]}.`;
+  if(m.capture) return `Capture : le ${n} prend ${({P:'un pion',N:'un cavalier',B:'un fou',R:'une tour',Q:'la dame',K:'le roi'})[m.capture[1]]}.`;
+  return '';
+}
+// ==/ENGINE==
+
+
+// ============ Outils ============
+const $=s=>document.querySelector(s);
+const G={K:'♚︎',Q:'♛︎',R:'♜︎',B:'♝︎',N:'♞︎',P:'♟︎'};
+const VAL={P:1,N:3,B:3,R:5,Q:9,K:0};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const side=c=>c==='w'?'Blancs':'Noirs';
+
+function drawBoard(el,v){
+  let h='';
+  for(let k=0;k<64;k++){
+    const i=v.flip?63-k:k, r=i>>3, c=i&7, p=v.b[i];
+    let cls='sq '+((r+c)%2?'d':'l');
+    if(v.sel===i) cls+=' sel';
+    if(v.last&&(v.last[0]===i||v.last[1]===i)) cls+=' last';
+    if(v.check===i) cls+=' chk';
+    if(v.mark&&v.mark.includes(i)) cls+=' mark';
+    if(v.dots&&v.dots[i]) cls+=' '+v.dots[i];
+    let inner=p?`<span class="pc ${p[0]}${v.facing&&p[0]==='b'?' up':''}">${G[p[1]]}</span>`:'';
+    if(v.coords){ if(k%8===0) inner+=`<i class="rk">${8-r}</i>`; if(k>=56) inner+=`<i class="fl">${FILES[c]}</i>`; }
+    h+=`<div class="${cls}" data-i="${i}">${inner}</div>`;
+  }
+  el.innerHTML=h;
+}
+function bindBoard(el,fn){ el.addEventListener('click',e=>{const q=e.target.closest('.sq'); if(q) fn(+q.dataset.i);}); }
+function dotsFor(lm,sel){ const d={}; if(sel==null) return d; for(const m of lm) if(m.from===sel) d[m.to]=m.capture?'cp':'mv'; return d; }
+
+function modal(title,html,btns){
+  return new Promise(res=>{
+    const m=$('#modal'), box=$('#mbox');
+    box.innerHTML=`<h3>${title}</h3>${html}<div class="row" style="margin-top:12px;justify-content:flex-end" id="mbtns"></div>`;
+    for(const b of btns){ const e=document.createElement('button'); e.className='btn '+(b.cls||''); e.textContent=b.label; e.onclick=()=>{m.classList.remove('on');res(b.val)}; $('#mbtns').appendChild(e); }
+    m.classList.add('on');
+  });
+}
+function askPromo(){
+  return new Promise(res=>{
+    const m=$('#modal'), box=$('#mbox');
+    box.innerHTML=`<h3>Promotion</h3><p style="margin:0">Votre pion a atteint la dernière rangée : choisissez la pièce qui le remplace. La dame est presque toujours le meilleur choix.</p><div class="promo">${[['Q','Dame'],['R','Tour'],['B','Fou'],['N','Cavalier']].map(([k,n])=>`<button data-p="${k}"><span>${G[k]}</span>${n}</button>`).join('')}</div>`;
+    box.onclick=e=>{const b=e.target.closest('button[data-p]'); if(b){m.classList.remove('on');box.onclick=null;res(b.dataset.p);}};
+    m.classList.add('on');
+  });
+}
+
+// ============ Leçons ============
+const E8='8/8/8/8/8/8/8/8 w - - 0 1';
+const LESSONS=[
+{ico:'♚',title:'But du jeu',sub:'Le roi, l’objectif',steps:[
+ {text:`Les échecs se jouent à deux : les <b>Blancs</b> et les <b>Noirs</b>, chacun avec 16 pièces. Les Blancs jouent en premier, puis on joue <b>un coup chacun, à tour de rôle</b>. On ne peut jamais passer son tour.<br><br>Le but n’est pas de prendre toutes les pièces : c’est de mettre le <b>roi adverse en échec et mat</b>, c’est-à-dire de l’attaquer sans qu’il puisse s’échapper.`,fen:START,ro:1,goal:{kind:'info'}},
+ {q:{q:'Quel est le but de la partie ?',o:['Capturer toutes les pièces adverses','Mettre le roi adverse en échec et mat','Atteindre l’autre côté du plateau avec un pion'],a:1,why:'Capturer des pièces aide, mais seul le mat de roi gagne la partie.'}},
+ {q:{q:'Qui joue en premier ?',o:['Les Noirs','Les Blancs','Tirage au sort à chaque fois'],a:1,why:'Les Blancs commencent toujours. Dans un duel entre amis, on tire au sort la couleur de chacun.'}}]},
+{ico:'▦',title:'Le plateau',sub:'Cases et coordonnées',steps:[
+ {text:`L’échiquier compte <b>64 cases</b> (8 × 8), claires et sombres en alternance. Les <b>colonnes</b> se nomment <b>a à h</b> (de gauche à droite côté Blancs), les <b>rangées</b> <b>1 à 8</b> (de bas en haut). Chaque case a un nom : colonne + rangée, par exemple <b>e4</b>.<br><br>On place l’échiquier avec une <b>case claire dans le coin à droite</b> de chaque joueur.`,fen:E8,ro:1,goal:{kind:'info'}},
+ {text:`Exercice : touchez la case <b>e4</b>.`,fen:E8,goal:{kind:'tap',sq:'e4'}},
+ {text:`Touchez la case <b>a1</b> : le coin en bas à gauche, côté Blancs.`,fen:E8,goal:{kind:'tap',sq:'a1'}},
+ {text:`Touchez la case <b>h8</b>.`,fen:E8,goal:{kind:'tap',sq:'h8'}},
+ {text:`<b>Mise en place</b> : les pions sur la 2<sup>e</sup> rangée (7<sup>e</sup> pour les Noirs) ; les tours dans les coins, puis les cavaliers, puis les fous ; la <b>dame sur la case de sa couleur</b> (dame blanche sur case claire, dame noire sur case sombre) ; le roi à côté d’elle.`,fen:START,ro:1,goal:{kind:'info'}},
+ {q:{q:'Sur quelle case se place la dame blanche au départ ?',o:['d1','e1'],a:0,why:'d1 est une case claire : la dame se place sur sa couleur. Le roi blanc prend e1, case sombre.'},fen:START},
+ {q:{q:'Comment placer l’échiquier entre les joueurs ?',o:['Case sombre dans le coin à droite','Case claire dans le coin à droite','Peu importe'],a:1,why:'« Blanche à droite » : la case h1 (à droite des Blancs) est claire. Un plateau mal placé change la position de la dame et du roi.'}}]},
+{ico:'♟',title:'Le pion',sub:'Avancer et capturer',steps:[
+ {text:`Le pion avance <b>tout droit d’une case</b>, jamais en arrière. Depuis sa case de départ, il peut avancer de <b>deux cases</b> (une seule fois dans la partie).<br><br>Exercice : avancez ce pion de deux cases jusqu’en <b>e4</b>.`,fen:'8/8/8/8/8/8/4P3/8 w - - 0 1',goal:{kind:'move',to:['e4']},ok:'Bien joué : deux cases possibles, car c’était le premier coup de ce pion.'},
+ {text:`Le pion <b>capture en diagonale</b>, vers l’avant — jamais devant lui. Ici le pion noir e5 le bloque : touchez le pion e4 puis essayez e5 (refusé), puis capturez <b>d5</b>.`,fen:'8/8/8/3pp3/4P3/8/8/8 w - - 0 1',goal:{kind:'move',to:['d5']},ok:'Capture réussie : le pion prend en diagonale et prend la place de la pièce adverse.'},
+ {q:{q:'Un pion peut-il reculer ?',o:['Oui, d’une case','Non, jamais','Seulement pour capturer'],a:1,why:'Un pion n’avance que vers le camp adverse. C’est la seule pièce qui ne recule pas.'}}]},
+{ico:'♜',title:'La tour',sub:'Lignes droites',steps:[
+ {text:`La tour se déplace en <b>ligne droite</b>, horizontalement ou verticalement, d’autant de cases qu’on veut, mais <b>sans sauter</b> par-dessus une pièce. Touchez-la pour voir ses cases possibles, puis jouez <b>3 coups</b>.`,fen:'8/8/8/8/3R4/8/8/8 w - - 0 1',goal:{kind:'explore',n:3}},
+ {text:`Une tour est bloquée par ses propres pièces (pion d6) mais capture une pièce adverse en prenant sa place. Capturez le pion noir en <b>g4</b>.`,fen:'8/8/3P4/8/3R2p1/8/8/8 w - - 0 1',goal:{kind:'move',to:['g4']},ok:'Parfait : la ligne était libre jusqu’à g4.'}]},
+{ico:'♝',title:'Le fou',sub:'Diagonales',steps:[
+ {text:`Le fou se déplace en <b>diagonale</b>, sans sauter. Il reste toujours sur <b>la même couleur de case</b> : on a donc un « fou des cases claires » et un « fou des cases sombres ». Jouez <b>3 coups</b>.`,fen:'8/8/8/8/3B4/8/8/8 w - - 0 1',goal:{kind:'explore',n:3}},
+ {text:`Capturez le cavalier noir en <b>g5</b> avec le fou.`,fen:'8/8/8/6n1/8/8/8/2B5 w - - 0 1',goal:{kind:'move',to:['g5']},ok:'Bien vu : c1–g5 est une diagonale libre.'}]},
+{ico:'♛',title:'La dame',sub:'La pièce la plus puissante',steps:[
+ {text:`La dame réunit la tour et le fou : elle se déplace en <b>ligne droite ou en diagonale</b>, sur autant de cases qu’on veut, sans sauter. C’est la pièce la plus puissante (valeur 9). Jouez <b>3 coups</b>.`,fen:'8/8/8/8/3Q4/8/8/8 w - - 0 1',goal:{kind:'explore',n:3}},
+ {text:`Capturez un des deux pions noirs : <b>d7</b> (en colonne) ou <b>h5</b> (en diagonale).`,fen:'8/3p4/8/7p/8/8/8/3Q4 w - - 0 1',goal:{kind:'move',to:['d7','h5']},ok:'Les deux captures étaient possibles : la dame voit droit et en diagonale.'}]},
+{ico:'♞',title:'Le cavalier',sub:'Le seul qui saute',steps:[
+ {text:`Le cavalier se déplace en <b>« L »</b> : deux cases dans une direction, puis une case à angle droit. C’est la <b>seule pièce qui saute</b> par-dessus les autres. Exercice : sortez le cavalier de g1 vers <b>f3</b> ou <b>h3</b>.`,fen:START,goal:{kind:'move',to:['f3','h3'],piece:'N'},ok:'Le cavalier a sauté par-dessus ses pions : c’est sa spécialité.'},
+ {text:`Depuis d4, ce cavalier a 8 destinations en « L ». Capturez un pion noir : <b>c6</b> ou <b>f5</b>.`,fen:'8/8/2p5/5p2/3N4/8/8/8 w - - 0 1',goal:{kind:'move',to:['c6','f5']},ok:'Capture en « L » réussie.'}]},
+{ico:'♔',title:'Le roi',sub:'La pièce à protéger',steps:[
+ {text:`Le roi se déplace d’<b>une seule case</b> dans toutes les directions. Il ne vaut pas de points car on ne peut pas le perdre : si le roi est mat, la partie est perdue. Jouez <b>2 coups</b>.`,fen:'8/8/8/8/4K3/8/8/8 w - - 0 1',goal:{kind:'explore',n:2}},
+ {text:`La tour noire contrôle toute la colonne <b>d</b>. Le roi <b>ne peut jamais aller sur une case attaquée</b>. Essayez d’aller en d3 (refusé et expliqué), puis choisissez une case autorisée.`,fen:'3r4/8/8/8/4K3/8/8/8 w - - 0 1',goal:{kind:'move',to:['e3','e5','f3','f4','f5']},ok:'Bien : le roi reste hors de portée de la tour.'}]},
+{ico:'⚠',title:'Échec, mat et pat',sub:'Les fins de partie',steps:[
+ {text:`<b>Échec</b> : le roi est attaqué. Il faut y répondre <b>immédiatement</b>, de 3 façons : <b>déplacer le roi</b>, <b>capturer</b> la pièce qui attaque, ou <b>s’interposer</b>. Ici la tour noire attaque le roi blanc : jouez n’importe quel coup qui pare l’échec (le jeu refuse les autres).`,fen:'4r3/8/8/8/8/2N5/8/4K3 w - - 0 1',goal:{kind:'move'},ok:'Échec paré. Le cavalier pouvait s’interposer (e2 ou e4), le roi fuir (d1, d2, f1, f2).'},
+ {text:`<b>Échec et mat</b> : le roi est en échec et <b>aucune parade n’existe</b>. La partie est gagnée. Trouvez le mat en un coup : le roi noir est coincé derrière ses propres pions.`,fen:'6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1',goal:{kind:'mate'},ok:'Ta8 est mat : le roi ne peut pas fuir (ses pions le bloquent) et rien ne peut s’interposer. C’est le « mat du couloir ».'},
+ {text:`<b>Pat</b> : le joueur dont c’est le tour n’a <b>aucun coup légal</b> mais son roi n’est <b>pas</b> en échec. La partie est alors <b>nulle</b>. Ici, c’est aux Noirs de jouer.`,fen:'k7/2Q5/1K6/8/8/8/8/8 b - - 0 1',ro:1,q:{q:'Résultat de cette position (Noirs à jouer) ?',o:['Les Blancs gagnent par mat','Partie nulle par pat','Les Noirs passent leur tour'],a:1,why:'Le roi a8 n’est pas attaqué, mais a7, b7 et b8 sont contrôlés. On ne peut pas passer son tour : c’est un pat, donc nulle.'}}]},
+{ico:'♖',title:'Le roque',sub:'Roi et tour ensemble',steps:[
+ {text:`Le <b>roque</b> est le seul coup où l’on déplace <b>deux pièces</b> : le roi avance de 2 cases vers la tour, qui saute de l’autre côté. <b>Conditions</b> : ni le roi ni cette tour n’ont déjà bougé ; aucune pièce entre eux ; le roi n’est pas en échec ; il ne traverse et n’arrive sur aucune case attaquée.<br><br>Faites le <b>petit roque</b> : roi e1 vers <b>g1</b>.`,fen:'r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1',goal:{kind:'move',to:['g1'],piece:'K'},ok:'Petit roque : la tour h1 est passée en f1.'},
+ {text:`Maintenant le <b>grand roque</b> (côté dame) : roi e1 vers <b>c1</b>, la tour va en d1.`,fen:'r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1',goal:{kind:'move',to:['c1'],piece:'K'},ok:'Grand roque : la tour a1 est passée en d1.'},
+ {text:`Ici la tour noire contrôle f1. Essayez le petit roque (e1 vers g1) : il est <b>refusé et expliqué</b>. Puis faites le grand roque, encore possible.`,fen:'4kr2/8/8/8/8/8/8/R3K2R w KQ - 0 1',goal:{kind:'move',to:['c1'],piece:'K'},ok:'Le grand roque restait possible : c1 et d1 ne sont pas attaquées.'}]},
+{ico:'⇄',title:'Prise en passant',sub:'Le coup spécial du pion',steps:[
+ {text:`Un pion noir vient d’avancer de <b>e7 à e5</b>, juste à côté de votre pion f5. Vous pouvez le capturer <b>« en passant »</b>, comme s’il n’avait avancé que d’une case : votre pion va en <b>e6</b> et le pion e5 disparaît.<br><br>Faites la prise en passant.`,fen:'4k3/8/8/4pP2/8/8/8/4K3 w - e6 0 1',goal:{kind:'move',to:['e6'],piece:'P'},ok:'Le pion e5 a été capturé alors qu’il n’était pas sur la case d’arrivée : c’est la particularité de ce coup.'},
+ {q:{q:'Quand peut-on prendre en passant ?',o:['À tout moment','Uniquement au coup suivant l’avance de deux cases du pion adverse','Seulement avec une tour'],a:1,why:'Si vous jouez autre chose, le droit disparaît définitivement.'}}]},
+{ico:'♕',title:'La promotion',sub:'Un pion devient une pièce',steps:[
+ {text:`Un pion qui atteint la <b>dernière rangée</b> est obligatoirement <b>promu</b> : il devient une dame, une tour, un fou ou un cavalier (au choix, jamais un roi ni un pion). Faites avancer ce pion en <b>a8</b>.`,fen:'8/P7/8/8/8/8/8/8 w - - 0 1',goal:{kind:'move',to:['a8']},ok:'Promotion réussie ! La dame est presque toujours le meilleur choix.'},
+ {q:{q:'Peut-on avoir deux dames ?',o:['Non, une seule par camp','Oui, en promouvant un pion'],a:1,why:'Oui : on peut même avoir 9 dames en théorie. Elle ne remplace pas la première, elle s’y ajoute.'}}]},
+{ico:'½',title:'Les nulles',sub:'Quand la partie s’arrête',steps:[
+ {text:`Une partie peut finir <b>nulle</b> (½–½) de plusieurs façons : <b>pat</b> ; <b>accord mutuel</b> ; <b>triple répétition</b> de la même position (un joueur peut la revendiquer) ; <b>règle des 50 coups</b> (50 coups de chaque camp sans prise ni coup de pion) ; <b>matériel insuffisant</b> pour mater.`,goal:{kind:'info'}},
+ {q:{q:'La même position apparaît 3 fois. Que peut faire un joueur ?',o:['Rien','Revendiquer la nulle','Perdre automatiquement'],a:1,why:'C’est la règle de la triple répétition : le joueur concerné peut revendiquer la nulle.'}},
+ {q:{q:'Roi + fou contre roi : quel résultat ?',o:['Les Blancs peuvent forcer le mat','Nulle : il est impossible de mater'],a:1,why:'Matériel insuffisant : roi seul ou roi + une pièce mineure ne peut pas mater. La partie est nulle automatiquement.'}}]},
+{ico:'⚖',title:'Valeur et principes',sub:'Bien commencer',steps:[
+ {text:`<b>Valeur des pièces</b> : pion 1 · cavalier 3 · fou 3 · tour 5 · dame 9. Cela aide à juger un échange : prendre une pièce plus forte que la sienne est bénéfique.<br><br><b>4 principes d’ouverture</b> : 1) contrôler le centre (e4, d4, e5, d5) ; 2) sortir les cavaliers puis les fous ; 3) roquer tôt pour protéger le roi ; 4) ne pas sortir la dame trop vite.`,goal:{kind:'info'}},
+ {q:{q:'Échanger votre tour (5) contre un cavalier adverse (3) : bonne affaire ?',o:['Oui','Non, on perd 2 points de valeur'],a:1,why:'Sauf raison tactique précise, on évite de donner une pièce plus forte contre une plus faible.'}},
+ {q:{q:'Au début de la partie, que faut-il faire en priorité ?',o:['Sortir la dame le plus vite possible','Contrôler le centre et développer cavaliers et fous','Avancer tous les pions sur le côté'],a:1,why:'Développer ses pièces rapidement et occuper le centre donne l’initiative.'}}]},
+{ico:'#',title:'Mats en un coup',sub:'Entraînement',steps:[
+ {text:`Les Blancs jouent. Trouvez le <b>mat en un coup</b>.`,fen:'7k/8/5K2/8/8/8/8/6Q1 w - - 0 1',goal:{kind:'mate'},ok:'Dg7 est mat : la dame est protégée par le roi, donc le roi noir ne peut pas la prendre.'},
+ {text:`Les Noirs jouent. Mat en un coup ! (Position après 1.f3 e5 2.g4.)`,fen:'rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2',goal:{kind:'mate'},ok:'Dh4 est mat : le roi blanc ne peut ni fuir, ni capturer la dame, ni s’interposer. C’est le « mat du fou », le plus court mat possible (2 coups).'},
+ {text:`Les Blancs jouent. Mat en un coup avec le cavalier.`,fen:'6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1',goal:{kind:'mate'},ok:'Cf7 est mat étouffé : le roi est bloqué par ses propres pièces.'}]}
+];
+
+const L={li:-1,si:0,st:null,side:'w',sel:null,last:null,done:false,cnt:0,busy:false,saved:store.get('ech.done',[])};
+const curStep=()=>LESSONS[L.li].steps[L.si];
+
+function renderLessonList(){
+  const g=$('#l-grid'); g.innerHTML='';
+  LESSONS.forEach((l,i)=>{
+    const b=document.createElement('button'); b.className='lc'+(L.saved.includes(i)?' done':'');
+    b.innerHTML=`<div class="ic">${l.ico.length===1&&l.ico.charCodeAt(0)>0x2600&&l.ico.charCodeAt(0)<0x2700?l.ico+'︎':l.ico}</div><div><b>${i+1}. ${l.title}</b><small>${l.sub}${L.saved.includes(i)?' · ✓':''}</small></div>`;
+    b.onclick=()=>openLesson(i); g.appendChild(b);
+  });
+  $('#l-prog').textContent=`${L.saved.length} / ${LESSONS.length} leçons terminées`;
+  $('#l-bar').style.width=(L.saved.length/LESSONS.length*100)+'%';
+}
+function openLesson(i){
+  L.li=i; L.si=0; $('#l-list').hidden=true; $('#l-view').hidden=false; $('#l-title').textContent=`${i+1}. ${LESSONS[i].title}`; loadStep(); window.scrollTo(0,0);
+}
+function fb(kind,html){const e=$('#l-fb'); e.className='fb '+kind; e.innerHTML=html;}
+function loadStep(){
+  const s=curStep(), g=s.goal||{kind:s.q?'quiz':'info'};
+  s.goal=g; L.sel=null; L.last=null; L.cnt=0; L.done=(g.kind==='info');
+  if(s.fen){ L.st=parseFEN(s.fen); L.side=L.st.turn; $('#l-bw').hidden=false; } else { L.st=null; $('#l-bw').hidden=true; }
+  $('#l-steps').innerHTML=LESSONS[L.li].steps.map((_,k)=>`<i class="${k<L.si?'on':k===L.si?'cur':''}"></i>`).join('');
+  $('#l-text').innerHTML=s.text||(s.q?`<b>${s.q.q}</b>`:'');
+  const qz=$('#l-quiz'); qz.innerHTML='';
+  if(s.q){
+    s.q.o.forEach((o,k)=>{const b=document.createElement('button'); b.textContent=o; b.onclick=()=>{
+      if(L.done) return;
+      if(k===s.q.a){b.classList.add('ok'); L.done=true; fb('good','✔ Bonne réponse. '+s.q.why); updNav();}
+      else {b.classList.add('ko'); b.disabled=true; fb('bad','✘ Pas tout à fait. Réessayez.');}
+    }; qz.appendChild(b);});
+    if(s.text||s.fen) $('#l-text').innerHTML=(s.text||'')+(s.text?'<br><br>':'')+`<b>${s.q.q}</b>`;
+  }
+  const hints={info:'Lisez puis passez à la suite.',tap:'Touchez la bonne case sur le plateau.',move:'Touchez une pièce puis sa case d’arrivée.',mate:'Touchez une pièce puis sa case d’arrivée.',explore:'Touchez la pièce pour voir ses coups, puis jouez.',quiz:'Choisissez une réponse.'};
+  fb('',hints[g.kind]||''); if(g.kind==='info') fb('','');
+  renderLBoard(); updNav();
+}
+function renderLBoard(){
+  const s=curStep(); if(!L.st) return;
+  const lm=legalMoves(L.st), ks=findKing(L.st.b,L.side);
+  drawBoard($('#l-board'),{b:L.st.b,coords:true,sel:L.sel,dots:dotsFor(lm,L.sel),last:L.last,check:(ks>=0&&inCheck(L.st,L.side))?ks:-1});
+}
+function updNav(){
+  const last=L.si===LESSONS[L.li].steps.length-1;
+  $('#l-prev').disabled=L.si===0;
+  $('#l-next').textContent=last?'Terminer ✓':'Suivant ▶';
+  $('#l-next').disabled=!L.done;
+  $('#l-rst').hidden=!L.st||curStep().goal.kind==='info'||curStep().ro;
+}
+function succeed(msg){ L.done=true; fb('good','✔ '+(msg||'Bravo !')); updNav(); }
+const soloApply=m=>{const ns=apply(L.st,m); ns.turn=L.side; ns.ep=null; return ns;};
+async function lTap(i){
+  const s=curStep(), g=s.goal; if(!L.st||L.busy||s.ro||g.kind==='info'||g.kind==='quiz') return;
+  if(g.kind==='tap'){
+    if(L.done) return;
+    if(i===sqIdx(g.sq)){ drawBoard($('#l-board'),{b:L.st.b,coords:true,mark:[i]}); succeed(`Oui, c’est bien ${g.sq} : colonne ${g.sq[0]}, rangée ${g.sq[1]}.`);}
+    else fb('bad',`Vous avez touché <b>${sqName(i)}</b>. Cherchez <b>${g.sq}</b> : colonne « ${g.sq[0]} » (lettre en bas), rangée ${g.sq[1]} (chiffre à gauche).`);
+    return;
+  }
+  if(L.done&&g.kind!=='explore') return;
+  const lm=legalMoves(L.st), p=L.st.b[i];
+  if(L.sel!=null){
+    const cand=lm.filter(m=>m.from===L.sel&&m.to===i);
+    if(cand.length){
+      let m=cand[0];
+      if(cand.length>1){ L.busy=true; const pr=await askPromo(); L.busy=false; m=cand.find(x=>x.promo===pr); }
+      return attempt(m);
+    }
+    if(p&&p[0]===L.side){ L.sel=(i===L.sel)?null:i; fb('',''); renderLBoard(); return; }
+    if(i!==L.sel){ fb('bad','✘ '+explainIllegal(L.st,L.sel,i)); }
+    return;
+  }
+  if(p&&p[0]===L.side){
+    L.sel=i; renderLBoard();
+    if(!lm.some(m=>m.from===i)) fb('warn',(inCheck(L.st,L.side)?'Votre roi est en échec : cette pièce ne peut pas y répondre.':'Cette pièce n’a aucun coup possible ici (bloquée ou clouée).'));
+    else fb('',`${DET[p[1]]} peut aller sur les cases marquées.`);
+  } else if(p) fb('warn','Cette pièce appartient à l’adversaire : jouez avec vos propres pièces.');
+}
+function attempt(m){
+  const s=curStep(), g=s.goal;
+  if(g.piece&&m.piece[1]!==g.piece){ L.sel=null; renderLBoard(); fb('warn',`Coup légal, mais l’exercice demande de jouer avec ${({P:'le pion',N:'le cavalier',K:'le roi'})[g.piece]}.`); return; }
+  if(g.kind==='move'){
+    if(g.to&&!g.to.includes(sqName(m.to))){ L.sel=null; renderLBoard(); fb('warn',`Coup légal, mais ce n’est pas celui de l’exercice. Cherchez : ${g.to.join(' ou ')}.`); return; }
+    L.st=soloApply(m); L.last=[m.from,m.to]; L.sel=null; renderLBoard(); succeed(s.ok);
+  } else if(g.kind==='mate'){
+    const ns=apply(L.st,m), chk=inCheck(ns,ns.turn), n=legalMoves(ns).length;
+    L.sel=null;
+    if(chk&&!n){ L.st=ns; L.last=[m.from,m.to]; renderLBoard(); succeed(s.ok); }
+    else { renderLBoard(); fb('warn',chk?'C’est un échec, mais l’adversaire a une parade : ce n’est pas mat. Essayez un autre coup.':n?'Aucun échec : ce n’est pas mat. Essayez un autre coup.':'Attention : l’adversaire n’a plus de coup mais n’est pas en échec : c’est un PAT (nulle) !'); }
+  } else if(g.kind==='explore'){
+    L.st=soloApply(m); L.last=[m.from,m.to]; L.sel=null; L.cnt++; renderLBoard();
+    if(L.cnt>=g.n&&!L.done) succeed('Bien joué : vous maîtrisez les déplacements de cette pièce. Continuez à tester si vous voulez.');
+    else if(!L.done) fb('',`Coup ${L.cnt} / ${g.n}`);
+  }
+}
+$('#l-next').onclick=()=>{
+  if(L.si<LESSONS[L.li].steps.length-1){L.si++;loadStep();}
+  else { if(!L.saved.includes(L.li)){L.saved.push(L.li);store.set('ech.done',L.saved);} backToList(); }
+};
+$('#l-prev').onclick=()=>{if(L.si>0){L.si--;loadStep();}};
+$('#l-rst').onclick=()=>loadStep();
+function backToList(){ $('#l-view').hidden=true; $('#l-list').hidden=false; renderLessonList(); window.scrollTo(0,0); }
+$('#l-back').onclick=backToList;
+$('#l-reset').onclick=async()=>{ if(await modal('Réinitialiser','<p>Effacer votre progression dans les leçons ?</p>',[{label:'Annuler',cls:'ghost',val:0},{label:'Effacer',cls:'red',val:1}])){L.saved=[];store.set('ech.done',[]);renderLessonList();} };
+bindBoard($('#l-board'),lTap);
+
+// ============ Duel ============
+const TC=[['Sans limite'],['3 min + 2 s'],['5 min'],['10 min'],['15 min + 10 s'],['30 min']];
+let D=null;
+const ST=store.get('ech.cfg',{});
+function dName(c){return D.cfg[c==='w'?'nw':'nb']||side(c);}
+function evaluate(g){
+  const s=g.st; g.lm=legalMoves(s); g.chk=inCheck(s,s.turn); g.claim=null;
+  const key=keyOf(s,g.lm); g.keys.push(key);
+  const reps=g.keys.filter(k=>k===key).length;
+  if(!g.lm.length) g.over=g.chk?{t:'mat',w:opp(s.turn)}:{t:'pat'};
+  else if(insufficient(s.b)) g.over={t:'mat-ins'};
+  else if(reps>=5) g.over={t:'rep5'};
+  else if(s.half>=150) g.over={t:'75'};
+  else g.claim=reps>=3?'rep':s.half>=100?'50':null;
+}
+function newGame(cfg,moves,clocks){
+  D={cfg,st:parseFEN(START),keys:[],hist:[],clocks:{w:cfg.t,b:cfg.t},sel:null,last:null,over:null,msg:'',msgKind:'',lastTick:Date.now(),busy:false};
+  evaluate(D);
+  if(moves) for(const mv of moves){
+    const m=D.lm.find(x=>x.from===mv.f&&x.to===mv.t&&(x.promo||null)===(mv.p||null)); if(!m) break;
+    playMove(m,true);
+  }
+  if(clocks) D.clocks=clocks;
+  D.lastTick=Date.now();
+  $('#d-setup').hidden=true; $('#d-game').hidden=false;
+  renderDuel();
+}
+function playMove(m,silent){
+  const before=D.st, txt=sanFR(san(before,m,D.lm)), mover=before.turn;
+  D.hist.push({m,san:txt,prev:before,keysLen:D.keys.length});
+  D.st=apply(before,m); D.last=[m.from,m.to]; D.sel=null;
+  if(!silent&&D.cfg.t) D.clocks[mover]+=D.cfg.inc;
+  evaluate(D);
+  if(!silent){
+    let msg=D.cfg.exp?describeMove(m):'', kind='';
+    if(D.chk&&!D.over){ msg=(msg?msg+' ':'')+`<b>Échec !</b> Le roi ${side(D.st.turn).toLowerCase().replace('blancs','blanc').replace('noirs','noir')} est attaqué : ${dName(D.st.turn)} doit parer la menace (déplacer le roi, capturer l’attaquant ou s’interposer).`; kind='warn'; }
+    D.msg=msg; D.msgKind=kind||(msg?'good':'');
+    if(D.over) stopClock();
+    save();
+  }
+}
+function save(){ store.set('ech.game',D.over?null:{cfg:D.cfg,moves:D.hist.map(h=>({f:h.m.from,t:h.m.to,p:h.m.promo||null})),clocks:D.clocks}); }
+function stopClock(){ D.lastTick=null; }
+function flipNow(){ return D.cfg.or==='rotate'&&D.st.turn==='b'; }
+function mat(c){ let v=0; for(const p of D.st.b) if(p&&p[0]===c) v+=VAL[p[1]]; return v; }
+function capturedBy(c){ // pièces de l'adversaire manquantes
+  const e=opp(c), init={P:8,N:2,B:2,R:2,Q:1}, cnt={P:0,N:0,B:0,R:0,Q:0};
+  for(const p of D.st.b) if(p&&p[0]===e&&cnt[p[1]]!==undefined) cnt[p[1]]++;
+  let s=''; for(const t of ['Q','R','B','N','P']) s+=G[t].repeat(Math.max(0,init[t]-cnt[t]));
+  return s;
+}
+const fmt=t=>{t=Math.max(0,Math.ceil(t/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');};
+function pbarHTML(c){
+  const adv=mat(c)-mat(opp(c));
+  return `<span class="dot" style="background:${c==='w'?'#fff':'#222'}"></span><span class="nm">${esc(dName(c))}</span><span class="cap">${capturedBy(c)}${adv>0?` <b style="font-family:system-ui;letter-spacing:0">+${adv}</b>`:''}</span>${D.cfg.t?`<span class="clk" id="clk-${c}">${fmt(D.clocks[c])}</span>`:''}`;
+}
+function renderDuel(){
+  const flip=flipNow(), bottom=flip?'b':'w', top=opp(bottom);
+  const tb=$('#d-top'), bb=$('#d-bot');
+  tb.innerHTML=pbarHTML(top); bb.innerHTML=pbarHTML(bottom);
+  tb.className='pbar'+(D.st.turn===top&&!D.over?' act':'')+(D.cfg.or==='facing'?' r180':'');
+  bb.className='pbar'+(D.st.turn===bottom&&!D.over?' act':'');
+  if(D.cfg.or==='facing'){ tb.innerHTML=pbarHTML('b'); bb.innerHTML=pbarHTML('w'); tb.className='pbar r180'+(D.st.turn==='b'&&!D.over?' act':''); bb.className='pbar'+(D.st.turn==='w'&&!D.over?' act':''); }
+  const ks=findKing(D.st.b,D.st.turn);
+  drawBoard($('#d-board'),{b:D.st.b,flip:D.cfg.or==='rotate'?flip:false,facing:D.cfg.or==='facing',coords:D.cfg.crd,sel:D.sel,dots:D.cfg.aid?dotsFor(D.lm,D.sel):{},last:D.last,check:D.chk?ks:-1});
+  const f=$('#d-fb');
+  if(D.over){ f.className='fb'; f.innerHTML=''; f.hidden=true; } else { f.hidden=false;
+    if(D.msg){ f.className='fb '+D.msgKind; f.innerHTML=D.msg; }
+    else { f.className='fb'; f.innerHTML=`Au tour de <b>${esc(dName(D.st.turn))}</b> (${side(D.st.turn)}). Touchez une pièce, puis sa case d’arrivée.`; } }
+  $('#d-undo').hidden=!!D.over; $('#d-undo').disabled=!D.hist.length;
+  $('#d-draw').hidden=!!D.over; $('#d-resign').hidden=!!D.over; $('#d-claim').hidden=!D.claim||!!D.over;
+  $('#d-claim').textContent=D.claim==='rep'?'Revendiquer la nulle (3 répétitions)':'Revendiquer la nulle (50 coups)';
+  const r=$('#d-res');
+  if(D.over){ r.hidden=false; const t=resultText(); r.innerHTML=`<h3>${t[0]}</h3><p style="margin:4px 0 10px">${t[1]}</p><button class="btn" id="d-rev">Revanche (couleurs inversées)</button>`; $('#d-rev').onclick=rematch; } else r.hidden=true;
+  let mv=''; for(let i=0;i<D.hist.length;i++){ if(i%2===0) mv+=`<b>${i/2+1}.</b> `; mv+=D.hist[i].san+' '; }
+  const me=$('#d-moves'); me.innerHTML=mv||'<span style="color:#8a7d6a">Les coups apparaîtront ici (notation française : R roi, D dame, T tour, F fou, C cavalier).</span>'; me.scrollTop=me.scrollHeight;
+}
+function resultText(){
+  const o=D.over, w=o.w?dName(o.w):'';
+  switch(o.t){
+    case 'mat': return [`Échec et mat ! ${esc(w)} gagne.`,`Le roi ${o.w==='w'?'noir':'blanc'} est attaqué et n’a aucune parade : ni fuite, ni capture de l’attaquant, ni interposition.`];
+    case 'pat': return ['Pat : partie nulle.',`${esc(dName(D.st.turn))} n’a aucun coup légal alors que son roi n’est pas en échec. C’est une nulle.`];
+    case 'mat-ins': return ['Nulle : matériel insuffisant.','Aucun des deux camps ne peut plus mettre l’autre mat avec les pièces restantes.'];
+    case 'rep5': return ['Nulle automatique : cinq répétitions.','La même position est apparue cinq fois.'];
+    case '75': return ['Nulle automatique : règle des 75 coups.','75 coups de chaque camp sans prise ni coup de pion.'];
+    case 'claim-rep': return ['Nulle par triple répétition.','La même position est apparue trois fois : nulle revendiquée.'];
+    case 'claim-50': return ['Nulle : règle des 50 coups.','50 coups de chaque camp sans prise ni coup de pion : nulle revendiquée.'];
+    case 'resign': return [`${esc(w)} gagne par abandon.`,`${esc(dName(opp(o.w)))} a abandonné la partie.`];
+    case 'accord': return ['Nulle par accord mutuel.','Les deux joueurs ont accepté de partager le point.'];
+    case 'temps': return [`${esc(w)} gagne au temps.`,`${esc(dName(opp(o.w)))} n’a plus de temps.`];
+    case 'temps-nulle': return ['Nulle au temps.','Le temps est écoulé, mais l’adversaire n’a pas assez de pièces pour mater : nulle.'];
+  }
+  return ['Fin de partie',''];
+}
+async function dTap(i){
+  if(!D||D.over||D.busy) return;
+  const s=D.st, p=s.b[i];
+  if(D.sel!=null){
+    const cand=D.lm.filter(m=>m.from===D.sel&&m.to===i);
+    if(cand.length){
+      let m=cand[0];
+      if(cand.length>1){ D.busy=true; const pr=await askPromo(); D.busy=false; m=cand.find(x=>x.promo===pr); }
+      D.msg=''; playMove(m); renderDuel(); return;
+    }
+    if(p&&p[0]===s.turn){ D.sel=i===D.sel?null:i; D.msg=''; selNote(i); renderDuel(); return; }
+    if(i!==D.sel){ D.msg=D.cfg.exp?'✘ '+explainIllegal(s,D.sel,i):'Coup illégal.'; D.msgKind='bad'; }
+    renderDuel(); return;
+  }
+  if(p&&p[0]===s.turn){ D.sel=i; D.msg=''; selNote(i); }
+  else if(p){ D.msg=`C’est à ${esc(dName(s.turn))} (${side(s.turn)}) de jouer : cette pièce n’est pas la vôtre.`; D.msgKind='warn'; }
+  renderDuel();
+}
+function selNote(i){
+  if(D.sel!=null&&!D.lm.some(m=>m.from===i)){ D.msg=D.chk?'Votre roi est en échec : cette pièce ne peut pas y répondre.':'Cette pièce n’a aucun coup possible pour l’instant (bloquée ou clouée).'; D.msgKind='warn'; }
+}
+bindBoard($('#d-board'),dTap);
+function endGame(o){ D.over=o; D.sel=null; stopClock(); save(); renderDuel(); }
+$('#d-undo').onclick=()=>{ if(!D||!D.hist.length||D.over) return; const h=D.hist.pop(); D.st=h.prev; D.keys.length=h.keysLen; D.keys.pop(); evaluate(D); const l=D.hist[D.hist.length-1]; D.last=l?[l.m.from,l.m.to]:null; D.sel=null; D.msg='Dernier coup annulé.'; D.msgKind=''; save(); renderDuel(); };
+$('#d-resign').onclick=async()=>{ const v=await modal('Abandon','<p style="margin:0">Qui abandonne ?</p>',[{label:'Annuler',cls:'ghost',val:null},{label:dName('b'),val:'b'},{label:dName('w'),val:'w'}]); if(v) endGame({t:'resign',w:opp(v)}); };
+$('#d-draw').onclick=async()=>{ const v=await modal('Proposer la nulle','<p style="margin:0">Les deux joueurs sont-ils d’accord pour déclarer la partie nulle ?</p>',[{label:'Non',cls:'ghost',val:0},{label:'Oui, nulle',val:1}]); if(v) endGame({t:'accord'}); };
+$('#d-claim').onclick=()=>endGame({t:D.claim==='rep'?'claim-rep':'claim-50'});
+$('#d-new').onclick=async()=>{ if(D.over||!D.hist.length||await modal('Nouvelle partie','<p style="margin:0">Quitter la partie en cours ?</p>',[{label:'Continuer',cls:'ghost',val:0},{label:'Quitter',cls:'red',val:1}])){ D=null; store.set('ech.game',null); showSetup(); } };
+function rematch(){ const c=Object.assign({},D.cfg,{nw:D.cfg.nb,nb:D.cfg.nw}); newGame(c); }
+function showSetup(){ $('#d-game').hidden=true; $('#d-setup').hidden=false; const g=store.get('ech.game',null); $('#d-resume').hidden=!g; }
+$('#d-go').onclick=()=>{
+  const [t,inc]=$('#d-tc').value.split(',').map(Number);
+  const cfg={nw:$('#d-nw').value.trim()||'Blancs',nb:$('#d-nb').value.trim()||'Noirs',t:t*1000,inc:inc*1000,or:$('#d-or').value,aid:$('#d-aid').checked,exp:$('#d-exp').checked,crd:$('#d-crd').checked,tc:$('#d-tc').value};
+  store.set('ech.cfg',cfg); store.set('ech.game',null); newGame(cfg);
+};
+$('#d-resume').onclick=()=>{ const g=store.get('ech.game',null); if(g) newGame(g.cfg,g.moves,g.clocks); };
+function applyCfgToForm(){ const c=ST; if(!c.nw) return; $('#d-nw').value=c.nw; $('#d-nb').value=c.nb; $('#d-tc').value=c.tc||'0,0'; $('#d-or').value=c.or; $('#d-aid').checked=c.aid; $('#d-exp').checked=c.exp; $('#d-crd').checked=c.crd; }
+setInterval(()=>{
+  if(!D||D.over||!D.cfg.t||!D.lastTick||$('#modal').classList.contains('on')) { if(D&&D.lastTick) D.lastTick=Date.now(); return; }
+  const now=Date.now(), dt=now-D.lastTick; D.lastTick=now;
+  const c=D.st.turn; D.clocks[c]-=dt;
+  const e=$('#clk-'+c); if(e){ e.textContent=fmt(D.clocks[c]); e.classList.toggle('low',D.clocks[c]<20000); }
+  if(D.clocks[c]<=0){ D.clocks[c]=0; endGame(canMate(D.st.b,opp(c))?{t:'temps',w:opp(c)}:{t:'temps-nulle'}); }
+},250);
+
+// ============ Mémo ============
+const MEMO=[
+['Le but du jeu',`<p>Mettre le roi adverse en <b>échec et mat</b>. Les Blancs commencent, on joue un coup chacun à tour de rôle, sans jamais passer.</p>`,0],
+['Les pièces et leurs déplacements',`<table><tr><th>Pièce</th><th>Se déplace</th><th>Valeur</th></tr>
+<tr><td>♟︎ Pion</td><td>1 case en avant (2 au premier coup) ; capture en diagonale avant</td><td>1</td></tr>
+<tr><td>♞︎ Cavalier</td><td>En « L » ; saute par-dessus les pièces</td><td>3</td></tr>
+<tr><td>♝︎ Fou</td><td>En diagonale, sans sauter</td><td>3</td></tr>
+<tr><td>♜︎ Tour</td><td>En ligne droite, sans sauter</td><td>5</td></tr>
+<tr><td>♛︎ Dame</td><td>Tour + fou, sans sauter</td><td>9</td></tr>
+<tr><td>♚︎ Roi</td><td>1 case dans toutes les directions</td><td>—</td></tr></table>
+<p style="margin-top:8px">On capture en prenant la place de la pièce adverse. On ne capture jamais ses propres pièces.</p>`,2],
+['Échec, mat et pat',`<ul><li><b>Échec</b> : le roi est attaqué. On doit parer : déplacer le roi, capturer l’attaquant ou s’interposer (impossible contre un cavalier).</li><li><b>Échec et mat</b> : échec sans parade. La partie est perdue pour ce camp.</li><li><b>Pat</b> : aucun coup légal mais pas d’échec : nulle.</li><li>On ne peut <b>jamais</b> laisser ou mettre son propre roi en échec. Une pièce qui protège son roi d’une attaque est <b>clouée</b> : elle ne peut pas bouger.</li></ul>`,8],
+['Le roque',`<p>Roi + tour en un coup : le roi avance de 2 cases vers la tour, qui passe de l’autre côté.</p><ul><li>Ni le roi ni la tour n’ont déjà bougé.</li><li>Aucune pièce entre le roi et la tour.</li><li>Le roi n’est pas en échec.</li><li>Le roi ne traverse et n’arrive sur aucune case attaquée.</li></ul><p>Petit roque (côté roi) : O-O. Grand roque (côté dame) : O-O-O.</p>`,9],
+['La prise en passant',`<p>Quand un pion adverse avance de 2 cases et se retrouve à côté de votre pion, vous pouvez le capturer comme s’il n’avait avancé que d’une case. <b>Uniquement au coup suivant.</b></p>`,10],
+['La promotion',`<p>Un pion qui atteint la dernière rangée devient obligatoirement une dame, une tour, un fou ou un cavalier, au choix.</p>`,11],
+['Les nulles',`<ul><li>Pat.</li><li>Accord mutuel.</li><li>Triple répétition de position (revendication).</li><li>50 coups sans prise ni coup de pion (revendication).</li><li>Matériel insuffisant : roi seul, roi + fou, roi + cavalier…</li></ul>`,12],
+['Notation des coups',`<p>Chaque case se nomme par sa colonne (a–h) et sa rangée (1–8). Les pièces ont une initiale française : <b>R</b> roi, <b>D</b> dame, <b>T</b> tour, <b>F</b> fou, <b>C</b> cavalier ; le pion n’a pas de lettre. <b>x</b> = capture, <b>+</b> = échec, <b>#</b> = mat. Exemple : <b>Cf3</b>, <b>exd5</b>, <b>Dh5+</b>.</p>`,null],
+['Principes d’ouverture',`<ul><li>Contrôler le centre (e4, d4, e5, d5).</li><li>Sortir cavaliers puis fous.</li><li>Roquer tôt.</li><li>Ne pas sortir la dame trop tôt, ne pas bouger deux fois la même pièce sans raison.</li></ul>`,13]
+];
+function renderMemo(){
+  $('#memo').innerHTML=MEMO.map(([t,h,l],i)=>`<details><summary>${t}</summary>${h}${l!=null?`<button class="btn ghost" data-l="${l}">S’entraîner →</button>`:''}</details>`).join('');
+  $('#memo').onclick=e=>{const b=e.target.closest('button[data-l]'); if(b){ goTab('apprendre'); openLesson(+b.dataset.l); }};
+}
+
+// ============ Navigation ============
+function goTab(t){
+  if(!['apprendre','duel','memo'].includes(t)) t='apprendre';
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='s-'+t));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  if(location.hash!=='#'+t) location.hash=t;
+  if(t==='duel'&&!D) showSetup();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
+window.addEventListener('hashchange',()=>goTab(location.hash.slice(1)));
+applyCfgToForm(); renderLessonList(); renderMemo(); showSetup();
+goTab(location.hash.slice(1)||'apprendre');
+</script>
+</body>
+</html>
