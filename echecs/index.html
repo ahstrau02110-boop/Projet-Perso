@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Application d'échecs pour apprendre les règles pas à pas (pièces, échec et mat, pat, roque, prise en passant, promotion, nulles) avec exercices interactifs, et jouer un duel à deux sur le même écran avec pendules facultatives. Chaque coup refusé est expliqué. Aussi appelée jeu d'échecs, chess tutor, duel local.">
 <meta name="theme-color" content="#2b2118">
 <style>
-:root{--ink:#2b2118;--paper:#f6f1e7;--card:#fffdf8;--line:#e2d8c6;--acc:#2f6f4f;--acc2:#c8553d;--warn:#b7791f;--l:#f0d9b5;--d:#b58863;--bw:max(280px,min(calc(100vw - 24px),560px,calc(100dvh - 330px)))}
+:root{color-scheme:light;--ink:#2b2118;--paper:#f6f1e7;--card:#fffdf8;--line:#e2d8c6;--acc:#2f6f4f;--acc2:#c8553d;--warn:#b7791f;--l:#f0d9b5;--d:#b58863;--bw:max(280px,min(calc(100vw - 24px),560px,calc(100dvh - 330px)))}
 [hidden]{display:none!important}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -59,7 +59,7 @@ h2{margin:6px 0 10px;font-size:22px}
 .fb.good{background:#d6ecde;color:#164a2e}.fb.bad{background:#f7d9d2;color:#7a2514}.fb.warn{background:#faecc8;color:#6b4a0a}
 .steps{display:flex;gap:5px;margin:4px 0 6px}.steps i{flex:1;height:6px;border-radius:4px;background:var(--line)}.steps i.on{background:var(--acc)}.steps i.cur{background:var(--ink)}
 .q{display:grid;gap:8px;margin:8px 0}
-.q button{font:inherit;text-align:left;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.q button{color:var(--ink);font:inherit;text-align:left;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
 .q button.ok{background:#d6ecde;border-color:var(--acc)}.q button.ko{background:#f7d9d2;border-color:var(--acc2)}
 .txt b{color:#1b4d36}
 /* duel */
@@ -83,7 +83,7 @@ h2{margin:6px 0 10px;font-size:22px}
 #mbox{background:var(--card);border-radius:16px;padding:16px;max-width:420px;width:100%}
 #mbox h3{margin:0 0 6px}
 .promo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.promo button{font:inherit;padding:8px 2px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.promo button{color:var(--ink);font:inherit;padding:8px 2px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
 .promo button span{display:block;font-size:40px;line-height:1;font-family:"Noto Sans Symbols 2","Segoe UI Symbol","DejaVu Sans",sans-serif}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 12px}
 summary{padding:12px 0;font-weight:700;cursor:pointer}
