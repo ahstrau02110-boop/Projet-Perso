@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Hitomoshi — le gardien de la lanterne</title>
+<meta name="claude:search" content="Hitomoshi est un jeu d'action roguelite en 2D vu du dessus : on guide un petit esprit renard muni d'une lanterne dans un sanctuaire japonais nocturne, on projette un faisceau de lumière pour détruire des ombres et allumer des lanternes de pierre, on choisit des améliorations entre les étages jusqu'à affronter un boss en trois phases. Éclairage dynamique avec ombres portées, ambiance pastel et sakura, musique générative. Proche d'un twin-stick shooter ou d'un roguelite arcade.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--u:1px;--gold:#ffd58a;--rose:#ff9db8;--ink:#05040f;--paper:#f3e9d2}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#020108;overflow:hidden;color:var(--paper);
+  font-family:"Hoefler Text","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;user-select:none;-webkit-user-select:none}
+#wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#000;overflow:hidden;
+  box-shadow:0 0 calc(80*var(--u)) rgba(255,160,90,.12)}
+canvas{position:absolute;left:0;top:0;width:100%;height:100%;cursor:crosshair;display:block}
+#hudc{pointer-events:none}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;opacity:1;transition:opacity .5s ease;pointer-events:auto}
+.screen.hide{opacity:0;pointer-events:none}
+.screen.dim{background:radial-gradient(ellipse at center,rgba(4,3,14,.72),rgba(2,1,8,.95))}
+.kanji{position:absolute;font-size:calc(560*var(--u));line-height:1;color:rgba(255,190,110,.07);top:50%;left:50%;
+  transform:translate(-50%,-52%);pointer-events:none;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","MS Mincho",serif;
+  text-shadow:0 0 calc(60*var(--u)) rgba(255,160,80,.25)}
+h1{animation:breathe 4.5s ease-in-out infinite;font-weight:400;font-size:calc(104*var(--u));letter-spacing:calc(26*var(--u));padding-left:calc(26*var(--u));
+  color:var(--paper);text-shadow:0 0 calc(30*var(--u)) rgba(255,170,90,.75),0 0 calc(90*var(--u)) rgba(255,120,60,.45)}
+.sub{font-size:calc(22*var(--u));letter-spacing:calc(9*var(--u));color:var(--gold);opacity:.85;margin:calc(6*var(--u)) 0 calc(46*var(--u));font-style:italic}
+.menu{display:flex;flex-direction:column;gap:calc(14*var(--u));align-items:center;position:relative}
+button{font:inherit;color:var(--paper);background:linear-gradient(180deg,rgba(255,213,138,.10),rgba(255,213,138,.02));
+  border:1px solid rgba(255,213,138,.38);padding:calc(11*var(--u)) calc(34*var(--u));font-size:calc(21*var(--u));
+  letter-spacing:calc(4*var(--u));cursor:pointer;min-width:calc(340*var(--u));transition:all .18s;border-radius:2px;position:relative}
+button:hover:not(:disabled){background:linear-gradient(180deg,rgba(255,213,138,.28),rgba(255,213,138,.08));
+  box-shadow:0 0 calc(26*var(--u)) rgba(255,180,90,.35);border-color:var(--gold);color:#fff;transform:translateY(-1px)}
+button:disabled{opacity:.35;cursor:default}
+button.main{font-size:calc(25*var(--u));padding:calc(15*var(--u)) calc(44*var(--u));border-color:var(--gold);
+  box-shadow:0 0 calc(24*var(--u)) rgba(255,170,90,.22),inset 0 0 calc(24*var(--u)) rgba(255,170,90,.12)}
+.foot{position:absolute;bottom:calc(26*var(--u));font-size:calc(15*var(--u));letter-spacing:calc(3*var(--u));opacity:.55}
+h2{font-weight:400;font-size:calc(48*var(--u));letter-spacing:calc(12*var(--u));padding-left:calc(12*var(--u));
+  text-shadow:0 0 calc(24*var(--u)) rgba(255,170,90,.6)}
+.lead{font-size:calc(19*var(--u));font-style:italic;color:var(--gold);opacity:.8;margin:calc(8*var(--u)) 0 calc(28*var(--u));letter-spacing:calc(2*var(--u))}
+#cardRow{display:flex;gap:calc(26*var(--u));margin-top:calc(8*var(--u))}
+.card{width:calc(300*var(--u));min-height:calc(400*var(--u));padding:calc(26*var(--u)) calc(22*var(--u));cursor:pointer;position:relative;
+  background:linear-gradient(170deg,rgba(40,32,58,.92),rgba(14,10,26,.95));border:1px solid var(--rc,#8a8aa0);
+  border-radius:calc(4*var(--u));display:flex;flex-direction:column;align-items:center;text-align:center;
+  transition:transform .22s,box-shadow .22s;box-shadow:0 0 calc(18*var(--u)) color-mix(in srgb,var(--rc) 25%,transparent);
+  animation:rise .55s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i)*.1s)}
+.card:hover{transform:translateY(calc(-12*var(--u))) scale(1.03);box-shadow:0 0 calc(46*var(--u)) color-mix(in srgb,var(--rc) 65%,transparent)}
+.card .rar{font-size:calc(13*var(--u));letter-spacing:calc(5*var(--u));color:var(--rc);text-transform:uppercase}
+.card .ico{width:calc(110*var(--u));height:calc(110*var(--u));margin:calc(18*var(--u)) 0 calc(12*var(--u))}
+.card .nm{font-size:calc(26*var(--u));margin-bottom:calc(10*var(--u));line-height:1.1}
+.card .ds{font-size:calc(17*var(--u));line-height:1.35;opacity:.88;flex:1}
+.card .tg{font-size:calc(12*var(--u));letter-spacing:calc(3*var(--u));opacity:.6;margin-top:calc(14*var(--u));text-transform:uppercase}
+.card .nb{position:absolute;top:calc(10*var(--u));left:calc(14*var(--u));font-size:calc(15*var(--u));opacity:.45}
+.card .st{position:absolute;top:calc(10*var(--u));right:calc(14*var(--u));font-size:calc(13*var(--u));color:var(--rc);letter-spacing:calc(2*var(--u))}
+.card.leg::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,225,160,.22) 50%,transparent 70%);background-size:250% 100%;animation:shine 3.2s linear infinite}
+@keyframes breathe{0%,100%{text-shadow:0 0 calc(24*var(--u)) rgba(255,170,90,.6),0 0 calc(70*var(--u)) rgba(255,120,60,.3)}50%{text-shadow:0 0 calc(40*var(--u)) rgba(255,190,110,.95),0 0 calc(120*var(--u)) rgba(255,130,70,.6)}}
+@keyframes rise{from{opacity:0;transform:translateY(calc(60*var(--u))) rotate(2deg)}to{opacity:1;transform:none}}
+@keyframes shine{from{background-position:130% 0}to{background-position:-130% 0}}
+.panel{max-width:calc(900*var(--u));width:88%;text-align:left;font-size:calc(19*var(--u));line-height:1.55}
+.panel table{width:100%;border-collapse:collapse;margin:calc(6*var(--u)) 0 calc(24*var(--u))}
+.panel td{padding:calc(6*var(--u)) calc(10*var(--u));border-bottom:1px solid rgba(255,213,138,.16);vertical-align:middle}
+.panel td:first-child{color:var(--gold);white-space:nowrap;width:30%}
+.panel .sm{font-size:calc(15*var(--u));opacity:.7}
+.panel button{min-width:0;padding:calc(6*var(--u)) calc(18*var(--u));font-size:calc(16*var(--u));letter-spacing:calc(2*var(--u))}
+.pips{letter-spacing:calc(4*var(--u));color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(4,auto);gap:calc(8*var(--u)) calc(44*var(--u));margin:calc(14*var(--u)) 0 calc(30*var(--u));font-size:calc(18*var(--u))}
+.stats b{display:block;font-weight:400;font-size:calc(34*var(--u));color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:calc(8*var(--u));justify-content:center;max-width:calc(820*var(--u));margin-bottom:calc(20*var(--u))}
+.chip{border:1px solid rgba(255,213,138,.35);padding:calc(3*var(--u)) calc(11*var(--u));font-size:calc(15*var(--u));border-radius:calc(20*var(--u));background:rgba(255,213,138,.06)}
+.chip.leg{border-color:#ffd58a;color:#ffe9b8}.chip.rare{border-color:#7fd6ff;color:#bfe9ff}
+.syn{color:#ff9db8}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c"></canvas>
+  <canvas id="hudc"></canvas>
+  <div id="title" class="screen">
+    <div class="kanji">灯</div>
+    <h1>HITOMOSHI</h1>
+    <div class="sub">le gardien de la lanterne</div>
+    <div class="menu">
+      <button class="main" id="bPlay">Allumer la lanterne</button>
+      <button id="bShop">Sanctuaire</button>
+      <button id="bCodex">Synergies</button>
+      <button id="bHelp">Commandes</button>
+    </div>
+    <div class="foot" id="foot"></div>
+  </div>
+  <div id="help" class="screen dim hide">
+    <h2>Commandes</h2><div class="lead">les ombres ne craignent que la lumière</div>
+    <div class="panel"><table>
+      <tr><td>Z Q S D / flèches</td><td>Se déplacer</td></tr>
+      <tr><td>Souris</td><td>Viser la lanterne</td></tr>
+      <tr><td>Clic gauche (maintenu)</td><td>Faisceau de lumière : blesse les ombres, allume les lanternes de pierre, détruit leurs orbes. Ralentit la marche.</td></tr>
+      <tr><td>Espace / Maj</td><td>Esquive en glissade (invulnérable un instant)</td></tr>
+      <tr><td>Clic droit / E</td><td>Pulsation : onde de lumière qui blesse tout autour, même dans le noir</td></tr>
+      <tr><td>P / Échap</td><td>Pause</td></tr>
+      <tr><td>M</td><td>Son on/off</td></tr>
+    </table>
+    <div class="sm">Dans l'obscurité, les ombres sont invulnérables : on ne voit que leurs yeux. Éclaire-les. Allume les six lanternes pour bâtir un sanctuaire.</div></div>
+    <div class="menu" style="margin-top:calc(22*var(--u))"><button id="bHelpBack">Retour</button></div>
+  </div>
+  <div id="shop" class="screen dim hide">
+    <h2>Sanctuaire</h2><div class="lead" id="shopLead"></div>
+    <div class="panel"><table id="shopTab"></table></div>
+    <div class="menu"><button id="bShopBack">Retour</button></div>
+  </div>
+  <div id="codex" class="screen dim hide">
+    <h2>Synergies</h2><div class="lead" id="codexLead"></div>
+    <div class="panel"><table id="codexTab"></table></div>
+    <div class="menu"><button id="bCodexBack">Retour</button></div>
+  </div>
+  <div id="cards" class="screen dim hide">
+    <h2 id="cardsH">Une flamme t'est offerte</h2><div class="lead" id="cardsL">choisis ce que la lanterne deviendra</div>
+    <div id="cardRow"></div>
+  </div>
+  <div id="pause" class="screen dim hide">
+    <h2>Pause</h2><div class="lead">la lanterne veille</div>
+    <div class="menu"><button class="main" id="bResume">Reprendre</button><button id="bQuit">Abandonner la run</button></div>
+  </div>
+  <div id="end" class="screen dim hide">
+    <h2 id="endH"></h2><div class="lead" id="endL"></div>
+    <div class="stats" id="endS"></div>
+    <div class="chips" id="endC"></div>
+    <div class="menu"><button class="main" id="bAgain">Rallumer</button><button id="bEndShop">Sanctuaire</button><button id="bEndTitle">Retour</button></div>
+  </div>
+</div>
+<script>
+/*BUNDLE*/
+</script>
+</body>
+</html>
