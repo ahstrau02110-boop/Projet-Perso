@@ -115,6 +115,7 @@ h2{font-weight:400;font-size:calc(46*var(--u));letter-spacing:calc(12*var(--u));
 /* préparation */
 #setup h2{font-size:calc(34*var(--u))}#setup .lead{margin:calc(2*var(--u)) 0 calc(6*var(--u))}
 .lab{font-size:max(10px,calc(13*var(--u)));letter-spacing:calc(6*var(--u));color:var(--gold);text-transform:uppercase;margin:calc(6*var(--u)) 0 calc(4*var(--u))}
+#setDanger .opt{width:calc(228*var(--u))}
 .opts{display:flex;gap:calc(12*var(--u));justify-content:center}
 .opt{width:calc(300*var(--u));min-height:calc(98*var(--u));padding:calc(9*var(--u)) calc(12*var(--u));cursor:pointer;text-align:left;border:1px solid rgba(255,213,138,.3);border-radius:calc(4*var(--u));
   background:linear-gradient(170deg,rgba(44,34,64,.88),rgba(14,10,26,.92));transition:all .18s;display:flex;gap:calc(10*var(--u));align-items:flex-start}
@@ -179,6 +180,8 @@ h2{font-weight:400;font-size:calc(46*var(--u));letter-spacing:calc(12*var(--u));
       <tr><td>Espace / Maj</td><td>Esquive en glissade (invulnérable un instant)</td></tr>
       <tr><td>Clic droit / E</td><td>Pulsation : onde de lumière qui blesse tout autour, même dans le noir</td></tr>
       <tr><td>1 2 3 · 1-4 · R · Entrée</td><td>Cartes de flamme · achats au marché · relancer · continuer</td></tr>
+      <tr><td>V</td><td>Caméra à la 3ᵉ personne (essai) · souris pour tourner, ZQSD relatif au regard</td></tr>
+      <tr><td>Sur le temps</td><td>Esquive, pulsation et coups fatals donnés sur le battement de la musique : combo de Tempo (dégâts + musique qui s'enrichit)</td></tr>
       <tr><td>P / Échap</td><td>Pause · retour dans les menus</td></tr>
       <tr><td>M</td><td>Son on/off</td></tr>
     </table>
@@ -218,7 +221,7 @@ h2{font-weight:400;font-size:calc(46*var(--u));letter-spacing:calc(12*var(--u));
     <div class="two"><div><div class="sect">Commandes</div><table>
       <tr><td>ZQSD / flèches</td><td>Marcher</td></tr><tr><td>Clic gauche</td><td>Faisceau</td></tr>
       <tr><td>Espace / Maj</td><td>Esquive</td></tr><tr><td>Clic droit / E</td><td>Pulsation</td></tr>
-      <tr><td>P / Échap</td><td>Reprendre</td></tr><tr><td>M</td><td>Son on/off</td></tr></table></div>
+      <tr><td>P / Échap</td><td>Reprendre</td></tr><tr><td>V</td><td>Caméra 3ᵉ personne</td></tr><tr><td>M</td><td>Son on/off</td></tr></table></div>
       <div><div class="sect">Ta flamme</div><div class="own" id="pauseOwn"></div></div></div>
     <div class="menu" style="margin-top:calc(16*var(--u))"><button class="main" id="bResume">Reprendre<kbd>Échap</kbd></button><button id="bQuit">Abandonner la run</button></div>
   </div>

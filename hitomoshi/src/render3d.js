@@ -588,10 +588,12 @@ export function createRenderer(C,canvas){
 
   /* ---------- API ---------- */
   const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),-.45),hit=new THREE.Vector3(),ndc=new THREE.Vector2();
+  let pxH=720,cam3k=0,c3x=0,c3z=0,c3y=0,c3init=false;
   function resize(w,h,pr){
     R.setPixelRatio(pr);R.setSize(w,h,false);comp.setPixelRatio(pr);comp.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();
-    gMat.uniforms.uPx.value=h*pr/(2*Math.tan(cam.fov*Math.PI/360));tilt.uniforms.uRes.value.set(w*pr,h*pr)}
+    pxH=h*pr;gMat.uniforms.uPx.value=pxH/(2*Math.tan(cam.fov*Math.PI/360));tilt.uniforms.uRes.value.set(w*pr,h*pr)}
   function updateMouse(){
+    if(S.cam3)return;
     ndc.set(C.mouse.nx,C.mouse.ny);ray.setFromCamera(ndc,cam);
     if(ray.ray.intersectPlane(plane,hit)){C.mouse.x=hit.x*U+640;C.mouse.y=hit.z*U+365}}
 
@@ -614,8 +616,18 @@ export function createRenderer(C,canvas){
     // caméra : légère dérive vers l'héroïne + secousses lissées (bruit sinusoïdal, plus doux que l'aléatoire pur) et léger roulis
     const fx_=X(P.x)*.1,fz=Z(P.y)*.14;
     const sh=S.shake*.012,tn=nowS*57;
-    cam.position.set(camBase.x+fx_+(Math.sin(tn*1.3)+Math.sin(tn*2.9+1))*.5*sh,camBase.y+(Math.sin(tn*1.7+2)+Math.sin(tn*3.3))*.5*sh,camBase.z+fz*.6+(Math.sin(tn*2.3+4)+Math.sin(tn*1.1))*.5*sh);
-    cam.lookAt(camLook.x+fx_,0,camLook.z+fz);cam.rotateZ(Math.sin(tn*1.9)*S.shake*.0007);cam.updateMatrixWorld();
+    cam3k+=((S.cam3?1:0)-cam3k)*(1-Math.exp(-dt*5));if(Math.abs(cam3k-(S.cam3?1:0))<.002)cam3k=S.cam3?1:0;
+    const ek=cam3k*cam3k*(3-2*cam3k);
+    // 3e personne : caméra derrière l'épaule, cap lissé sur le regard, on vise le point du sol à ~7 unités devant
+    if(!c3init||Math.abs(c3x-X(P.x))>6){c3x=X(P.x);c3z=Z(P.y);c3init=true}
+    c3x+=(X(P.x)-c3x)*(1-Math.exp(-dt*10));c3z+=(Z(P.y)-c3z)*(1-Math.exp(-dt*10));
+    const yw=S.cam3?S.yaw:P.aim,cy=Math.cos(yw),sy=Math.sin(yw);
+    const tx3=c3x-cy*7.2,ty3=4.9+(P.dashT>0?-.4:0),tz3=c3z-sy*7.2,lx3=c3x+cy*6.4,lz3=c3z+sy*6.4;
+    const bx=camBase.x+fx_,by=camBase.y,bz=camBase.z+fz*.6;
+    cam.position.set(lerp(bx,tx3,ek)+(Math.sin(tn*1.3)+Math.sin(tn*2.9+1))*.5*sh,lerp(by,ty3,ek)+(Math.sin(tn*1.7+2)+Math.sin(tn*3.3))*.5*sh,lerp(bz,tz3,ek)+(Math.sin(tn*2.3+4)+Math.sin(tn*1.1))*.5*sh);
+    cam.lookAt(lerp(camLook.x+fx_,lx3,ek),lerp(0,.35,ek),lerp(camLook.z+fz,lz3,ek));cam.rotateZ(Math.sin(tn*1.9)*S.shake*.0007);
+    const fv=lerp(30,64,ek);if(Math.abs(cam.fov-fv)>.01){cam.fov=fv;cam.updateProjectionMatrix();gMat.uniforms.uPx.value=pxH/(2*Math.tan(fv*Math.PI/360))}
+    tilt.uniforms.uAmt.value=1-.85*ek;cam.updateMatrixWorld();
 
     // héroïne
     const px=X(P.x),pz=Z(P.y),bob=Math.sin(P.flick*4)*.07,ca=Math.cos(P.aim),sa=Math.sin(P.aim);
@@ -654,9 +666,9 @@ export function createRenderer(C,canvas){
     // halo : lumière + anneau runique au sol
     const hf=.8+.2*(P.hp/ST.maxHp),flick=1+.035*Math.sin(P.flick*9)+.02*Math.sin(P.flick*23);
     const hr=ST.haloR*dim*hf*flick/U;
-    halo.position.set(px,2.0,pz);halo.distance=hr*1.9+1;halo.intensity=dead?0:19*hf*flick*Math.max(.75,dim);
+    halo.position.set(px,2.0,pz);halo.distance=hr*1.9+1;halo.intensity=dead?0:19*hf*flick*Math.max(.75,dim)*(1+.2*S.beatK*(1+.3*S.tier));
     haloRing.visible=!dead&&hero.visible;haloRing.position.set(px,.065,pz);haloRing.scale.setScalar(Math.max(.1,hr));
-    haloRing.material.uniforms.uCol.value.setRGB(1.5,1.0,.5);haloRing.material.uniforms.uA.value=.5+.15*Math.sin(time*3);
+    haloRing.material.uniforms.uCol.value.setRGB(1.5,1.0,.5);haloRing.material.uniforms.uA.value=.5+.15*Math.sin(time*3)+.3*S.beatK;haloRing.scale.multiplyScalar(1+.035*S.beatK);
     const beam=P.firing&&!P.dead&&S.mode==='play',offs=ST.beams,br=ST.beamRange*dim;
     const crit=!!P.critOn;
     const cols=offs.length>1?[[1,.55,.75],[1,.9,.62],[.55,.85,1]]:[crit?[1,.97,.85]:[1,.92,.66]];
@@ -682,7 +694,7 @@ export function createRenderer(C,canvas){
     // lanternes de pierre
     LANT.forEach((l,i)=>{
       const lit=l.lit>=1,k=lit?1:Math.min(1,l.charge)*.6,f=1+.07*Math.sin(time*11+l.seed)+.04*Math.sin(time*23+l.seed*3);
-      lanLights[i].intensity=lit?22*f*(ST.lanR/178):(l.charge>.03?10*l.charge:0);lanLights[i].distance=ST.lanR/U*1.9*(lit?1:.6);
+      lanLights[i].intensity=lit?22*f*(ST.lanR/178)*(1+.16*S.beatK):(l.charge>.03?10*l.charge:0);lanLights[i].distance=ST.lanR/U*1.9*(lit?1:.6);
       if(lanMeshes[i])lanMeshes[i].chMat.emissiveIntensity=lerp(lanMeshes[i].chMat.emissiveIntensity,lit?2.2*f:k*1.4,.2);
       const fc2=C.MAP.theme.fire?[.9,1.6,1]:[1.6,1.0,.45];
       if(lit){glow(X(l.x),1.1,Z(l.y),2.0*f,fc2,.8);if(Math.random()<dt*5)emit(X(l.x)+(Math.random()-.5)*.3,1.2,Z(l.y)+(Math.random()-.5)*.3,0,.5,0,1.2,.08,fc2,0,.3)}
@@ -726,7 +738,7 @@ export function createRenderer(C,canvas){
         g.scale.multiplyScalar(1+.12*Math.sin(time*40))}
       const eb=u.eye,br_=(e.lit?1.9:1.15)*(e.stun>0?.4:1)*(u.boss&&e.inv>0?1.6:1)*(e.ex||1);
       u.eyes.forEach(m2=>{m2.material.color.setRGB(eb[0]*br_*2.4,eb[1]*br_*2.4,eb[2]*br_*2.4);m2.scale.y=eyeSize(e)*1.1*Math.max(.2,.65+.35*Math.sin(e.t*.9+e.seed))});
-      u.eyes.forEach(m2=>{m2.getWorldPosition(tmpW);glow(tmpW.x,tmpW.y+.05,tmpW.z,eyeSize(e)*4.4*(e.ex||1),eb,.6*br_)});
+      u.eyes.forEach(m2=>{m2.getWorldPosition(tmpW);glow(tmpW.x,tmpW.y+.05,tmpW.z,eyeSize(e)*4.4*(e.ex||1)*(1+.3*S.beatK),eb,.6*br_)});
       // charge d'un tir : l'orbe se concentre devant l'ombre avant de partir
       if((e.type==='tireur'||u.boss||e.elite==='archer')&&e.st==='walk'&&typeof e.cd==='number'&&e.cd>0&&e.cd<.45){const q=1-e.cd/.45;tmpV.set(r*(1.1+(1-q)*.5),r*.5,0).applyAxisAngle(UP,-yaw);glow(g.position.x+tmpV.x,g.position.y+tmpV.y*.3,g.position.z+tmpV.z,r*(1.2+q*1.6),[eb[0]*2,eb[1]*2,eb[2]*2],.35+.6*q)}
       // aura de gardien : intensité accrue en phase avancée
